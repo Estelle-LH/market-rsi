@@ -514,3 +514,35 @@ The verified root template, local bridge receipt and unresolved blocker list per
 **Next**
 
 Define the 16 real proposal slots with one attributable mutation and explicit support/refutation criteria, without generating or paying for candidates yet.
+
+## Step 17: Complete the first real 16-child Discovery frontier from the advisor 3.30 root
+
+- Event: `round18-foundation-017`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We took the teacher's working 3.30 rule, defined sixteen small and different ways to adjust it, scored every one, kept three different diagnostic branches and saved only their reusable lessons.
+
+**Why**
+
+A complete real level was needed to learn whether simple tuning could beat 3.30 before spending money or adding another model loop.
+
+**What happened**
+
+No simple global tuning beat 3.30: eleven tied and five fell to 3.28. The score changes came from only five sensitive targets.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+The exact Source commit, pre-score lock, sixteen candidates, terminal aggregate evidence, top-three selection and selected-only memory are content-addressed locally. The public receipt preserves the result without private paths, QA bodies or truth values.
+
+**Next**
+
+Use the observed evidence features to predeclare sixteen generic conditional gates that shrink only sufficiently supported disagreement cases, leaving the 3.30 rule unchanged elsewhere.

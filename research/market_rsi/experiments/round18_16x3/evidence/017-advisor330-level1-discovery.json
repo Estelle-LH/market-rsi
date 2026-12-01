@@ -1,0 +1,51 @@
+{
+  "schema": "round18_advisor330_level1_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "a8666099458495eb33db19aa86b73efcc5fcf137",
+  "environment": {
+    "python": "CPython 3.14.8",
+    "machine": "arm64",
+    "exact_environment_check": "PASS"
+  },
+  "root": {
+    "node_id": "advisor330-root",
+    "companies": 25,
+    "targets": 125,
+    "points": 82.5,
+    "mean": 3.3
+  },
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "single_policy_field_changed_per_child": true,
+    "score_distribution": {
+      "3.30": 11,
+      "3.28": 5
+    },
+    "selected_node_ids": [
+      "advisor330-child-01",
+      "advisor330-child-04",
+      "advisor330-child-09"
+    ],
+    "best_node_id": "advisor330-child-01",
+    "best_points": 82.5,
+    "best_mean": 3.3,
+    "strict_root_improvement": false,
+    "prediction_champion_id": "advisor330-root"
+  },
+  "diagnosis": {
+    "score_sensitive_targets": 5,
+    "observation": "Uniform changes to trust, shrinkage, revision caps, novelty floors, or direction agreement did not improve the 3.30 root.",
+    "next_discriminating_test": "Test generic evidence-sufficiency gates that apply shrinkage only to high-coverage direction-disagreement cases, preserving the root elsewhere."
+  },
+  "private_output": {
+    "manifest_sha256": "62870ad290f48eca7adebe788daef3186becd3e09a3fcf422e11f21af8733ab2",
+    "result_sha256": "f219fc4f7c85f4b3dfc5628d820ed1692307b67bbd0760aa579807481eedc7a1",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false
+}

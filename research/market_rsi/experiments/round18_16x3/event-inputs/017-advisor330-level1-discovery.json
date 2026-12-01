@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-017",
+  "experiment_id": "round18-16x3",
+  "step": "Complete the first real 16-child Discovery frontier from the advisor 3.30 root",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-016"],
+  "observed_problem": "The 16-to-3 tree had only synthetic children, while the advisor package supplied a reproducible 3.30 reused-panel root and a narrow evidence-weighted revision mechanism suitable for attributable offline mutations.",
+  "proposed_change": "Before scoring, freeze sixteen distinct policies that each alter exactly one field of the advisor revision rule, evaluate all sixteen against the same 25-company and 125-target reused panel, retain at most three mechanism-diverse branches, and merge only selected diagnostic lessons into the next-level memory.",
+  "expected_benefit": "Identify whether uniform changes to revision trust, evidence shrinkage, caps, novelty floors or direction gating improve the 3.30 root, while producing a complete zero-cost level and a discriminating next question if they do not.",
+  "actual_result_or_uncertainty": "All sixteen children received full paired Discovery scores. Eleven tied the 3.30 root and five scored 3.28; none strictly improved. The 3.30 advisor root remains prediction champion. Only five targets were score-sensitive across the frontier, which supports a narrower conditional-gating follow-up rather than more global tuning.",
+  "what_persists": "The exact Source commit, pre-score lock, sixteen candidates, terminal aggregate evidence, top-three selection and selected-only memory are content-addressed locally. The public receipt preserves the result without private paths, QA bodies or truth values.",
+  "plain_language": {
+    "what": "We took the teacher's working 3.30 rule, defined sixteen small and different ways to adjust it, scored every one, kept three different diagnostic branches and saved only their reusable lessons.",
+    "why": "A complete real level was needed to learn whether simple tuning could beat 3.30 before spending money or adding another model loop.",
+    "observed": "No simple global tuning beat 3.30: eleven tied and five fell to 3.28. The score changes came from only five sensitive targets.",
+    "next": "Use the observed evidence features to predeclare sixteen generic conditional gates that shrink only sufficiently supported disagreement cases, leaving the 3.30 rule unchanged elsewhere."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "retain_followup",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/017-advisor330-level1-discovery.json",
+      "sha256": "dced721c46a4c68acdb0456580bf7b63f8a0e482ff36ad810aef17495753f85c"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "One real 16-child level completed with sixteen full scores, deterministic top-three selection, selected-only memory, zero provider calls and zero cost.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "tools/earnings_advisor330_discovery.py",
+      "sha256": "3ce85107481dec81ea31a567ca1da1e88b761289e3ef8d44edc066e007331e5b"
+    },
+    {
+      "path": "tests/test_earnings_advisor330_discovery.py",
+      "sha256": "5ee2c8bd6e1322ac865668a99f2c907b66e22a15ffc726ca6493765e577ef510"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/017-advisor330-level1-discovery.json",
+      "sha256": "dced721c46a4c68acdb0456580bf7b63f8a0e482ff36ad810aef17495753f85c"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Predeclare and evaluate a second 16-child level of generic evidence-sufficiency gates derived from the five score-sensitive target patterns."
+}
