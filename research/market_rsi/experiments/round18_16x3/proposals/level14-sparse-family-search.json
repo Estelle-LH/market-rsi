@@ -1,0 +1,30 @@
+{
+  "schema": "advisor330_level14_sparse_family_search_proposal_v1",
+  "proposal_id": "advisor330-level14-sparse-family-search",
+  "evaluation_scope": "reused_panel_discovery",
+  "prediction_parent": "advisor330-l2-child-00@3.32",
+  "memory_parent": "advisor330-level13-family-anchor",
+  "hypothesis": "Forecast families are useful as sparse trust signals for filing-search corrections even though broad movement toward their centers is harmful.",
+  "fixed_sparsity": "At most one changed target per company for every child.",
+  "children": [
+    {"node_id":"advisor330-l14-child-00","mechanism_family":"search_agreement_nudge","anchor":"original"},
+    {"node_id":"advisor330-l14-child-01","mechanism_family":"search_agreement_nudge","anchor":"public_observations"},
+    {"node_id":"advisor330-l14-child-02","mechanism_family":"search_agreement_nudge","anchor":"document_views_median"},
+    {"node_id":"advisor330-l14-child-03","mechanism_family":"search_agreement_nudge","anchor":"research_variants_median"},
+    {"node_id":"advisor330-l14-child-04","mechanism_family":"anchor_agreement_nudge","anchor":"original"},
+    {"node_id":"advisor330-l14-child-05","mechanism_family":"anchor_agreement_nudge","anchor":"public_observations"},
+    {"node_id":"advisor330-l14-child-06","mechanism_family":"anchor_agreement_nudge","anchor":"document_views_median"},
+    {"node_id":"advisor330-l14-child-07","mechanism_family":"anchor_agreement_nudge","anchor":"research_variants_median"},
+    {"node_id":"advisor330-l14-child-08","mechanism_family":"disagreement_revert","anchor":"original"},
+    {"node_id":"advisor330-l14-child-09","mechanism_family":"disagreement_revert","anchor":"public_observations"},
+    {"node_id":"advisor330-l14-child-10","mechanism_family":"disagreement_revert","anchor":"document_views_median"},
+    {"node_id":"advisor330-l14-child-11","mechanism_family":"disagreement_revert","anchor":"research_variants_median"},
+    {"node_id":"advisor330-l14-child-12","mechanism_family":"consensus_nudge","anchor":"original"},
+    {"node_id":"advisor330-l14-child-13","mechanism_family":"consensus_nudge","anchor":"public_observations"},
+    {"node_id":"advisor330-l14-child-14","mechanism_family":"consensus_nudge","anchor":"document_views_median"},
+    {"node_id":"advisor330-l14-child-15","mechanism_family":"consensus_nudge","anchor":"research_variants_median"}
+  ],
+  "claim_limit": "Discovery only on the reused 25-company panel; no generalization claim.",
+  "api_calls": 0,
+  "cost_nano_usd": 0
+}
