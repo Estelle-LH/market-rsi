@@ -1,0 +1,33 @@
+{
+  "schema": "advisor330_level13_family_anchor_proposal_v1",
+  "proposal_id": "advisor330-level13-family-anchor",
+  "evaluation_scope": "reused_panel_discovery",
+  "prediction_parent": "advisor330-l2-child-00@3.32",
+  "hypothesis": "A bounded move toward an independently produced forecast-family anchor can improve targets that filing-search evidence alone leaves miscalibrated.",
+  "fixed_transform": {
+    "blend": "0.5",
+    "maximum_move_in_target_tolerances": "1",
+    "selection": "score first, then mechanism diversity, maximum three"
+  },
+  "children": [
+    {"node_id":"advisor330-l13-child-00","mechanism_family":"origin_anchor","anchor":"original"},
+    {"node_id":"advisor330-l13-child-01","mechanism_family":"origin_anchor","anchor":"public_observations"},
+    {"node_id":"advisor330-l13-child-02","mechanism_family":"document_view_anchor","anchor":"annual-view-only-1796103819635"},
+    {"node_id":"advisor330-l13-child-03","mechanism_family":"document_view_anchor","anchor":"quarterly-outlook-1796102098170"},
+    {"node_id":"advisor330-l13-child-04","mechanism_family":"document_view_anchor","anchor":"h-target-tables-1796101312494"},
+    {"node_id":"advisor330-l13-child-05","mechanism_family":"external_model_anchor","anchor":"gcp-forecast-1796113313974"},
+    {"node_id":"advisor330-l13-child-06","mechanism_family":"research_variant_anchor","anchor":"r-combined-1796085930343"},
+    {"node_id":"advisor330-l13-child-07","mechanism_family":"research_variant_anchor","anchor":"r-evidence-trial-1796078535939"},
+    {"node_id":"advisor330-l13-child-08","mechanism_family":"research_variant_anchor","anchor":"r-period-bridge-1796080685655-v2"},
+    {"node_id":"advisor330-l13-child-09","mechanism_family":"research_variant_anchor","anchor":"r-valid-tools-1796083824077"},
+    {"node_id":"advisor330-l13-child-10","mechanism_family":"robust_cross_family_anchor","anchor":"all_family_median"},
+    {"node_id":"advisor330-l13-child-11","mechanism_family":"robust_cross_family_anchor","anchor":"non_original_median"},
+    {"node_id":"advisor330-l13-child-12","mechanism_family":"document_view_anchor","anchor":"document_views_median"},
+    {"node_id":"advisor330-l13-child-13","mechanism_family":"robust_cross_family_anchor","anchor":"research_variants_median"},
+    {"node_id":"advisor330-l13-child-14","mechanism_family":"external_model_anchor","anchor":"source_guided_median"},
+    {"node_id":"advisor330-l13-child-15","mechanism_family":"origin_anchor","anchor":"origin_public_median"}
+  ],
+  "claim_limit": "Discovery only on the reused 25-company panel; no generalization claim.",
+  "api_calls": 0,
+  "cost_nano_usd": 0
+}
