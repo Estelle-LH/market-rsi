@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-023",
+  "experiment_id": "round18-16x3",
+  "step": "Reject family order statistics and retain 3.32",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-022"],
+  "observed_problem": "Median-center blending was exhausted, but the within-family distribution might still contain directional information hidden by the median.",
+  "proposed_change": "Predeclare sixteen children using directional quantiles, family-direction guards, trimmed means and compatible directional recombination from exactly the three selected level-six parents.",
+  "expected_benefit": "Use family-distribution shape as a new information component without changing evidence, target or scorer definitions.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Only one tied 3.32; fifteen fell between 3.30 and 3.20. Increasing directional quantile weight monotonically increased the number of losing companies.",
+  "what_persists": "All outcomes and selected-only memory persist. Family order statistics are stopped as an exact information-source recipe; the next test changes to generic target-kind calibration.",
+  "plain_language": {
+    "what": "We used the whole distribution of model-family forecasts instead of only its midpoint.",
+    "why": "Different parts of that distribution might have contained information missed by the median.",
+    "observed": "The idea was strongly negative: fifteen of sixteen candidates lost score, and stronger directional weighting caused more losses.",
+    "next": "Keep 3.32 and test whether the evidence correction needs different calibration for amount, percentage, ratio and basis-point targets."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/023-advisor330-level7-order-statistics.json", "sha256": "05c33c892e850e4195e5e592343cb288bc5acb6d7a6c9ac66b08c1a5b4a25b99"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "No prediction gain; fifteen children lost up to 0.12 mean points and resolved this information family negatively.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level7.py", "sha256": "73c3722571699e0951967638a893af01444d74bae6139a2dd1f76628ad82f7eb"},
+    {"path": "tests/test_earnings_advisor330_level7.py", "sha256": "a1f8a8973345b510968e627deefa0d259fb44ea12a0f0f190cf9a7cb1db758b7"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/023-advisor330-level7-order-statistics.json", "sha256": "05c33c892e850e4195e5e592343cb288bc5acb6d7a6c9ac66b08c1a5b4a25b99"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Run one target-kind calibration level with sixteen predeclared children and retain 3.32 unless strictly beaten."
+}

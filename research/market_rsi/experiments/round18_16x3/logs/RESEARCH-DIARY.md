@@ -706,3 +706,35 @@ The 3.32 champion remains frozen. The complete outcomes establish a practical lo
 **Next**
 
 Keep 3.32. The next legitimate evolution must introduce a distinct information source or test the frozen rule on independent data, not tune these same knobs again.
+
+## Step 23: Reject family order statistics and retain 3.32
+
+- Event: `round18-foundation-023`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We used the whole distribution of model-family forecasts instead of only its midpoint.
+
+**Why**
+
+Different parts of that distribution might have contained information missed by the median.
+
+**What happened**
+
+The idea was strongly negative: fifteen of sixteen candidates lost score, and stronger directional weighting caused more losses.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+All outcomes and selected-only memory persist. Family order statistics are stopped as an exact information-source recipe; the next test changes to generic target-kind calibration.
+
+**Next**
+
+Keep 3.32 and test whether the evidence correction needs different calibration for amount, percentage, ratio and basis-point targets.

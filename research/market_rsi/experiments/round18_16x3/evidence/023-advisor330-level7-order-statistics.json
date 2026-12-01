@@ -1,0 +1,26 @@
+{
+  "schema": "round18_advisor330_level7_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "490d048c50c7a80e25ff71689033fa00b5550526",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "compatible_multi_parent_combinations_present": true,
+    "score_distribution": {"3.32": 1, "3.30": 8, "3.28": 3, "3.26": 1, "3.22": 2, "3.20": 1},
+    "selected_node_ids": ["advisor330-l7-child-12", "advisor330-l7-child-00", "advisor330-l7-child-04"],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "observed_lesson": "Model-family order statistics were strongly negative: 15 of 16 children lost score, and more directional quantile weight monotonically increased the number of losing companies. This information-source recipe is stopped.",
+  "private_output": {
+    "manifest_sha256": "3e2874070310ecee611ff9a8958c9bd6080aa69f5e2fe967822fa20bdea91816",
+    "result_sha256": "7908915479c2679eda25937db593284b6638bd3bb98f685682627e54f0588740",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Stop family-order-statistic recipes; test generic target-kind calibration as a distinct predictor component."
+}
