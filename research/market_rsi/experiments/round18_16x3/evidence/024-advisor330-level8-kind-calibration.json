@@ -1,0 +1,25 @@
+{
+  "schema": "round18_advisor330_level8_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "1227cecbeddc377fb628cb3c82312b6ea60c1d5e",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "score_distribution": {"3.32": 10, "3.30": 1, "3.28": 4, "3.26": 1},
+    "selected_node_ids": ["advisor330-l8-child-06", "advisor330-l8-child-08", "advisor330-l8-child-12"],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "observed_lesson": "Amount correction rescaling was uniformly harmful. Percentage scales 1.5 and 2.0 retained 3.32, while count and sparse-unit targets were score-insensitive in the tested range. Only the percentage upper boundary remains unresolved.",
+  "private_output": {
+    "manifest_sha256": "d6bb10ce7a5cf24c776a775e388c00303ac1506e2b11c1aa3f411fa3a40260ff",
+    "result_sha256": "d2b0c4424cd5557fc51ba37080802a82926cc6b6d959105bb9bdb5998ae6ffdf",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Run one bounded percentage upper-range test with count and sparse-unit controls; retain 3.32 unless strictly beaten."
+}

@@ -738,3 +738,35 @@ All outcomes and selected-only memory persist. Family order statistics are stopp
 **Next**
 
 Keep 3.32 and test whether the evidence correction needs different calibration for amount, percentage, ratio and basis-point targets.
+
+## Step 24: Retain 3.32 after target-kind calibration
+
+- Event: `round18-foundation-024`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tested whether different target units need different evidence-correction strength.
+
+**Why**
+
+A single scale may be appropriate for monetary amounts but not percentages or counts.
+
+**What happened**
+
+Changing amount corrections hurt. Percentage amplification did not yet hurt or improve, while count and sparse units were insensitive.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+Amount calibration is stopped. Percentage amplification remains a bounded unresolved direction; count and sparse-unit changes remain controls rather than claimed improvements.
+
+**Next**
+
+Test the percentage upper boundary once, with the insensitive kinds as controls.

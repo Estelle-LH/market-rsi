@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-024",
+  "experiment_id": "round18-16x3",
+  "step": "Retain 3.32 after target-kind calibration",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-023"],
+  "observed_problem": "Global evidence correction might conceal distinct calibration needs across amount, percentage, count and sparse-unit targets.",
+  "proposed_change": "Keep the 3.32 champion as prediction parent and predeclare sixteen type-conditioned correction scales, using the selected level-seven branches only as memory parents.",
+  "expected_benefit": "Improve a specific target family without disturbing already-correct target kinds.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Ten tied 3.32; amount rescaling was uniformly harmful, percentage scales 1.5 and 2.0 retained 3.32, and count plus sparse-unit targets were score-insensitive.",
+  "what_persists": "Amount calibration is stopped. Percentage amplification remains a bounded unresolved direction; count and sparse-unit changes remain controls rather than claimed improvements.",
+  "plain_language": {
+    "what": "We tested whether different target units need different evidence-correction strength.",
+    "why": "A single scale may be appropriate for monetary amounts but not percentages or counts.",
+    "observed": "Changing amount corrections hurt. Percentage amplification did not yet hurt or improve, while count and sparse units were insensitive.",
+    "next": "Test the percentage upper boundary once, with the insensitive kinds as controls."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "retain_followup",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/024-advisor330-level8-kind-calibration.json", "sha256": "92b32adb1764d850e0cc63ec33a6e1737db5915a7a88a63c4570c9e06bd9c5f4"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "No gain versus 3.32; the experiment separated a harmful amount family from an unresolved percentage family and insensitive controls.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level8.py", "sha256": "bd365c0f3da896986ce0e51454a07064f13f601a770976f292f4f2ebef013644"},
+    {"path": "tests/test_earnings_advisor330_level8.py", "sha256": "511a32e9040f05e02f16707f80a1d5aeb72c158920af8e4af842986cfceda71d"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/024-advisor330-level8-kind-calibration.json", "sha256": "92b32adb1764d850e0cc63ec33a6e1737db5915a7a88a63c4570c9e06bd9c5f4"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Run one bounded percentage upper-range level with count and sparse-unit controls."
+}
