@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-019",
+  "experiment_id": "round18-16x3",
+  "step": "Retain 3.32 after the third 16-child Discovery level plateaued",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-018"],
+  "observed_problem": "The 3.32 frontier contained three mechanism-diverse selected branches, but it was not yet known whether agreement-side amplification, novelty gating or direct compatible recombination could add another score increment.",
+  "proposed_change": "Predeclare and fully score sixteen children from exactly the three selected level-two branches: four agreement gain scales, four agreement cap scales, four disagreement novelty gates and four gain-cap recombinations.",
+  "expected_benefit": "Determine whether the 3.32 rule was too conservative on model-family agreement cases or whether compatible selected mechanisms could improve it without losing the prior gain.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Eleven tied 3.32 and five scored 3.30. No child improved the incumbent; aggressive agreement gain or cap reduced one company. The frozen 3.32 level-two candidate remains champion.",
+  "what_persists": "All terminal outcomes and selected-only memory are content-addressed locally. The negative result stops agreement-side global scaling and direct recombination as exact recipes, while motivating a distinct family-consistency condition.",
+  "plain_language": {
+    "what": "We continued from 3.32 with sixteen more rules instead of stopping.",
+    "why": "We tested whether trusting direction-agreeing evidence more, filtering by novelty, or combining the two successful branches could add another gain.",
+    "observed": "None beat 3.32. Eleven tied it and five fell to 3.30; stronger agreement-side moves caused the losses.",
+    "next": "Keep 3.32 unchanged and test a new question based on how consistently the model families disagree, rather than turn the same global knobs again."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "retain_followup",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/019-advisor330-level3-plateau.json",
+      "sha256": "40a3cfcea2dc3e3e301941aecfe3e7d8b0ded332536d7a4cad5b647c48fbf2c8"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "No prediction gain versus 3.32. The level resolved that stronger agreement-side scaling and direct recombination do not improve this reused panel within the tested ranges.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "tools/earnings_advisor330_level3.py",
+      "sha256": "ae4717b9c59fd253de7aa1a45654a24843913bc0bc0823ddae447c93fddb6e99"
+    },
+    {
+      "path": "tests/test_earnings_advisor330_level3.py",
+      "sha256": "0c3af192dcee8d39424123d4f63c4dcac5ec1146a42f00a3081b7a217b845011"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/019-advisor330-level3-plateau.json",
+      "sha256": "40a3cfcea2dc3e3e301941aecfe3e7d8b0ded332536d7a4cad5b647c48fbf2c8"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Predeclare a fourth 16-child level using family-consistency and evidence-strength conditions while retaining the exact 3.32 incumbent unless strictly beaten."
+}

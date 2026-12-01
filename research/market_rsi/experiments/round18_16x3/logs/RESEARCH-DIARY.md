@@ -578,3 +578,35 @@ The exact champion candidate, pre-score lock, sixteen terminal outcomes, three s
 **Next**
 
 Freeze this exact candidate and stop tuning on the reused panel; the next scientific question is whether the rule survives a sealed independent evaluation.
+
+## Step 19: Retain 3.32 after the third 16-child Discovery level plateaued
+
+- Event: `round18-foundation-019`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We continued from 3.32 with sixteen more rules instead of stopping.
+
+**Why**
+
+We tested whether trusting direction-agreeing evidence more, filtering by novelty, or combining the two successful branches could add another gain.
+
+**What happened**
+
+None beat 3.32. Eleven tied it and five fell to 3.30; stronger agreement-side moves caused the losses.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+All terminal outcomes and selected-only memory are content-addressed locally. The negative result stops agreement-side global scaling and direct recombination as exact recipes, while motivating a distinct family-consistency condition.
+
+**Next**
+
+Keep 3.32 unchanged and test a new question based on how consistently the model families disagree, rather than turn the same global knobs again.

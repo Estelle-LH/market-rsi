@@ -1,0 +1,46 @@
+{
+  "schema": "round18_advisor330_level3_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "fdbcd9f0453b7d005ca88a0f8172a4dbe297ed86",
+  "parent": {
+    "node_id": "advisor330-l2-child-00",
+    "points": 83.0,
+    "mean": 3.32
+  },
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "compatible_multi_parent_combinations_present": true,
+    "score_distribution": {
+      "3.32": 11,
+      "3.30": 5
+    },
+    "selected_node_ids": [
+      "advisor330-l3-child-00",
+      "advisor330-l3-child-04",
+      "advisor330-l3-child-08"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "best_child": {
+    "points": 83.0,
+    "mean": 3.32,
+    "delta_points_vs_parent": 0.0,
+    "delta_mean_vs_parent": 0.0,
+    "companies_higher": 0,
+    "companies_lower": 0,
+    "companies_tied": 25
+  },
+  "observed_lesson": "Agreement-side amplification and direct recombination changed predictions but did not improve 3.32; aggressive agreement gain or cap reduced one company. Future work should use a discriminating evidence-consistency condition rather than continue global parameter scaling.",
+  "private_output": {
+    "manifest_sha256": "ce23c05330d787778cb834d930c41ba3d68dc8e774e1222bf14cd335494bdcc2",
+    "result_sha256": "a9fd2dd032a3cc7af6ad22e1a36131864c6acdb22943a19ca4502b4debb67f67",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Use family-consistency and evidence-strength conditions for the next predeclared 16-child level; retain the frozen 3.32 incumbent unless strictly beaten."
+}
