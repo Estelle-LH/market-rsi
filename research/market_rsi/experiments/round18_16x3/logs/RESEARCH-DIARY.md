@@ -1026,3 +1026,35 @@ The exact advisor archive, split and plan hashes, per-file missing-company lists
 **Next**
 
 Obtain or reconstruct those five heldout input groups using the original QA-blind construction process, freeze and review them, rerun this gate, then make the 75 planned search calls and score the fixed 3.30 control versus fixed 3.32 candidate once.
+
+## Step 33: Complete forecast-family anchor level and retain 3.32
+
+- Event: `round18-foundation-033`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tested sixteen ways to pull the 3.32 forecast toward existing model-family estimates, including original, public, document-view, GCP, research and robust combined anchors.
+
+**Why**
+
+These forecasts contained genuinely different information and offered a more meaningful branch than changing another filing threshold.
+
+**What happened**
+
+Moving many predictions toward any family center was consistently harmful. Even the safest combined center changed 99 targets and fell to 3.28.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.32 champion remains frozen. The complete family-anchor boundary, selected-only diagnostic memory and explicit warning against broad family blending persist; no confirmation claim is made.
+
+**Next**
+
+Keep 3.32. Use family forecasts only as sparse agreement signals that decide when a filing-search correction is trustworthy, never as broad replacement centers.

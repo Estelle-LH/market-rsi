@@ -184,3 +184,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/028-advisor330-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/030-advisor330-level12-diverse-evidence-boundary.json` (`7976919af662c4e1db74637e3971e79304b3cec876d82b051a861b4ff12d5942`)
 
+## Level 13: Bounded forecast-family anchor integration
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: The user chose continued Discovery on the original 25 companies, while level twelve showed that further filing-evidence pruning could not improve the parent.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — All sixteen anchor children fell below the parent; the best scored 3.28.
+- Decision: `stop_recipe`
+
+**Research learning:** Broad movement toward individual model families or robust family aggregates is harmful. Even the all-family median changed 99 targets and lost two companies, so family predictions should be used only as selective signals rather than replacement centers.
+
+**Used next:** Retain 3.32 and test only sparse family-search agreement gates with explicit changed-target control; do not continue global family blending.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/033-advisor330-level13-family-anchor-boundary.json` (`c7fe093ace783cc4e988e5d38f5baecdb3ea53d4efc1696a0c32fef3c8962177`)
+

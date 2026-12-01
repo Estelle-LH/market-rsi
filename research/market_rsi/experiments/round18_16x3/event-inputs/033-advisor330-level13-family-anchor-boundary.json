@@ -1,0 +1,38 @@
+{
+  "event_id": "round18-foundation-033",
+  "experiment_id": "round18-16x3",
+  "step": "Complete forecast-family anchor level and retain 3.32",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-032"],
+  "observed_problem": "The filing-search rule plateaued at 3.32, while ten complete forecast families supplied a distinct information source that had not been tested as bounded calibration anchors.",
+  "proposed_change": "Predeclare sixteen children across five mechanism families, each moving the frozen 3.32 prediction halfway toward one individual or robust multi-family anchor, capped at one target-specific tolerance.",
+  "expected_benefit": "Use independent forecast-family information to correct filing-search residual error without an unrestricted replacement or another nearby threshold swarm.",
+  "actual_result_or_uncertainty": "All sixteen children completed and all fell below 3.32. Scores ranged from 3.28 to 3.18. The best all-family median changed 99 targets, improved no company, lowered two and scored 3.28. Broad family anchoring is stopped.",
+  "what_persists": "The 3.32 champion remains frozen. The complete family-anchor boundary, selected-only diagnostic memory and explicit warning against broad family blending persist; no confirmation claim is made.",
+  "plain_language": {
+    "what": "We tested sixteen ways to pull the 3.32 forecast toward existing model-family estimates, including original, public, document-view, GCP, research and robust combined anchors.",
+    "why": "These forecasts contained genuinely different information and offered a more meaningful branch than changing another filing threshold.",
+    "observed": "Moving many predictions toward any family center was consistently harmful. Even the safest combined center changed 99 targets and fell to 3.28.",
+    "next": "Keep 3.32. Use family forecasts only as sparse agreement signals that decide when a filing-search correction is trustworthy, never as broad replacement centers."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/033-advisor330-level13-family-anchor-boundary.json", "sha256": "c7fe093ace783cc4e988e5d38f5baecdb3ea53d4efc1696a0c32fef3c8962177"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "Sixteen complete candidates bounded and stopped broad forecast-family blending, identifying changed-target breadth as the concrete failure mechanism at zero provider cost.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level13.py", "sha256": "0598ee6ffdeb59a721d28ad58673ecb80bab86ea29cbd0668ff71014d781a25d"},
+    {"path": "tests/test_earnings_advisor330_level13.py", "sha256": "3d5991002f78610b77d3e00dca037711f82c8c8c053aec067c1af942ee0ae4ee"},
+    {"path": "research/market_rsi/experiments/round18_16x3/proposals/level13-family-anchor.json", "sha256": "743571943cf8e239d5db955b7210def2ea4d183a9f2b16f38753065e2475df13"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/033-advisor330-level13-family-anchor-boundary.json", "sha256": "c7fe093ace783cc4e988e5d38f5baecdb3ea53d4efc1696a0c32fef3c8962177"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Test sparse family-search agreement gates from the frozen 3.32 parent and reject any policy that recreates broad target movement."
+}

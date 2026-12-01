@@ -157,6 +157,19 @@
       "decision": "stop_recipe",
       "next_round_use": "Retain 3.32, stop further selection on this panel and use independent data to compare the surviving evidence policies.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/030-advisor330-level12-diverse-evidence-boundary.json", "sha256": "7976919af662c4e1db74637e3971e79304b3cec876d82b051a861b4ff12d5942"}
+    },
+    {
+      "level": 13,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "The user chose continued Discovery on the original 25 companies, while level twelve showed that further filing-evidence pruning could not improve the parent.",
+      "changed_component": "Bounded forecast-family anchor integration",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "All sixteen anchor children fell below the parent; the best scored 3.28."},
+      "research_learning": "Broad movement toward individual model families or robust family aggregates is harmful. Even the all-family median changed 99 targets and lost two companies, so family predictions should be used only as selective signals rather than replacement centers.",
+      "decision": "stop_recipe",
+      "next_round_use": "Retain 3.32 and test only sparse family-search agreement gates with explicit changed-target control; do not continue global family blending.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/033-advisor330-level13-family-anchor-boundary.json", "sha256": "c7fe093ace783cc4e988e5d38f5baecdb3ea53d4efc1696a0c32fef3c8962177"}
     }
   ]
 }
