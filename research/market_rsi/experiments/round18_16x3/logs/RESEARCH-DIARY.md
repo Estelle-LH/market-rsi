@@ -866,3 +866,35 @@ The 3.32 champion remains frozen. Filing-record quantity is stopped as a quality
 **Next**
 
 Keep 3.32 and do not confuse more records with better evidence. The next branch needs a different signal or new data.
+
+## Step 28: Stop search-concentration gates and retain 3.32
+
+- Event: `round18-foundation-028`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tested whether the correction was safer when several independent search rows supported it rather than one dominant row.
+
+**Why**
+
+This is different from simply counting how many filing records exist.
+
+**What happened**
+
+Deleting one to three corrections usually did not move the score; deleting all five lost one company. No rule improved 3.32.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.32 champion remains frozen. Concentration gating is stopped on the reused panel, and future ranking of tied alternatives requires independent data.
+
+**Next**
+
+Keep 3.32 and stop tuning evidence concentration on this already reused panel.

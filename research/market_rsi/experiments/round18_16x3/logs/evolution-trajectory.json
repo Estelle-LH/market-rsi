@@ -131,6 +131,19 @@
       "decision": "stop_recipe",
       "next_round_use": "Retain 3.32 and stop using evidence quantity as quality; a later branch must test a different signal or independent data.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/027-advisor330-level10-filing-quality-boundary.json", "sha256": "42761cd11bd91292a69b248a93d80b0fdb8c28f99696e8cac24b3da354ae5b72"}
+    },
+    {
+      "level": 11,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Level ten showed that total filing-material quantity was misleading, leaving within-search support concentration untested.",
+      "changed_component": "Search-evidence concentration gates",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Fifteen children tied 3.32 and one fell to 3.30; no child beat the parent."},
+      "research_learning": "Removing one to three corrections was below the reused panel's score resolution, while removing all five lost one company; concentration metadata did not rank a better rule.",
+      "decision": "stop_recipe",
+      "next_round_use": "Retain 3.32 and stop selecting concentration gates on this panel; tied alternatives require independent data.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/028-advisor330-level11-concentration-resolution.json", "sha256": "0ad1f9356c863981d72600182bb753df2d5d3b3ea927e22518594c508502f36f"}
     }
   ]
 }

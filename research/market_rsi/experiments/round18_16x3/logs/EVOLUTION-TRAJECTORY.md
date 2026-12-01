@@ -154,3 +154,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/025-advisor330-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/027-advisor330-level10-filing-quality-boundary.json` (`42761cd11bd91292a69b248a93d80b0fdb8c28f99696e8cac24b3da354ae5b72`)
 
+## Level 11: Search-evidence concentration gates
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Level ten showed that total filing-material quantity was misleading, leaving within-search support concentration untested.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Fifteen children tied 3.32 and one fell to 3.30; no child beat the parent.
+- Decision: `stop_recipe`
+
+**Research learning:** Removing one to three corrections was below the reused panel's score resolution, while removing all five lost one company; concentration metadata did not rank a better rule.
+
+**Used next:** Retain 3.32 and stop selecting concentration gates on this panel; tied alternatives require independent data.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/028-advisor330-level11-concentration-resolution.json` (`0ad1f9356c863981d72600182bb753df2d5d3b3ea927e22518594c508502f36f`)
+

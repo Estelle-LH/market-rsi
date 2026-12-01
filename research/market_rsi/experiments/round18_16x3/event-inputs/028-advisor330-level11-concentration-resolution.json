@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-028",
+  "experiment_id": "round18-16x3",
+  "step": "Stop search-concentration gates and retain 3.32",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-027"],
+  "observed_problem": "Level ten rejected total filing-material quantity as a quality proxy, but the independence and concentration of opened search evidence remained unused.",
+  "proposed_change": "Run one predeclared sixteen-child level over opened-row count, novelty-row count, maximum evidence-weight share and effective-row count while holding the 3.32 parent fixed.",
+  "expected_benefit": "Retain corrections supported by broader independent search evidence and suppress corrections dominated by one row.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Fifteen tied 3.32 while one rule that removed all five corrections fell to 3.30; the reused panel could not rank the tied concentration alternatives.",
+  "what_persists": "The 3.32 champion remains frozen. Concentration gating is stopped on the reused panel, and future ranking of tied alternatives requires independent data.",
+  "plain_language": {
+    "what": "We tested whether the correction was safer when several independent search rows supported it rather than one dominant row.",
+    "why": "This is different from simply counting how many filing records exist.",
+    "observed": "Deleting one to three corrections usually did not move the score; deleting all five lost one company. No rule improved 3.32.",
+    "next": "Keep 3.32 and stop tuning evidence concentration on this already reused panel."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/028-advisor330-level11-concentration-resolution.json", "sha256": "0ad1f9356c863981d72600182bb753df2d5d3b3ea927e22518594c508502f36f"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "No improvement versus 3.32; concentration gating is now bounded and stopped on this panel.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level11.py", "sha256": "ad46e6167bd10efc9093e39b3f108c91d03e2827072f4cff049838992de3efa1"},
+    {"path": "tests/test_earnings_advisor330_level11.py", "sha256": "97d26b9a792fc7d1fe7e86fc3e05addd773e4a51caaec21d01edfea4cc180793"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/028-advisor330-level11-concentration-resolution.json", "sha256": "0ad1f9356c863981d72600182bb753df2d5d3b3ea927e22518594c508502f36f"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Retain the exact 3.32 candidate and use independent data before ranking score-tied concentration alternatives."
+}

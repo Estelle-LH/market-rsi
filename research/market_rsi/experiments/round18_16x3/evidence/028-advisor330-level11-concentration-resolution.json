@@ -1,0 +1,29 @@
+{
+  "schema": "round18_advisor330_level11_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "29efc1a892ad2719bd9a1e0a69c8dfe7a3cb9a94",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "score_distribution": {"3.32": 15, "3.30": 1},
+    "selected_node_ids": [
+      "advisor330-l11-child-00",
+      "advisor330-l11-child-04",
+      "advisor330-l11-child-08"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "observed_lesson": "Opened-row count, novelty-row count, maximum weight share and effective-row count did not identify a child above 3.32. Removing one to three incumbent corrections was score-flat; removing all five crossed a one-company loss boundary. The reused panel cannot rank the tied concentration rules.",
+  "private_output": {
+    "manifest_sha256": "9db6e976ddc1adf0e6d5bd5cb94b19e58cf92e559d1151af25f514f7619b370d",
+    "result_sha256": "748840a78cc6dd38904952f956668d35300b0d0df14e43aa39f56024069847a5",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Retain 3.32 and stop concentration gating on this reused panel; tied alternatives require independent data rather than further selection here."
+}
