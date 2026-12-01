@@ -1,0 +1,25 @@
+{
+  "schema": "round18_advisor330_level9_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "edce4f2af7c4c45cc37ef7f101c31aa9f3e4964b",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "score_distribution": {"3.32": 12, "3.30": 1, "3.28": 3},
+    "selected_node_ids": ["advisor330-l9-child-00", "advisor330-l9-child-04", "advisor330-l9-child-12"],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "observed_lesson": "Percentage scaling through 5.0 and count scaling through 12.0 were score-insensitive; sparse-unit scaling at 3.0 or above lost one company. The target-kind scaling family is stopped without improvement.",
+  "private_output": {
+    "manifest_sha256": "a76f1a66f0997dd3b1694d0e766798f6ab3817f0d644f5e00fda12b7df3d9340",
+    "result_sha256": "1971d112f4c56e33ad6aa698f1eefbac49b71aaff147f568b6c5b247d16f1a11",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Retain 3.32 and stop target-kind scaling; further evolution requires a genuinely new evidence source or an independent panel."
+}

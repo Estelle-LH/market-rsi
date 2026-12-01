@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-025",
+  "experiment_id": "round18-16x3",
+  "step": "Stop target-kind scaling and retain 3.32",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-024"],
+  "observed_problem": "Percentage and count calibration were score-flat in the initial range, leaving their upper boundary unresolved while sparse-unit calibration had not yet shown a loss boundary.",
+  "proposed_change": "Run one bounded upper-range level with sixteen predeclared percentage, count, sparse-unit and compatible percentage-count children.",
+  "expected_benefit": "Either cross a higher score boundary or determine where target-kind scaling becomes harmful or remains unidentifiable.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Twelve tied 3.32. Percentage scaling through 5.0 and count scaling through 12.0 remained score-insensitive; sparse-unit scaling at 3.0 or above lost one company.",
+  "what_persists": "The 3.32 champion remains frozen. Target-kind scaling is stopped with an explicit sparse-unit loss boundary and an unidentifiable percentage/count effect under current score resolution.",
+  "plain_language": {
+    "what": "We widened only the unresolved target-type ranges.",
+    "why": "This distinguishes a harmless but invisible effect from an actually damaging one.",
+    "observed": "Percentage and count changes never moved the score; sparse-unit amplification became harmful.",
+    "next": "Keep 3.32. Further evolution needs new evidence or independent data, not larger versions of these scales."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/025-advisor330-level9-kind-boundary.json", "sha256": "270efbf30ae3f5f755a21eb5ff5fb656a38f15d298eff46445e8f41dea2066cd"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "No improvement versus 3.32; target-kind scaling is now bounded and stopped.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level9.py", "sha256": "55486e2c7a3dc0a56aff7d786cbb83af2c16e409480222d07f73694650dbe18c"},
+    {"path": "tests/test_earnings_advisor330_level9.py", "sha256": "bc59bfe1cb17506695cdee9e4110e97bd07cdc91c06bc4a6365c4e31162f20cd"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/025-advisor330-level9-kind-boundary.json", "sha256": "270efbf30ae3f5f755a21eb5ff5fb656a38f15d298eff46445e8f41dea2066cd"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Retain the exact 3.32 candidate and require a distinct evidence source or independent evaluation for the next branch."
+}

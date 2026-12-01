@@ -770,3 +770,35 @@ Amount calibration is stopped. Percentage amplification remains a bounded unreso
 **Next**
 
 Test the percentage upper boundary once, with the insensitive kinds as controls.
+
+## Step 25: Stop target-kind scaling and retain 3.32
+
+- Event: `round18-foundation-025`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We widened only the unresolved target-type ranges.
+
+**Why**
+
+This distinguishes a harmless but invisible effect from an actually damaging one.
+
+**What happened**
+
+Percentage and count changes never moved the score; sparse-unit amplification became harmful.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.32 champion remains frozen. Target-kind scaling is stopped with an explicit sparse-unit loss boundary and an unidentifiable percentage/count effect under current score resolution.
+
+**Next**
+
+Keep 3.32. Further evolution needs new evidence or independent data, not larger versions of these scales.
