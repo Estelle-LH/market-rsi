@@ -1,0 +1,31 @@
+{
+  "schema": "round18_independent_confirmation_gate_v1",
+  "status": "READY_BLOCKED_DIRECT_AUTHORIZATION",
+  "source_commit": "db811f729e71a2e40d6718692b6863cc676851a8",
+  "sealed_panel": {
+    "companies": 25,
+    "targets": 125,
+    "contents_opened_in_this_audit": false,
+    "historical_isolation_certified": false,
+    "limitation": "The split is prospectively sealed from its freeze point, but earlier aggregate exposure and incomplete adaptive provenance mean it is not a pristine historical holdout."
+  },
+  "predeclared_primary_comparison": {
+    "control": "advisor330-root@3.30-discovery",
+    "candidate": "advisor330-l2-child-00@3.32-discovery",
+    "claim_if_positive": "independent-panel confirmation subject to the documented retrospective-prospective limitation",
+    "selection_on_panel_allowed": false
+  },
+  "secondary_diagnostics": {
+    "candidates": ["advisor330-l12-child-00", "advisor330-l12-child-08"],
+    "claim_if_positive": "diagnostic only",
+    "may_replace_primary_after_opening": false
+  },
+  "local_bindings": {
+    "frozen_split_sha256": "65f3863e2a4d2a6d0f270385679cdbb4e4906cd0c52dd16074550c7e30dcffeb",
+    "full_plan_sha256": "1adb5ec08e265ff13ab2a1b8737609eead758084f73a476f3b7f58099004a6ed",
+    "benchmark_manifest_sha256": "d1dbf1ced4b70e4621d85c422ef9ae9858199414f4282bc1773d7745f2e0fa2c"
+  },
+  "required_next_action": "Obtain a new direct human authorization to open and score the sealed final-evaluation panel. Until then, do not read its questions, QA, forecasts, company scores or results.",
+  "api_calls": 0,
+  "cost_nano_usd": 0
+}

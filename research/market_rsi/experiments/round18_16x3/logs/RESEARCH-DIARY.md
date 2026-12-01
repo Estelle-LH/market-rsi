@@ -962,3 +962,35 @@ The 3.32 champion remains frozen. The policy-compliant proposal, complete sixtee
 **Next**
 
 Keep the 3.32 predictor and compare the surviving evidence policies on an independent panel instead of selecting again on these same companies.
+
+## Step 31: Locate sealed independent panel and stop before opening
+
+- Event: `round18-foundation-031`
+- Status: `BLOCKED`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `unconfirmed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We found the separate 25-company final panel and stopped before reading its questions or answers.
+
+**Why**
+
+The same 25 training companies can no longer tell us whether 3.32 is real or overfit.
+
+**What happened**
+
+The final panel is available, but its sealed contract requires a fresh explicit go-ahead before it is opened and scored.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `not_yet_decided`.
+
+**What persists**
+
+The primary and secondary comparison roles, local metadata hashes, panel limitation and unopened status are recorded. The 3.32 incumbent remains frozen.
+
+**Next**
+
+With that go-ahead, run the frozen 3.32 rule against the 3.30 control once; use the other tied rules only as diagnostics.

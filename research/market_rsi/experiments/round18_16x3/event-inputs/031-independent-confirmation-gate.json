@@ -1,0 +1,35 @@
+{
+  "event_id": "round18-foundation-031",
+  "experiment_id": "round18-16x3",
+  "step": "Locate sealed independent panel and stop before opening",
+  "status": "BLOCKED",
+  "change_layers": ["research_process", "data", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-030"],
+  "observed_problem": "Level twelve left several 3.32 variants tied on the reused panel, so another reused-panel level would be selection overfit rather than new evidence.",
+  "proposed_change": "Audit only panel metadata, predeclare the frozen 3.32 incumbent versus the 3.30 advisor root as the primary comparison, and keep two level-twelve survivors diagnostic-only.",
+  "expected_benefit": "Move the trajectory from repeated Discovery selection to a bounded independent comparison without opening protected final-evaluation contents prematurely.",
+  "actual_result_or_uncertainty": "A sealed 25-company, 125-target panel exists and remains unopened in this audit. Its own contract requires new direct final-evaluation authorization and states that historical isolation is incomplete, so no score was run or claimed.",
+  "what_persists": "The primary and secondary comparison roles, local metadata hashes, panel limitation and unopened status are recorded. The 3.32 incumbent remains frozen.",
+  "plain_language": {
+    "what": "We found the separate 25-company final panel and stopped before reading its questions or answers.",
+    "why": "The same 25 training companies can no longer tell us whether 3.32 is real or overfit.",
+    "observed": "The final panel is available, but its sealed contract requires a fresh explicit go-ahead before it is opened and scored.",
+    "next": "With that go-ahead, run the frozen 3.32 rule against the 3.30 control once; use the other tied rules only as diagnostics."
+  },
+  "evaluation_scope": "none",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "not_yet_decided",
+  "attribution_status": "unconfirmed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/readiness/INDEPENDENT-CONFIRMATION-GATE-20261201.json", "sha256": "bff3008666a12185c096a92c8e8ae10e8987e000544abaf1d64e9f5fcfa21c18"}
+  ],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/readiness/INDEPENDENT-CONFIRMATION-GATE-20261201.json", "sha256": "bff3008666a12185c096a92c8e8ae10e8987e000544abaf1d64e9f5fcfa21c18"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Await a new direct authorization for the sealed final evaluation; do not add another reused-panel level."
+}
