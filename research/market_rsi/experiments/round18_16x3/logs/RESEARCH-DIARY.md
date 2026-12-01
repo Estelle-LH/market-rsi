@@ -930,3 +930,35 @@ The machine-readable policy, plain-language rules, validator, tests and README i
 **Next**
 
 Use this admission rule for the next sixteen-child proposal and evaluate any selected candidate on independent data.
+
+## Step 30: Complete policy-admitted diverse evidence level and retain 3.32
+
+- Event: `round18-foundation-030`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We stopped changing nearby thresholds and tested four genuinely different ways to choose filing evidence and decide whether to trust the search revision.
+
+**Why**
+
+The previous panel could no longer distinguish many small rule changes, so the next experiment needed new information mechanisms.
+
+**What happened**
+
+Keeping periodic or any positive-new evidence could preserve 3.32, but recent-only, event-only and stricter novelty filters lost company points. Nothing exceeded 3.32.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.32 champion remains frozen. The policy-compliant proposal, complete sixteen-child outcome, selected-only memory and stopped recipe families persist; no confirmation claim is made.
+
+**Next**
+
+Keep the 3.32 predictor and compare the surviving evidence policies on an independent panel instead of selecting again on these same companies.

@@ -1,0 +1,43 @@
+{
+  "schema": "round18_advisor330_level12_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "b6942abe7d4729aaffd703f6c1b4ecc476640663",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "policy_admission": {
+    "proposal_id": "advisor330-level12-diverse-evidence",
+    "children": 16,
+    "mechanism_families": 4,
+    "information_or_evidence_selection_children": 12,
+    "parameter_only_children": 4,
+    "valid": true
+  },
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "score_distribution": {"3.32": 7, "3.30": 1, "3.28": 4, "3.24": 4},
+    "selected_node_ids": [
+      "advisor330-l12-child-00",
+      "advisor330-l12-child-08",
+      "advisor330-l12-child-12"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "family_results": {
+    "filing_form_portfolio": "Periodic-only and quarterly-only tied 3.32; current-report-only and multi-form-required each fell to 3.24.",
+    "filing_recency_policy": "All four recency selectors fell to 3.28 or 3.24.",
+    "novelty_selection": "Positive-novelty tied 3.32; stricter novelty selectors fell to 3.30 or 3.28.",
+    "direction_reference": "All four direction references tied 3.32 while changing at most two targets versus the incumbent."
+  },
+  "observed_lesson": "The incumbent gain depends on keeping some older and non-event evidence. Broad recency pruning and current-report-only selection remove useful corrections. Filing-form and novelty selectors can change 13 to 51 target estimates without improving any company score, so the reused panel cannot rank the surviving 3.32 variants.",
+  "private_output": {
+    "manifest_sha256": "57a17828a5300cd08add4878b0f7de180f9252076019938d486db94c7457a8fc",
+    "result_sha256": "ef9cef0e9ea3247d2b23e35404b55051027c6b3b6b3e2950d5fe2e0181fe5c0d",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Retain 3.32. Stop recency pruning, current-report-only filtering and stricter novelty selection on the reused panel; use an independent panel to distinguish the surviving periodic, positive-novelty and direction-reference variants."
+}

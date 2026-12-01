@@ -1,0 +1,38 @@
+{
+  "event_id": "round18-foundation-030",
+  "experiment_id": "round18-16x3",
+  "step": "Complete policy-admitted diverse evidence level and retain 3.32",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-029"],
+  "observed_problem": "Nine levels after the 3.32 discovery had not advanced, and the reused panel had been overused for nearby parameter and evidence-threshold variants.",
+  "proposed_change": "Predeclare and execute sixteen children across four balanced mechanism families: filing-form portfolio, filing recency, novelty selection and direction reference, with twelve information-selection children and no more than four parameter-only children.",
+  "expected_benefit": "Test whether genuinely different evidence subsets or direction references can improve the frozen 3.32 parent while avoiding another threshold swarm.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Seven tied 3.32, one scored 3.30, four scored 3.28 and four scored 3.24. No child beat the parent. Current-report-only, aggressive recency and strict novelty filtering removed useful corrections; surviving alternatives remain unranked on the reused panel.",
+  "what_persists": "The 3.32 champion remains frozen. The policy-compliant proposal, complete sixteen-child outcome, selected-only memory and stopped recipe families persist; no confirmation claim is made.",
+  "plain_language": {
+    "what": "We stopped changing nearby thresholds and tested four genuinely different ways to choose filing evidence and decide whether to trust the search revision.",
+    "why": "The previous panel could no longer distinguish many small rule changes, so the next experiment needed new information mechanisms.",
+    "observed": "Keeping periodic or any positive-new evidence could preserve 3.32, but recent-only, event-only and stricter novelty filters lost company points. Nothing exceeded 3.32.",
+    "next": "Keep the 3.32 predictor and compare the surviving evidence policies on an independent panel instead of selecting again on these same companies."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/030-advisor330-level12-diverse-evidence-boundary.json", "sha256": "7976919af662c4e1db74637e3971e79304b3cec876d82b051a861b4ff12d5942"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "Sixteen policy-admitted candidates were evaluated; three harmful evidence-selection classes were bounded and stopped without provider calls or cost.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level12.py", "sha256": "43f7895ae2c458aa8ebf46e10be33049d836ca5d5ef7396795dde140d58f9245"},
+    {"path": "tests/test_earnings_advisor330_level12.py", "sha256": "adb8bc25118f8051a37a38c9189f60bb52a744c5de057860398893717a836430"},
+    {"path": "research/market_rsi/experiments/round18_16x3/proposals/level12-diverse-evidence.json", "sha256": "126f3d00e7366c40605217ea34e39cda7718cc13e9bbcd303a78a5d4730c8983"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/030-advisor330-level12-diverse-evidence-boundary.json", "sha256": "7976919af662c4e1db74637e3971e79304b3cec876d82b051a861b4ff12d5942"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Build a sealed independent-panel comparison for the frozen 3.32 incumbent and the surviving periodic-only and positive-novelty alternatives; do not tune further on the reused panel."
+}

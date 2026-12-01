@@ -169,3 +169,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/027-advisor330-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/028-advisor330-level11-concentration-resolution.json` (`0ad1f9356c863981d72600182bb753df2d5d3b3ea927e22518594c508502f36f`)
 
+## Level 12: Filing-form, recency, novelty and direction-reference information policies
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Nine non-advancing levels and the advisor-lessons policy required method-diverse information selection instead of another threshold swarm.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Seven children tied 3.32 and nine fell between 3.30 and 3.24; no child beat the parent.
+- Decision: `stop_recipe`
+
+**Research learning:** Periodic and positive-novelty evidence preserved the parent, while current-report-only, aggressive recency and stricter novelty selection removed useful corrections. The surviving variants remain indistinguishable on the reused panel.
+
+**Used next:** Retain 3.32, stop further selection on this panel and use independent data to compare the surviving evidence policies.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/030-advisor330-level12-diverse-evidence-boundary.json` (`7976919af662c4e1db74637e3971e79304b3cec876d82b051a861b4ff12d5942`)
+
