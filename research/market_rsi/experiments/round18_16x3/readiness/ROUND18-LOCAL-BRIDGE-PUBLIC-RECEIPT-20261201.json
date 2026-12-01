@@ -1,0 +1,18 @@
+{
+  "schema": "round18_local_bridge_public_receipt_v1",
+  "status": "VERIFIED_IDLE",
+  "bridge_sha256": "6dd4ef74bfc0ad581f37f71d578646fc1c821e4022eef950620ba50fd204be39",
+  "source_commit": "217b13e28cceaba628a5fe057f6860b56ecbd978",
+  "artifacts_bound": 40,
+  "classification_counts": {
+    "local_control": 25,
+    "local_private": 13,
+    "public": 2
+  },
+  "pending_requests": 0,
+  "credential_shape_verified": true,
+  "paths_emitted": false,
+  "copies_created": false,
+  "heldout_opened": false,
+  "file_mode": "0600"
+}

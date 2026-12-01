@@ -1,0 +1,44 @@
+{
+  "event_id": "round18-foundation-015",
+  "experiment_id": "round18-16x3",
+  "step": "Create and verify the private Round18 artifact bridge",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "data"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-014"],
+  "observed_problem": "The verified historical archive was not yet represented as one Round18-local binding that a future Source plan could consume without copying private material into Git.",
+  "proposed_change": "Build a mode-0600 bridge outside Git that binds the verified Source, Python, credential file, sole ledger and all 40 declared artifacts, while emitting only a path-free public receipt.",
+  "expected_benefit": "Future Round18 planning can preserve complete history and local controls through one authenticated local object without exposing private paths or bodies.",
+  "actual_result_or_uncertainty": "The bridge was created and independently reverified: 40 artifacts bound, zero pending requests, no copies, no held-out opening, no paths emitted and mode 0600. It does not itself create candidates or authorize a run.",
+  "what_persists": "The private bridge remains outside Git; only its SHA-256 and privacy-safe counts are recorded in Source. Historical artifacts and ledger contents were not modified.",
+  "plain_language": {
+    "what": "We connected the complete working 3.24 archive to Round18 through one private local index, without moving or publishing the underlying files.",
+    "why": "The new experiment needs the old candidate, panel, scorer, authorities and accounting history, but those private files must not enter Git.",
+    "observed": "All 40 bindings verify, the ledger is idle, the bridge is owner-only, and the public receipt contains no local paths or credential value.",
+    "next": "Create a candidate-independent Round18 root and evaluation template that refers to bridge artifact names and public hashes, then freeze real proposals later."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": "The tool created and reverified one mode-0600 bridge covering all 40 archive artifacts, and six bridge tests passed including tamper, pending-ledger and path-leak rejection.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_round18_local_bridge.py",
+      "sha256": "1ac2c16721aaf9dcc3a2a72a27d260ab700f5c8430de28fe803945a36cf5a2cd"
+    },
+    {
+      "path": "tests/test_earnings_round18_local_bridge.py",
+      "sha256": "270a4e0f6b6cf69c6949fe710fb81f3e280a939115b1922d7e4fbccf83c881d9"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/readiness/ROUND18-LOCAL-BRIDGE-PUBLIC-RECEIPT-20261201.json",
+      "sha256": "794cd6b113c44958c86dc0292436f55d7d48124e7b380658a36a7603682e8878"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement a candidate-independent real Round18 root/evaluation template bound to the local bridge receipt."
+}

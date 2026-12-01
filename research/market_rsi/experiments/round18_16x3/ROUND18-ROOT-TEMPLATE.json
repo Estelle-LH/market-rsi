@@ -1,0 +1,79 @@
+{
+  "schema": "earnings_round18_root_template_v1",
+  "experiment_id": "round18-16x3",
+  "root": {
+    "node_id": "round17-reproduction-324",
+    "candidate_id": "2493840dd5316742386e4123999bb40ba8baac9cdb5251b216dbeed31fa26c74",
+    "historical_source_commit": "217b13e28cceaba628a5fe057f6860b56ecbd978",
+    "R_sha256": "75f698c2a138d6ddbc94b01c9f9eca3cd1d8043f8a3ac02ab24c1656bee06f54",
+    "H_sha256": "6d80fa56d0625188f4357d791a725083a6bab75119c0736424516b3dc5681350",
+    "prediction_reference_score": 3.24,
+    "interpretation": "run_variance_reference_not_algorithmic_gain"
+  },
+  "public_summary": {
+    "path": "reproduction/round17/kit/reproduction-summary.json",
+    "sha256": "055110822b817a9b090ed0228b416175cb6f7c314b15194cfca543bb55c758a2"
+  },
+  "local_bridge": {
+    "receipt": {
+      "path": "research/market_rsi/experiments/round18_16x3/readiness/ROUND18-LOCAL-BRIDGE-PUBLIC-RECEIPT-20261201.json",
+      "sha256": "794cd6b113c44958c86dc0292436f55d7d48124e7b380658a36a7603682e8878"
+    },
+    "bridge_sha256": "6dd4ef74bfc0ad581f37f71d578646fc1c821e4022eef950620ba50fd204be39",
+    "status": "VERIFIED_IDLE"
+  },
+  "artifact_aliases": {
+    "frozen_candidate": "frozen_candidate",
+    "candidate_R": "candidate_R",
+    "candidate_H": "candidate_H",
+    "fresh_comparison": "fresh_comparison",
+    "frozen_split": "frozen_split",
+    "sealed_researcher_copy": "sealed_researcher_copy",
+    "sealed_harness_copy": "sealed_harness_copy",
+    "sealed_scorer_copy": "sealed_scorer_copy",
+    "sealed_qa_copy": "sealed_qa_copy",
+    "sealed_forecaster_copy": "sealed_forecaster_copy",
+    "round0_comparator": "round0_comparator",
+    "closure_v4": "closure_v4",
+    "fresh_finalizer": "fresh_finalizer",
+    "budget_amendment": "budget_amendment",
+    "model_budget_amendment": "model_budget_amendment",
+    "additional_budget_amendment": "additional_budget_amendment"
+  },
+  "tree_policy": {
+    "children_per_level": 16,
+    "retain_global": 3,
+    "compatible_combinations": true,
+    "prediction_champion_separate": true,
+    "sibling_memory_isolated": true
+  },
+  "evaluation_policy": {
+    "discovery_companies": 25,
+    "discovery_targets": 125,
+    "discovery_exposure": "reused_training",
+    "confirmation": "separate_sealed_panel",
+    "metric": "company_equal_fractional_award_v1"
+  },
+  "budget_policy": {
+    "ledger": "sole_existing_ledger",
+    "repeat_registration": false,
+    "shared_window_limit_nano_usd": 5000000000,
+    "new_funds_registered": false
+  },
+  "prospective_source": {
+    "commit": null,
+    "annotated_tag": null,
+    "published": false
+  },
+  "candidate_status": "UNCREATED",
+  "launch_status": "BLOCKED",
+  "blockers": [
+    "round18_source_unpublished",
+    "real_frontier_uncreated",
+    "source_review_and_canary_missing",
+    "candidate_specific_evaluation_plan_missing",
+    "runtime_input_and_count_missing",
+    "fixed_owner_window_missing",
+    "live_admission_missing"
+  ]
+}

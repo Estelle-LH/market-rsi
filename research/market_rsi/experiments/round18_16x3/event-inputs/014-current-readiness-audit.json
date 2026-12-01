@@ -1,0 +1,53 @@
+{
+  "event_id": "round18-foundation-014",
+  "experiment_id": "round18-16x3",
+  "step": "Audit current real readiness without opening protected data",
+  "status": "BLOCKED",
+  "change_layers": ["execution_harness", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-013"],
+  "observed_problem": "The offline 16-to-3 loop and admission schema passed, but their synthetic success did not establish that the current machine had every real artifact needed for a paid run.",
+  "proposed_change": "Run the public offline checks, privacy-safe local manifest verifier, Git Source checks and a non-private artifact-name inventory, then record each ready and missing component.",
+  "expected_benefit": "Replace vague readiness with an ordered list of verified assets and concrete unresolved launch dependencies.",
+  "actual_result_or_uncertainty": "Both local manifests verify 40 of 40 artifacts with idle ledgers, the historical Source exists and the public 3.24 package passes. Round18 remains blocked because its Source is unpublished, its real 16 candidates and local bridge do not exist, and no current review, canary, sealed input, fixed window or live admission has been created.",
+  "what_persists": "The privacy-safe readiness report records only statuses and public hashes. It does not contain local paths, credentials, private bodies, QA or held-out contents.",
+  "plain_language": {
+    "what": "We checked which real pieces already exist and which are still only simulated.",
+    "why": "A working dry run should not be mistaken for permission or readiness to spend money.",
+    "observed": "The historical 3.24 package and private archive are healthy. The new Round18 release, real candidates and per-run launch receipts are not built yet, so the correct decision is BLOCKED.",
+    "next": "Build the local-only bridge from the verified 3.24 archive into a new Round18 root template without copying private content into Git."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "retain_followup",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/readiness/READINESS-20261201.json",
+      "sha256": "6b75d302df86a46db14ee1fcd0466c7e4325f7cf075c121e918667f1ef544469"
+    }
+  ],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/readiness/READINESS-20261201.json",
+      "sha256": "6b75d302df86a46db14ee1fcd0466c7e4325f7cf075c121e918667f1ef544469"
+    },
+    {
+      "path": "reproduction/round17/kit/reproduction-summary.json",
+      "sha256": "055110822b817a9b090ed0228b416175cb6f7c314b15194cfca543bb55c758a2"
+    },
+    {
+      "path": "reproduction/round17/kit/environment.json",
+      "sha256": "86a038d23d1ff30f40645b0f0a886875715c728777120abeebe67a2e827a77a4"
+    },
+    {
+      "path": "reproduction/round17/evidence.json",
+      "sha256": "adbb4da56075ef2c4cd697593779982150c3b86957176a1b70914d5a4ee3a6af"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement the local-only Round18 artifact bridge and candidate-independent evaluation template."
+}

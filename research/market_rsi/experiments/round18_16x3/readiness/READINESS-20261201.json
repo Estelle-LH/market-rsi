@@ -1,0 +1,97 @@
+{
+  "schema": "round18_live_readiness_report_v1",
+  "assessed_at_local_date": "2026-12-01",
+  "decision": "BLOCKED",
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "current_source": {
+    "branch": "codex/round18-16x3-foundation",
+    "commit": "fe138773919b7362511e08b62a421ae4b1bd42c7",
+    "working_tree_clean_at_assessment": true,
+    "upstream_configured": false,
+    "annotated_tag_at_head": false
+  },
+  "verified_ready_components": [
+    {
+      "component": "public_round17_reproduction",
+      "status": "PASS",
+      "evidence": "Frozen R and H match their public SHA-256 values and compile; public environment check passes on Python 3.12.3 arm64."
+    },
+    {
+      "component": "historical_source",
+      "status": "PASS",
+      "evidence": "Historical Source commit 217b13e28cceaba628a5fe057f6860b56ecbd978 exists locally."
+    },
+    {
+      "component": "local_private_archive",
+      "status": "PASS",
+      "evidence": "Two privacy-safe manifest checks each verified 40 of 40 declared artifacts, credential file shape and owner-only permissions, Python, source cleanliness, ledger schema, and zero pending requests without printing paths or secrets."
+    },
+    {
+      "component": "historical_3_24_observation",
+      "status": "PASS",
+      "evidence": "The public reproduction summary records 25 companies, 125 targets, 81.0 points and company-equal mean 3.24 for the same frozen candidate; it is run-variance evidence rather than an algorithmic gain."
+    },
+    {
+      "component": "prospective_16_to_3_wiring",
+      "status": "PASS_SYNTHETIC_ONLY",
+      "evidence": "The materialized dry run verifies 74 files, 16 terminal children, top-three selection and selected-only memory merge with zero provider calls."
+    },
+    {
+      "component": "evaluation_and_admission_contracts",
+      "status": "PASS_OFFLINE",
+      "evidence": "The combined focused suite passes 78 tests, including original live-capacity tests and new Discovery, confirmation and Round18 admission tests."
+    }
+  ],
+  "blocking_components": [
+    {
+      "component": "published_round18_source_release",
+      "status": "MISSING",
+      "why": "The clean local Round18 commit has no configured upstream and no annotated release tag at HEAD.",
+      "next": "After review, push a new branch and immutable annotated tag to the user's origin, then bind the release receipt."
+    },
+    {
+      "component": "real_round18_frontier",
+      "status": "MISSING",
+      "why": "The current 16 children and their scores are explicitly synthetic wiring fixtures, not reviewed research proposals or candidates.",
+      "next": "Create 16 distinct attributable research proposals from the frozen 3.24 root and public prior feedback, then review and freeze each candidate before evaluation."
+    },
+    {
+      "component": "round18_private_artifact_bridge",
+      "status": "MISSING",
+      "why": "The historical private archive verifies successfully but is not yet bound into a new path-safe Round18 Source plan.",
+      "next": "Create a local-only bridge that references the verified frozen candidate, panel, scorer, authorities and sole ledger without copying secrets or held-out bodies into Git."
+    },
+    {
+      "component": "source_specific_review_and_canary",
+      "status": "MISSING",
+      "why": "No independent review or Source-specific synthetic canary exists for commit fe13877391.",
+      "next": "Run the complete offline suite and independent static review against the exact committed Source, then create a fresh canary receipt."
+    },
+    {
+      "component": "real_evaluation_plan",
+      "status": "MISSING",
+      "why": "The 25-company/125-target contract exists, but no current candidate-specific plan is sealed against the verified private panel and 3.24 reference.",
+      "next": "Assemble and hash the real local evaluation plan after the first candidate is frozen."
+    },
+    {
+      "component": "current_runtime_and_input",
+      "status": "MISSING",
+      "why": "Historical runtime receipts exist, but no new Round18 runtime, sealed input, exact token count or current Docker identity receipt has been created.",
+      "next": "Build and review one new runtime, seal its input, count the exact bytes/tokens and run the current eight-second Docker identity probe."
+    },
+    {
+      "component": "fixed_owner_window_and_closure",
+      "status": "MISSING",
+      "why": "No new fixed start, latest-start, 90-minute owner deadline and 600-second closure window has been registered for Round18.",
+      "next": "Create the finite window only after all preceding artifacts are ready so the full original clocks fit without extension."
+    },
+    {
+      "component": "online_provider_readiness",
+      "status": "NOT_TESTED",
+      "why": "Credential shape and file permissions pass, but this assessment did not send an online request or claim that the current key is accepted.",
+      "next": "Perform the approved no-research provider preflight only immediately before an otherwise admissible launch."
+    }
+  ],
+  "next_local_action": "Build a privacy-safe local artifact bridge and a real candidate-independent Round18 root/evaluation template while preserving the historical archive and keeping held-out contents sealed."
+}

@@ -48,6 +48,9 @@ Completed and focused-tested:
 - a 25-company/125-target Discovery contract with separate sealed confirmation;
 - a fail-closed prospective live-admission contract covering Source, review,
   sealed input, finance, runtime, ownership, privacy, clocks and closure.
+- a verified mode-0600 local bridge to all 40 historical archive artifacts;
+- a candidate-independent Round18 root template bound to the reproduced 3.24
+  reference without relabelling run variance as algorithmic improvement.
 
 Pending:
 
@@ -66,10 +69,12 @@ PYTHONPATH=tools:tests python3.12 -m unittest \
   tests/test_earnings_frontier16_dryrun.py \
   tests/test_earnings_evaluation_protocol.py \
   tests/test_earnings_round18_live_admission.py \
-  tests/test_earnings_live_admission.py
+  tests/test_earnings_live_admission.py \
+  tests/test_earnings_round18_local_bridge.py \
+  tests/test_earnings_round18_root_template.py
 ```
 
-Expected result: 78 tests pass.
+Expected result: 90 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

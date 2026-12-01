@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-016",
+  "experiment_id": "round18-16x3",
+  "step": "Freeze the candidate-independent Round18 root template",
+  "status": "PASS",
+  "change_layers": ["research_process", "evaluation", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-015"],
+  "observed_problem": "The private bridge existed, but Round18 still lacked one public-safe root definition connecting the reproduced 3.24 candidate, tree policy, evaluation policy, private artifact aliases and unresolved launch state.",
+  "proposed_change": "Add a validated candidate-independent template that binds the public reproduction summary and bridge receipt, declares all required private aliases, freezes 16-to-3 and 25/125 policies, and remains explicitly blocked until real candidates and a published Source exist.",
+  "expected_benefit": "Every future child can inherit the same verified root and controls instead of reconstructing them inconsistently or treating 3.24 variance as a new research gain.",
+  "actual_result_or_uncertainty": "The template and six root tests pass. No real child, proposal, candidate or score was created.",
+  "what_persists": "The verified root template, local bridge receipt and unresolved blocker list persist in Source; private artifact bodies stay outside Git.",
+  "plain_language": {
+    "what": "We created the official starting card for the next tree: exactly which 3.24 candidate is the root, what files remain private, how 16 children and top three work, and why launch is still blocked.",
+    "why": "Every child must start from the same real parent and rules, or later score comparisons would not be interpretable.",
+    "observed": "The template rejects a changed 3.24 score, missing private alias, fabricated release, premature candidate status and premature READY claim.",
+    "next": "Define the 16 real proposal slots with one attributable mutation and explicit support/refutation criteria, without generating or paying for candidates yet."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "tools/earnings_round18_root_template.py",
+      "sha256": "6d307a34ccdd62da37579cdb3f18ddaeb34fba5f36cff5c9a082e839c4f4a36e"
+    },
+    {
+      "path": "tests/test_earnings_round18_root_template.py",
+      "sha256": "1f122295994cfad7b8b5094b34020ac1f8fa53f2a3d66607d45edc63de5810ca"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/ROUND18-ROOT-TEMPLATE.json",
+      "sha256": "761ef66941e070532e76c120689a86cb11c9dd6b593a7d81ee5fa2f7bde2ec5b"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/readiness/ROUND18-LOCAL-BRIDGE-PUBLIC-RECEIPT-20261201.json",
+      "sha256": "794cd6b113c44958c86dc0292436f55d7d48124e7b380658a36a7603682e8878"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Create and validate the 16 real proposal-slot specifications from the frozen root and public prior evidence."
+}

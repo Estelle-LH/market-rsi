@@ -418,3 +418,99 @@ Commit cec38045de preserves the exact files referenced by the preceding evidence
 **Next**
 
 Record the current real readiness gaps using only privacy-safe manifest verification results.
+
+## Step 14: Audit current real readiness without opening protected data
+
+- Event: `round18-foundation-014`
+- Status: `BLOCKED`
+- Change layer(s): `execution_harness, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We checked which real pieces already exist and which are still only simulated.
+
+**Why**
+
+A working dry run should not be mistaken for permission or readiness to spend money.
+
+**What happened**
+
+The historical 3.24 package and private archive are healthy. The new Round18 release, real candidates and per-run launch receipts are not built yet, so the correct decision is BLOCKED.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `retain_followup`.
+
+**What persists**
+
+The privacy-safe readiness report records only statuses and public hashes. It does not contain local paths, credentials, private bodies, QA or held-out contents.
+
+**Next**
+
+Build the local-only bridge from the verified 3.24 archive into a new Round18 root template without copying private content into Git.
+
+## Step 15: Create and verify the private Round18 artifact bridge
+
+- Event: `round18-foundation-015`
+- Status: `PASS`
+- Change layer(s): `execution_harness, data`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We connected the complete working 3.24 archive to Round18 through one private local index, without moving or publishing the underlying files.
+
+**Why**
+
+The new experiment needs the old candidate, panel, scorer, authorities and accounting history, but those private files must not enter Git.
+
+**What happened**
+
+All 40 bindings verify, the ledger is idle, the bridge is owner-only, and the public receipt contains no local paths or credential value.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The private bridge remains outside Git; only its SHA-256 and privacy-safe counts are recorded in Source. Historical artifacts and ledger contents were not modified.
+
+**Next**
+
+Create a candidate-independent Round18 root and evaluation template that refers to bridge artifact names and public hashes, then freeze real proposals later.
+
+## Step 16: Freeze the candidate-independent Round18 root template
+
+- Event: `round18-foundation-016`
+- Status: `PASS`
+- Change layer(s): `research_process, evaluation, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We created the official starting card for the next tree: exactly which 3.24 candidate is the root, what files remain private, how 16 children and top three work, and why launch is still blocked.
+
+**Why**
+
+Every child must start from the same real parent and rules, or later score comparisons would not be interpretable.
+
+**What happened**
+
+The template rejects a changed 3.24 score, missing private alias, fabricated release, premature candidate status and premature READY claim.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The verified root template, local bridge receipt and unresolved blocker list persist in Source; private artifact bodies stay outside Git.
+
+**Next**
+
+Define the 16 real proposal slots with one attributable mutation and explicit support/refutation criteria, without generating or paying for candidates yet.
