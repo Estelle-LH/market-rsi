@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from copy import deepcopy
 from pathlib import PurePosixPath
 import re
 
@@ -36,6 +37,26 @@ def canonical(value):
 
 def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def outcomes_basis(outcomes):
+    """Return the non-circular outcome basis used by branch-memory deltas.
+
+    A completed outcome points to its branch-memory delta by content hash.  The
+    delta therefore cannot also bind the hash of that completed outcome without
+    creating a hash cycle.  The basis preserves every outcome field but clears
+    only the delta pointer, so the delta can bind the terminal observations that
+    caused it while the completed outcome can still bind the actual delta file.
+    """
+    basis = deepcopy(outcomes)
+    for row in basis.get("outcomes", []):
+        if isinstance(row, dict):
+            row["branch_memory_delta"] = None
+    return basis
+
+
+def outcomes_basis_digest(outcomes):
+    return digest(outcomes_basis(outcomes))
 
 
 def _text(value, label, limit=2000):

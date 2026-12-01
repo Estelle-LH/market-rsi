@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-009",
+  "experiment_id": "round18-16x3",
+  "step": "Materialize and verify one complete synthetic 16-to-3 level",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "research_process", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-008"],
+  "observed_problem": "Individual validators passed, but no real set of files had yet demonstrated that planning, sixteen closures, selection and memory merging could all complete with matching content hashes.",
+  "proposed_change": "Add a zero-cost synthetic materializer and verifier, then generate an indexed 74-file level and re-verify every referenced hash and semantic contract.",
+  "expected_benefit": "Expose wiring failures before a paid run and provide a reproducible engineering preflight for the complete one-level loop.",
+  "actual_result_or_uncertainty": "The materialized level contains 16 terminal outcomes, selects three diverse nodes, retains the prior prediction champion, merges only selected memories and independently verifies all 74 files. Its data are synthetic, so it provides no research or prediction evidence.",
+  "what_persists": "The dry-run tool, four new tests, checked-in synthetic manifest and all generated synthetic artifacts remain reproducible; no live memory, provider state, ledger or candidate was changed.",
+  "plain_language": {
+    "what": "We ran the whole shape of one level using fake, clearly labelled data: make 16 children, close all 16, choose three, carry their memories forward and verify every file.",
+    "why": "Passing separate unit tests was not enough; the files also had to connect correctly when produced in real order.",
+    "observed": "The full offline loop produced 74 files, selected three children and passed independent verification. It made zero API calls and cost nothing.",
+    "next": "Add a frozen Discovery-versus-confirmation split and live-run admission adapter without changing the historical 3.24 package."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": "The tool materialized and independently verified 74 content-addressed files; 35 focused tests passed, including tamper and synthetic-claim rejection tests.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_frontier16_dryrun.py",
+      "sha256": "752780200f49a93f991504f980fda5ded9760391fff7f186d57e9d3388e576ff"
+    },
+    {
+      "path": "tests/test_earnings_frontier16_dryrun.py",
+      "sha256": "7bc10d7117811994502512e5b77872f5c9b15ff37fcdfa5392d37b18571cfb43"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/dryrun-level1/manifest.json",
+      "sha256": "8b5ddded4ecf2d515a3f350d46005e2767ff7b68bd5cf69ae0de3560dc818c65"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/009-materialized-dryrun-pass.json",
+      "sha256": "c6f10dec7bdace524436242ca760e27410f18a5c79b49b879306fce9a0be34a5"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement and test a frozen Discovery/confirmation split plus a formal live-run admission boundary."
+}

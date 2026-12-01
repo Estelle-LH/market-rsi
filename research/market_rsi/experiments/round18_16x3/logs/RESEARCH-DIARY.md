@@ -226,3 +226,67 @@ The memory validator, selected-only merge rules, conflict rules and tests remain
 **Next**
 
 Build a dry-run planner that creates one complete synthetic 16-child level and validates every artifact end to end.
+
+## Step 8: Remove the outcome-to-memory-delta hash cycle
+
+- Event: `round18-foundation-008`
+- Status: `PASS`
+- Change layer(s): `execution_harness, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We removed a circular file reference that made real outcome and memory files impossible to create, even though synthetic tests looked valid.
+
+**Why**
+
+One file could not know the final hash of a second file that simultaneously required the first file's final hash.
+
+**What happened**
+
+The new basis hash stays stable when the real delta-file pointer is inserted, while the full outcomes hash correctly changes. All 31 focused tests pass.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The prior v1 code remains recoverable at Git checkpoint 6986555f8c; Source now uses delta schema v2 and preserves every pre-existing outcome field except the pointer deliberately removed from the basis digest.
+
+**Next**
+
+Materialize one complete synthetic level using real files and verify every referenced content hash.
+
+## Step 9: Materialize and verify one complete synthetic 16-to-3 level
+
+- Event: `round18-foundation-009`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We ran the whole shape of one level using fake, clearly labelled data: make 16 children, close all 16, choose three, carry their memories forward and verify every file.
+
+**Why**
+
+Passing separate unit tests was not enough; the files also had to connect correctly when produced in real order.
+
+**What happened**
+
+The full offline loop produced 74 files, selected three children and passed independent verification. It made zero API calls and cost nothing.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The dry-run tool, four new tests, checked-in synthetic manifest and all generated synthetic artifacts remain reproducible; no live memory, provider state, ledger or candidate was changed.
+
+**Next**
+
+Add a frozen Discovery-versus-confirmation split and live-run admission adapter without changing the historical 3.24 package.

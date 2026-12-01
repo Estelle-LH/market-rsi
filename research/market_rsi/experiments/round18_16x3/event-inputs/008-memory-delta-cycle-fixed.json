@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-008",
+  "experiment_id": "round18-16x3",
+  "step": "Remove the outcome-to-memory-delta hash cycle",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-007"],
+  "observed_problem": "A completed outcome pointed to the content hash of its memory delta while the delta pointed back to the content hash of the completed outcomes document, so real files could not satisfy both bindings.",
+  "proposed_change": "Bind delta schema v2 to a deterministic outcome basis that clears only delta pointers while preserving every terminal observation, then let the completed outcome bind the actual delta file.",
+  "expected_benefit": "A full level can materialize real content-addressed outcome and memory files without weakening lineage checks or using fixture-only hashes.",
+  "actual_result_or_uncertainty": "The non-circular basis contract and regression test pass in the 31-test focused suite. A complete materialized level is still the next required check.",
+  "what_persists": "The prior v1 code remains recoverable at Git checkpoint 6986555f8c; Source now uses delta schema v2 and preserves every pre-existing outcome field except the pointer deliberately removed from the basis digest.",
+  "plain_language": {
+    "what": "We removed a circular file reference that made real outcome and memory files impossible to create, even though synthetic tests looked valid.",
+    "why": "One file could not know the final hash of a second file that simultaneously required the first file's final hash.",
+    "observed": "The new basis hash stays stable when the real delta-file pointer is inserted, while the full outcomes hash correctly changes. All 31 focused tests pass.",
+    "next": "Materialize one complete synthetic level using real files and verify every referenced content hash."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": "One new regression test demonstrates that the basis digest is invariant to the materialized delta pointer, and all 31 focused tests pass.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_frontier16.py",
+      "sha256": "aafc4305b6b22b97d811bace71fa09f05e7c7b1b48c44a2102b1b1e3a05ca2a9"
+    },
+    {
+      "path": "tools/earnings_branch_memory.py",
+      "sha256": "144282ddb15cd56e5c8a7f65a46b73b88a0a311d80c36f7b8fe6281e1579f672"
+    },
+    {
+      "path": "tests/test_earnings_branch_memory.py",
+      "sha256": "85044ba5d97ee1658be5d884e1d80192c4393cc9337fb552ed95a1af71a86f24"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/008-memory-delta-cycle-fixed.json",
+      "sha256": "0cc381f580b339127ce473bdbd2fb28169edbb058438be07ca85810ba97bc5c2"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Build and validate a complete synthetic 16-child level with actual content-addressed files."
+}

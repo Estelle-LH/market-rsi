@@ -1,0 +1,20 @@
+{
+  "classification": "execution_harness_defect",
+  "cost_nano_usd": 0,
+  "defect": "A completed outcome bound the content hash of its branch-memory delta while the delta bound the content hash of the completed outcomes document. Real materialization therefore required an infeasible content-hash fixed point.",
+  "fix": "Delta schema v2 binds the digest of an outcome basis that preserves every terminal field and clears only branch_memory_delta pointers. The completed outcome then binds the actual delta file hash without a cycle.",
+  "focused_test_command": "PYTHONPATH=tools:tests python3.12 -m unittest tests/test_earnings_progress_log.py tests/test_earnings_frontier16.py tests/test_earnings_branch_memory.py",
+  "focused_test_result": {
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 31
+  },
+  "prediction_claim": "none",
+  "research_claim": "none",
+  "schema": "round18_engineering_evidence_v1",
+  "source_files": {
+    "tests/test_earnings_branch_memory.py": "85044ba5d97ee1658be5d884e1d80192c4393cc9337fb552ed95a1af71a86f24",
+    "tools/earnings_branch_memory.py": "144282ddb15cd56e5c8a7f65a46b73b88a0a311d80c36f7b8fe6281e1579f672",
+    "tools/earnings_frontier16.py": "aafc4305b6b22b97d811bace71fa09f05e7c7b1b48c44a2102b1b1e3a05ca2a9"
+  }
+}

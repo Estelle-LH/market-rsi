@@ -13,7 +13,7 @@ def delta_fixture(plan, outcomes, node_id, index):
     row = next(row for row in outcomes["outcomes"] if row["node_id"] == node_id)
     return {"schema": memory.DELTA_SCHEMA, "experiment_id": plan["experiment_id"],
             "generation": plan["generation"], "plan_sha256": frontier.digest(plan),
-            "outcomes_sha256": frontier.digest(outcomes), "node_id": node_id,
+            "outcomes_basis_sha256": frontier.outcomes_basis_digest(outcomes), "node_id": node_id,
             "parent_ids": row["parent_ids"], "base_shared_memory": plan["shared_memory"],
             "entries": [{"lesson_id": f"lesson-{index}", "topic": f"topic-{index}",
                          "kind": "reusable_research_lesson", "scope": "shared_next_level",
@@ -115,9 +115,18 @@ class BranchMemoryTests(unittest.TestCase):
         node_id = self.selected[0]
         row = next(row for row in self.outcomes["outcomes"] if row["node_id"] == node_id)
         row.update(status="TERMINAL_INELIGIBLE", score=None, evaluation_scope="none", branch_memory_delta=None)
-        self.deltas[node_id]["outcomes_sha256"] = frontier.digest(self.outcomes)
+        self.deltas[node_id]["outcomes_basis_sha256"] = frontier.outcomes_basis_digest(self.outcomes)
         with self.assertRaisesRegex(ValueError, "full outcome"):
             memory.validate_delta(self.plan, self.outcomes, self.bindings[node_id], self.deltas[node_id])
+
+    def test_delta_basis_avoids_content_hash_cycle(self):
+        node_id = self.selected[0]
+        before = frontier.outcomes_basis_digest(self.outcomes)
+        changed = deepcopy(self.outcomes)
+        row = next(row for row in changed["outcomes"] if row["node_id"] == node_id)
+        row["branch_memory_delta"] = binding("actual-materialized-delta", "b")
+        self.assertEqual(frontier.outcomes_basis_digest(changed), before)
+        self.assertNotEqual(frontier.digest(changed), frontier.digest(self.outcomes))
 
 
 if __name__ == "__main__":

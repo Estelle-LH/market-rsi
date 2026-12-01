@@ -7,7 +7,7 @@ from collections import defaultdict
 import earnings_frontier16 as frontier
 
 
-DELTA_SCHEMA = "earnings_branch_memory_delta_v1"
+DELTA_SCHEMA = "earnings_branch_memory_delta_v2"
 MERGE_SCHEMA = "earnings_selected_memory_merge_v1"
 KINDS = {
     "observed_fact", "reusable_research_lesson", "candidate_specific",
@@ -36,13 +36,13 @@ def validate_delta(plan, outcomes, binding, delta):
     frontier.validate_outcomes(plan, outcomes)
     frontier._binding(binding, "branch delta")
     fields = {"schema", "experiment_id", "generation", "plan_sha256",
-              "outcomes_sha256", "node_id", "parent_ids", "base_shared_memory",
+              "outcomes_basis_sha256", "node_id", "parent_ids", "base_shared_memory",
               "entries", "output_branch_memory"}
     if (not isinstance(delta, dict) or set(delta) != fields or delta["schema"] != DELTA_SCHEMA
             or delta["experiment_id"] != plan["experiment_id"]
             or delta["generation"] != plan["generation"]
             or delta["plan_sha256"] != frontier.digest(plan)
-            or delta["outcomes_sha256"] != frontier.digest(outcomes)
+            or delta["outcomes_basis_sha256"] != frontier.outcomes_basis_digest(outcomes)
             or delta["base_shared_memory"] != plan["shared_memory"]):
         raise ValueError("Branch delta must bind the exact level and shared memory")
     children = {child["node_id"]: child for child in plan["children"]}

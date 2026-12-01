@@ -43,10 +43,11 @@ Completed and focused-tested:
 - global score-and-mechanism-diversity top-three selection;
 - branch-only candidate lessons and selected-only shared-memory merging;
 - explicit conflict records for differing accepted lessons.
+- one complete 74-file synthetic level with real content hashes, 16 terminal
+  outcomes, top-three selection and selected-memory merge.
 
 Pending:
 
-- a complete synthetic level planner that writes and validates all artifacts;
 - private clean-room materialization for historical artifact-bound regressions;
 - a frozen Discovery/confirmation data split;
 - Source review and reviewed live runtime integration;
@@ -59,7 +60,23 @@ Run the current zero-cost focused suite with:
 PYTHONPATH=tools:tests python3.12 -m unittest \
   tests/test_earnings_progress_log.py \
   tests/test_earnings_frontier16.py \
-  tests/test_earnings_branch_memory.py
+  tests/test_earnings_branch_memory.py \
+  tests/test_earnings_frontier16_dryrun.py
 ```
 
-Expected result: 30 tests pass.
+Expected result: 35 tests pass.
+
+Create and independently re-verify the zero-cost materialized dry run with:
+
+```sh
+python3.12 tools/earnings_frontier16_dryrun.py create \
+  --output /tmp/round18-16x3-dryrun \
+  --source-commit "$(git rev-parse HEAD)"
+
+python3.12 tools/earnings_frontier16_dryrun.py verify \
+  --output /tmp/round18-16x3-dryrun
+```
+
+The checked-in example is `dryrun-level1/manifest.json`. Its scores and memory
+lessons are explicitly synthetic: it proves the wiring closes, not that the
+research or predictor improved.

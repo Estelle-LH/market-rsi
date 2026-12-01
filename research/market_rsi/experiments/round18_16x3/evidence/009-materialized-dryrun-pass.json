@@ -1,0 +1,26 @@
+{
+  "classification": "synthetic_engineering_only",
+  "cost_nano_usd": 0,
+  "focused_test_command": "PYTHONPATH=tools:tests python3.12 -m unittest tests/test_earnings_progress_log.py tests/test_earnings_frontier16.py tests/test_earnings_branch_memory.py tests/test_earnings_frontier16_dryrun.py",
+  "focused_test_result": {
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 35
+  },
+  "materialized_result": {
+    "api_calls": 0,
+    "children": 16,
+    "files": 74,
+    "prediction_champion_id": "dry-root-324",
+    "selected": ["dry-child-15", "dry-child-14", "dry-child-13"],
+    "valid": true
+  },
+  "prediction_claim": "none",
+  "research_claim": "none",
+  "schema": "round18_engineering_evidence_v1",
+  "source_files": {
+    "research/market_rsi/experiments/round18_16x3/dryrun-level1/manifest.json": "8b5ddded4ecf2d515a3f350d46005e2767ff7b68bd5cf69ae0de3560dc818c65",
+    "tests/test_earnings_frontier16_dryrun.py": "7bc10d7117811994502512e5b77872f5c9b15ff37fcdfa5392d37b18571cfb43",
+    "tools/earnings_frontier16_dryrun.py": "752780200f49a93f991504f980fda5ded9760391fff7f186d57e9d3388e576ff"
+  }
+}
