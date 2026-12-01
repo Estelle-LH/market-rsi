@@ -1090,3 +1090,35 @@ The 3.32 champion remains frozen. Sparse research-variant agreement persists as 
 **Next**
 
 Keep 3.32 and carry forward only the research-family agreement lesson; stop the harmful family routes rather than tuning them further.
+
+## Step 35: Append public score-distribution transcription correction
+
+- Event: `round18-foundation-035`
+- Status: `COMPLETE`
+- Change layer(s): `evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We checked the public score tables against the frozen result files and added a correction for two counting typos.
+
+**Why**
+
+Every one of the sixteen children must be represented in the public summary even when the best-score conclusion is unchanged.
+
+**What happened**
+
+The underlying experiments were correct; only the hand-written distribution summaries were incomplete. The champion is still 3.32.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+Both original receipts remain immutable, the correction binds their hashes and frozen result hashes, and the prediction conclusions remain unchanged.
+
+**Next**
+
+Use the corrected distributions for reporting and continue from the unchanged 3.32 parent.

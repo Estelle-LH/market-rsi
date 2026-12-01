@@ -1,0 +1,35 @@
+{
+  "event_id": "round18-foundation-035",
+  "experiment_id": "round18-16x3",
+  "step": "Append public score-distribution transcription correction",
+  "status": "COMPLETE",
+  "change_layers": ["evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-034"],
+  "observed_problem": "Final public-receipt reconciliation found that the level-thirteen and level-fourteen score-distribution summaries each omitted one or more counts even though their bound private results, best scores, selected nodes and champion were correct.",
+  "proposed_change": "Preserve the original receipts and append a content-addressed correction containing distributions recomputed from the frozen result files.",
+  "expected_benefit": "Keep the research history append-only while making aggregate reporting arithmetically complete and reproducible.",
+  "actual_result_or_uncertainty": "The corrected level-thirteen distribution totals sixteen children and the corrected level-fourteen distribution totals sixteen children. Best scores and the retained 3.32 champion are unchanged.",
+  "what_persists": "Both original receipts remain immutable, the correction binds their hashes and frozen result hashes, and the prediction conclusions remain unchanged.",
+  "plain_language": {
+    "what": "We checked the public score tables against the frozen result files and added a correction for two counting typos.",
+    "why": "Every one of the sixteen children must be represented in the public summary even when the best-score conclusion is unchanged.",
+    "observed": "The underlying experiments were correct; only the hand-written distribution summaries were incomplete. The champion is still 3.32.",
+    "next": "Use the corrected distributions for reporting and continue from the unchanged 3.32 parent."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/035-level13-level14-distribution-correction.json", "sha256": "55d54dfe161147b331a1145482821791f72e618fd844f533d5a965c7dcfe6243"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "Both public distributions now reconcile to exactly sixteen frozen child outcomes without modifying any experiment result.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/035-level13-level14-distribution-correction.json", "sha256": "55d54dfe161147b331a1145482821791f72e618fd844f533d5a965c7dcfe6243"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Continue Discovery from the unchanged 3.32 parent using only distinct information mechanisms."
+}
