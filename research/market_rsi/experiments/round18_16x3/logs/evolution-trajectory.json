@@ -1,0 +1,123 @@
+{
+  "schema": "earnings_evolution_trajectory_v1",
+  "trajectory_id": "round18-advisor330-16x3",
+  "entries": [
+    {
+      "level": 1,
+      "prediction_parent": "advisor330-root@3.30",
+      "memory_trigger": "The 3.30 advisor rule had not been stress-tested across its individual policy components.",
+      "changed_component": "Global evidence-correction policy variants",
+      "prediction_score": "3.30",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "No child beat the 3.30 parent."},
+      "research_learning": "Global shrinkage could help one score-sensitive case while harming another, so the next level needed a selective condition.",
+      "decision": "retain_parent",
+      "next_round_use": "Selected gain, prior-buffer and cap mechanisms became the three memory parents for a conditional evidence gate.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/017-advisor330-level1-discovery.json", "sha256": "dced721c46a4c68acdb0456580bf7b63f8a0e482ff36ad810aef17495753f85c"}
+    },
+    {
+      "level": 2,
+      "prediction_parent": "advisor330-root@3.30",
+      "memory_trigger": "Level one showed offsetting effects from applying the same correction globally.",
+      "changed_component": "Selective direction-disagreement and evidence-coverage gate",
+      "prediction_score": "3.32",
+      "delta_mean": "0.02",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "Gain scale 0.75 was applied only when search direction disagreed with the model-family center and evidence coverage was at least 0.75."},
+      "research_learning": "A generic selective gate retained the beneficial correction without the global rule's offsetting company loss.",
+      "decision": "advance",
+      "next_round_use": "The exact 3.32 candidate became the frozen prediction parent for every later level.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/018-advisor330-level2-discovery-advance.json", "sha256": "814365a82d35167d5f9f157761f8ab74f7ee207628bd27398d92e251c559ec21"}
+    },
+    {
+      "level": 3,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Three mechanism-diverse level-two branches tied at 3.32.",
+      "changed_component": "Agreement-side scaling and direct branch recombination",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Eleven children tied and five fell to 3.30."},
+      "research_learning": "Stronger agreement-side gain or cap caused a company loss; direct recombination added no score.",
+      "decision": "retain_parent",
+      "next_round_use": "Stopped broad agreement scaling and moved to conjunctive evidence-consistency gates.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/019-advisor330-level3-plateau.json", "sha256": "40a3cfcea2dc3e3e301941aecfe3e7d8b0ded332536d7a4cad5b647c48fbf2c8"}
+    },
+    {
+      "level": 4,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Level three suggested broad gates mixed strong and weak evidence cases.",
+      "changed_component": "Conjunctive evidence-consistency correction",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Twelve children tied and four fell to 3.30."},
+      "research_learning": "Joint confidence conditions prevented extra damage but stronger gain/cap corrections still did not add score.",
+      "decision": "retain_parent",
+      "next_round_use": "Stopped correction-strength tuning and changed the next predictor component to robust blending.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/020-advisor330-level4-plateau.json", "sha256": "025374853105ab9ff99e26999cbdc62ceafca6ef40375cb8c49fc31efa5923f7"}
+    },
+    {
+      "level": 5,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Evidence-correction sizes were exhausted, leaving model-family blending untested.",
+      "changed_component": "Small robust blends with model center or baseline",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "All sixteen children stayed at 3.32."},
+      "research_learning": "Small blends changed as many as 46 predictions without crossing a company-score boundary.",
+      "decision": "retain_parent",
+      "next_round_use": "Expanded only this component once to distinguish under-scaling from a loss boundary.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/021-advisor330-level5-flat.json", "sha256": "b67746e9038b99628b97c6afc27203f988e08f05500e1d943534255d3a03f6c8"}
+    },
+    {
+      "level": 6,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Level five was score-flat across the small blend range.",
+      "changed_component": "Bounded wide-range robust blending",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Six children tied and ten fell to 3.30."},
+      "research_learning": "Large disagreement-center, baseline-shrink and broad-center blends each crossed a one-company loss boundary.",
+      "decision": "stop_recipe",
+      "next_round_use": "Stopped all gain, cap and center-blend recipes and tested family-distribution information instead.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/022-advisor330-level6-boundary.json", "sha256": "65eaf0018543010a9bee6ff381cea98a03e7d0502ccd4508cb60a60e3c44f927"}
+    },
+    {
+      "level": 7,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Median-based blending failed, but within-family order information remained untested.",
+      "changed_component": "Model-family order statistics",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Only one child tied; fifteen fell between 3.30 and 3.20."},
+      "research_learning": "Directional quantile weight monotonically increased losing-company count, strongly rejecting this information source.",
+      "decision": "stop_recipe",
+      "next_round_use": "Stopped family order statistics and moved to generic target-kind calibration.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/023-advisor330-level7-order-statistics.json", "sha256": "05c33c892e850e4195e5e592343cb288bc5acb6d7a6c9ac66b08c1a5b4a25b99"}
+    },
+    {
+      "level": 8,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Global rules might hide different calibration needs by target unit.",
+      "changed_component": "Target-kind correction calibration",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Ten children tied; amount rescaling was harmful."},
+      "research_learning": "Amount corrections should remain unchanged; percentage and count effects were not identifiable in the first range.",
+      "decision": "retain_parent",
+      "next_round_use": "Expanded only unresolved percentage/count ranges and retained sparse-unit controls.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/024-advisor330-level8-kind-calibration.json", "sha256": "92b32adb1764d850e0cc63ec33a6e1737db5915a7a88a63c4570c9e06bd9c5f4"}
+    },
+    {
+      "level": 9,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Percentage and count calibration remained score-flat and sparse-unit loss had not been bounded.",
+      "changed_component": "Bounded target-kind upper-range calibration",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Twelve children tied; sparse-unit scaling lost one company."},
+      "research_learning": "Percentage/count scaling is unidentifiable under current score resolution, while sparse-unit amplification is harmful.",
+      "decision": "stop_recipe",
+      "next_round_use": "Stopped target-kind scaling; the next branch must use new evidence or independent data.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/025-advisor330-level9-kind-boundary.json", "sha256": "270efbf30ae3f5f755a21eb5ff5fb656a38f15d298eff46445e8f41dea2066cd"}
+    }
+  ]
+}

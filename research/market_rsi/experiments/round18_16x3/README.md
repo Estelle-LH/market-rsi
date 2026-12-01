@@ -12,6 +12,10 @@ credential, admit a Source, create a runtime, or authorize an API call.
 
 - `logs/events.jsonl` is the append-only, hash-chained machine log.
 - `logs/RESEARCH-DIARY.md` is generated from that verified log in plain language.
+- `logs/evolution-trajectory.json` is the required per-level record of the
+  prediction parent, memory trigger, changed component, score delta, exact
+  improvement origin, research learning and next-round use.
+- `logs/EVOLUTION-TRAJECTORY.md` is its generated readable form.
 - `event-inputs/` preserves the reviewed bodies used to append each initial
   implementation event. Chain fields and timestamps are assigned by the logger.
 
@@ -28,6 +32,19 @@ python3.14 tools/earnings_progress_log.py render \
 
 The records describe observable actions, evidence and decisions. They must not
 contain credentials, protected payload bodies or hidden reasoning.
+
+Every completed evolution level must add one validated trajectory entry. A
+positive prediction delta is rejected unless it names an improvement origin;
+a flat or negative level is rejected if it falsely claims a prediction origin.
+
+```sh
+PYTHONPATH=tools python3.14 tools/earnings_evolution_trajectory.py verify \
+  --trajectory research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json
+
+PYTHONPATH=tools python3.14 tools/earnings_evolution_trajectory.py render \
+  --trajectory research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json \
+  --output research/market_rsi/experiments/round18_16x3/logs/EVOLUTION-TRAJECTORY.md
+```
 
 ## Current implementation status
 
@@ -99,10 +116,11 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_advisor330_level6.py \
   tests/test_earnings_advisor330_level7.py \
   tests/test_earnings_advisor330_level8.py \
-  tests/test_earnings_advisor330_level9.py
+  tests/test_earnings_advisor330_level9.py \
+  tests/test_earnings_evolution_trajectory.py
 ```
 
-Expected result: 121 tests pass.
+Expected result: 125 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

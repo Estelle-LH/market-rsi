@@ -1,0 +1,41 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import unittest
+
+from earnings_evolution_trajectory import render, validate_trajectory
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TRAJECTORY = ROOT / "research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json"
+
+
+class EvolutionTrajectoryTests(unittest.TestCase):
+    def fixture(self):
+        return json.loads(TRAJECTORY.read_text())
+
+    def test_checked_in_trajectory_has_nine_valid_levels(self):
+        value = validate_trajectory(self.fixture())
+        self.assertEqual(len(value["entries"]), 9)
+
+    def test_positive_delta_requires_origin(self):
+        value = self.fixture()
+        value["entries"][1]["prediction_improvement_origin"]["kind"] = "none"
+        with self.assertRaisesRegex(ValueError, "requires an attributed origin"):
+            validate_trajectory(value)
+
+    def test_flat_round_cannot_claim_prediction_origin(self):
+        value = self.fixture()
+        value["entries"][0]["prediction_improvement_origin"]["kind"] = "predictor_rule"
+        with self.assertRaisesRegex(ValueError, "must not claim"):
+            validate_trajectory(value)
+
+    def test_render_exposes_origin_learning_and_next_use(self):
+        text = render(self.fixture())
+        self.assertIn("Improvement origin", text)
+        self.assertIn("Research learning", text)
+        self.assertIn("Used next", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

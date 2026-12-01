@@ -1,0 +1,38 @@
+{
+  "event_id": "round18-foundation-026",
+  "experiment_id": "round18-16x3",
+  "step": "Require an explicit improvement origin for every evolution level",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "research_process", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-025"],
+  "observed_problem": "The append-only diary contained the necessary evidence, but there was no compact mandatory per-level index showing exactly where prediction improvement came from and how a negative result changed the next round.",
+  "proposed_change": "Add a validated nine-level evolution trajectory with prediction parent, memory trigger, changed component, score delta, improvement origin, research learning, decision and next-round use, plus a generated readable rendering.",
+  "expected_benefit": "Make the evolution trajectory auditable at a glance and fail closed on false improvement attribution.",
+  "actual_result_or_uncertainty": "All nine completed levels are backfilled and validated. Four dedicated tests pass, including rejection of a positive delta without an origin and rejection of a flat round that falsely claims a prediction origin. The full focused suite now passes 125 tests.",
+  "what_persists": "The validator, machine trajectory, readable trajectory, README procedure and tests remain in Source. Every future completed level must add one validated entry.",
+  "plain_language": {
+    "what": "We added one clear evolution record for every level.",
+    "why": "A score alone does not show what improved, what failed, or how memory changed the next experiment.",
+    "observed": "Nine levels now show the exact parent, mechanism, score change, improvement source, lesson and next use; false improvement labels fail validation.",
+    "next": "Append and validate one new trajectory entry as part of every future level closure."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json", "sha256": "1800293d4bb8cdfd23b3168fbbeeacde1b1d8abdc894305cc610ecc4cd283516"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "Nine historical levels are now auditable in one validated trajectory, and four tests prevent missing or false improvement-origin attribution.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {"path": "tools/earnings_evolution_trajectory.py", "sha256": "55e7fcd26aec9c5928a6f594609abed39e88b38a1f294036a1166fe667cbdeb9"},
+    {"path": "tests/test_earnings_evolution_trajectory.py", "sha256": "8ff8d5403e2f20570d1543f040b5ab606aee8d78971f43d376564d38bb594b51"},
+    {"path": "research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json", "sha256": "1800293d4bb8cdfd23b3168fbbeeacde1b1d8abdc894305cc610ecc4cd283516"},
+    {"path": "research/market_rsi/experiments/round18_16x3/logs/EVOLUTION-TRAJECTORY.md", "sha256": "8517c3ddb0b48790c82726829ce934a3458b2dc34753f4bff7034810cddfa8ff"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Treat a validated evolution-trajectory entry as a mandatory closure artifact for every subsequent level."
+}

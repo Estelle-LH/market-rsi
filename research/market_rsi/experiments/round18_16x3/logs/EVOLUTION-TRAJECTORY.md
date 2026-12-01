@@ -1,0 +1,141 @@
+# Evolution trajectory
+
+This is the per-level record of where prediction improvement came from,
+what was learned when it did not improve, and how that learning changed
+the next level.
+
+## Level 1: Global evidence-correction policy variants
+
+- Prediction parent: `advisor330-root@3.30`
+- Memory trigger: The 3.30 advisor rule had not been stress-tested across its individual policy components.
+- Score: **3.30**
+- Delta mean: **0.00**
+- Improvement origin: `none` — No child beat the 3.30 parent.
+- Decision: `retain_parent`
+
+**Research learning:** Global shrinkage could help one score-sensitive case while harming another, so the next level needed a selective condition.
+
+**Used next:** Selected gain, prior-buffer and cap mechanisms became the three memory parents for a conditional evidence gate.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/017-advisor330-level1-discovery.json` (`dced721c46a4c68acdb0456580bf7b63f8a0e482ff36ad810aef17495753f85c`)
+
+## Level 2: Selective direction-disagreement and evidence-coverage gate
+
+- Prediction parent: `advisor330-root@3.30`
+- Memory trigger: Level one showed offsetting effects from applying the same correction globally.
+- Score: **3.32**
+- Delta mean: **0.02**
+- Improvement origin: `predictor_rule` — Gain scale 0.75 was applied only when search direction disagreed with the model-family center and evidence coverage was at least 0.75.
+- Decision: `advance`
+
+**Research learning:** A generic selective gate retained the beneficial correction without the global rule's offsetting company loss.
+
+**Used next:** The exact 3.32 candidate became the frozen prediction parent for every later level.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/018-advisor330-level2-discovery-advance.json` (`814365a82d35167d5f9f157761f8ab74f7ee207628bd27398d92e251c559ec21`)
+
+## Level 3: Agreement-side scaling and direct branch recombination
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Three mechanism-diverse level-two branches tied at 3.32.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Eleven children tied and five fell to 3.30.
+- Decision: `retain_parent`
+
+**Research learning:** Stronger agreement-side gain or cap caused a company loss; direct recombination added no score.
+
+**Used next:** Stopped broad agreement scaling and moved to conjunctive evidence-consistency gates.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/019-advisor330-level3-plateau.json` (`40a3cfcea2dc3e3e301941aecfe3e7d8b0ded332536d7a4cad5b647c48fbf2c8`)
+
+## Level 4: Conjunctive evidence-consistency correction
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Level three suggested broad gates mixed strong and weak evidence cases.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Twelve children tied and four fell to 3.30.
+- Decision: `retain_parent`
+
+**Research learning:** Joint confidence conditions prevented extra damage but stronger gain/cap corrections still did not add score.
+
+**Used next:** Stopped correction-strength tuning and changed the next predictor component to robust blending.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/020-advisor330-level4-plateau.json` (`025374853105ab9ff99e26999cbdc62ceafca6ef40375cb8c49fc31efa5923f7`)
+
+## Level 5: Small robust blends with model center or baseline
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Evidence-correction sizes were exhausted, leaving model-family blending untested.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — All sixteen children stayed at 3.32.
+- Decision: `retain_parent`
+
+**Research learning:** Small blends changed as many as 46 predictions without crossing a company-score boundary.
+
+**Used next:** Expanded only this component once to distinguish under-scaling from a loss boundary.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/021-advisor330-level5-flat.json` (`b67746e9038b99628b97c6afc27203f988e08f05500e1d943534255d3a03f6c8`)
+
+## Level 6: Bounded wide-range robust blending
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Level five was score-flat across the small blend range.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Six children tied and ten fell to 3.30.
+- Decision: `stop_recipe`
+
+**Research learning:** Large disagreement-center, baseline-shrink and broad-center blends each crossed a one-company loss boundary.
+
+**Used next:** Stopped all gain, cap and center-blend recipes and tested family-distribution information instead.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/022-advisor330-level6-boundary.json` (`65eaf0018543010a9bee6ff381cea98a03e7d0502ccd4508cb60a60e3c44f927`)
+
+## Level 7: Model-family order statistics
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Median-based blending failed, but within-family order information remained untested.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Only one child tied; fifteen fell between 3.30 and 3.20.
+- Decision: `stop_recipe`
+
+**Research learning:** Directional quantile weight monotonically increased losing-company count, strongly rejecting this information source.
+
+**Used next:** Stopped family order statistics and moved to generic target-kind calibration.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/023-advisor330-level7-order-statistics.json` (`05c33c892e850e4195e5e592343cb288bc5acb6d7a6c9ac66b08c1a5b4a25b99`)
+
+## Level 8: Target-kind correction calibration
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Global rules might hide different calibration needs by target unit.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Ten children tied; amount rescaling was harmful.
+- Decision: `retain_parent`
+
+**Research learning:** Amount corrections should remain unchanged; percentage and count effects were not identifiable in the first range.
+
+**Used next:** Expanded only unresolved percentage/count ranges and retained sparse-unit controls.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/024-advisor330-level8-kind-calibration.json` (`92b32adb1764d850e0cc63ec33a6e1737db5915a7a88a63c4570c9e06bd9c5f4`)
+
+## Level 9: Bounded target-kind upper-range calibration
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Percentage and count calibration remained score-flat and sparse-unit loss had not been bounded.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Twelve children tied; sparse-unit scaling lost one company.
+- Decision: `stop_recipe`
+
+**Research learning:** Percentage/count scaling is unidentifiable under current score resolution, while sparse-unit amplification is harmful.
+
+**Used next:** Stopped target-kind scaling; the next branch must use new evidence or independent data.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/025-advisor330-level9-kind-boundary.json` (`270efbf30ae3f5f755a21eb5ff5fb656a38f15d298eff46445e8f41dea2066cd`)
+

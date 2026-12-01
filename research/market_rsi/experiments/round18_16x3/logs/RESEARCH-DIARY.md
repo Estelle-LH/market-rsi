@@ -802,3 +802,35 @@ The 3.32 champion remains frozen. Target-kind scaling is stopped with an explici
 **Next**
 
 Keep 3.32. Further evolution needs new evidence or independent data, not larger versions of these scales.
+
+## Step 26: Require an explicit improvement origin for every evolution level
+
+- Event: `round18-foundation-026`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We added one clear evolution record for every level.
+
+**Why**
+
+A score alone does not show what improved, what failed, or how memory changed the next experiment.
+
+**What happened**
+
+Nine levels now show the exact parent, mechanism, score change, improvement source, lesson and next use; false improvement labels fail validation.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The validator, machine trajectory, readable trajectory, README procedure and tests remain in Source. Every future completed level must add one validated entry.
+
+**Next**
+
+Append and validate one new trajectory entry as part of every future level closure.
