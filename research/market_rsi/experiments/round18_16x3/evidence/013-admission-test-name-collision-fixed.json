@@ -1,0 +1,18 @@
+{
+  "classification": "repository_integration_defect",
+  "cost_nano_usd": 0,
+  "defect": "The new Round18 admission test initially reused the tracked filename tests/test_earnings_live_admission.py and temporarily replaced the repository's older live-capacity test module.",
+  "fix": "Preserve the exact Round18 evidence state at commit cec38045de6169ac54051953f56a3cc224782799, move the new tests to tests/test_earnings_round18_live_admission.py, and restore the original test from parent checkpoint 1ab1492f9ea8f87589789607049ae636bd40a6cf.",
+  "focused_test_result": {
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 78
+  },
+  "prediction_claim": "none",
+  "research_claim": "none",
+  "schema": "round18_engineering_evidence_v1",
+  "source_files": {
+    "tests/test_earnings_live_admission.py": "465731f6ffc8b26c9733e35e9b8ccb7b76555d6408fd25568acdde2f5d6cfd79",
+    "tests/test_earnings_round18_live_admission.py": "e985983ec47854dc7ceaaf745cf7a67e001b3c0d73bcaf9194ab36156ac9c825"
+  }
+}

@@ -65,10 +65,11 @@ PYTHONPATH=tools:tests python3.12 -m unittest \
   tests/test_earnings_branch_memory.py \
   tests/test_earnings_frontier16_dryrun.py \
   tests/test_earnings_evaluation_protocol.py \
+  tests/test_earnings_round18_live_admission.py \
   tests/test_earnings_live_admission.py
 ```
 
-Expected result: 58 tests pass.
+Expected result: 78 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

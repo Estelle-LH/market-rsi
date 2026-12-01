@@ -386,3 +386,35 @@ The admission validator and thirteen fail-closed tests persist in Source. Existi
 **Next**
 
 Create a truthful readiness report from current local receipts, listing which real bindings already exist and which are still missing.
+
+## Step 13: Separate the new Round18 admission tests from the existing live-capacity tests
+
+- Event: `round18-foundation-013`
+- Status: `PASS`
+- Change layer(s): `execution_harness`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We found that the new test had the same filename as an older test, so we separated them and restored the older one.
+
+**Why**
+
+Adding a new safety check must not erase an existing safety check.
+
+**What happened**
+
+Both the old live-capacity tests and the new Round18 admission tests pass in the same 78-test run.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+Commit cec38045de preserves the exact files referenced by the preceding evidence event; the working branch now restores the original admission test and adds a distinct Round18 test file.
+
+**Next**
+
+Record the current real readiness gaps using only privacy-safe manifest verification results.

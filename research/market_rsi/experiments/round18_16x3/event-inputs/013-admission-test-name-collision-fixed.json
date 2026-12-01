@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-013",
+  "experiment_id": "round18-16x3",
+  "step": "Separate the new Round18 admission tests from the existing live-capacity tests",
+  "status": "PASS",
+  "change_layers": ["execution_harness"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-012"],
+  "observed_problem": "The new test module reused an existing tracked filename and temporarily replaced the repository's older live-capacity admission tests.",
+  "proposed_change": "Checkpoint the exact evidence-producing state, rename the new module to a Round18-specific path, restore the original module from the clean parent checkpoint, and run both suites together.",
+  "expected_benefit": "Preserve historical test coverage while adding the new admission contract without shadowing or silently deleting prior controls.",
+  "actual_result_or_uncertainty": "The original and Round18 admission suites now coexist. All 78 focused tests pass together.",
+  "what_persists": "Commit cec38045de preserves the exact files referenced by the preceding evidence event; the working branch now restores the original admission test and adds a distinct Round18 test file.",
+  "plain_language": {
+    "what": "We found that the new test had the same filename as an older test, so we separated them and restored the older one.",
+    "why": "Adding a new safety check must not erase an existing safety check.",
+    "observed": "Both the old live-capacity tests and the new Round18 admission tests pass in the same 78-test run.",
+    "next": "Record the current real readiness gaps using only privacy-safe manifest verification results."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/013-admission-test-name-collision-fixed.json",
+      "sha256": "136b26abbc2b6d52b3837227589f263b5eea26919ccf0e69b2f7381b44d8aaa0"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The combined suite executes both previously conflicting modules and passes all 78 tests.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tests/test_earnings_live_admission.py",
+      "sha256": "465731f6ffc8b26c9733e35e9b8ccb7b76555d6408fd25568acdde2f5d6cfd79"
+    },
+    {
+      "path": "tests/test_earnings_round18_live_admission.py",
+      "sha256": "e985983ec47854dc7ceaaf745cf7a67e001b3c0d73bcaf9194ab36156ac9c825"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/013-admission-test-name-collision-fixed.json",
+      "sha256": "136b26abbc2b6d52b3837227589f263b5eea26919ccf0e69b2f7381b44d8aaa0"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Generate a privacy-safe current readiness report and resolve locally actionable gaps in order."
+}
