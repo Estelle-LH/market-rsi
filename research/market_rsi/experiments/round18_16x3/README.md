@@ -122,7 +122,7 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_evolution_trajectory.py
 ```
 
-Expected result: 128 tests pass.
+Expected result before the level-eleven result is recorded: 131 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 
