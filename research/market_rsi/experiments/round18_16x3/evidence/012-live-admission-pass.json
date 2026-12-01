@@ -1,0 +1,28 @@
+{
+  "classification": "prospective_live_admission_contract",
+  "cost_nano_usd": 0,
+  "focused_test_result": {
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 58
+  },
+  "prediction_claim": "none",
+  "research_claim": "none",
+  "schema": "round18_engineering_evidence_v1",
+  "validated_fail_closed_boundaries": [
+    "published clean Source and exact frozen commit",
+    "unchanged frozen candidate and evaluation plan",
+    "tests, independent review and source-matched synthetic canary",
+    "sealed input identity and token fit",
+    "sole ledger, activated balance, pending liabilities and original USD5 window",
+    "Docker image and eight-second identity probe",
+    "single owner, serial roles and rolling-eight company ceiling",
+    "public-only payload and complete local private exclusions",
+    "full 90-minute owner clock plus 600-second closure",
+    "truthful terminal states, fee reconciliation and memory reconciliation"
+  ],
+  "source_files": {
+    "tests/test_earnings_live_admission.py": "faedb7bb8985f78a2f6b60208fa691907d6700da3a4126cd437cdc7a57f58b68",
+    "tools/earnings_live_admission.py": "2881cf63a9f51dc2c8224b4570994c2c2fb8ffcea93ee72e4d48ca9a4130ef92"
+  }
+}

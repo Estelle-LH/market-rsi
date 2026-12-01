@@ -290,3 +290,99 @@ The dry-run tool, four new tests, checked-in synthetic manifest and all generate
 **Next**
 
 Add a frozen Discovery-versus-confirmation split and live-run admission adapter without changing the historical 3.24 package.
+
+## Step 10: Freeze Discovery and sealed-confirmation evaluation semantics
+
+- Event: `round18-foundation-010`
+- Status: `PASS`
+- Change layer(s): `execution_harness, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We encoded the rule that all 25 training companies must be genuinely scored before reporting a training mean, and that a separate sealed test is needed before calling an improvement confirmed.
+
+**Why**
+
+A better score on reused training cases is useful for choosing what to test next, but it is not proof that the predictor generalizes.
+
+**What happened**
+
+The validator accepts a complete 25-company, 125-target result and rejects duplicate targets, invented zeros, partial-score claims, candidate swaps and false confirmation decisions.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The evaluation validator and tests persist in Source. The historical 3.24 reference package and all private panels remain unchanged and unopened.
+
+**Next**
+
+Build a formal live-run admission manifest that binds Source, the frozen candidate, this evaluation plan, budget, runtime and closure before any provider call.
+
+## Step 11: Run the first complete live-admission test suite
+
+- Event: `round18-foundation-011`
+- Status: `FAIL`
+- Change layer(s): `execution_harness`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We ran the new gate tests and one assertion failed.
+
+**Why**
+
+The failure had to be classified before changing either the safety rule or the test.
+
+**What happened**
+
+The gate did block the wrong destination. Only the test's capitalization expectation was wrong.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The failed suite result is preserved. No admission manifest, runtime, model call or financial state was created.
+
+**Next**
+
+Correct the test wording and rerun the complete focused suite.
+
+## Step 12: Validate the prospective fail-closed live admission boundary
+
+- Event: `round18-foundation-012`
+- Status: `PASS`
+- Change layer(s): `execution_harness, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We created one checklist that must agree on the exact code, candidate, data plan, money, runtime, owner, privacy limits, time window and cleanup before a real call can begin.
+
+**Why**
+
+Many earlier interruptions happened because these pieces were checked at different times or against different configurations.
+
+**What happened**
+
+The test gate accepts one fully consistent package and rejects stale code review, candidate swaps, token overflow, repeated money registration, bad runtime identity, excessive concurrency, privacy omissions and expired clocks.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The admission validator and thirteen fail-closed tests persist in Source. Existing ledgers, grants, credentials, private data and historical runs remain unchanged.
+
+**Next**
+
+Create a truthful readiness report from current local receipts, listing which real bindings already exist and which are still missing.

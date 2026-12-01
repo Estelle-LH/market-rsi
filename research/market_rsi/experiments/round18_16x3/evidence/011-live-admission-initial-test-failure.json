@@ -1,0 +1,14 @@
+{
+  "classification": "test_expectation_failure",
+  "cost_nano_usd": 0,
+  "failed_test": "test_runtime_identity_and_eight_second_probe_are_required",
+  "observed": "The validator correctly rejected an unapproved destination with 'Approved OpenAI Responses destination required', but the case-sensitive test expected lowercase 'approved'.",
+  "prediction_claim": "none",
+  "research_claim": "none",
+  "schema": "round18_engineering_evidence_v1",
+  "suite_result": {
+    "errors": 0,
+    "failures": 1,
+    "tests_run": 58
+  }
+}

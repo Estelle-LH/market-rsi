@@ -45,11 +45,13 @@ Completed and focused-tested:
 - explicit conflict records for differing accepted lessons.
 - one complete 74-file synthetic level with real content hashes, 16 terminal
   outcomes, top-three selection and selected-memory merge.
+- a 25-company/125-target Discovery contract with separate sealed confirmation;
+- a fail-closed prospective live-admission contract covering Source, review,
+  sealed input, finance, runtime, ownership, privacy, clocks and closure.
 
 Pending:
 
 - private clean-room materialization for historical artifact-bound regressions;
-- a frozen Discovery/confirmation data split;
 - Source review and reviewed live runtime integration;
 - recipient credential, ledger, Docker and formal preflight;
 - any paid or predictive experiment.
@@ -61,10 +63,12 @@ PYTHONPATH=tools:tests python3.12 -m unittest \
   tests/test_earnings_progress_log.py \
   tests/test_earnings_frontier16.py \
   tests/test_earnings_branch_memory.py \
-  tests/test_earnings_frontier16_dryrun.py
+  tests/test_earnings_frontier16_dryrun.py \
+  tests/test_earnings_evaluation_protocol.py \
+  tests/test_earnings_live_admission.py
 ```
 
-Expected result: 35 tests pass.
+Expected result: 58 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

@@ -1,0 +1,44 @@
+{
+  "event_id": "round18-foundation-012",
+  "experiment_id": "round18-16x3",
+  "step": "Validate the prospective fail-closed live admission boundary",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-011"],
+  "observed_problem": "A complete offline tree is not sufficient to authorize a paid run; live execution also needs one consistent Source, candidate, input, financial, runtime, owner, privacy, clock and closure package.",
+  "proposed_change": "Add an exact admission manifest and reject any stale review, changed candidate, repeated budget registration, uncounted input, unapproved destination, missing privacy exclusion, excessive concurrency or clock that cannot fit full closure.",
+  "expected_benefit": "A future live operator can make one deterministic readiness decision instead of discovering mismatched configuration after paid work begins.",
+  "actual_result_or_uncertainty": "All 58 focused tests pass after correcting the test-only capitalization mismatch. The contract has not yet been populated with real current receipts, so no live run is admitted.",
+  "what_persists": "The admission validator and thirteen fail-closed tests persist in Source. Existing ledgers, grants, credentials, private data and historical runs remain unchanged.",
+  "plain_language": {
+    "what": "We created one checklist that must agree on the exact code, candidate, data plan, money, runtime, owner, privacy limits, time window and cleanup before a real call can begin.",
+    "why": "Many earlier interruptions happened because these pieces were checked at different times or against different configurations.",
+    "observed": "The test gate accepts one fully consistent package and rejects stale code review, candidate swaps, token overflow, repeated money registration, bad runtime identity, excessive concurrency, privacy omissions and expired clocks.",
+    "next": "Create a truthful readiness report from current local receipts, listing which real bindings already exist and which are still missing."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": "Thirteen live-admission tests now exercise the principal stale-source, financial, privacy, runtime, ownership and clock failure modes; all 58 focused tests pass together.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_live_admission.py",
+      "sha256": "2881cf63a9f51dc2c8224b4570994c2c2fb8ffcea93ee72e4d48ca9a4130ef92"
+    },
+    {
+      "path": "tests/test_earnings_live_admission.py",
+      "sha256": "faedb7bb8985f78a2f6b60208fa691907d6700da3a4126cd437cdc7a57f58b68"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/012-live-admission-pass.json",
+      "sha256": "a99d57f843ba838c1e8a638ec7a5a96ccda9fde6461d113094ad7562c21a87ff"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Inventory current local non-private receipts and generate a BLOCKED or READY admission status without launching a model."
+}

@@ -1,0 +1,26 @@
+{
+  "classification": "execution_harness_and_evaluation_contract",
+  "cost_nano_usd": 0,
+  "focused_test_command": "PYTHONPATH=tools:tests python3.12 -m unittest tests/test_earnings_progress_log.py tests/test_earnings_frontier16.py tests/test_earnings_branch_memory.py tests/test_earnings_frontier16_dryrun.py tests/test_earnings_evaluation_protocol.py",
+  "focused_test_result": {
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 45
+  },
+  "prediction_claim": "none",
+  "research_claim": "none",
+  "schema": "round18_engineering_evidence_v1",
+  "validated_rules": [
+    "exactly 25 Discovery companies and 125 globally distinct targets",
+    "company-equal score reconstructed from five fractional target awards",
+    "execution failures and missing targets cannot receive invented zero awards",
+    "partial coverage cannot claim a complete score or prediction advance",
+    "Discovery improvement remains provisional",
+    "confirmation uses a separate sealed commitment and the exact frozen candidate",
+    "confirmed improvement requires complete confirmation above the same reference"
+  ],
+  "source_files": {
+    "tests/test_earnings_evaluation_protocol.py": "36354560a92116082e2d3a69eed17f7459aa7adea8012e82ab538ee024128815",
+    "tools/earnings_evaluation_protocol.py": "b94afe6f8d0aa5176a2673c4d2d1380212c694634ab3096c7acaf32926a9276f"
+  }
+}

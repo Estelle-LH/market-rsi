@@ -1,0 +1,44 @@
+{
+  "event_id": "round18-foundation-010",
+  "experiment_id": "round18-16x3",
+  "step": "Freeze Discovery and sealed-confirmation evaluation semantics",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-009"],
+  "observed_problem": "A 25-company training score could be confused with independent confirmation, and incomplete or failed cells could be silently converted into a misleading full-panel score.",
+  "proposed_change": "Validate an exact 25-company and 125-target reused-training Discovery panel, reconstruct company-equal scoring, prohibit invented failure awards, and require a separate sealed commitment with an unchanged candidate for confirmation.",
+  "expected_benefit": "Future score reports will state whether they are provisional training discoveries or independently confirmed gains, while preserving missing and failed coverage honestly.",
+  "actual_result_or_uncertainty": "Ten evaluation-protocol tests pass within the 45-test focused suite. No real candidate, score or confirmation panel was evaluated.",
+  "what_persists": "The evaluation validator and tests persist in Source. The historical 3.24 reference package and all private panels remain unchanged and unopened.",
+  "plain_language": {
+    "what": "We encoded the rule that all 25 training companies must be genuinely scored before reporting a training mean, and that a separate sealed test is needed before calling an improvement confirmed.",
+    "why": "A better score on reused training cases is useful for choosing what to test next, but it is not proof that the predictor generalizes.",
+    "observed": "The validator accepts a complete 25-company, 125-target result and rejects duplicate targets, invented zeros, partial-score claims, candidate swaps and false confirmation decisions.",
+    "next": "Build a formal live-run admission manifest that binds Source, the frozen candidate, this evaluation plan, budget, runtime and closure before any provider call."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": "Ten new protocol tests pass and explicitly reject six common false-score or leakage paths; all 45 focused tests pass together.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_evaluation_protocol.py",
+      "sha256": "b94afe6f8d0aa5176a2673c4d2d1380212c694634ab3096c7acaf32926a9276f"
+    },
+    {
+      "path": "tests/test_earnings_evaluation_protocol.py",
+      "sha256": "36354560a92116082e2d3a69eed17f7459aa7adea8012e82ab538ee024128815"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/010-evaluation-protocol-pass.json",
+      "sha256": "1731bf12785d028ed675a9f6cc837bb83d76502d73628680618e2a6df913509d"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement the prospective live-run admission manifest and its fail-closed tests."
+}

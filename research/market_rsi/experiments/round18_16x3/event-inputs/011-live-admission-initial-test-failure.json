@@ -1,0 +1,41 @@
+{
+  "event_id": "round18-foundation-011",
+  "experiment_id": "round18-16x3",
+  "step": "Run the first complete live-admission test suite",
+  "status": "FAIL",
+  "change_layers": ["execution_harness"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-010"],
+  "observed_problem": "The first 58-test run reported one failure in the invalid-destination test.",
+  "proposed_change": "Inspect whether the validator admitted the destination or whether the test expectation differed from the actual fail-closed error.",
+  "expected_benefit": "Preserve the first-run evidence and distinguish a real admission defect from a test-only mismatch.",
+  "actual_result_or_uncertainty": "The validator rejected the invalid destination correctly. The failure was a case-sensitive message expectation: lowercase 'approved' versus actual uppercase 'Approved'.",
+  "what_persists": "The failed suite result is preserved. No admission manifest, runtime, model call or financial state was created.",
+  "plain_language": {
+    "what": "We ran the new gate tests and one assertion failed.",
+    "why": "The failure had to be classified before changing either the safety rule or the test.",
+    "observed": "The gate did block the wrong destination. Only the test's capitalization expectation was wrong.",
+    "next": "Correct the test wording and rerun the complete focused suite."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/011-live-admission-initial-test-failure.json",
+      "sha256": "514f0578e0f8fce4e09e07b87f4971d8ef6c25317b96b093217af37181d07465"
+    }
+  ],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/011-live-admission-initial-test-failure.json",
+      "sha256": "514f0578e0f8fce4e09e07b87f4971d8ef6c25317b96b093217af37181d07465"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Fix only the case-sensitive test expectation and rerun all focused tests."
+}
