@@ -994,3 +994,35 @@ The primary and secondary comparison roles, local metadata hashes, panel limitat
 **Next**
 
 With that go-ahead, run the frozen 3.32 rule against the 3.30 control once; use the other tied rules only as diagnostics.
+
+## Step 32: Open confirmation authorization and reject an undefined heldout predictor
+
+- Event: `round18-foundation-032`
+- Status: `BLOCKED`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We checked whether the teacher's 3.30/3.32 recipe actually contains everything needed to make predictions for the separate 25 companies.
+
+**Why**
+
+A fair final score is possible only if exactly the same frozen predictor can run on every heldout company without inventing missing inputs after seeing the final panel.
+
+**What happened**
+
+The public filings exist, but the five files that define the predictor cover only the training 25. None of the heldout 25 has the frozen baseline, family inputs, filing packet, manifest and evidence-exposure record needed by the recipe.
+
+**Decision**
+
+Prediction: `inconclusive`. Development: `adopt_capability`.
+
+**What persists**
+
+The exact advisor archive, split and plan hashes, per-file missing-company lists, tested gate implementation and zero-cost blocked receipt are content-addressed. The 3.32 Discovery champion remains frozen and unconfirmed.
+
+**Next**
+
+Obtain or reconstruct those five heldout input groups using the original QA-blind construction process, freeze and review them, rerun this gate, then make the 75 planned search calls and score the fixed 3.30 control versus fixed 3.32 candidate once.

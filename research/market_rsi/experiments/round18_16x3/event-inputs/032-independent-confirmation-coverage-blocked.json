@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-032",
+  "experiment_id": "round18-16x3",
+  "step": "Open confirmation authorization and reject an undefined heldout predictor",
+  "status": "BLOCKED",
+  "change_layers": ["research_process", "data", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-031"],
+  "observed_problem": "After direct authorization for the one sealed comparison, the original 50-company plan and all 25 heldout public input roots were present, but the advisor package contained predictor-construction records for only the 25 discovery companies.",
+  "proposed_change": "Add and execute a fail-closed pre-score coverage gate that requires the frozen heldout baseline, model-family inputs, filing packets, filing manifests and candidate-row exposure records before any private truth or scorer access.",
+  "expected_benefit": "Prevent a different baseline, imputed evidence map or historical benchmark model from being silently substituted and misreported as independent confirmation of the frozen 3.32 candidate.",
+  "actual_result_or_uncertainty": "The gate found zero overlap between the advisor package company set and the 25 heldout companies. All five required construction files lack all 25 heldout companies. It therefore stopped before private truth content, scorer invocation or provider calls. No confirmation score exists.",
+  "what_persists": "The exact advisor archive, split and plan hashes, per-file missing-company lists, tested gate implementation and zero-cost blocked receipt are content-addressed. The 3.32 Discovery champion remains frozen and unconfirmed.",
+  "plain_language": {
+    "what": "We checked whether the teacher's 3.30/3.32 recipe actually contains everything needed to make predictions for the separate 25 companies.",
+    "why": "A fair final score is possible only if exactly the same frozen predictor can run on every heldout company without inventing missing inputs after seeing the final panel.",
+    "observed": "The public filings exist, but the five files that define the predictor cover only the training 25. None of the heldout 25 has the frozen baseline, family inputs, filing packet, manifest and evidence-exposure record needed by the recipe.",
+    "next": "Obtain or reconstruct those five heldout input groups using the original QA-blind construction process, freeze and review them, rerun this gate, then make the 75 planned search calls and score the fixed 3.30 control versus fixed 3.32 candidate once."
+  },
+  "evaluation_scope": "confirmation",
+  "prediction_decision": "inconclusive",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/readiness/INDEPENDENT-CONFIRMATION-OPENED-BLOCKED-20261201.json", "sha256": "0cd347e6f48469e0a3e47697a2e54292a54c9afcec6c7e025b5a9b1128539c21"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "The pre-score gate rejected 25 of 25 undefined heldout company predictions before any private truth content, scoring or paid request was used.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_confirmation_gate.py", "sha256": "f1653e6c3b5efba7bfd540af4cec0e48911dbada27444098e0e346a1fe191d69"},
+    {"path": "tests/test_earnings_advisor330_confirmation_gate.py", "sha256": "f616bbb4cb923faaa68a9c304f0d2a9cd47c428522cbe647f9a2c0da96c21088"},
+    {"path": "research/market_rsi/experiments/round18_16x3/readiness/INDEPENDENT-CONFIRMATION-OPENED-BLOCKED-20261201.json", "sha256": "0cd347e6f48469e0a3e47697a2e54292a54c9afcec6c7e025b5a9b1128539c21"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Restore the QA-blind heldout construction inputs; do not score or claim confirmation by substituting historical benchmark predictions."
+}
