@@ -77,11 +77,12 @@ Completed and focused-tested:
 - an exact frozen 3.32 champion binding. The champion applies gain scale 0.75
   only when search direction disagrees with the model-family center and
   evidence coverage is at least 0.75; otherwise it preserves the 3.30 rule.
-- seven subsequent 16-child levels (112 additional complete candidates) that
+- eight subsequent 16-child levels (128 additional complete candidates) that
   tested agreement-side scaling, evidence-consistency gates, robust blending,
-  family order statistics and target-kind calibration. None exceeded 3.32;
-  the later levels exposed one-company loss boundaries and stopped those exact
-  recipe families. Across all nine levels, 144 children were fully evaluated.
+  family order statistics, target-kind calibration and filing-record quantity
+  gates. None exceeded 3.32; the later levels exposed one-company loss
+  boundaries and stopped those exact recipe families. Across all ten levels,
+  160 children were fully evaluated.
 
 The 3.32 result is a **Discovery result on the reused 25-company panel**, not a
 sealed confirmation claim. The candidate is frozen and further selection on
@@ -117,10 +118,11 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_advisor330_level7.py \
   tests/test_earnings_advisor330_level8.py \
   tests/test_earnings_advisor330_level9.py \
+  tests/test_earnings_advisor330_level10.py \
   tests/test_earnings_evolution_trajectory.py
 ```
 
-Expected result before the level-ten result is recorded: 128 tests pass.
+Expected result: 128 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

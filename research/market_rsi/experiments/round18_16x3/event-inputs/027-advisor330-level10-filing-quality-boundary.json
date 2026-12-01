@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-027",
+  "experiment_id": "round18-16x3",
+  "step": "Stop filing-record quantity gates and retain 3.32",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-026"],
+  "observed_problem": "All earlier scaling and blending recipes were exhausted, while filing packet metadata offered a genuinely unused public evidence-quality signal.",
+  "proposed_change": "Run one predeclared sixteen-child level that keeps the frozen 3.32 correction only above alternative filing-event, distinct-filing, historical-observation or total-record thresholds.",
+  "expected_benefit": "Separate reliable corrections from sparse-evidence corrections without changing the target, scorer, parent forecast or correction magnitude.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Three preserved 3.32 and thirteen fell to 3.30; every stricter quantity gate removed the correction responsible for one company's Discovery gain.",
+  "what_persists": "The 3.32 champion remains frozen. Filing-record quantity is stopped as a quality proxy, and the negative boundary is carried into future selection memory.",
+  "plain_language": {
+    "what": "We tested whether a correction should be trusted only when more public filing material supports it.",
+    "why": "The filing packet contained quality information that the 3.32 rule had never used.",
+    "observed": "Stricter evidence-count rules made the score worse; the useful correction was one of the sparse cases.",
+    "next": "Keep 3.32 and do not confuse more records with better evidence. The next branch needs a different signal or new data."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/027-advisor330-level10-filing-quality-boundary.json", "sha256": "42761cd11bd91292a69b248a93d80b0fdb8c28f99696e8cac24b3da354ae5b72"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "No improvement versus 3.32; the filing-record quantity gate family is now bounded and stopped.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level10.py", "sha256": "9f6a8b45077008d76d137c8834e429d0454016ce92ca6bcba58610954fd52b80"},
+    {"path": "tests/test_earnings_advisor330_level10.py", "sha256": "7357b9ad8dd08fe0aac5790d4e44eb85782484737dc53e7b46138760d99e13cc"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/027-advisor330-level10-filing-quality-boundary.json", "sha256": "42761cd11bd91292a69b248a93d80b0fdb8c28f99696e8cac24b3da354ae5b72"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Retain the exact 3.32 candidate and require a distinct signal or independent evaluation for the next branch."
+}

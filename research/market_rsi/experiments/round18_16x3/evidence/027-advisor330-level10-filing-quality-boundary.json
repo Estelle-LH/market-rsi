@@ -1,0 +1,29 @@
+{
+  "schema": "round18_advisor330_level10_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "96610b18bfb81bbe540b0c18a8974a1b4e2133ab",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "score_distribution": {"3.32": 3, "3.30": 13},
+    "selected_node_ids": [
+      "advisor330-l10-child-00",
+      "advisor330-l10-child-04",
+      "advisor330-l10-child-12"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "observed_lesson": "Requiring more filing events, more distinct filings, any historical observations, or more total public records removed the correction responsible for the 3.32 Discovery gain and reduced one company. Filing-record quantity is not a valid positive quality proxy for this correction.",
+  "private_output": {
+    "manifest_sha256": "94cd9fdcb15595af5848f4687c782a9f7169ba02178d2d670f30e8e38f22f7f8",
+    "result_sha256": "b3c477fb62b753dc9534bda89af39bcda9c97ef62fbc2167700c97edd723efd6",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Retain 3.32, stop filing-record quantity gates, and require a different evidence-quality signal or an independent panel."
+}

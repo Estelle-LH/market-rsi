@@ -118,6 +118,19 @@
       "decision": "stop_recipe",
       "next_round_use": "Stopped target-kind scaling; the next branch must use new evidence or independent data.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/025-advisor330-level9-kind-boundary.json", "sha256": "270efbf30ae3f5f755a21eb5ff5fb656a38f15d298eff46445e8f41dea2066cd"}
+    },
+    {
+      "level": 10,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Level nine stopped parameter scaling and required a genuinely new public evidence signal.",
+      "changed_component": "Filing-record quantity quality gates",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Three children preserved 3.32 and thirteen fell to 3.30; no child beat the parent."},
+      "research_learning": "More filing events, distinct filings, historical observations or total records did not identify better corrections; each stricter gate removed the correction responsible for one company's Discovery gain.",
+      "decision": "stop_recipe",
+      "next_round_use": "Retain 3.32 and stop using evidence quantity as quality; a later branch must test a different signal or independent data.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/027-advisor330-level10-filing-quality-boundary.json", "sha256": "42761cd11bd91292a69b248a93d80b0fdb8c28f99696e8cac24b3da354ae5b72"}
     }
   ]
 }

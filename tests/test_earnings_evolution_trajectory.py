@@ -14,9 +14,9 @@ class EvolutionTrajectoryTests(unittest.TestCase):
     def fixture(self):
         return json.loads(TRAJECTORY.read_text())
 
-    def test_checked_in_trajectory_has_nine_valid_levels(self):
+    def test_checked_in_trajectory_has_ten_valid_levels(self):
         value = validate_trajectory(self.fixture())
-        self.assertEqual(len(value["entries"]), 9)
+        self.assertEqual(len(value["entries"]), 10)
 
     def test_positive_delta_requires_origin(self):
         value = self.fixture()

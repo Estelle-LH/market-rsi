@@ -834,3 +834,35 @@ The validator, machine trajectory, readable trajectory, README procedure and tes
 **Next**
 
 Append and validate one new trajectory entry as part of every future level closure.
+
+## Step 27: Stop filing-record quantity gates and retain 3.32
+
+- Event: `round18-foundation-027`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tested whether a correction should be trusted only when more public filing material supports it.
+
+**Why**
+
+The filing packet contained quality information that the 3.32 rule had never used.
+
+**What happened**
+
+Stricter evidence-count rules made the score worse; the useful correction was one of the sparse cases.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.32 champion remains frozen. Filing-record quantity is stopped as a quality proxy, and the negative boundary is carried into future selection memory.
+
+**Next**
+
+Keep 3.32 and do not confuse more records with better evidence. The next branch needs a different signal or new data.

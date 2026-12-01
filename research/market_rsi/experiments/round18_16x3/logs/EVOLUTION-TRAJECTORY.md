@@ -139,3 +139,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/024-advisor330-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/025-advisor330-level9-kind-boundary.json` (`270efbf30ae3f5f755a21eb5ff5fb656a38f15d298eff46445e8f41dea2066cd`)
 
+## Level 10: Filing-record quantity quality gates
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Level nine stopped parameter scaling and required a genuinely new public evidence signal.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Three children preserved 3.32 and thirteen fell to 3.30; no child beat the parent.
+- Decision: `stop_recipe`
+
+**Research learning:** More filing events, distinct filings, historical observations or total records did not identify better corrections; each stricter gate removed the correction responsible for one company's Discovery gain.
+
+**Used next:** Retain 3.32 and stop using evidence quantity as quality; a later branch must test a different signal or independent data.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/027-advisor330-level10-filing-quality-boundary.json` (`42761cd11bd91292a69b248a93d80b0fdb8c28f99696e8cac24b3da354ae5b72`)
+
