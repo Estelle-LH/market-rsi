@@ -1,0 +1,11 @@
+{
+  "schema": "round18_test_observation_v1",
+  "command": "python3.12 -m unittest tests/test_earnings_frontier16.py tests/test_earnings_progress_log.py",
+  "tests_run": 22,
+  "failures": 1,
+  "errors": 0,
+  "failed_test": "test_exact_16_plan_and_budget count=17",
+  "observed_cause": "The test attempted to create a 17-child fixture with a slice of an existing 16-child list, so it still supplied 16 children.",
+  "interpretation": "Test-fixture defect; no frontier validator defect established.",
+  "paid_calls": 0
+}

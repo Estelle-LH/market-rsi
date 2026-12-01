@@ -1,0 +1,18 @@
+{
+  "schema": "round18_test_observation_v1",
+  "command": "PYTHONPATH=tools:tests python3.12 -m unittest tests/test_earnings_progress_log.py tests/test_earnings_frontier16.py tests/test_earnings_branch_memory.py",
+  "tests_run": 30,
+  "failures": 0,
+  "errors": 0,
+  "result": "PASS",
+  "scope": [
+    "selected-branch delta binding",
+    "candidate-specific branch isolation",
+    "shared-memory admission",
+    "unselected sibling exclusion",
+    "explicit conflict detection and resolution",
+    "failed-child memory refusal",
+    "frontier16 and progress-log regression"
+  ],
+  "paid_calls": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "round18_test_observation_v1",
+  "attempts": [
+    {
+      "command": "python3.12 -m unittest tests/test_earnings_frontier16.py tests/test_earnings_progress_log.py tests/test_earnings_population_layered.py tests/test_earnings_population_exact3.py",
+      "tests_run": 24,
+      "failures": 0,
+      "errors": 2,
+      "cause": "The default module path did not include research/market_rsi, so supervisor_harness could not be imported."
+    },
+    {
+      "command": "PYTHONPATH=tools:tests:research/market_rsi python3.12 -m unittest tests/test_earnings_frontier16.py tests/test_earnings_progress_log.py tests/test_earnings_population_layered.py tests/test_earnings_population_exact3.py",
+      "tests_run": 41,
+      "failures": 0,
+      "errors": 20,
+      "cause": "The public handover checkout retains /__LOCAL_RESEARCH_HOME__ placeholders and does not contain the materialized private evidence paths required by historical exact-three fixtures; one saved binding also reports path/hash drift in the unmaterialized checkout."
+    }
+  ],
+  "interpretation": "The new 22-test suite passes. Historical artifact-bound regression tests are not runnable in this unmaterialized public checkout and remain a separate clean-room materialization task.",
+  "paid_calls": 0
+}

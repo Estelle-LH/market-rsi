@@ -1,0 +1,36 @@
+{
+  "event_id": "round18-foundation-006",
+  "experiment_id": "round18-16x3",
+  "step": "Run the first branch-memory test suite",
+  "status": "FAIL",
+  "change_layers": ["execution_harness"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-005"],
+  "observed_problem": "One memory test expected the failed-child rule but changed its synthetic outcomes without updating the delta's exact outcomes binding.",
+  "proposed_change": "Rebind the synthetic delta to the modified outcomes so the test reaches the intended failed-child memory rule.",
+  "expected_benefit": "The test will isolate whether a genuine failed child can publish memory rather than stopping earlier on an unrelated stale hash.",
+  "actual_result_or_uncertainty": "The stale-hash guard fired first, which was correct behavior; the test fixture did not yet exercise the intended condition.",
+  "what_persists": "The failed observation is retained and no memory, prediction or live state was created.",
+  "plain_language": {
+    "what": "We ran the memory tests and one test stopped at an earlier safety check.",
+    "why": "We wanted to prove that a failed child cannot contribute a memory delta.",
+    "observed": "The test changed the outcome but forgot to update its hash, so the stale-binding check correctly rejected it first.",
+    "next": "Update the synthetic binding and rerun all logging, frontier and memory tests."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "retain_followup",
+  "attribution_status": "unconfirmed",
+  "attribution_evidence": [],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/006-initial-memory-test-failure.json",
+      "sha256": "ea24cb73efe1da393c570b16de276cee22004704bcd198f9c74a8f5a8343b80a"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Correct the synthetic binding and rerun the complete focused suite."
+}

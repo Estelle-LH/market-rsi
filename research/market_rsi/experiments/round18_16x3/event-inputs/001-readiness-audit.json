@@ -1,0 +1,36 @@
+{
+  "event_id": "round18-foundation-001",
+  "experiment_id": "round18-16x3",
+  "step": "Audit the existing search and logging contracts",
+  "status": "COMPLETE",
+  "change_layers": ["none"],
+  "author": "root-supervisor",
+  "actual_parents": ["4afb5553ab6bf0169f93f04355897ff36319673e"],
+  "observed_problem": "The checked-in frontier requires exactly three children per retained parent and has no unified append-only attribution log or generated plain-language diary.",
+  "proposed_change": "Implement the progress-attribution and logging foundation before changing tree width, memory merging, combination lineage or live execution.",
+  "expected_benefit": "Later engineering and scientific actions can be reconstructed and classified without mistaking activity, variance or unused memory for improvement.",
+  "actual_result_or_uncertainty": "The audit confirmed the exact-three validator and found no existing events.jsonl, research diary or general attribution schema.",
+  "what_persists": "The existing source and historical results remain unchanged; the audit finding becomes the starting evidence for the new offline implementation branch.",
+  "plain_language": {
+    "what": "We inspected the existing code before changing it.",
+    "why": "We needed to know whether the requested 16-child tree and detailed logs already existed.",
+    "observed": "The current code still enforces three children and the requested unified logs do not exist.",
+    "next": "Add and test the append-only attribution log before implementing the wider tree."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "not_applicable",
+  "attribution_evidence": [],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "tools/earnings_population_layered.py",
+      "sha256": "db27f6529df3b8a41e1748af4459a085841a78bd534ee9cea56e7b7c6ba4c3e0"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement and test the progress log and diary generator."
+}

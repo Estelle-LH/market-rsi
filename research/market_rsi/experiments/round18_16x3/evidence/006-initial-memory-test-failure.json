@@ -1,0 +1,11 @@
+{
+  "schema": "round18_test_observation_v1",
+  "command": "PYTHONPATH=tools:tests python3.12 -m unittest tests/test_earnings_progress_log.py tests/test_earnings_frontier16.py tests/test_earnings_branch_memory.py",
+  "tests_run": 30,
+  "failures": 1,
+  "errors": 0,
+  "failed_test": "test_failed_child_cannot_publish_delta",
+  "observed_cause": "The test changed the outcome terminal status without rebinding the synthetic delta to the modified outcomes hash, so validation correctly stopped at the stale binding before exercising the failed-child memory rule.",
+  "interpretation": "Test isolation defect; the binding guard behaved correctly.",
+  "paid_calls": 0
+}

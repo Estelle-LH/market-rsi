@@ -1,0 +1,44 @@
+{
+  "event_id": "round18-foundation-007",
+  "experiment_id": "round18-16x3",
+  "step": "Implement and validate branch-memory merging",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-006"],
+  "observed_problem": "The existing system had no explicit contract for sibling-isolated branch deltas, selected-only shared-memory admission or conflict-aware merging.",
+  "proposed_change": "Add exact branch-delta and selected-frontier merge schemas that keep candidate-specific lessons local and require explicit resolution for conflicting shared lessons.",
+  "expected_benefit": "Later levels can consume only evidence-backed lessons from selected children without leaking unselected sibling state or mislabelling memory growth as research improvement.",
+  "actual_result_or_uncertainty": "All 30 focused tests passed after correcting the synthetic binding; live use and subsequent research benefit remain untested.",
+  "what_persists": "The memory validator, selected-only merge rules, conflict rules and tests remain in Source; no live memory body or experiment state was changed.",
+  "plain_language": {
+    "what": "We added rules for what each child may remember and what may enter the next level's shared memory.",
+    "why": "Sixteen siblings must not see one another during a level, and failed or unselected children must not silently change future research.",
+    "observed": "All 30 focused tests passed, including rejection of unselected, failed, candidate-specific and unresolved-conflict memory contributions.",
+    "next": "Build a dry-run planner that creates one complete synthetic 16-child level and validates every artifact end to end."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": "Eight memory-contract tests and all 22 prior focused tests passed in one 30-test suite.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_branch_memory.py",
+      "sha256": "89dd1c5b6702fb7829843c7bcbccf1f1a237f1c583c219bf26b68d0e7da79eac"
+    },
+    {
+      "path": "tests/test_earnings_branch_memory.py",
+      "sha256": "4df317d3b18dde1a2cd5f590760f7d2c9bc3e0a220de2ff7a66d37275a1354b0"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/007-memory-focused-tests-pass.json",
+      "sha256": "fd08046d42292adb7f434b0c17b8178a2febe0ab983854cd73c2136890ccd609"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Build and validate a complete synthetic 16-child level dry run."
+}

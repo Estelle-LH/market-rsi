@@ -1,0 +1,36 @@
+{
+  "event_id": "round18-foundation-003",
+  "experiment_id": "round18-16x3",
+  "step": "Run the first focused frontier16 test suite",
+  "status": "FAIL",
+  "change_layers": ["execution_harness"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-002"],
+  "observed_problem": "The first frontier16 test run reported one failure in the test intended to prove that 17 children are rejected.",
+  "proposed_change": "Correct the synthetic test fixture so it appends a genuine seventeenth child instead of slicing a 16-child list.",
+  "expected_benefit": "The upper-width boundary test will exercise the intended invalid input rather than accidentally repeating a valid 16-child plan.",
+  "actual_result_or_uncertainty": "The failure was localized to test construction; the fixture still contained 16 children and therefore correctly passed validation.",
+  "what_persists": "The failing test observation is preserved; no prediction, research or live-experiment result was produced.",
+  "plain_language": {
+    "what": "We ran the new tests and one test failed.",
+    "why": "The test was supposed to confirm that a plan with 17 children is rejected.",
+    "observed": "The test accidentally created only 16 children, so the validator correctly accepted it.",
+    "next": "Fix the test data to add a real seventeenth child and rerun every focused test."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "retain_followup",
+  "attribution_status": "unconfirmed",
+  "attribution_evidence": [],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/003-initial-frontier-test-failure.json",
+      "sha256": "8b68fffc5c524d09e1a300ac75b9effaec9f82ce8e49d025bf2e58178b4f80bd"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Correct the 17-child fixture and rerun the focused suite."
+}

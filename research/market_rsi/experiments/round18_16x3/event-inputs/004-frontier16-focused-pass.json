@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-004",
+  "experiment_id": "round18-16x3",
+  "step": "Implement and validate the frontier16 contract",
+  "status": "PASS",
+  "change_layers": ["execution_harness"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-003"],
+  "observed_problem": "The historical frontier cannot represent 16 total siblings, multi-parent combinations, sibling-isolated memory inputs or a global score-and-diversity top-three decision.",
+  "proposed_change": "Add a separate prospective frontier16 plan, outcome and selection validator without changing the historical exact-three policy.",
+  "expected_benefit": "A future level can declare exactly 16 distinct children, prove all terminal outcomes, retain at most three qualified diverse nodes and keep the prediction champion separate.",
+  "actual_result_or_uncertainty": "Twenty-two focused logging and frontier tests passed after correcting the synthetic 17-child fixture; no live runner integration or scientific benefit has been tested.",
+  "what_persists": "The prospective validator and tests remain in Source; historical exact-three code and every old experiment record remain unchanged.",
+  "plain_language": {
+    "what": "We added and tested the rules for a 16-child level and top-three selection.",
+    "why": "The old tree could not represent the search shape you requested or combinations with explicit parent history.",
+    "observed": "All 22 focused tests passed, including memory isolation, combination ablation and complete-generation selection checks.",
+    "next": "Implement the branch-memory delta and controlled merge contract, then integrate these validators with a dry-run planner."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/004-focused-tests-pass.json",
+      "sha256": "193a087378252c49e0494e694c0a1dce6d69642ea85b70e8796ddae7e68d45c8"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The validator rejected invalid widths, duplicate children, sibling-memory leakage, unattributed combinations, incomplete generations and invalid selections across 13 frontier tests.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_frontier16.py",
+      "sha256": "d6f483df29d511835b10e0254b1b37cf5f3e295795e32597a54d23ce4331d906"
+    },
+    {
+      "path": "tests/test_earnings_frontier16.py",
+      "sha256": "09b497a5056f4554b99e36e18007ced34b435492debe9ce9ac88b8a3222c1d70"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/004-focused-tests-pass.json",
+      "sha256": "193a087378252c49e0494e694c0a1dce6d69642ea85b70e8796ddae7e68d45c8"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement the branch-memory delta and controlled merge contract."
+}

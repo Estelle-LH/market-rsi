@@ -1,0 +1,228 @@
+# Research progress diary
+
+Generated from the verified append-only event log. It records observable
+actions and evidence, not credentials or hidden reasoning.
+
+## Step 1: Audit the existing search and logging contracts
+
+- Event: `round18-foundation-001`
+- Status: `COMPLETE`
+- Change layer(s): `none`
+- Attribution: `not_applicable`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We inspected the existing code before changing it.
+
+**Why**
+
+We needed to know whether the requested 16-child tree and detailed logs already existed.
+
+**What happened**
+
+The current code still enforces three children and the requested unified logs do not exist.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The existing source and historical results remain unchanged; the audit finding becomes the starting evidence for the new offline implementation branch.
+
+**Next**
+
+Add and test the append-only attribution log before implementing the wider tree.
+
+## Step 2: Implement the progress attribution log and diary
+
+- Event: `round18-foundation-002`
+- Status: `PASS`
+- Change layer(s): `execution_harness`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We added one durable machine log and one automatically generated readable diary.
+
+**Why**
+
+The next tree implementation needs a trustworthy record of what changed, why it changed and what the evidence actually proves.
+
+**What happened**
+
+All nine focused tests passed and the logger now refuses several common false-improvement and secret-leak cases.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The logger, verifier, diary renderer, event schema and focused tests remain in Source and are used for subsequent Round 18 implementation records.
+
+**Next**
+
+Use this logger while implementing the 16-child frontier contract and multi-parent lineage.
+
+## Step 3: Run the first focused frontier16 test suite
+
+- Event: `round18-foundation-003`
+- Status: `FAIL`
+- Change layer(s): `execution_harness`
+- Attribution: `unconfirmed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We ran the new tests and one test failed.
+
+**Why**
+
+The test was supposed to confirm that a plan with 17 children is rejected.
+
+**What happened**
+
+The test accidentally created only 16 children, so the validator correctly accepted it.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `retain_followup`.
+
+**What persists**
+
+The failing test observation is preserved; no prediction, research or live-experiment result was produced.
+
+**Next**
+
+Fix the test data to add a real seventeenth child and rerun every focused test.
+
+## Step 4: Implement and validate the frontier16 contract
+
+- Event: `round18-foundation-004`
+- Status: `PASS`
+- Change layer(s): `execution_harness`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We added and tested the rules for a 16-child level and top-three selection.
+
+**Why**
+
+The old tree could not represent the search shape you requested or combinations with explicit parent history.
+
+**What happened**
+
+All 22 focused tests passed, including memory isolation, combination ablation and complete-generation selection checks.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The prospective validator and tests remain in Source; historical exact-three code and every old experiment record remain unchanged.
+
+**Next**
+
+Implement the branch-memory delta and controlled merge contract, then integrate these validators with a dry-run planner.
+
+## Step 5: Attempt historical exact-three regression tests
+
+- Event: `round18-foundation-005`
+- Status: `BLOCKED`
+- Change layer(s): `none`
+- Attribution: `not_applicable`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tried to run the old tree tests alongside the new tests.
+
+**Why**
+
+We wanted evidence that the new module did not disturb historical behavior.
+
+**What happened**
+
+The new tests passed, but the old tests could not find their private materialized evidence paths in this public checkout.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `retain_followup`.
+
+**What persists**
+
+No historical code or receipt was changed. The broader regression remains pending in a materialized clean-room environment.
+
+**Next**
+
+Keep the old checks unchanged and rerun them after creating a verified private clean-room work tree.
+
+## Step 6: Run the first branch-memory test suite
+
+- Event: `round18-foundation-006`
+- Status: `FAIL`
+- Change layer(s): `execution_harness`
+- Attribution: `unconfirmed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We ran the memory tests and one test stopped at an earlier safety check.
+
+**Why**
+
+We wanted to prove that a failed child cannot contribute a memory delta.
+
+**What happened**
+
+The test changed the outcome but forgot to update its hash, so the stale-binding check correctly rejected it first.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `retain_followup`.
+
+**What persists**
+
+The failed observation is retained and no memory, prediction or live state was created.
+
+**Next**
+
+Update the synthetic binding and rerun all logging, frontier and memory tests.
+
+## Step 7: Implement and validate branch-memory merging
+
+- Event: `round18-foundation-007`
+- Status: `PASS`
+- Change layer(s): `execution_harness, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We added rules for what each child may remember and what may enter the next level's shared memory.
+
+**Why**
+
+Sixteen siblings must not see one another during a level, and failed or unselected children must not silently change future research.
+
+**What happened**
+
+All 30 focused tests passed, including rejection of unselected, failed, candidate-specific and unresolved-conflict memory contributions.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The memory validator, selected-only merge rules, conflict rules and tests remain in Source; no live memory body or experiment state was changed.
+
+**Next**
+
+Build a dry-run planner that creates one complete synthetic 16-child level and validates every artifact end to end.

@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-002",
+  "experiment_id": "round18-16x3",
+  "step": "Implement the progress attribution log and diary",
+  "status": "PASS",
+  "change_layers": ["execution_harness"],
+  "author": "root-supervisor",
+  "actual_parents": ["4afb5553ab6bf0169f93f04355897ff36319673e"],
+  "observed_problem": "Fragmented receipts did not provide one tamper-evident trajectory or consistently separate harness, research, prediction and variance claims.",
+  "proposed_change": "Add a strict append-only event schema, hash-chain verification, secret/path rejection, attribution guards and a deterministic plain-language diary renderer.",
+  "expected_benefit": "Every later step can carry one machine-verifiable record and one readable explanation with separate development and prediction decisions.",
+  "actual_result_or_uncertainty": "Nine focused tests passed, covering append and render behavior, tamper detection, secret rejection, memory-use claims, evaluation-scope claims, variance, multi-layer attribution and relative evidence paths.",
+  "what_persists": "The logger, verifier, diary renderer, event schema and focused tests remain in Source and are used for subsequent Round 18 implementation records.",
+  "plain_language": {
+    "what": "We added one durable machine log and one automatically generated readable diary.",
+    "why": "The next tree implementation needs a trustworthy record of what changed, why it changed and what the evidence actually proves.",
+    "observed": "All nine focused tests passed and the logger now refuses several common false-improvement and secret-leak cases.",
+    "next": "Use this logger while implementing the 16-child frontier contract and multi-parent lineage."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "tests/test_earnings_progress_log.py",
+      "sha256": "5c8988f15c7a53f17f659a2134b75e53f8011785ae9212d391a20d7314b9a5da"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "Nine focused tests passed and the logger successfully produced and verified the first Round 18 records.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_progress_log.py",
+      "sha256": "975c8105d29d070964ec780e14ffbb12d6348ee4ca1760ba3f839c73e5d012c8"
+    },
+    {
+      "path": "tests/test_earnings_progress_log.py",
+      "sha256": "5c8988f15c7a53f17f659a2134b75e53f8011785ae9212d391a20d7314b9a5da"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement the 16-child frontier contract without changing live experiment state."
+}

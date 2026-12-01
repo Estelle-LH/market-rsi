@@ -1,0 +1,20 @@
+{
+  "schema": "round18_test_observation_v1",
+  "command": "python3.12 -m unittest tests/test_earnings_frontier16.py tests/test_earnings_progress_log.py",
+  "tests_run": 22,
+  "failures": 0,
+  "errors": 0,
+  "result": "PASS",
+  "scope": [
+    "append-only attribution logging",
+    "secret and personal-path rejection",
+    "improvement-claim guards",
+    "exactly 16 total children",
+    "sibling memory isolation",
+    "multi-parent merge provenance and ablation",
+    "complete terminal outcomes",
+    "score-and-diversity top-three selection",
+    "separate prediction, research, candidate-H and execution-harness assessments"
+  ],
+  "paid_calls": 0
+}

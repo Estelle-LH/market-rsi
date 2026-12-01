@@ -1,0 +1,36 @@
+{
+  "event_id": "round18-foundation-005",
+  "experiment_id": "round18-16x3",
+  "step": "Attempt historical exact-three regression tests",
+  "status": "BLOCKED",
+  "change_layers": ["none"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-004"],
+  "observed_problem": "Historical frontier regression tests depend on materialized private evidence paths that are absent from the public handover checkout.",
+  "proposed_change": "Run those artifact-bound tests later from the verified private clean-room materialization rather than weakening their path and hash checks.",
+  "expected_benefit": "Historical controls remain strict while the environment limitation is reported separately from new frontier test results.",
+  "actual_result_or_uncertainty": "The new 22 tests still passed; legacy imports first required PYTHONPATH and then 20 artifact-bound tests stopped on /__LOCAL_RESEARCH_HOME__ placeholders or saved path/hash bindings.",
+  "what_persists": "No historical code or receipt was changed. The broader regression remains pending in a materialized clean-room environment.",
+  "plain_language": {
+    "what": "We tried to run the old tree tests alongside the new tests.",
+    "why": "We wanted evidence that the new module did not disturb historical behavior.",
+    "observed": "The new tests passed, but the old tests could not find their private materialized evidence paths in this public checkout.",
+    "next": "Keep the old checks unchanged and rerun them after creating a verified private clean-room work tree."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "retain_followup",
+  "attribution_status": "not_applicable",
+  "attribution_evidence": [],
+  "actual_use": false,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/005-legacy-regression-environment-blocked.json",
+      "sha256": "030da16af45b57ad6cec13f84bc0b3730a59f66c9b62e324467c59e8029755a3"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Continue zero-cost memory-contract implementation while preserving the materialized-regression task."
+}
