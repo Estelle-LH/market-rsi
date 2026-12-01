@@ -1,0 +1,43 @@
+{
+  "event_id": "round18-foundation-022",
+  "experiment_id": "round18-16x3",
+  "step": "Retain 3.32 and stop exhausted blend recipes after finding the loss boundary",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-021"],
+  "observed_problem": "Small robust blends changed predictions without changing scores, so it remained unknown whether the component was harmlessly under-scaled or fundamentally unhelpful.",
+  "proposed_change": "Run one bounded wide-range level with sixteen predeclared children across the same four blend families, using exactly the three selected level-five parents.",
+  "expected_benefit": "Either cross a higher score boundary or identify the loss boundary needed to stop this exact recipe family.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Six tied 3.32 and ten fell to 3.30. No child improved the incumbent. Disagreement-center alpha at or above 0.5, low-novelty baseline shrink at or above 0.8 and broad compatible center blend at or above 0.5 each lost one company.",
+  "what_persists": "The 3.32 champion remains frozen. The complete outcomes establish a practical loss boundary and stop further gain, cap and blend parameter search on this reused panel.",
+  "plain_language": {
+    "what": "We widened the blend range once to determine whether the earlier flat scores hid a benefit or a failure boundary.",
+    "why": "Without this bounded test, continuing small adjustments would be directionless.",
+    "observed": "No candidate improved. Ten of sixteen became worse, revealing exactly where blending starts to damage one company.",
+    "next": "Keep 3.32. The next legitimate evolution must introduce a distinct information source or test the frozen rule on independent data, not tune these same knobs again."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/022-advisor330-level6-boundary.json",
+      "sha256": "65eaf0018543010a9bee6ff381cea98a03e7d0502ccd4508cb60a60e3c44f927"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "No prediction improvement versus 3.32; the wider test found a reproducible one-company loss boundary and supplied a concrete stop decision.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level6.py", "sha256": "104182b34919f49ffe91b9ed55a1f274348272768aaf9b240382cfe6b99fe13e"},
+    {"path": "tests/test_earnings_advisor330_level6.py", "sha256": "40496a228a2f064622298df0ea27d4c531dc6d47263c4efad0e5fcdb93984550"},
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/022-advisor330-level6-boundary.json",
+      "sha256": "65eaf0018543010a9bee6ff381cea98a03e7d0502ccd4508cb60a60e3c44f927"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Retain the exact 3.32 candidate; begin a distinct-information-source evolution or sealed independent confirmation rather than further reused-panel parameter search."
+}

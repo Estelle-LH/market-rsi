@@ -1,0 +1,39 @@
+{
+  "schema": "round18_advisor330_level6_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "c03e7aad63c28cd338c876cffd936ed685c7208a",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "compatible_multi_parent_combinations_present": true,
+    "score_distribution": {"3.32": 6, "3.30": 10},
+    "selected_node_ids": [
+      "advisor330-l6-child-00",
+      "advisor330-l6-child-04",
+      "advisor330-l6-child-12"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "best_child": {
+    "points": 83.0,
+    "mean": 3.32,
+    "delta_points_vs_parent": 0.0,
+    "delta_mean_vs_parent": 0.0,
+    "companies_higher": 0,
+    "companies_lower": 0,
+    "companies_tied": 25
+  },
+  "observed_lesson": "The wider blend range exposed a one-company loss boundary. Agreement-center blends remained flat through alpha 1.0, but disagreement-center alpha at or above 0.5, low-novelty baseline shrink at or above 0.8, and broad compatible center blend at or above 0.5 all lost one company. The exact blend recipes stop here.",
+  "private_output": {
+    "manifest_sha256": "d0d2a103e038ccfed57b7b20d4dba3aa3282c6539517b7421a9e829955cbe88c",
+    "result_sha256": "290a7d09fd2f6e4d64a1d74dd16b5020ea86aa830104cbfa6d368ac0089d397b",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Retain the exact 3.32 champion and stop the exhausted gain, cap and blend recipes; the next evolution must test a distinct information source or independent confirmation."
+}

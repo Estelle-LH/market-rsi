@@ -60,6 +60,10 @@ Completed and focused-tested:
 - an exact frozen 3.32 champion binding. The champion applies gain scale 0.75
   only when search direction disagrees with the model-family center and
   evidence coverage is at least 0.75; otherwise it preserves the 3.30 rule.
+- four subsequent 16-child levels (64 additional complete candidates) that
+  tested agreement-side scaling, evidence-consistency gates, robust blending
+  and a bounded wider blend range. None exceeded 3.32; the final wide range
+  exposed a one-company loss boundary and stopped those exact recipe families.
 
 The 3.32 result is a **Discovery result on the reused 25-company panel**, not a
 sealed confirmation claim. The candidate is frozen and further selection on
@@ -87,10 +91,14 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_round18_local_bridge.py \
   tests/test_earnings_round18_root_template.py \
   tests/test_earnings_advisor330_discovery.py \
-  tests/test_earnings_advisor330_level2.py
+  tests/test_earnings_advisor330_level2.py \
+  tests/test_earnings_advisor330_level3.py \
+  tests/test_earnings_advisor330_level4.py \
+  tests/test_earnings_advisor330_level5.py \
+  tests/test_earnings_advisor330_level6.py
 ```
 
-Expected result: 98 tests pass.
+Expected result: 112 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

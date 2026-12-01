@@ -674,3 +674,35 @@ The complete outcomes and selected-only memory persist. Small blend weights are 
 **Next**
 
 Try one wider, predeclared blend range to learn where scores actually become sensitive.
+
+## Step 22: Retain 3.32 and stop exhausted blend recipes after finding the loss boundary
+
+- Event: `round18-foundation-022`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We widened the blend range once to determine whether the earlier flat scores hid a benefit or a failure boundary.
+
+**Why**
+
+Without this bounded test, continuing small adjustments would be directionless.
+
+**What happened**
+
+No candidate improved. Ten of sixteen became worse, revealing exactly where blending starts to damage one company.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.32 champion remains frozen. The complete outcomes establish a practical loss boundary and stop further gain, cap and blend parameter search on this reused panel.
+
+**Next**
+
+Keep 3.32. The next legitimate evolution must introduce a distinct information source or test the frozen rule on independent data, not tune these same knobs again.
