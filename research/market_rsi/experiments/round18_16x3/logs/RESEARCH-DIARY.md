@@ -898,3 +898,35 @@ The 3.32 champion remains frozen. Concentration gating is stopped on the reused 
 **Next**
 
 Keep 3.32 and stop tuning evidence concentration on this already reused panel.
+
+## Step 29: Adopt machine-enforced advisor research lessons
+
+- Event: `round18-foundation-029`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We turned the lessons from the advisor comparison into rules the experiment runner can check.
+
+**Why**
+
+A written lesson is easy to forget; a validator stops the same mistake before scoring starts.
+
+**What happened**
+
+The new checks block false attribution and repetitive parameter searches and accept a genuinely diverse information-search level.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The machine-readable policy, plain-language rules, validator, tests and README integration apply prospectively after level 11; historical results remain unchanged.
+
+**Next**
+
+Use this admission rule for the next sixteen-child proposal and evaluate any selected candidate on independent data.

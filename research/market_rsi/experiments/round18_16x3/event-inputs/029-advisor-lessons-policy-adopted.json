@@ -1,0 +1,38 @@
+{
+  "event_id": "round18-foundation-029",
+  "experiment_id": "round18-16x3",
+  "step": "Adopt machine-enforced advisor research lessons",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "research_process", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-028"],
+  "observed_problem": "The advisor package introduced a useful information mechanism, while later free exploration overused nearby parameter variants and the reused panel could not rank many tied candidates.",
+  "proposed_change": "Add a prospective proposal validator that enforces paired attribution, post-plateau method diversity, information-seeking children, evidence-quality semantics and independent confirmation.",
+  "expected_benefit": "Prevent repeated low-value threshold swarms and false score claims before another sixteen-child level is executed.",
+  "actual_result_or_uncertainty": "Five focused tests passed. The validator rejected historical-rerun predictor attribution, reused-panel confirmation, post-plateau threshold swarms and quantity-as-quality claims, while accepting a balanced information-seeking proposal.",
+  "what_persists": "The machine-readable policy, plain-language rules, validator, tests and README integration apply prospectively after level 11; historical results remain unchanged.",
+  "plain_language": {
+    "what": "We turned the lessons from the advisor comparison into rules the experiment runner can check.",
+    "why": "A written lesson is easy to forget; a validator stops the same mistake before scoring starts.",
+    "observed": "The new checks block false attribution and repetitive parameter searches and accept a genuinely diverse information-search level.",
+    "next": "Use this admission rule for the next sixteen-child proposal and evaluate any selected candidate on independent data."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/029-advisor-lessons-policy-adopted.json", "sha256": "8d409ed680cdd5259e3509fda07fd901fa4e9ffa1523e33d79e80b63d075bf3b"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "Five concrete invalid proposal classes were exercised; four were rejected and one compliant diverse proposal was admitted.",
+  "improvement_claims": ["execution_harness_improvement", "research_process_improvement"],
+  "evidence": [
+    {"path": "tools/earnings_research_policy.py", "sha256": "274517ddc221e2c88565f627a3a30e8384c9a1ec4929a3bee969a633a08b2bf2"},
+    {"path": "tests/test_earnings_research_policy.py", "sha256": "8605ac068a7b9b076a196f7508f9b0f63693c4dcf39c0a518eeaba12721182fe"},
+    {"path": "research/market_rsi/experiments/round18_16x3/rules/advisor-lessons-policy.json", "sha256": "15272d4da7596abba291c7cecd5a0a8b11ef41b127a56e3adc4714bed6aca113"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/029-advisor-lessons-policy-adopted.json", "sha256": "8d409ed680cdd5259e3509fda07fd901fa4e9ffa1523e33d79e80b63d075bf3b"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Require the next level proposal to pass the advisor-lessons policy before any scoring run."
+}

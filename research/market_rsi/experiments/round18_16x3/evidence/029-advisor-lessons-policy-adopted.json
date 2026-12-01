@@ -1,0 +1,25 @@
+{
+  "schema": "round18_advisor_lessons_policy_receipt_v1",
+  "status": "PASS",
+  "source_commit": "6141aa9989b2ab3b073e136361f175122428a8c5",
+  "effective_after_level": 11,
+  "enforced_rules": [
+    "predictor improvement requires paired A/B or independent confirmation",
+    "post-plateau levels require at least four balanced mechanism families",
+    "post-plateau levels allow at most four parameter-only children",
+    "post-plateau levels require at least eight information-seeking children",
+    "evidence quantity may only be a negative control",
+    "confirmation requires an independent panel"
+  ],
+  "tests": {
+    "focused_passed": 5,
+    "false_attribution_rejected": true,
+    "reused_panel_confirmation_rejected": true,
+    "parameter_swarm_rejected": true,
+    "quantity_quality_claim_rejected": true,
+    "diverse_information_level_accepted": true
+  },
+  "prediction_evaluated": false,
+  "api_calls": 0,
+  "cost_nano_usd": 0
+}
