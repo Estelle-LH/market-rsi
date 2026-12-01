@@ -1,0 +1,38 @@
+{
+  "event_id": "round18-foundation-034",
+  "experiment_id": "round18-16x3",
+  "step": "Complete sparse family-search agreement level and retain 3.32",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-033"],
+  "observed_problem": "Broad family anchoring changed up to 122 targets and was uniformly harmful, but its information could still be useful as a sparse trust signal for filing-search corrections.",
+  "proposed_change": "Predeclare sixteen children across four balanced mechanisms, permit at most one changed target per company, and use original, public, document-view or research-variant family anchors only for search agreement, anchor agreement, disagreement reversion or multi-source consensus.",
+  "expected_benefit": "Preserve the existing 3.32 gain while finding a small number of independently supported corrections that can add company points without broad forecast drift.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Research-variant anchor agreement changed eight targets and tied 3.32; research-variant consensus changed five and tied 3.32. The other fourteen children scored 3.30 to 3.26. No child improved the parent.",
+  "what_persists": "The 3.32 champion remains frozen. Sparse research-variant agreement persists as non-harmful diagnostic memory; original, public and document nudges plus all disagreement reverts are stopped.",
+  "plain_language": {
+    "what": "We limited every candidate to one possible change per company and used family forecasts only to decide which filing-search correction to trust.",
+    "why": "The prior round showed that changing many targets was the concrete reason scores fell.",
+    "observed": "Sparse research-family agreement could preserve 3.32 with five to eight changes, but every other family or reversion rule lost points. Nothing exceeded 3.32.",
+    "next": "Keep 3.32 and carry forward only the research-family agreement lesson; stop the harmful family routes rather than tuning them further."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/034-advisor330-level14-sparse-family-search.json", "sha256": "2a680cc3877f80c89677f866aebd41eaddd620543b62fb9ea640c0617ceac5e6"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "Sixteen complete sparse candidates isolated one non-harmful information source and stopped three harmful anchor sources plus the disagreement-revert mechanism at zero provider cost.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level14.py", "sha256": "553a787543e7dc5ff01e2949aa1671c37d99ec3dd7e199b01a63addd8d774610"},
+    {"path": "tests/test_earnings_advisor330_level14.py", "sha256": "d57cd75a6c4e60b1ec6a13d55feac401c9de1ddea8c5c463f8e411636c7331b2"},
+    {"path": "research/market_rsi/experiments/round18_16x3/proposals/level14-sparse-family-search.json", "sha256": "46e36514952cd3dd362670abef49ecd9041df942ccb212388a55df059c49a95d"},
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/034-advisor330-level14-sparse-family-search.json", "sha256": "2a680cc3877f80c89677f866aebd41eaddd620543b62fb9ea640c0617ceac5e6"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Retain 3.32 and use the research-variant agreement lesson only when a future branch introduces a distinct signal; do not continue family-anchor tuning."
+}

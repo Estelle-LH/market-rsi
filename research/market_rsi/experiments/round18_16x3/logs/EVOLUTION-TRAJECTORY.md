@@ -199,3 +199,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/030-advisor330-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/033-advisor330-level13-family-anchor-boundary.json` (`c7fe093ace783cc4e988e5d38f5baecdb3ea53d4efc1696a0c32fef3c8962177`)
 
+## Level 14: Sparse forecast-family and filing-search agreement gates
+
+- Prediction parent: `advisor330-l2-child-00@3.32`
+- Memory trigger: Level thirteen showed that broad family anchoring changed 99-122 targets and was uniformly harmful, requiring explicit sparsity and family-search agreement.
+- Score: **3.32**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Two research-variant agreement children tied the parent; fourteen children fell between 3.30 and 3.26.
+- Decision: `retain_parent`
+
+**Research learning:** Sparsity controlled the broad-anchor failure, but only research-variant-median agreement was non-harmful. Original, public and document anchors lost points, and reverting any incumbent disagreement removed its existing gain.
+
+**Used next:** Retain 3.32, preserve research-variant agreement only as diagnostic memory, and stop other family nudges and disagreement reverts.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/034-advisor330-level14-sparse-family-search.json` (`2a680cc3877f80c89677f866aebd41eaddd620543b62fb9ea640c0617ceac5e6`)
+

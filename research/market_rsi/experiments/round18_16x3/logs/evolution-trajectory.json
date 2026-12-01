@@ -170,6 +170,19 @@
       "decision": "stop_recipe",
       "next_round_use": "Retain 3.32 and test only sparse family-search agreement gates with explicit changed-target control; do not continue global family blending.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/033-advisor330-level13-family-anchor-boundary.json", "sha256": "c7fe093ace783cc4e988e5d38f5baecdb3ea53d4efc1696a0c32fef3c8962177"}
+    },
+    {
+      "level": 14,
+      "prediction_parent": "advisor330-l2-child-00@3.32",
+      "memory_trigger": "Level thirteen showed that broad family anchoring changed 99-122 targets and was uniformly harmful, requiring explicit sparsity and family-search agreement.",
+      "changed_component": "Sparse forecast-family and filing-search agreement gates",
+      "prediction_score": "3.32",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Two research-variant agreement children tied the parent; fourteen children fell between 3.30 and 3.26."},
+      "research_learning": "Sparsity controlled the broad-anchor failure, but only research-variant-median agreement was non-harmful. Original, public and document anchors lost points, and reverting any incumbent disagreement removed its existing gain.",
+      "decision": "retain_parent",
+      "next_round_use": "Retain 3.32, preserve research-variant agreement only as diagnostic memory, and stop other family nudges and disagreement reverts.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/034-advisor330-level14-sparse-family-search.json", "sha256": "2a680cc3877f80c89677f866aebd41eaddd620543b62fb9ea640c0617ceac5e6"}
     }
   ]
 }

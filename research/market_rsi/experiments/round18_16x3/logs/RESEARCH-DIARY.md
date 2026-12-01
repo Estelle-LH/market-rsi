@@ -1058,3 +1058,35 @@ The 3.32 champion remains frozen. The complete family-anchor boundary, selected-
 **Next**
 
 Keep 3.32. Use family forecasts only as sparse agreement signals that decide when a filing-search correction is trustworthy, never as broad replacement centers.
+
+## Step 34: Complete sparse family-search agreement level and retain 3.32
+
+- Event: `round18-foundation-034`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We limited every candidate to one possible change per company and used family forecasts only to decide which filing-search correction to trust.
+
+**Why**
+
+The prior round showed that changing many targets was the concrete reason scores fell.
+
+**What happened**
+
+Sparse research-family agreement could preserve 3.32 with five to eight changes, but every other family or reversion rule lost points. Nothing exceeded 3.32.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.32 champion remains frozen. Sparse research-variant agreement persists as non-harmful diagnostic memory; original, public and document nudges plus all disagreement reverts are stopped.
+
+**Next**
+
+Keep 3.32 and carry forward only the research-family agreement lesson; stop the harmful family routes rather than tuning them further.
