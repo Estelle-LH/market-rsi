@@ -610,3 +610,35 @@ All terminal outcomes and selected-only memory are content-addressed locally. Th
 **Next**
 
 Keep 3.32 unchanged and test a new question based on how consistently the model families disagree, rather than turn the same global knobs again.
+
+## Step 20: Retain 3.32 after evidence-consistency corrections plateaued
+
+- Event: `round18-foundation-020`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tested sixteen stricter rules that required several kinds of evidence confidence at once.
+
+**Why**
+
+The previous broad rules may have mixed strong and weak cases, so this level isolated only consistently supported corrections.
+
+**What happened**
+
+The stricter gates prevented extra damage but still did not exceed 3.32.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+The complete outcomes and selected-only memory persist. Repeated gain/cap scaling is stopped; the next level changes the predictor component to robust center blending.
+
+**Next**
+
+Stop tuning correction size and test whether combining the evidence result with the model-family center produces a better calibrated forecast.

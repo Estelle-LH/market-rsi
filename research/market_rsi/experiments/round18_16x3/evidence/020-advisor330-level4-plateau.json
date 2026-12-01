@@ -1,0 +1,39 @@
+{
+  "schema": "round18_advisor330_level4_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "cce35034a71afd3fe7ae27198a455958b3f69d37",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "compatible_multi_parent_combinations_present": true,
+    "score_distribution": {"3.32": 12, "3.30": 4},
+    "selected_node_ids": [
+      "advisor330-l4-child-00",
+      "advisor330-l4-child-04",
+      "advisor330-l4-child-12"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "best_child": {
+    "points": 83.0,
+    "mean": 3.32,
+    "delta_points_vs_parent": 0.0,
+    "delta_mean_vs_parent": 0.0,
+    "companies_higher": 0,
+    "companies_lower": 0,
+    "companies_tied": 25
+  },
+  "observed_lesson": "A conjunctive high-confidence gate prevented additional losses but stronger correction within that gate still did not cross another scoring boundary. Family-vote gating alone lost one company. The next distinct component is robust blending with the model-family center.",
+  "private_output": {
+    "manifest_sha256": "8a8af0dff7e650c3dc97bed784898fbd9b431d39fe3aced6f22d9afde4c370bd",
+    "result_sha256": "9f6f15f30614ac5875f006b54e067d5273eae68d15fec96f1a4bcff12294a6ed",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Test robust blending as a distinct predictor component; retain 3.32 unless strictly beaten."
+}

@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-020",
+  "experiment_id": "round18-16x3",
+  "step": "Retain 3.32 after evidence-consistency corrections plateaued",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-019"],
+  "observed_problem": "Level three showed that global agreement-side scaling did not help, leaving open whether stronger changes should be restricted to jointly high-coverage, high-novelty and cross-family-consistent cases.",
+  "proposed_change": "Predeclare sixteen children across high-confidence caps, high-confidence gains, family-opposition gates and compatible confidence recombinations using exactly the three selected level-three parents.",
+  "expected_benefit": "Use multiple independent evidence-strength conditions to isolate corrections that were too diluted under broad gates.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Twelve tied 3.32 and four scored 3.30. No candidate beat the incumbent. Stronger corrections within the conjunctive gate were score-neutral, while family-vote gating alone lost one company.",
+  "what_persists": "The complete outcomes and selected-only memory persist. Repeated gain/cap scaling is stopped; the next level changes the predictor component to robust center blending.",
+  "plain_language": {
+    "what": "We tested sixteen stricter rules that required several kinds of evidence confidence at once.",
+    "why": "The previous broad rules may have mixed strong and weak cases, so this level isolated only consistently supported corrections.",
+    "observed": "The stricter gates prevented extra damage but still did not exceed 3.32.",
+    "next": "Stop tuning correction size and test whether combining the evidence result with the model-family center produces a better calibrated forecast."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "retain_followup",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/020-advisor330-level4-plateau.json",
+      "sha256": "025374853105ab9ff99e26999cbdc62ceafca6ef40375cb8c49fc31efa5923f7"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "No prediction gain versus 3.32; this level ruled out an additional family of correction-strength policies.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "tools/earnings_advisor330_level4.py",
+      "sha256": "907c842b704195feea215b2e449ba1e8cb669f9e77eded2628ddec258f71dd2f"
+    },
+    {
+      "path": "tests/test_earnings_advisor330_level4.py",
+      "sha256": "f875cc2727a3c30c0d3dd6dcde11cb1dd9636b702e138c165b95d9471d8719a9"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/020-advisor330-level4-plateau.json",
+      "sha256": "025374853105ab9ff99e26999cbdc62ceafca6ef40375cb8c49fc31efa5923f7"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Run a fifth 16-child level that changes only the robust blending component and preserves the incumbent unless strictly improved."
+}
