@@ -546,3 +546,35 @@ The exact Source commit, pre-score lock, sixteen candidates, terminal aggregate 
 **Next**
 
 Use the observed evidence features to predeclare sixteen generic conditional gates that shrink only sufficiently supported disagreement cases, leaving the 3.30 rule unchanged elsewhere.
+
+## Step 18: Advance a conditional evidence-gated branch from 3.30 to 3.32 in Discovery
+
+- Event: `round18-foundation-018`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We used the first level's failure pattern to make the teacher's correction more selective: reduce trust only when the search disagrees with the model family and enough evidence was actually opened.
+
+**Why**
+
+Global shrinkage helped one case but hurt another. A generic evidence gate could keep the benefit and leave the already-working rule untouched elsewhere.
+
+**What happened**
+
+The best branch moved the reused-panel score from 3.30 to 3.32. It changed five targets, improved one company and harmed none under this panel's scoring.
+
+**Decision**
+
+Prediction: `discovery_advance`. Development: `advance_prediction_branch`.
+
+**What persists**
+
+The exact champion candidate, pre-score lock, sixteen terminal outcomes, three selected mechanism-diverse branches and selected-only memory are content-addressed locally. The public receipt records the 0.02 parent improvement without exposing private paths, QA or truth values.
+
+**Next**
+
+Freeze this exact candidate and stop tuning on the reused panel; the next scientific question is whether the rule survives a sealed independent evaluation.

@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-018",
+  "experiment_id": "round18-16x3",
+  "step": "Advance a conditional evidence-gated branch from 3.30 to 3.32 in Discovery",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-017"],
+  "observed_problem": "The first real frontier showed that uniform policy changes either tied or reduced the 3.30 score. Its score-sensitive cases suggested that the same shrinkage could help high-coverage direction-disagreement targets while harming lower-coverage cases when applied globally.",
+  "proposed_change": "Use the three selected level-one mechanisms to predeclare sixteen generic conditional policies across four evidence-coverage thresholds, including compatible two-parent combinations. Apply the selected mutation only when fresh-search direction disagrees with the model-family center and coverage clears the threshold; preserve the 3.30 policy everywhere else.",
+  "expected_benefit": "Retain the one observed benefit of selective shrinkage without paying the offsetting loss from global tuning, while testing the rule as a generic evidence condition rather than an issuer or target exception.",
+  "actual_result_or_uncertainty": "All sixteen children received full reused-panel Discovery scores. Twelve scored 3.32 and four tied 3.30. The frozen champion scored 83.0 points, mean 3.32, changing five targets relative to 3.30; one company improved, none declined and twenty-four tied. This is a reused-panel Discovery advance and remains unconfirmed out of sample.",
+  "what_persists": "The exact champion candidate, pre-score lock, sixteen terminal outcomes, three selected mechanism-diverse branches and selected-only memory are content-addressed locally. The public receipt records the 0.02 parent improvement without exposing private paths, QA or truth values.",
+  "plain_language": {
+    "what": "We used the first level's failure pattern to make the teacher's correction more selective: reduce trust only when the search disagrees with the model family and enough evidence was actually opened.",
+    "why": "Global shrinkage helped one case but hurt another. A generic evidence gate could keep the benefit and leave the already-working rule untouched elsewhere.",
+    "observed": "The best branch moved the reused-panel score from 3.30 to 3.32. It changed five targets, improved one company and harmed none under this panel's scoring.",
+    "next": "Freeze this exact candidate and stop tuning on the reused panel; the next scientific question is whether the rule survives a sealed independent evaluation."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "discovery_advance",
+  "development_decision": "advance_prediction_branch",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/018-advisor330-level2-discovery-advance.json",
+      "sha256": "814365a82d35167d5f9f157761f8ab74f7ee207628bd27398d92e251c559ec21"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "Against the actual 3.30 parent on the reused 25-company panel, the champion gained 0.5 total point and 0.02 company-equal mean with one company higher, zero lower and twenty-four tied.",
+  "improvement_claims": ["prediction_discovery_improvement"],
+  "evidence": [
+    {
+      "path": "tools/earnings_advisor330_level2.py",
+      "sha256": "ba202109cc6228b85ce2ed67ea6a5dbeb1cc523d7391e0bcc57f493b20a60c3f"
+    },
+    {
+      "path": "tests/test_earnings_advisor330_level2.py",
+      "sha256": "4fa8563e737ce28d9b567ef03cb284d6f7ae16ed202e73d4d49aedb099165cfc"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/018-advisor330-level2-discovery-advance.json",
+      "sha256": "814365a82d35167d5f9f157761f8ab74f7ee207628bd27398d92e251c559ec21"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Freeze advisor330-l2-child-00 as the unchanged candidate for a separately authorized and sealed independent confirmation evaluation; do not select further rules on this reused panel."
+}

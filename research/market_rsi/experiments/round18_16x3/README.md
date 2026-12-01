@@ -4,9 +4,9 @@ This directory records the prospective implementation of a new search policy:
 16 total children per level, global retention of at most three qualified nodes,
 and explicit compatible multi-parent combinations in later levels.
 
-This is currently an **offline engineering workspace**, not a live experiment
-authority. It does not register money, create a provider credential, admit a
-Source, create a runtime, or authorize an API call.
+This is an **offline engineering and reused-panel Discovery workspace**, not a
+live experiment authority. It does not register money, create a provider
+credential, admit a Source, create a runtime, or authorize an API call.
 
 ## Progress records
 
@@ -18,10 +18,10 @@ Source, create a runtime, or authorize an API call.
 Verify the machine log and regenerate the diary with:
 
 ```sh
-python3.12 tools/earnings_progress_log.py verify \
+python3.14 tools/earnings_progress_log.py verify \
   --log research/market_rsi/experiments/round18_16x3/logs/events.jsonl
 
-python3.12 tools/earnings_progress_log.py render \
+python3.14 tools/earnings_progress_log.py render \
   --log research/market_rsi/experiments/round18_16x3/logs/events.jsonl \
   --diary research/market_rsi/experiments/round18_16x3/logs/RESEARCH-DIARY.md
 ```
@@ -51,18 +51,32 @@ Completed and focused-tested:
 - a verified mode-0600 local bridge to all 40 historical archive artifacts;
 - a candidate-independent Round18 root template bound to the reproduced 3.24
   reference without relabelling run variance as algorithmic improvement.
+- an exact CPython 3.14.8 replay of the advisor 3.30 parent;
+- a first real 16-child Discovery level in which 11 children tied 3.30 and
+  five scored 3.28, followed by a global top-three selection;
+- a memory-guided second 16-child Discovery level with conditional evidence
+  gates and compatible combinations: 12 children scored 3.32 and four tied
+  3.30, with the top three again selected globally;
+- an exact frozen 3.32 champion binding. The champion applies gain scale 0.75
+  only when search direction disagrees with the model-family center and
+  evidence coverage is at least 0.75; otherwise it preserves the 3.30 rule.
+
+The 3.32 result is a **Discovery result on the reused 25-company panel**, not a
+sealed confirmation claim. The candidate is frozen and further selection on
+that panel stops here.
 
 Pending:
 
 - private clean-room materialization for historical artifact-bound regressions;
 - Source review and reviewed live runtime integration;
 - recipient credential, ledger, Docker and formal preflight;
-- any paid or predictive experiment.
+- sealed independent confirmation of the frozen 3.32 candidate;
+- any paid experiment.
 
 Run the current zero-cost focused suite with:
 
 ```sh
-PYTHONPATH=tools:tests python3.12 -m unittest \
+PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_progress_log.py \
   tests/test_earnings_frontier16.py \
   tests/test_earnings_branch_memory.py \
@@ -71,19 +85,21 @@ PYTHONPATH=tools:tests python3.12 -m unittest \
   tests/test_earnings_round18_live_admission.py \
   tests/test_earnings_live_admission.py \
   tests/test_earnings_round18_local_bridge.py \
-  tests/test_earnings_round18_root_template.py
+  tests/test_earnings_round18_root_template.py \
+  tests/test_earnings_advisor330_discovery.py \
+  tests/test_earnings_advisor330_level2.py
 ```
 
-Expected result: 90 tests pass.
+Expected result: 98 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 
 ```sh
-python3.12 tools/earnings_frontier16_dryrun.py create \
+python3.14 tools/earnings_frontier16_dryrun.py create \
   --output /tmp/round18-16x3-dryrun \
   --source-commit "$(git rev-parse HEAD)"
 
-python3.12 tools/earnings_frontier16_dryrun.py verify \
+python3.14 tools/earnings_frontier16_dryrun.py verify \
   --output /tmp/round18-16x3-dryrun
 ```
 

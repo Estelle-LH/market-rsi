@@ -1,0 +1,58 @@
+{
+  "schema": "round18_advisor330_level2_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "241a173209dc546993248b0a5fabcf8233552ffc",
+  "environment": {
+    "python": "CPython 3.14.8",
+    "machine": "arm64",
+    "exact_environment_check": "PASS"
+  },
+  "parent": {
+    "node_id": "advisor330-root",
+    "points": 82.5,
+    "mean": 3.3
+  },
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "selected_level1_parents": [
+      "advisor330-child-01",
+      "advisor330-child-04",
+      "advisor330-child-09"
+    ],
+    "compatible_multi_parent_combinations_present": true,
+    "score_distribution": {
+      "3.32": 12,
+      "3.30": 4
+    },
+    "selected_node_ids": [
+      "advisor330-l2-child-00",
+      "advisor330-l2-child-08",
+      "advisor330-l2-child-12"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "champion": {
+    "points": 83.0,
+    "mean": 3.32,
+    "delta_points_vs_parent": 0.5,
+    "delta_mean_vs_parent": 0.02,
+    "changed_targets_vs_parent": 5,
+    "companies_higher": 1,
+    "companies_lower": 0,
+    "companies_tied": 24,
+    "mechanism": "Apply gain-scale 0.75 only when search direction disagrees with the family center and evidence coverage is at least 0.75; retain the advisor 3.30 rule elsewhere."
+  },
+  "private_output": {
+    "champion_candidate_sha256": "09c4a35e97b82ddbe3a3849774803a7f7a89c81939876f4374502feace71acba",
+    "manifest_sha256": "0153aac6c58bd671b778743559ded53ed0a1be4ca323a0a0a6ddc5294c0cc1da",
+    "result_sha256": "d45b4ac0155557121031e441d0fb5c405e1339507dd16650f95f23cdd58554ab",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Freeze the exact champion before any sealed independent confirmation; do not tune further on the reused panel."
+}
