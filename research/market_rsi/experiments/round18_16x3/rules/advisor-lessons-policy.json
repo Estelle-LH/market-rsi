@@ -1,0 +1,23 @@
+{
+  "schema": "earnings_advisor_lessons_policy_v1",
+  "effective_after_level": 11,
+  "rules": {
+    "required_child_count": 16,
+    "plateau_trigger_nonadvancing_levels": 2,
+    "minimum_mechanism_families_after_plateau": 4,
+    "maximum_children_per_mechanism_family_after_plateau": 4,
+    "maximum_parameter_only_children_after_plateau": 4,
+    "minimum_information_children_after_plateau": 8,
+    "quantity_positive_gate_allowed": false,
+    "reused_panel_max_claim": "discovery_improvement",
+    "predictor_gain_comparisons": ["paired_ab", "independent_confirmation"],
+    "confirmation_requires_independent_panel": true
+  },
+  "lessons": [
+    "Separate historical-to-rerun variation from paired predictor improvement.",
+    "After a score plateau, prefer new information acquisition or evidence-selection mechanisms over more threshold tuning.",
+    "Treat evidence quantity as a negative control, not a positive quality claim.",
+    "A reused panel can support Discovery only; confirmation requires an independent panel.",
+    "Require method diversity across sixteen children rather than sixteen nearby parameter values."
+  ]
+}

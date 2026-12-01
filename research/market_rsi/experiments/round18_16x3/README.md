@@ -37,6 +37,13 @@ Every completed evolution level must add one validated trajectory entry. A
 positive prediction delta is rejected unless it names an improvement origin;
 a flat or negative level is rejected if it falsely claims a prediction origin.
 
+New levels after level 11 must also pass the machine-readable advisor-lessons
+policy in `rules/advisor-lessons-policy.json`. It prevents historical/rerun
+variance from being claimed as predictor gain, rejects parameter-only swarms
+after a plateau, treats evidence quantity only as a control, and requires an
+independent panel for confirmation. The readable form is
+`rules/ADVISOR-LESSONS.md`.
+
 ```sh
 PYTHONPATH=tools python3.14 tools/earnings_evolution_trajectory.py verify \
   --trajectory research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json
@@ -120,10 +127,11 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_advisor330_level9.py \
   tests/test_earnings_advisor330_level10.py \
   tests/test_earnings_advisor330_level11.py \
+  tests/test_earnings_research_policy.py \
   tests/test_earnings_evolution_trajectory.py
 ```
 
-Expected result: 131 tests pass.
+Expected result: 136 tests pass.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 
