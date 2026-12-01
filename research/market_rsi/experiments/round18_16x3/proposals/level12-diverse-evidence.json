@@ -1,0 +1,159 @@
+{
+  "schema": "earnings_evolution_proposal_v1",
+  "proposal_id": "advisor330-level12-diverse-evidence",
+  "prior_nonadvancing_levels": 9,
+  "panel_status": "reused",
+  "requested_claim": "none",
+  "score_comparison": {
+    "kind": "none",
+    "parent_score": "3.32",
+    "candidate_score": "3.32",
+    "attributed_to": "none"
+  },
+  "children": [
+    {
+      "node_id": "advisor330-l12-child-00",
+      "mechanism_family": "filing_form_portfolio",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does restricting revision evidence to periodic filings improve the paired forecast?",
+      "parameter_only": false,
+      "evidence_quality_basis": "relevance",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-01",
+      "mechanism_family": "filing_form_portfolio",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does quarterly-report evidence isolate the most decision-relevant revision signal?",
+      "parameter_only": false,
+      "evidence_quality_basis": "relevance",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-02",
+      "mechanism_family": "filing_form_portfolio",
+      "changed_stage": "evidence_selection",
+      "research_question": "Do current-report filings provide a better event-driven revision signal?",
+      "parameter_only": false,
+      "evidence_quality_basis": "relevance",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-03",
+      "mechanism_family": "filing_form_portfolio",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does requiring support from multiple filing forms reduce single-source errors?",
+      "parameter_only": false,
+      "evidence_quality_basis": "consistency",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-04",
+      "mechanism_family": "filing_recency_policy",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does using only the latest opened filing reduce stale-evidence revisions?",
+      "parameter_only": false,
+      "evidence_quality_basis": "temporal_match",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-05",
+      "mechanism_family": "filing_recency_policy",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does retaining the latest opened filing of each form balance recency and source coverage?",
+      "parameter_only": false,
+      "evidence_quality_basis": "temporal_match",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-06",
+      "mechanism_family": "filing_recency_policy",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does retaining evidence no older than the latest annual filing improve temporal alignment?",
+      "parameter_only": false,
+      "evidence_quality_basis": "temporal_match",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-07",
+      "mechanism_family": "filing_recency_policy",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does restricting evidence to the cutoff calendar quarter improve temporal alignment?",
+      "parameter_only": false,
+      "evidence_quality_basis": "temporal_match",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-08",
+      "mechanism_family": "novelty_selection",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does excluding rows with zero new information improve revision quality?",
+      "parameter_only": true,
+      "evidence_quality_basis": "novelty",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-09",
+      "mechanism_family": "novelty_selection",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does selecting rows with majority-new information improve revision quality?",
+      "parameter_only": true,
+      "evidence_quality_basis": "novelty",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-10",
+      "mechanism_family": "novelty_selection",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does selecting only completely new rows improve revision quality?",
+      "parameter_only": true,
+      "evidence_quality_basis": "novelty",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-11",
+      "mechanism_family": "novelty_selection",
+      "changed_stage": "evidence_selection",
+      "research_question": "Does retaining the most novel row per filing improve revision quality?",
+      "parameter_only": true,
+      "evidence_quality_basis": "novelty",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-12",
+      "mechanism_family": "direction_reference",
+      "changed_stage": "prediction_rule",
+      "research_question": "Does the incumbent full-family disagreement rule remain the correct negative control?",
+      "parameter_only": false,
+      "evidence_quality_basis": "consistency",
+      "role": "negative_control"
+    },
+    {
+      "node_id": "advisor330-l12-child-13",
+      "mechanism_family": "direction_reference",
+      "changed_stage": "prediction_rule",
+      "research_question": "Does excluding the original family from the direction reference reduce self-anchoring?",
+      "parameter_only": false,
+      "evidence_quality_basis": "consistency",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-14",
+      "mechanism_family": "direction_reference",
+      "changed_stage": "prediction_rule",
+      "research_question": "Does disagreement with the original forecast family identify safer corrections?",
+      "parameter_only": false,
+      "evidence_quality_basis": "consistency",
+      "role": "candidate"
+    },
+    {
+      "node_id": "advisor330-l12-child-15",
+      "mechanism_family": "direction_reference",
+      "changed_stage": "prediction_rule",
+      "research_question": "Does disagreement with a majority of family directions identify safer corrections?",
+      "parameter_only": false,
+      "evidence_quality_basis": "consistency",
+      "role": "candidate"
+    }
+  ]
+}
