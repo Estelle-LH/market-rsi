@@ -1,0 +1,43 @@
+{
+  "event_id": "round18-foundation-021",
+  "experiment_id": "round18-16x3",
+  "step": "Retain 3.32 after small robust blends were score-flat",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-020"],
+  "observed_problem": "Four levels of evidence correction had reached 3.32 but did not establish whether the evidence result should be blended with the model-family center or original baseline.",
+  "proposed_change": "Predeclare sixteen children from exactly the three selected level-four parents: agreement-center blends, disagreement-center blends, low-novelty baseline shrinkage and compatible two-parent center blends.",
+  "expected_benefit": "Improve calibration by combining two distinct information sources without changing evidence extraction, target definitions or scoring.",
+  "actual_result_or_uncertainty": "All sixteen children completed and all scored 3.32. Depending on the family, candidates changed 6 to 46 targets relative to the incumbent, but no company score changed.",
+  "what_persists": "The complete outcomes and selected-only memory persist. Small blend weights are recorded as score-insensitive; the next test expands only this same component over a bounded range.",
+  "plain_language": {
+    "what": "We tested sixteen ways to mix the evidence-based forecast with the model-family center or the original forecast.",
+    "why": "A blend can improve calibration even when changing the evidence correction itself has plateaued.",
+    "observed": "Predictions moved, but every company score stayed exactly the same and the aggregate remained 3.32.",
+    "next": "Try one wider, predeclared blend range to learn where scores actually become sensitive."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "retain_followup",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/021-advisor330-level5-flat.json",
+      "sha256": "b67746e9038b99628b97c6afc27203f988e08f05500e1d943534255d3a03f6c8"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "No prediction gain or loss versus 3.32; small blend weights are score-flat on the reused panel.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "tools/earnings_advisor330_level5.py", "sha256": "206d39444a09336d240bec74316ad3fd3f59e96b4cd2c0bb97bf9df850eb659d"},
+    {"path": "tests/test_earnings_advisor330_level5.py", "sha256": "e21d62c26c932e1026555f831666b1f3d320af848914289d9ffa32793076841e"},
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/021-advisor330-level5-flat.json",
+      "sha256": "b67746e9038b99628b97c6afc27203f988e08f05500e1d943534255d3a03f6c8"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Run one sixth 16-child level that changes only robust blend alpha over a wider bounded range."
+}

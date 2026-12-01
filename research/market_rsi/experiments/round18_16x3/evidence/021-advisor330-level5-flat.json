@@ -1,0 +1,39 @@
+{
+  "schema": "round18_advisor330_level5_public_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_panel_discovery",
+  "source_commit": "8f4c57fe6c5eeca920e073c1a642b0d15ed4c04f",
+  "parent": {"node_id": "advisor330-l2-child-00", "points": 83.0, "mean": 3.32},
+  "frontier": {
+    "children_predeclared": 16,
+    "children_fully_evaluated": 16,
+    "compatible_multi_parent_combinations_present": true,
+    "score_distribution": {"3.32": 16},
+    "selected_node_ids": [
+      "advisor330-l5-child-00",
+      "advisor330-l5-child-04",
+      "advisor330-l5-child-08"
+    ],
+    "prediction_champion_id": "advisor330-l2-child-00"
+  },
+  "best_child": {
+    "points": 83.0,
+    "mean": 3.32,
+    "delta_points_vs_parent": 0.0,
+    "delta_mean_vs_parent": 0.0,
+    "companies_higher": 0,
+    "companies_lower": 0,
+    "companies_tied": 25
+  },
+  "observed_lesson": "Small robust blends changed between 6 and 46 target predictions but every child stayed at 3.32. The blend component is score-insensitive in the tested small range, so a bounded larger-range test is warranted.",
+  "private_output": {
+    "manifest_sha256": "01e0c1fc0254f46fe95ef45fd43068b21af2687c6b654a57c20ed9be20d4d32a",
+    "result_sha256": "11bb5bc98d522d2519a3edce2853e7139a83b8b4f7f6c08d7b861f3c132b5490",
+    "paths_emitted": false,
+    "qa_or_truth_emitted": false
+  },
+  "api_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_gate": "Expand only the already-declared robust blend range in one bounded level; retain 3.32 unless strictly beaten."
+}

@@ -642,3 +642,35 @@ The complete outcomes and selected-only memory persist. Repeated gain/cap scalin
 **Next**
 
 Stop tuning correction size and test whether combining the evidence result with the model-family center produces a better calibrated forecast.
+
+## Step 21: Retain 3.32 after small robust blends were score-flat
+
+- Event: `round18-foundation-021`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tested sixteen ways to mix the evidence-based forecast with the model-family center or the original forecast.
+
+**Why**
+
+A blend can improve calibration even when changing the evidence correction itself has plateaued.
+
+**What happened**
+
+Predictions moved, but every company score stayed exactly the same and the aggregate remained 3.32.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+The complete outcomes and selected-only memory persist. Small blend weights are recorded as score-insensitive; the next test expands only this same component over a bounded range.
+
+**Next**
+
+Try one wider, predeclared blend range to learn where scores actually become sensitive.
