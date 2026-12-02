@@ -3,6 +3,7 @@ import hashlib
 import importlib
 import json
 import os
+import py_compile
 import sqlite3
 import subprocess
 import sys
@@ -250,6 +251,55 @@ class Round18FreshLiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ImportError, "not in the committed-clean"):
                 importlib.import_module(name)
         self.assertFalse(marker.exists())
+
+    def test_bound_source_guard_rejects_out_of_root_python_symlink(self):
+        root = self.root / "symlink-guarded"; tools = root / "tools"; tools.mkdir(parents=True)
+        marker = self.root / "symlink-executed"
+        outside = self.root / "outside.py"
+        outside.write_text(f"from pathlib import Path\nPath({str(marker)!r}).write_text('bad')\n")
+        name = "round18_symlink_guard_fixture"
+        (tools / f"{name}.py").symlink_to(outside)
+        sys.path.insert(0, str(tools))
+        self.addCleanup(lambda: sys.path.remove(str(tools)) if str(tools) in sys.path else None)
+        sys.modules.pop(name, None)
+        with live.bound_source_guard(root, {}):
+            with self.assertRaisesRegex(ImportError, "bound in-root"):
+                importlib.import_module(name)
+        self.assertFalse(marker.exists())
+
+    def test_bound_source_guard_rejects_sourceless_bytecode(self):
+        root = self.root / "pyc-guarded"; tools = root / "tools"; tools.mkdir(parents=True)
+        marker = self.root / "pyc-executed"
+        name = "round18_pyc_guard_fixture"
+        source = tools / f"{name}.py"
+        source.write_text(f"from pathlib import Path\nPath({str(marker)!r}).write_text('bad')\n")
+        py_compile.compile(str(source), cfile=str(tools / f"{name}.pyc"), doraise=True)
+        source.unlink()
+        sys.path.insert(0, str(tools))
+        self.addCleanup(lambda: sys.path.remove(str(tools)) if str(tools) in sys.path else None)
+        sys.modules.pop(name, None)
+        with live.bound_source_guard(root, {}):
+            with self.assertRaisesRegex(ImportError, "bound in-root"):
+                importlib.import_module(name)
+        self.assertFalse(marker.exists())
+
+    def test_bound_source_guard_executes_verified_source_not_stale_bytecode(self):
+        root = self.root / "stale-pyc-guarded"; tools = root / "tools"; tools.mkdir(parents=True)
+        name = "round18_stale_pyc_guard_fixture"
+        source = tools / f"{name}.py"
+        source.write_text("VALUE = 'old___'\n")
+        original = source.stat()
+        py_compile.compile(str(source), doraise=True)
+        source.write_text("VALUE = 'source'\n")
+        os.utime(source, ns=(original.st_atime_ns, original.st_mtime_ns))
+        expected = {f"tools/{name}.py": live.binding(source)}
+        sys.path.insert(0, str(tools))
+        self.addCleanup(lambda: sys.path.remove(str(tools)) if str(tools) in sys.path else None)
+        sys.modules.pop(name, None)
+        with live.bound_source_guard(root, expected):
+            module = importlib.import_module(name)
+        self.assertEqual(module.VALUE, "source")
+        sys.modules.pop(name, None)
 
 
 if __name__ == "__main__":
