@@ -49,6 +49,18 @@ class Round18FreshLiveTests(unittest.TestCase):
                 "research_profile": "amount_consistency_v1",
                 "research_prompt_sha256": live.amount_profile.PROMPT_SHA256}, self.root)
         self.assertEqual(applied["profile"], "amount_consistency_v1")
+        self.assertEqual(live.RESEARCH_PROFILES["family_selector_v1"],
+                         live.selector_profile.PROMPT_SHA256)
+        frozen = object()
+        modules = {"fresh": frozen}
+        with patch.object(live.selector_profile, "configure", return_value={
+                "profile": "family_selector_v1",
+                "prompt_sha256": live.selector_profile.PROMPT_SHA256}) as configured:
+            applied = live.apply_research_profile({
+                "research_profile": "family_selector_v1",
+                "research_prompt_sha256": live.selector_profile.PROMPT_SHA256}, self.root, modules)
+        configured.assert_called_once_with(self.root, frozen)
+        self.assertEqual(applied["profile"], "family_selector_v1")
 
     def test_package_manifest_verifies_every_declared_byte(self):
         package = self.root / "package"

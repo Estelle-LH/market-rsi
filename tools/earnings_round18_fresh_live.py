@@ -30,6 +30,7 @@ import subprocess
 import sys
 
 import earnings_amount_fresh_company as amount_profile
+import earnings_family_selector_company as selector_profile
 
 sys.dont_write_bytecode = True
 
@@ -41,6 +42,7 @@ HTTP_TIMEOUT_SECONDS = 600
 RESEARCH_PROFILES = {
     "original": None,
     amount_profile.PROFILE: amount_profile.PROMPT_SHA256,
+    selector_profile.PROFILE: selector_profile.PROMPT_SHA256,
 }
 ENGINE_NON_PYTHON_FILES = (
     "benchmarks/edgar_forecast/openai_runtime.json",
@@ -706,12 +708,19 @@ def import_live(engine, package, expected_files=None, excluded_files=None):
     return modules
 
 
-def apply_research_profile(plan, package):
+def apply_research_profile(plan, package, modules=None):
     profile = plan["research_profile"]
     if profile == "original":
         return {"profile": profile, "prompt_sha256": None}
     if profile == amount_profile.PROFILE:
         applied = amount_profile.configure(package)
+        if applied != {"profile": profile, "prompt_sha256": plan["research_prompt_sha256"]}:
+            raise ValueError("Applied research profile differs from frozen plan")
+        return applied
+    if profile == selector_profile.PROFILE:
+        if modules is None or "fresh" not in modules:
+            raise ValueError("Family selector requires the frozen advisor module")
+        applied = selector_profile.configure(package, modules["fresh"])
         if applied != {"profile": profile, "prompt_sha256": plan["research_prompt_sha256"]}:
             raise ValueError("Applied research profile differs from frozen plan")
         return applied
@@ -737,7 +746,7 @@ def preflight(args):
     engine = Path(plan["engine_source_root"])
     sys.meta_path.insert(0, BoundSourceFinder(engine, plan["engine_files"]))
     modules = import_live(engine, package, plan["engine_files"], plan["engine_excluded_files"])
-    applied_profile = apply_research_profile(plan, package)
+    applied_profile = apply_research_profile(plan, package, modules)
     credential(plan["credential_file"]["path"])
     deadline = (datetime.now(timezone.utc) + timedelta(seconds=300)).strftime("%Y-%m-%dT%H:%M:%SZ")
     with owner_lock(plan["ledger"]["path"]):
@@ -888,7 +897,7 @@ def run(args):
     engine = Path(plan["engine_source_root"])
     sys.meta_path.insert(0, BoundSourceFinder(engine, plan["engine_files"]))
     modules = import_live(engine, package, plan["engine_files"], plan["engine_excluded_files"])
-    apply_research_profile(plan, package)
+    apply_research_profile(plan, package, modules)
     output = Path(plan["output_root"])
     ledger = Path(plan["ledger"]["path"])
     key = credential(plan["credential_file"]["path"])
@@ -970,6 +979,10 @@ def run(args):
                     "window_charged_upper_bound_usd": summary["night_charged_upper_bound_usd"],
                     "research_profile": plan["research_profile"],
                     "plain_language": (
+                        "The model compared frozen public forecast families, verified one discrete "
+                        "anchor per target against public disclosures and sealed five estimates; "
+                        "QA and heldout were not opened."
+                        if plan["research_profile"] == selector_profile.PROFILE else
                         "The model planned searches, selected filing passages and produced five "
                         "fresh estimates for one Discovery company. The public audit and candidate "
                         "were sealed locally; QA and heldout were not opened."),
