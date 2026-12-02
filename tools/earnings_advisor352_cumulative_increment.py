@@ -48,3 +48,43 @@ def forecast(current_first_quarter, historical_increments):
     if not values:
         raise ValueError("At least one historical increment is required")
     return D(str(current_first_quarter)) + values[-1]
+
+
+def median_increment_forecast(current_first_quarter, historical_increments):
+    """Bridge a cumulative target with the robust historical increment.
+
+    This variant is useful when rolling replay shows that the latest increment
+    is noisy but the distribution of same-definition increments is stable.
+    The caller is responsible for comparing the bridge against a simple
+    same-period carry before using it on a current target.
+    """
+    values = [D(str(value)) for value in historical_increments]
+    if not values:
+        raise ValueError("At least one historical increment is required")
+    return D(str(current_first_quarter)) + D(str(median(values)))
+
+
+def cumulative_bridge_backtest(first_quarter, first_half, minimum_history=2):
+    """Replay a trailing-median increment bridge against full-period carry."""
+    first = [D(str(value)) for value in first_quarter]
+    half = [D(str(value)) for value in first_half]
+    if len(first) != len(half):
+        raise ValueError("First-quarter and first-half series must align")
+    if minimum_history < 1 or len(first) <= minimum_history:
+        raise ValueError("Insufficient history for cumulative bridge replay")
+    increments = second_quarter_increments(first, half)
+    rows = []
+    for index in range(minimum_history, len(first)):
+        bridge = first[index] + D(str(median(increments[:index])))
+        carry = half[index - 1]
+        actual = half[index]
+        rows.append({
+            "actual": actual,
+            "bridge": bridge,
+            "carry": carry,
+            "bridge_error": abs(bridge - actual),
+            "carry_error": abs(carry - actual),
+        })
+    bridge_mae = sum(row["bridge_error"] for row in rows) / D(len(rows))
+    carry_mae = sum(row["carry_error"] for row in rows) / D(len(rows))
+    return rows, {"median_increment_bridge": bridge_mae, "full_period_carry": carry_mae}
