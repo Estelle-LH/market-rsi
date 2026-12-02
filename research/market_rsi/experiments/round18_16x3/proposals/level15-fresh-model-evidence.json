@@ -1,0 +1,38 @@
+{
+  "schema": "round18_level15_fresh_model_evidence_proposal_v1",
+  "proposal_id": "round18-level15-fresh-model-evidence",
+  "evaluation_scope": "original_25_company_125_target_discovery",
+  "prediction_parent": "advisor330-l2-child-00@3.32",
+  "memory_parent": "round18-level14-sparse-family-search",
+  "hypothesis": "The 3.32 parent has exhausted deterministic transformations of the archived evidence. A fresh same-model filing-search pass may add target-specific information that changes justified forecasts; the resulting evidence can then support a new 16-child, keep-top-3 level.",
+  "research_design": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "max",
+    "companies": 25,
+    "targets": 125,
+    "logical_calls_per_company": 3,
+    "expected_logical_calls": 75,
+    "steps": [
+      "plan literal searches over the fixed public filing snapshot",
+      "select and open allowed public filing passages",
+      "produce five fresh company-level forecasts from the 3.32 parent",
+      "seal every company candidate and public audit before scoring",
+      "score the complete panel once on the same Discovery QA",
+      "derive exactly 16 attributable children from the frozen fresh evidence",
+      "score all 16 and retain at most three globally"
+    ]
+  },
+  "controls": {
+    "same_discovery_rows_for_parent_and_candidates": true,
+    "heldout_remains_sealed": true,
+    "single_existing_ledger": true,
+    "fresh_fixed_90_minute_windows": true,
+    "shared_window_limit_usd": "5",
+    "resume_only_completed_settled_roles": true,
+    "no_replay_of_completed_company": true
+  },
+  "success_criterion": "A complete 25-company candidate or one of its subsequently frozen 16 children exceeds 3.32 on the same Discovery scorer with an attributable evidence mechanism.",
+  "failure_learning": "If fresh evidence does not exceed 3.32, record whether the failure came from missing new rows, model forecast direction, transfer shrinkage, or scorer-insensitive target changes; do not relabel harness completion as research gain.",
+  "claim_limit": "Discovery only. No heldout or generalization claim.",
+  "status": "FROZEN_BEFORE_LIVE_RESULTS"
+}

@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""Run the advisor fresh-evidence routine through the original metered ledger.
+
+The command has two phases. ``prepare`` freezes the public package, 25-company
+baseline, local bundle identity, engine Source files and sole-ledger prefix.
+``run`` refuses any drift, holds the original owner lock, and resumes only from
+already settled role responses.  It never opens QA or heldout data; scoring is
+an explicit later phase in the advisor package.
+"""
+from __future__ import annotations
+
+import argparse
+from contextlib import closing, contextmanager
+from datetime import datetime, timedelta, timezone
+import fcntl
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import stat
+import sys
+
+
+SCHEMA = "round18_fresh_evidence_live_plan_v1"
+ROLES = ("plan", "select", "forecast")
+ROLE_OUTPUT_TOKENS = {"plan": 8_000, "select": 8_000, "forecast": 16_000}
+ENGINE_FILES = (
+    "tools/edgar_forecast_openai.py",
+    "tools/edgar_forecast_budget.py",
+    "tools/edgar_forecast_model_pilot.py",
+    "tools/edgar_forecast_tools.py",
+    "tools/earnings_night_budget.py",
+    "tools/earnings_population_budget.py",
+    "tools/earnings_population_model_budget.py",
+    "tools/earnings_population_additional_budget.py",
+    "tools/earnings_population_additional500_budget.py",
+    "benchmarks/edgar_forecast/openai_runtime.json",
+)
+SHA256 = re.compile(r"[0-9a-f]{64}")
+CIK = re.compile(r"CIK[0-9]{10}")
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode()
+
+
+def digest_bytes(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def digest_file(path):
+    return digest_bytes(Path(path).read_bytes())
+
+
+def binding(path):
+    path = Path(path).resolve()
+    if not path.is_file() or path.is_symlink():
+        raise ValueError(f"Regular file required: {path.name}")
+    return {"path": str(path), "sha256": digest_file(path)}
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write_new(path, value, *, mode=0o600):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False,
+                     allow_nan=False).encode() + b"\n"
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            fd = None
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+    finally:
+        if fd is not None:
+            os.close(fd)
+    return {"path": str(path.resolve()), "sha256": digest_bytes(raw)}
+
+
+def git_value(root, *args):
+    import subprocess
+    result = subprocess.run(["git", *args], cwd=root, check=True,
+                            capture_output=True, text=True)
+    return result.stdout.strip()
+
+
+def package_manifest(package):
+    package = Path(package).resolve()
+    manifest = package / "MANIFEST.sha256"
+    if not manifest.is_file() or manifest.is_symlink():
+        raise ValueError("Advisor package manifest missing")
+    entries = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9_./-]+)", line)
+        if match is None or match.group(2).startswith("/") or ".." in Path(match.group(2)).parts:
+            raise ValueError("Invalid advisor package manifest entry")
+        path = package / match.group(2)
+        if not path.is_file() or path.is_symlink() or digest_file(path) != match.group(1):
+            raise ValueError("Advisor package bytes differ from manifest")
+        entries[match.group(2)] = match.group(1)
+    required = {"fresh_company.py", "fixed-inputs.json", "filing-packets.json",
+                "filing-manifests.json", "search-revisions.json", "coauthor.py"}
+    if not required <= entries.keys():
+        raise ValueError("Advisor package is incomplete")
+    return {"manifest": binding(manifest), "entries": entries}
+
+
+def baseline_shape(package, baseline):
+    companies = read_json(Path(package) / "fixed-inputs.json")["companies"]
+    forecasts = read_json(baseline)
+    if set(forecasts) != set(companies) or len(companies) != 25:
+        raise ValueError("Expected the exact 25-company Discovery panel")
+    for cik, questions in companies.items():
+        if CIK.fullmatch(cik) is None:
+            raise ValueError("Invalid CIK identity")
+        rows = forecasts[cik].get("predictions", [])
+        if len(rows) != 5 or {row.get("target_id") for row in rows} != set(questions):
+            raise ValueError("Expected five original targets per company")
+    return forecasts, sorted(companies)
+
+
+def ledger_snapshot(ledger):
+    ledger = Path(ledger).resolve()
+    with closing(sqlite3.connect(f"file:{ledger}?mode=ro", uri=True)) as db:
+        rows = db.execute("SELECT rowid,id,model,reserved,charged,status FROM requests "
+                          "ORDER BY rowid").fetchall()
+        pending = sum(row[5] not in {"settled", "settled_upper_bound"} for row in rows)
+        config = db.execute("SELECT cap,model_cap,blocked FROM config WHERE id=1").fetchone()
+        grants = {}
+        for table in ("population_budget_amendments",
+                      "population_model_budget_amendments",
+                      "population_additional_budget_amendments",
+                      "population_additional500_budget_amendments"):
+            exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                                (table,)).fetchone()
+            grants[table] = db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] if exists else 0
+    return {
+        "max_rowid": rows[-1][0] if rows else 0,
+        "request_count": len(rows),
+        "charged_nano_usd": sum(row[4] for row in rows),
+        "rows_sha256": digest_bytes(canonical(rows)),
+        "pending": pending,
+        "config": list(config),
+        "grant_counts": grants,
+    }
+
+
+def prepare(args):
+    package = Path(args.package).resolve()
+    bundle = Path(args.bundle).resolve()
+    engine = Path(args.engine_source).resolve()
+    ledger = Path(args.ledger).resolve()
+    key_file = Path(args.key_file).resolve()
+    output = Path(args.output).resolve()
+    if output.exists():
+        raise ValueError("Fresh output directory required")
+    if not bundle.is_dir() or not engine.is_dir() or not ledger.is_file():
+        raise ValueError("Bundle, engine Source, or sole ledger missing")
+    forecasts, companies = baseline_shape(package, args.baseline)
+    package_proof = package_manifest(package)
+    key_info = key_file.stat()
+    if (not key_file.is_file() or key_file.is_symlink() or key_info.st_uid != os.getuid()
+            or stat.S_IMODE(key_info.st_mode) != 0o600):
+        raise ValueError("Credential file must be an owner-only regular file")
+    engine_files = {name: binding(engine / name) for name in ENGINE_FILES}
+    engine_head = git_value(engine, "rev-parse", "HEAD")
+    source_head = git_value(Path(__file__).resolve().parents[1], "rev-parse", "HEAD")
+    snapshot = ledger_snapshot(ledger)
+    if snapshot["pending"] or snapshot["config"][2] != 0:
+        raise ValueError("Sole ledger is not idle")
+    if any(snapshot["grant_counts"].get(name) != 1 for name in snapshot["grant_counts"]):
+        raise ValueError("Activated append-only budget chain is incomplete")
+    output.mkdir(parents=True, mode=0o700)
+    plan = {
+        "schema": SCHEMA,
+        "run_id": args.run_id,
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "max",
+        "evaluation_scope": "original_25_company_125_target_discovery",
+        "heldout_opened": False,
+        "source_commit": source_head,
+        "engine_source_commit": engine_head,
+        "engine_files": engine_files,
+        "advisor_package": package_proof,
+        "bundle_root": str(bundle),
+        "baseline": binding(args.baseline),
+        "companies": companies,
+        "roles": list(ROLES),
+        "role_max_output_tokens": ROLE_OUTPUT_TOKENS,
+        "ledger": binding(ledger),
+        "ledger_prefix": snapshot,
+        "credential_file": {"path": str(key_file), "mode": "0600", "value_logged": False},
+        "output_root": str(output),
+        "privacy": {
+            "provider_destination": "https://api.openai.com/v1/responses",
+            "public_filing_and_public_forecast_payloads_only": True,
+            "qa_read_during_generation": False,
+            "heldout_read": False,
+            "credentials_logged": False,
+        },
+        "calls_expected": 75,
+        "candidate_parent_sha256": digest_file(args.baseline),
+        "status": "PREPARED_NOT_LAUNCHED",
+    }
+    plan_binding = write_new(output / "plan.json", plan)
+    write_new(output / "events" / "000-prepared.json", {
+        "schema": "round18_fresh_evidence_event_v1", "event": "prepared",
+        "run_id": args.run_id, "plan": plan_binding, "api_calls": 0,
+        "cost_nano_usd": 0, "plain_language": (
+            "Frozen the 3.32 Discovery parent, public advisor package, 25-company order, "
+            "engine Source and existing idle ledger. No model or private scorer was opened."),
+    })
+    print(json.dumps({"status": "PREPARED", "plan": plan_binding,
+                      "companies": len(companies), "expected_calls": 75}, sort_keys=True))
+
+
+def load_plan(path):
+    path = Path(path).resolve()
+    plan = read_json(path)
+    if plan.get("schema") != SCHEMA or plan.get("status") != "PREPARED_NOT_LAUNCHED":
+        raise ValueError("Exact prepared Round18 live plan required")
+    if path != Path(plan["output_root"]) / "plan.json":
+        raise ValueError("Plan escaped its frozen output root")
+    return plan
+
+
+def credential(path):
+    path = Path(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError("Unsafe credential file")
+        with os.fdopen(fd) as stream:
+            fd = None
+            values = [line.split("=", 1)[1].strip() for line in stream
+                      if line.startswith("OPENAI_API_KEY=")]
+    finally:
+        if fd is not None:
+            os.close(fd)
+    if len(values) != 1 or not values[0] or any(c.isspace() for c in values[0]):
+        raise ValueError("OpenAI credential is not configured")
+    return values[0]
+
+
+def verify_plan(plan):
+    package = Path(plan["advisor_package"]["manifest"]["path"]).parent
+    package_manifest(package)
+    baseline_shape(package, plan["baseline"]["path"])
+    if digest_file(plan["baseline"]["path"]) != plan["baseline"]["sha256"]:
+        raise ValueError("Frozen baseline changed")
+    for item in plan["engine_files"].values():
+        if digest_file(item["path"]) != item["sha256"]:
+            raise ValueError("Reviewed engine Source changed")
+    current = ledger_snapshot(plan["ledger"]["path"])
+    prefix = plan["ledger_prefix"]
+    ledger = Path(plan["ledger"]["path"])
+    with closing(sqlite3.connect(f"file:{ledger}?mode=ro", uri=True)) as db:
+        rows = db.execute("SELECT rowid,id,model,reserved,charged,status FROM requests "
+                          "WHERE rowid<=? ORDER BY rowid", (prefix["max_rowid"],)).fetchall()
+        historical = {
+            "max_rowid": rows[-1][0] if rows else 0,
+            "request_count": len(rows),
+            "charged_nano_usd": sum(row[4] for row in rows),
+            "rows_sha256": digest_bytes(canonical(rows)),
+        }
+        appended = db.execute("SELECT id,status FROM requests WHERE rowid>? ORDER BY rowid",
+                              (prefix["max_rowid"],)).fetchall()
+    if historical != {key: prefix[key] for key in historical}:
+        raise ValueError("Sole-ledger historical prefix changed")
+    owned = set()
+    output = Path(plan["output_root"])
+    for request_path in (output / "companies").glob("*/??-request.json") if (output / "companies").exists() else ():
+        record = read_json(request_path)
+        if isinstance(record.get("request_id"), str):
+            owned.add(record["request_id"])
+    if ({row[0] for row in appended} != owned
+            or any(row[1] not in {"settled", "settled_upper_bound"} for row in appended)
+            or current["pending"]):
+        raise ValueError("Sole ledger has foreign or unresolved post-plan requests")
+    if plan["heldout_opened"] or plan["privacy"]["heldout_read"]:
+        raise ValueError("Heldout must remain sealed")
+    return package
+
+
+@contextmanager
+def owner_lock(ledger):
+    path = Path(ledger).parent / ".capacity-runtime.lock"
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("Canonical owner lock missing")
+    with path.open("rb") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def import_live(engine, package):
+    sys.path.insert(0, str(Path(engine) / "tools"))
+    sys.path.insert(0, str(package))
+    modules = {
+        "openai": importlib.import_module("edgar_forecast_openai"),
+        "night": importlib.import_module("earnings_night_budget"),
+        "population": importlib.import_module("earnings_population_budget"),
+        "model": importlib.import_module("earnings_population_model_budget"),
+        "additional500": importlib.import_module("earnings_population_additional500_budget"),
+        "fresh": importlib.import_module("fresh_company"),
+    }
+    return modules
+
+
+def resume_response(slot, turn, request):
+    response_path = slot / f"{turn:02d}-response.json"
+    request_path = slot / f"{turn:02d}-request.json"
+    if not response_path.exists() and not request_path.exists():
+        return None
+    if not response_path.is_file() or not request_path.is_file():
+        raise ValueError("Partial role request cannot be retried")
+    saved = read_json(request_path)["payload"]
+    expected = dict(request, max_output_tokens=saved.get("max_output_tokens"),
+                    service_tier="default", store=False)
+    if saved != expected:
+        raise ValueError("Saved role request differs from frozen payload")
+    response = read_json(response_path)
+    if response.get("status") != "completed":
+        raise ValueError("Only a completed settled role response may resume")
+    return response
+
+
+def run(args):
+    plan = load_plan(args.plan)
+    package = verify_plan(plan)
+    engine = Path(next(iter(plan["engine_files"].values()))["path"]).parents[1]
+    modules = import_live(engine, package)
+    output = Path(plan["output_root"])
+    ledger = Path(plan["ledger"]["path"])
+    key = credential(plan["credential_file"]["path"])
+    started = datetime.now(timezone.utc)
+    deadline = started + timedelta(seconds=args.window_seconds)
+    closure_deadline = deadline + timedelta(seconds=600)
+    deadline_utc = deadline.strftime("%Y-%m-%dT%H:%M:%SZ")
+    baseline = read_json(plan["baseline"]["path"])
+    rates = read_json(engine / "benchmarks/edgar_forecast/openai_runtime.json")["models"]["gpt-6.1-sol"]
+    snapshot = ledger_snapshot(ledger)
+    completed_before = sum((output / "companies" / cik / "candidate.json").is_file()
+                           for cik in plan["companies"])
+    with owner_lock(ledger):
+        window_number = len(list((output / "windows").glob("window-*.json"))) + 1 if (output / "windows").exists() else 1
+        write_new(output / "windows" / f"window-{window_number:03d}.json", {
+            "schema": "round18_fresh_evidence_window_v1",
+            "window_number": window_number,
+            "started_at_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "owner_deadline_utc": deadline_utc,
+            "closure_deadline_utc": closure_deadline.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "owner_seconds": args.window_seconds,
+            "closure_seconds": 600,
+            "ledger_prefix": snapshot,
+            "max_new_liability_nano_usd": 5_000_000_000,
+            "companies_complete_before": completed_before,
+        })
+        budget = modules["additional500"].Additional500Budget(
+            ledger,
+            additional_amendment_binding=modules["additional500"].binding(),
+            amendment_binding=modules["population"].amendment_binding(),
+            model_amendment_binding=modules["model"].binding(),
+            baseline={key: snapshot[key] for key in
+                      ("max_rowid", "request_count", "charged_nano_usd", "rows_sha256")},
+            deadline_utc=deadline_utc,
+            additional_cap_nano_usd=5_000_000_000,
+        )
+        client = modules["openai"].OpenAIHTTP(key, timeout=180)
+        deadline_client = modules["night"].DeadlineHTTP(
+            client, deadline_utc=deadline_utc, rollout_seconds=args.window_seconds)
+        try:
+            for cik in plan["companies"]:
+                company = output / "companies" / cik
+                candidate_path = company / "candidate.json"
+                audit_path = company / "audit.json"
+                if candidate_path.is_file() and audit_path.is_file():
+                    continue
+                company.mkdir(parents=True, exist_ok=True)
+
+                def respond(role, payload):
+                    if role not in ROLES:
+                        raise ValueError("Unexpected advisor role")
+                    turn = ROLES.index(role) + 1
+                    resumed = resume_response(company, turn, payload)
+                    if resumed is not None:
+                        return resumed
+                    config = {"max_input_tokens": 100_000,
+                              "max_output_tokens": ROLE_OUTPUT_TOKENS[role]}
+                    return modules["openai"].budgeted_response(
+                        deadline_client, payload, rates, config, budget, company, turn)
+
+                candidate, audit = modules["fresh"].fresh_company(
+                    plan["bundle_root"], cik, baseline[cik], respond)
+                write_new(candidate_path, candidate)
+                write_new(audit_path, audit)
+                completed = sum((output / "companies" / item / "candidate.json").is_file()
+                                for item in plan["companies"])
+                summary = budget.summary()
+                write_new(output / "events" / f"{completed:03d}-company-complete.json", {
+                    "schema": "round18_fresh_evidence_event_v1",
+                    "event": "company_complete", "run_id": plan["run_id"],
+                    "company_ordinal": completed, "company_id": cik,
+                    "role_calls_complete": 3,
+                    "window_charged_upper_bound_usd": summary["night_charged_upper_bound_usd"],
+                    "plain_language": (
+                        "The model planned searches, selected filing passages and produced five "
+                        "fresh estimates for one Discovery company. The public audit and candidate "
+                        "were sealed locally; QA and heldout were not opened."),
+                })
+                print(json.dumps({"company": cik, "completed": completed,
+                                  "total": len(plan["companies"]),
+                                  "window_cost_usd": summary["night_charged_upper_bound_usd"]},
+                                 sort_keys=True), flush=True)
+                if args.max_companies and completed - completed_before >= args.max_companies:
+                    break
+        finally:
+            budget.close()
+    completed = [cik for cik in plan["companies"]
+                 if (output / "companies" / cik / "candidate.json").is_file()]
+    if len(completed) == 25:
+        candidate = {cik: read_json(output / "companies" / cik / "candidate.json")
+                     for cik in plan["companies"]}
+        if not (output / "candidate.json").exists():
+            write_new(output / "candidate.json", candidate)
+    print(json.dumps({"status": "COMPLETE" if len(completed) == 25 else "PARTIAL",
+                      "companies_complete": len(completed), "total": 25,
+                      "heldout_opened": False}, sort_keys=True))
+
+
+def status(args):
+    plan = load_plan(args.plan)
+    output = Path(plan["output_root"])
+    companies = []
+    calls = 0
+    for cik in plan["companies"]:
+        company = output / "companies" / cik
+        roles = sum((company / f"{turn:02d}-response.json").is_file() for turn in range(1, 4))
+        calls += roles
+        if (company / "candidate.json").is_file():
+            companies.append(cik)
+    current = ledger_snapshot(plan["ledger"]["path"])
+    print(json.dumps({"run_id": plan["run_id"], "companies_complete": len(companies),
+                      "calls_complete": calls, "candidate_complete":
+                      (output / "candidate.json").is_file(),
+                      "new_charged_nano_usd": current["charged_nano_usd"] -
+                      plan["ledger_prefix"]["charged_nano_usd"],
+                      "pending_requests": current["pending"], "heldout_opened": False},
+                     indent=2, sort_keys=True))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    prep = sub.add_parser("prepare")
+    for name in ("package", "bundle", "baseline", "engine-source", "ledger",
+                 "key-file", "output", "run-id"):
+        prep.add_argument("--" + name, required=True)
+    live = sub.add_parser("run")
+    live.add_argument("--plan", required=True)
+    live.add_argument("--window-seconds", type=int, default=5_400,
+                      choices=range(60, 5_401), metavar="[60-5400]")
+    live.add_argument("--max-companies", type=int, default=0)
+    check = sub.add_parser("status")
+    check.add_argument("--plan", required=True)
+    args = parser.parse_args()
+    {"prepare": prepare, "run": run, "status": status}[args.command](args)
+
+
+if __name__ == "__main__":
+    main()

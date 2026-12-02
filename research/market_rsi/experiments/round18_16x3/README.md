@@ -91,6 +91,15 @@ Completed and focused-tested:
   level. None exceeded 3.32; the later levels exposed one-company loss
   boundaries and stopped those exact recipe families. Across all twelve
   levels, 192 children were fully evaluated.
+- two additional boundary levels brought the total to fourteen complete
+  16-child levels. Level 13 showed that broad forecast-family anchors were
+  harmful; Level 14 showed that sparse family-agreement nudges could tie 3.32
+  but did not improve it.
+- a tested, fail-closed fresh-evidence bridge now binds the advisor's
+  three-call-per-company search routine to the existing sole ledger, the
+  frozen 3.32 parent, fixed owner windows and resumable per-company receipts.
+  This capability is engineering readiness only until an admitted live batch
+  actually completes and is scored.
 
 The 3.32 result is a **Discovery result on the reused 25-company panel**, not a
 sealed confirmation claim. The candidate is frozen and further selection on
@@ -103,6 +112,9 @@ Pending:
 - recipient credential, ledger, Docker and formal preflight;
 - sealed independent confirmation of the frozen 3.32 candidate;
 - any paid experiment.
+- the frozen Level 15 live Discovery batch: obtain fresh model-selected filing
+  evidence for all 25 original companies, score it once, then materialize and
+  evaluate the next exactly-16-child level from that frozen evidence.
 
 Run the current zero-cost focused suite with:
 
