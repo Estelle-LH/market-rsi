@@ -26,11 +26,15 @@ def quarterly_cash_interest(debt_rows):
     return total
 
 
-def forecast_net_cash_interest(debt_rows, historical_capitalized_interest):
+def forecast_net_cash_interest(debt_rows, historical_capitalized_interest,
+                               unused_commitment=None):
     capitalized = [D(str(value)) for value in historical_capitalized_interest]
     if len(capitalized) < 3:
         raise ValueError("At least three capitalized-interest observations are required")
     gross = quarterly_cash_interest(debt_rows)
+    if unused_commitment is not None:
+        unused_balance, annual_fee_percent = unused_commitment
+        gross += quarterly_cash_interest([(unused_balance, annual_fee_percent)])
     expected_capitalized = D(str(median(capitalized)))
     return gross - expected_capitalized
 

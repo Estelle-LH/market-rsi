@@ -30,8 +30,11 @@ class DebtCashInterestTests(unittest.TestCase):
 
     def test_conservative_reporting_precision(self):
         value = forecast_net_cash_interest(
-            self.debt, ["312", "303", "281", "303", "301"])
-        self.assertEqual(round_to_hundred(value), D("600"))
+            self.debt, ["312", "303", "281", "303", "301"],
+            unused_commitment=("92500", ".25"))
+        self.assertGreater(value, D("670"))
+        self.assertLess(value, D("680"))
+        self.assertEqual(round_to_hundred(value), D("700"))
 
     def test_rejects_negative_debt(self):
         with self.assertRaises(ValueError):
