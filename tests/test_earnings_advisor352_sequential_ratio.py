@@ -71,6 +71,16 @@ class SequentialRatioTests(unittest.TestCase):
         self.assertGreater(current, D("7900"))
         self.assertLess(current, D("8000"))
 
+    def test_mesa_calibration_gross_profit_q2_to_q3_ratio(self):
+        q2 = ["6076", "6051", "6407", "7210"]
+        q3 = ["6090", "5740", "7212", "8806"]
+        rows, mae = rolling_ratio_backtest(q2, q3)
+        self.assertEqual(len(rows), 2)
+        self.assertLess(mae["trailing_median_ratio"], mae["prior_q2_carry"])
+        current = forecast("8237", sequential_ratios(q2, q3))
+        self.assertGreater(current, D("8700"))
+        self.assertLess(current, D("8800"))
+
 
 if __name__ == "__main__":
     unittest.main()
