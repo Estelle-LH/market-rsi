@@ -17,6 +17,8 @@ import fcntl
 from fractions import Fraction
 import hashlib
 import importlib
+import importlib.abc
+import importlib.machinery
 import json
 import os
 from pathlib import Path
@@ -119,27 +121,44 @@ def write_bytes_new(path, raw, *, mode=0o600):
             os.close(fd)
 
 
-def materialize_engine_source(provenance, commit, destination):
-    """Create a detached clean worktree and bind every executable local module."""
+def bind_engine_source(provenance, commit):
+    """Bind committed-clean files and explicitly quarantine dirty Python files."""
     provenance = Path(provenance).resolve()
-    destination = Path(destination).resolve()
-    subprocess.run(["git", "worktree", "add", "--detach", str(destination), commit],
-                   cwd=provenance, check=True, capture_output=True, text=True)
     result = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", commit, "--", "tools",
-         *ENGINE_NON_PYTHON_FILES], cwd=provenance, check=True,
+         "configs/earnings_coevolution", *ENGINE_NON_PYTHON_FILES], cwd=provenance, check=True,
         capture_output=True, text=True)
     names = []
     for name in result.stdout.splitlines():
-        if name in ENGINE_NON_PYTHON_FILES or (name.startswith("tools/") and name.endswith(".py")):
+        if (name in ENGINE_NON_PYTHON_FILES
+                or name.startswith("configs/earnings_coevolution/") and name.endswith(".json")
+                or name.startswith("tools/") and name.endswith(".py")):
             names.append(name)
     names = sorted(set(names))
     if not set(ENGINE_NON_PYTHON_FILES) <= set(names):
         raise ValueError("Frozen engine runtime configuration is missing")
+    trusted, excluded = {}, {}
     for name in names:
-        if (destination / name).read_bytes() != committed_file(provenance, name, commit):
-            raise ValueError("Detached engine worktree differs from its Git commit")
-    return names
+        path = provenance / name
+        committed = committed_file(provenance, name, commit)
+        if path.is_file() and not path.is_symlink() and path.read_bytes() == committed:
+            trusted[name] = binding(path)
+        else:
+            excluded[name] = {
+                "path": str(path),
+                "current_sha256": digest_file(path) if path.is_file() else None,
+                "committed_sha256": digest_bytes(committed),
+            }
+    if any(name in excluded for name in ENGINE_NON_PYTHON_FILES):
+        raise ValueError("Frozen engine runtime configuration differs from Git")
+    return trusted, excluded
+
+
+def source_status(root):
+    raw = subprocess.run(
+        ["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"],
+        cwd=root, check=True, capture_output=True).stdout
+    return {"sha256": digest_bytes(raw), "bytes": len(raw)}
 
 
 def materialize_bundle_view(bundle, destination):
@@ -274,10 +293,10 @@ def engine_dependency_closure(engine):
     return files
 
 
-def verify_loaded_engine(engine, expected_files):
+def verify_loaded_engine(engine, expected_files, excluded_files):
     expected = set(expected_files)
     closure = engine_dependency_closure(engine) | set(ENGINE_NON_PYTHON_FILES)
-    if not closure <= expected:
+    if not closure <= expected | set(excluded_files):
         raise ValueError("Engine dependency closure escaped the frozen Source export")
     loaded = loaded_engine_files(engine)
     if not loaded <= expected:
@@ -287,6 +306,38 @@ def verify_loaded_engine(engine, expected_files):
         if (Path(item["path"]) != Path(engine).resolve() / name
                 or digest_file(item["path"]) != item["sha256"]):
             raise ValueError("Loaded engine dependency bytes changed")
+
+
+class BoundSourceFinder(importlib.abc.MetaPathFinder):
+    """Fail before execution if a local module is unbound, dirty, or quarantined."""
+    def __init__(self, root, expected_files):
+        self.root = Path(root).resolve()
+        self.expected_files = expected_files
+
+    def find_spec(self, fullname, path=None, target=None):
+        spec = importlib.machinery.PathFinder.find_spec(fullname, path, target)
+        origin = getattr(spec, "origin", None) if spec is not None else None
+        if not origin or origin in {"built-in", "frozen"}:
+            return None
+        resolved = Path(origin).resolve()
+        if resolved.suffix == ".py" and resolved.is_relative_to(self.root):
+            name = str(resolved.relative_to(self.root))
+            item = self.expected_files.get(name)
+            if (item is None or Path(item["path"]) != resolved
+                    or digest_file(resolved) != item["sha256"]):
+                raise ImportError("Local engine module is not in the committed-clean Source set")
+        return None
+
+
+@contextmanager
+def bound_source_guard(root, expected_files):
+    finder = BoundSourceFinder(root, expected_files)
+    sys.meta_path.insert(0, finder)
+    try:
+        yield
+    finally:
+        if finder in sys.meta_path:
+            sys.meta_path.remove(finder)
 
 
 def package_manifest(package):
@@ -380,11 +431,10 @@ def prepare(args):
     if any(snapshot["grant_counts"].get(name) != 1 for name in snapshot["grant_counts"]):
         raise ValueError("Activated append-only budget chain is incomplete")
     output.mkdir(parents=True, mode=0o700)
-    engine = output / "engine-source"
-    engine_names = materialize_engine_source(engine_provenance, engine_head, engine)
-    engine_files = {name: binding(engine / name) for name in engine_names}
-    if not engine_dependency_closure(engine) <= set(engine_names):
-        raise ValueError("Materialized engine dependency closure is incomplete")
+    engine = engine_provenance
+    engine_files, engine_excluded = bind_engine_source(engine, engine_head)
+    if not engine_dependency_closure(engine) <= set(engine_files) | set(engine_excluded):
+        raise ValueError("Engine dependency closure is incomplete")
     bundle_view = output / "bundle-view"
     bundle_names, visible_root = materialize_bundle_view(bundle, bundle_view)
     bundle_source_files = {name: binding(bundle_view / name) for name in bundle_names}
@@ -398,8 +448,10 @@ def prepare(args):
         "source_commit": source_head,
         "engine_source_commit": engine_head,
         "engine_source_root": str(engine),
-        "engine_source_materialized_from_commit": True,
+        "engine_source_original_checkout": True,
         "engine_files": engine_files,
+        "engine_excluded_files": engine_excluded,
+        "engine_worktree_status": source_status(engine),
         "advisor_package": package_proof,
         "bundle_root": str(bundle_view),
         "bundle_provenance_root": str(bundle),
@@ -504,16 +556,20 @@ def verify_plan(plan):
         if not Path(item["path"]).is_relative_to(Path(plan["engine_source_root"])):
             raise ValueError("Reviewed engine file escaped its Source root")
     engine = Path(plan["engine_source_root"])
-    actual_engine_files = {str(path.relative_to(engine)) for path in (engine / "tools").rglob("*.py")}
-    actual_engine_files.update(ENGINE_NON_PYTHON_FILES)
-    if (plan.get("engine_source_materialized_from_commit") is not True
+    if (plan.get("engine_source_original_checkout") is not True
             or GIT_SHA.fullmatch(plan.get("engine_source_commit", "")) is None
-            or engine.parent != Path(plan["output_root"])
-            or actual_engine_files != set(plan["engine_files"])):
-        raise ValueError("Materialized engine Source identity changed")
-    if (git_value(engine, "rev-parse", "HEAD") != plan["engine_source_commit"]
-            or git_value(engine, "status", "--porcelain")):
-        raise ValueError("Detached engine Source worktree changed")
+            or git_value(engine, "rev-parse", "HEAD") != plan["engine_source_commit"]
+            or source_status(engine) != plan.get("engine_worktree_status")):
+        raise ValueError("Original engine Source identity changed")
+    for name, item in plan.get("engine_excluded_files", {}).items():
+        path = Path(item["path"])
+        current = digest_file(path) if path.is_file() else None
+        if (not path.is_relative_to(engine) or current != item.get("current_sha256")
+                or item.get("committed_sha256") == current):
+            raise ValueError("Quarantined engine Source state changed")
+    closure = engine_dependency_closure(engine) | set(ENGINE_NON_PYTHON_FILES)
+    if not closure <= set(plan["engine_files"]) | set(plan.get("engine_excluded_files", {})):
+        raise ValueError("Engine dependency closure changed")
     bundle = Path(plan["bundle_root"])
     actual_bundle_files = {
         str(path.relative_to(bundle))
@@ -569,7 +625,7 @@ def owner_lock(ledger):
         yield
 
 
-def import_live(engine, package, expected_files=None):
+def import_live(engine, package, expected_files=None, excluded_files=None):
     sys.path.insert(0, str(package))
     sys.path.insert(0, str(Path(engine) / "tools"))
     modules = {
@@ -586,7 +642,7 @@ def import_live(engine, package, expected_files=None):
     if not Path(modules["fresh"].__file__).resolve().is_relative_to(Path(package).resolve()):
         raise ValueError("Advisor module import escaped its frozen package")
     if expected_files is not None:
-        verify_loaded_engine(engine, expected_files)
+        verify_loaded_engine(engine, expected_files, excluded_files or {})
     return modules
 
 
@@ -607,7 +663,8 @@ def preflight(args):
     plan = load_plan(args.plan, args.expected_plan_sha256)
     package = verify_plan(plan)
     engine = Path(plan["engine_source_root"])
-    modules = import_live(engine, package, plan["engine_files"])
+    sys.meta_path.insert(0, BoundSourceFinder(engine, plan["engine_files"]))
+    modules = import_live(engine, package, plan["engine_files"], plan["engine_excluded_files"])
     credential(plan["credential_file"]["path"])
     deadline = (datetime.now(timezone.utc) + timedelta(seconds=300)).strftime("%Y-%m-%dT%H:%M:%SZ")
     with owner_lock(plan["ledger"]["path"]):
@@ -615,10 +672,10 @@ def preflight(args):
         snapshot = ledger_snapshot(plan["ledger"]["path"])
         with closing(open_budget(plan, modules, deadline, snapshot)) as budget:
             budget.active()
-            verify_loaded_engine(engine, plan["engine_files"])
+            verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
             verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
             summary = budget.summary()
-            verify_loaded_engine(engine, plan["engine_files"])
+            verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
             verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
     print(json.dumps({
         "status": "PASS",
@@ -685,7 +742,8 @@ def run(args):
     plan = load_plan(args.plan, args.expected_plan_sha256)
     package = verify_plan(plan)
     engine = Path(plan["engine_source_root"])
-    modules = import_live(engine, package, plan["engine_files"])
+    sys.meta_path.insert(0, BoundSourceFinder(engine, plan["engine_files"]))
+    modules = import_live(engine, package, plan["engine_files"], plan["engine_excluded_files"])
     output = Path(plan["output_root"])
     ledger = Path(plan["ledger"]["path"])
     key = credential(plan["credential_file"]["path"])
@@ -717,7 +775,7 @@ def run(args):
         })
         budget = open_budget(plan, modules, deadline_utc, snapshot)
         budget.active()
-        verify_loaded_engine(engine, plan["engine_files"])
+        verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
         verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
         client = modules["openai"].OpenAIHTTP(key, timeout=180)
         deadline_client = modules["night"].DeadlineHTTP(
@@ -748,7 +806,7 @@ def run(args):
 
                 candidate, audit = modules["fresh"].fresh_company(
                     plan["bundle_root"], cik, baseline[cik], respond)
-                verify_loaded_engine(engine, plan["engine_files"])
+                verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
                 verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
                 if already_complete:
                     if read_json(candidate_path) != candidate or read_json(audit_path) != audit:

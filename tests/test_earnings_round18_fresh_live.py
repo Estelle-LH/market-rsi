@@ -1,5 +1,6 @@
 from pathlib import Path
 import hashlib
+import importlib
 import json
 import os
 import sqlite3
@@ -199,7 +200,7 @@ class Round18FreshLiveTests(unittest.TestCase):
             self.assertEqual(live.engine_dependency_closure(engine),
                              {"tools/root.py", "tools/lazy_dep.py"})
 
-    def test_materialized_engine_uses_committed_not_dirty_bytes(self):
+    def test_engine_binding_quarantines_dirty_tracked_python(self):
         source = self.root / "source"; (source / "tools").mkdir(parents=True)
         runtime = source / live.ENGINE_NON_PYTHON_FILES[0]
         runtime.parent.mkdir(parents=True)
@@ -215,16 +216,11 @@ class Round18FreshLiveTests(unittest.TestCase):
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=source, check=True,
                                 capture_output=True, text=True).stdout.strip()
         (source / "tools" / "root.py").write_text("VALUE = 'dirty'\n")
-        exported = self.root / "exported"
-        self.addCleanup(lambda: subprocess.run(
-            ["git", "worktree", "remove", "--force", str(exported)], cwd=source,
-            check=False, capture_output=True))
-        names = live.materialize_engine_source(source, commit, exported)
-        self.assertEqual(set(names), {"tools/root.py", live.ENGINE_NON_PYTHON_FILES[0]})
-        self.assertEqual((exported / "tools" / "root.py").read_text(),
-                         "VALUE = 'committed'\n")
-        self.assertEqual(live.git_value(exported, "rev-parse", "HEAD"), commit)
-        self.assertEqual(live.git_value(exported, "status", "--porcelain"), "")
+        trusted, excluded = live.bind_engine_source(source, commit)
+        self.assertEqual(set(trusted), {live.ENGINE_NON_PYTHON_FILES[0]})
+        self.assertEqual(set(excluded), {"tools/root.py"})
+        self.assertNotEqual(excluded["tools/root.py"]["current_sha256"],
+                            excluded["tools/root.py"]["committed_sha256"])
 
     def test_bundle_view_materializes_code_and_links_only_visible_snapshot(self):
         bundle = self.root / "bundle"
@@ -240,6 +236,20 @@ class Round18FreshLiveTests(unittest.TestCase):
         link = destination / "private" / "evaluation-inputs" / "visible"
         self.assertTrue(link.is_symlink())
         self.assertEqual(link.resolve(), visible.resolve())
+
+    def test_bound_source_guard_rejects_unbound_local_module_before_execution(self):
+        root = self.root / "guarded"; tools = root / "tools"; tools.mkdir(parents=True)
+        marker = self.root / "executed"
+        name = "round18_unbound_guard_fixture"
+        (tools / f"{name}.py").write_text(
+            f"from pathlib import Path\nPath({str(marker)!r}).write_text('bad')\n")
+        sys.path.insert(0, str(tools))
+        self.addCleanup(lambda: sys.path.remove(str(tools)) if str(tools) in sys.path else None)
+        sys.modules.pop(name, None)
+        with live.bound_source_guard(root, {}):
+            with self.assertRaisesRegex(ImportError, "not in the committed-clean"):
+                importlib.import_module(name)
+        self.assertFalse(marker.exists())
 
 
 if __name__ == "__main__":
