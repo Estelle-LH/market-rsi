@@ -753,7 +753,7 @@ def response_charge(response, rates):
     return (inp - cached) * ceiling + cached * rate_unit(rates["cached"]) + out * rate_unit(rates["output"])
 
 
-def reconcile_additional500_timeout(db, evidence, request, financial):
+def reconcile_additional500_timeout(db, evidence, request, financial, prefix, owned_rows):
     """Conservatively book one sole provider-uncertain request at its ceiling."""
     request_id = evidence.get("request_id")
     reserved = evidence.get("reserved_nano_usd")
@@ -772,6 +772,23 @@ def reconcile_additional500_timeout(db, evidence, request, financial):
     config = db.execute("SELECT cap,model_cap,blocked FROM config WHERE id=1").fetchone()
     if config != (financial.old.CAP, financial.old.FULL_MODEL_CAP, 1):
         raise ValueError("Original cumulative400/model100 blocked configuration required")
+    historical_rows = db.execute(
+        "SELECT rowid,id,model,reserved,charged,status FROM requests WHERE rowid<=? ORDER BY rowid",
+        (prefix["max_rowid"],)).fetchall()
+    historical = {
+        "max_rowid": historical_rows[-1][0] if historical_rows else 0,
+        "request_count": len(historical_rows),
+        "charged_nano_usd": sum(row[4] for row in historical_rows),
+        "rows_sha256": digest_bytes(canonical(historical_rows)),
+    }
+    if historical != {key: prefix[key] for key in historical}:
+        raise ValueError("Frozen v11 sole-ledger historical prefix changed")
+    appended = db.execute(
+        "SELECT id,model,reserved,charged,status FROM requests WHERE rowid>? ORDER BY rowid",
+        (prefix["max_rowid"],)).fetchall()
+    if (len(appended) != len(owned_rows)
+            or {row[0]: tuple(row[1:]) for row in appended} != owned_rows):
+        raise ValueError("Post-plan ledger rows differ from the exact owned requests")
     rows = db.execute("SELECT id,model,reserved,charged,status FROM requests "
                       "WHERE status NOT IN ('settled','settled_upper_bound')").fetchall()
     if rows != [expected]:
@@ -794,6 +811,13 @@ def reconcile_additional500_timeout(db, evidence, request, financial):
     if (after != before or db.execute("SELECT 1 FROM requests WHERE status NOT IN "
             "('settled','settled_upper_bound')").fetchone()):
         raise ValueError("Conservative reconciliation changed liabilities or left unresolved rows")
+    expected_after = dict(owned_rows)
+    expected_after[request_id] = (model, reserved, reserved, "settled_upper_bound")
+    appended_after = db.execute(
+        "SELECT id,model,reserved,charged,status FROM requests WHERE rowid>? ORDER BY rowid",
+        (prefix["max_rowid"],)).fetchall()
+    if {row[0]: tuple(row[1:]) for row in appended_after} != expected_after:
+        raise ValueError("Only the exact uncertain row may change during reconciliation")
     db.execute("UPDATE config SET blocked=0 WHERE id=1")
     return {"request_id": request_id, "charged_nano_usd": reserved,
             "status": "settled_upper_bound"}
@@ -993,33 +1017,52 @@ def reconcile_timeout(args):
     financial = importlib.import_module("earnings_population_additional500_budget")
     verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
     ledger = Path(plan["ledger"]["path"])
+    rates = read_json(engine / "benchmarks/edgar_forecast/openai_runtime.json")["models"]["gpt-6.1-sol"]
+    owned_rows = {}
+    for saved_request in sorted((output / "companies").glob("*/??-request.json")):
+        saved = read_json(saved_request)
+        saved_id = saved.get("request_id")
+        saved_reserved = saved.get("reserved_nano_usd")
+        saved_response = saved_request.with_name(saved_request.name.replace("-request", "-response"))
+        if (type(saved_id) is not str or not saved_id or type(saved_reserved) is not int
+                or saved_reserved <= 0 or saved_id in owned_rows):
+            raise ValueError("Owned request identity is malformed or duplicated")
+        if saved_response.is_file():
+            response = read_json(saved_response)
+            owned_rows[saved_id] = (rates["api_model"], saved_reserved,
+                                    response_charge(response, rates), "settled")
+        elif saved_id == evidence["request_id"]:
+            owned_rows[saved_id] = (rates["api_model"], saved_reserved, 0, "uncertain")
+        else:
+            raise ValueError("A non-target owned request lacks its response")
     with owner_lock(ledger):
         db = financial.old.connect_existing(ledger)
         try:
             db.execute("BEGIN IMMEDIATE")
             try:
-                result = reconcile_additional500_timeout(db, evidence, request, financial)
+                result = reconcile_additional500_timeout(
+                    db, evidence, request, financial, plan["ledger_prefix"], owned_rows)
                 db.execute("COMMIT")
             except BaseException:
                 db.execute("ROLLBACK")
                 raise
         finally:
             db.close()
-    current = ledger_snapshot(ledger)
-    if current["pending"] or current["config"][2] != 0:
-        raise ValueError("Ledger remained blocked after conservative reconciliation")
-    receipt = write_new(output / "events" / "002-forecast-timeout-reconciled.json", {
-        "schema": "round18_provider_uncertainty_reconciliation_v1",
-        "run_id": plan["run_id"],
-        "evidence": evidence["_binding"],
-        **result,
-        "actual_charge_known": False,
-        "response_recovered": False,
-        "request_retry_authorized": False,
-        "candidate_complete": False,
-        "ledger_pending": current["pending"],
-        "ledger_blocked": bool(current["config"][2]),
-    })
+        current = ledger_snapshot(ledger)
+        if current["pending"] or current["config"][2] != 0:
+            raise ValueError("Ledger remained blocked after conservative reconciliation")
+        receipt = write_new(output / "events" / "002-forecast-timeout-reconciled.json", {
+            "schema": "round18_provider_uncertainty_reconciliation_v1",
+            "run_id": plan["run_id"],
+            "evidence": evidence["_binding"],
+            **result,
+            "actual_charge_known": False,
+            "response_recovered": False,
+            "request_retry_authorized": False,
+            "candidate_complete": False,
+            "ledger_pending": current["pending"],
+            "ledger_blocked": bool(current["config"][2]),
+        })
     print(json.dumps({"status": "RECONCILED_AT_FULL_CEILING", "receipt": receipt,
                       **result, "candidate_complete": False}, sort_keys=True))
 

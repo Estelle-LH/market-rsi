@@ -368,7 +368,11 @@ class Round18FreshLiveTests(unittest.TestCase):
                     "retry_performed": False, "candidate_complete": False,
                     "_binding": {"sha256": "b" * 64}}
         request = {"request_id": "req", "reserved_nano_usd": 230860000}
-        result = live.reconcile_additional500_timeout(db, evidence, request, Financial)
+        prefix = {"max_rowid": 0, "request_count": 0, "charged_nano_usd": 0,
+                  "rows_sha256": live.digest_bytes(live.canonical([]))}
+        owned = {"req": ("gpt-6.1-sol", 230860000, 0, "uncertain")}
+        result = live.reconcile_additional500_timeout(
+            db, evidence, request, Financial, prefix, owned)
         self.assertEqual(result["status"], "settled_upper_bound")
         self.assertEqual(db.execute("select charged,status from requests").fetchone(),
                          (230860000, "settled_upper_bound"))
