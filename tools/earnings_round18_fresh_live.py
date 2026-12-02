@@ -35,6 +35,7 @@ sys.dont_write_bytecode = True
 SCHEMA = "round18_fresh_evidence_live_plan_v1"
 ROLES = ("plan", "select", "forecast")
 ROLE_OUTPUT_TOKENS = {"plan": 8_000, "select": 8_000, "forecast": 16_000}
+HTTP_TIMEOUT_SECONDS = 600
 ENGINE_NON_PYTHON_FILES = (
     "benchmarks/edgar_forecast/openai_runtime.json",
 )
@@ -504,6 +505,7 @@ def prepare(args):
         "companies": companies,
         "roles": list(ROLES),
         "role_max_output_tokens": ROLE_OUTPUT_TOKENS,
+        "http_timeout_seconds": HTTP_TIMEOUT_SECONDS,
         "ledger": binding(ledger),
         "ledger_prefix": snapshot,
         "credential_file": {"path": str(key_file), "mode": "0600", "value_logged": False},
@@ -586,6 +588,7 @@ def verify_plan(plan):
             or plan.get("evaluation_scope") != "original_25_company_125_target_discovery"
             or plan.get("roles") != list(ROLES)
             or plan.get("role_max_output_tokens") != ROLE_OUTPUT_TOKENS
+            or plan.get("http_timeout_seconds") != HTTP_TIMEOUT_SECONDS
             or plan.get("calls_expected") != 75
             or plan.get("candidate_parent_sha256") != PARENT_SHA256
             or plan.get("candidate_parent_node_id") != PARENT_NODE_ID
@@ -890,7 +893,7 @@ def run(args):
         budget.active()
         verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
         verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
-        client = modules["openai"].OpenAIHTTP(key, timeout=180)
+        client = modules["openai"].OpenAIHTTP(key, timeout=HTTP_TIMEOUT_SECONDS)
         deadline_client = modules["night"].DeadlineHTTP(
             client, deadline_utc=deadline_utc, rollout_seconds=args.window_seconds)
         try:
