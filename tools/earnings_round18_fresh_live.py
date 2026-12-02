@@ -335,27 +335,35 @@ class BoundSourceLoader(importlib.abc.Loader):
 class BoundSourceFinder(importlib.abc.MetaPathFinder):
     """Fail before execution if a local module is unbound, dirty, or quarantined."""
     def __init__(self, root, expected_files):
+        self.lexical_root = Path(os.path.abspath(root))
         self.root = Path(root).resolve()
         self.expected_files = expected_files
+
+    def source_name(self, value):
+        lexical = Path(os.path.abspath(value))
+        for root in (self.lexical_root, self.root):
+            if lexical.is_relative_to(root):
+                return str(lexical.relative_to(root))
+        return None
 
     def find_spec(self, fullname, path=None, target=None):
         spec = importlib.machinery.PathFinder.find_spec(fullname, path, target)
         origin = getattr(spec, "origin", None) if spec is not None else None
         locations = getattr(spec, "submodule_search_locations", None) if spec is not None else None
         if not origin or origin in {"built-in", "frozen"}:
-            if locations and any(Path(os.path.abspath(item)).is_relative_to(self.root)
-                                 for item in locations):
+            if locations and any(self.source_name(item) is not None for item in locations):
                 raise ImportError("Unbound local namespace package is not executable")
             return None
         origin_path = Path(os.path.abspath(origin))
-        lexical = origin_path.parent.resolve() / origin_path.name
         resolved = Path(origin).resolve()
-        if lexical.is_relative_to(self.root):
-            if resolved.suffix != ".py" or not resolved.is_relative_to(self.root):
+        name = self.source_name(origin_path)
+        if name is not None:
+            canonical = self.root / name
+            if (resolved.suffix != ".py" or not resolved.is_relative_to(self.root)
+                    or resolved != canonical):
                 raise ImportError("Local engine import must be a bound in-root Python source file")
-            name = str(resolved.relative_to(self.root))
             item = self.expected_files.get(name)
-            if (item is None or Path(item["path"]) != resolved
+            if (item is None or Path(item["path"]) != canonical
                     or digest_file(resolved) != item["sha256"]):
                 raise ImportError("Local engine module is not in the committed-clean Source set")
             loader = BoundSourceLoader(resolved, item["sha256"],

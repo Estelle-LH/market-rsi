@@ -267,6 +267,38 @@ class Round18FreshLiveTests(unittest.TestCase):
                 importlib.import_module(name)
         self.assertFalse(marker.exists())
 
+    def test_bound_source_guard_rejects_out_of_root_package_directory_symlink(self):
+        root = self.root / "package-symlink-guarded"
+        tools = root / "tools"; tools.mkdir(parents=True)
+        marker = self.root / "package-symlink-executed"
+        outside = self.root / "outside-package"; outside.mkdir()
+        name = "round18_package_symlink_guard_fixture"
+        (outside / "__init__.py").write_text(
+            f"from pathlib import Path\nPath({str(marker)!r}).write_text('bad')\n")
+        (tools / name).symlink_to(outside, target_is_directory=True)
+        sys.path.insert(0, str(tools))
+        self.addCleanup(lambda: sys.path.remove(str(tools)) if str(tools) in sys.path else None)
+        sys.modules.pop(name, None)
+        with live.bound_source_guard(root, {}):
+            with self.assertRaisesRegex(ImportError, "bound in-root"):
+                importlib.import_module(name)
+        self.assertFalse(marker.exists())
+
+    def test_bound_source_guard_rejects_alias_to_different_trusted_file(self):
+        root = self.root / "trusted-alias-guarded"
+        tools = root / "tools"; tools.mkdir(parents=True)
+        trusted = tools / "round18_trusted_guard_fixture.py"
+        trusted.write_text("VALUE = 'trusted'\n")
+        alias = "round18_alias_guard_fixture"
+        (tools / f"{alias}.py").symlink_to(trusted)
+        expected = {"tools/round18_trusted_guard_fixture.py": live.binding(trusted)}
+        sys.path.insert(0, str(tools))
+        self.addCleanup(lambda: sys.path.remove(str(tools)) if str(tools) in sys.path else None)
+        sys.modules.pop(alias, None)
+        with live.bound_source_guard(root, expected):
+            with self.assertRaisesRegex(ImportError, "bound in-root"):
+                importlib.import_module(alias)
+
     def test_bound_source_guard_rejects_sourceless_bytecode(self):
         root = self.root / "pyc-guarded"; tools = root / "tools"; tools.mkdir(parents=True)
         marker = self.root / "pyc-executed"
