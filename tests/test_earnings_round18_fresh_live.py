@@ -115,7 +115,7 @@ class Round18FreshLiveTests(unittest.TestCase):
 
     def test_engine_root_is_explicit_not_inferred_from_sorted_files(self):
         plan = {"engine_source_root": "/engine",
-                "engine_files": {"benchmarks/z.json": {"path": "/engine/benchmarks/z.json"},
+                "engine_files": {"benchmarks/x/z.json": {"path": "/engine/benchmarks/x/z.json"},
                                  "tools/a.py": {"path": "/engine/tools/a.py"}}}
         self.assertEqual(Path(plan["engine_source_root"]), Path("/engine"))
         self.assertNotEqual(Path(next(iter(plan["engine_files"].values()))["path"]).parents[1],
