@@ -113,6 +113,14 @@ class Round18FreshLiveTests(unittest.TestCase):
         self.assertEqual(calls["kwargs"]["additional_cap_nano_usd"], 5_000_000_000)
         self.assertEqual(calls["kwargs"]["baseline"], prefix)
 
+    def test_engine_root_is_explicit_not_inferred_from_sorted_files(self):
+        plan = {"engine_source_root": "/engine",
+                "engine_files": {"benchmarks/z.json": {"path": "/engine/benchmarks/z.json"},
+                                 "tools/a.py": {"path": "/engine/tools/a.py"}}}
+        self.assertEqual(Path(plan["engine_source_root"]), Path("/engine"))
+        self.assertNotEqual(Path(next(iter(plan["engine_files"].values()))["path"]).parents[1],
+                            Path(plan["engine_source_root"]))
+
 
 if __name__ == "__main__":
     unittest.main()

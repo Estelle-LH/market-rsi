@@ -188,6 +188,7 @@ def prepare(args):
         "heldout_opened": False,
         "source_commit": source_head,
         "engine_source_commit": engine_head,
+        "engine_source_root": str(engine),
         "engine_files": engine_files,
         "advisor_package": package_proof,
         "bundle_root": str(bundle),
@@ -264,6 +265,10 @@ def verify_plan(plan):
     for item in plan["engine_files"].values():
         if digest_file(item["path"]) != item["sha256"]:
             raise ValueError("Reviewed engine Source changed")
+        if not Path(item["path"]).is_relative_to(Path(plan["engine_source_root"])):
+            raise ValueError("Reviewed engine file escaped its Source root")
+    if git_value(plan["engine_source_root"], "rev-parse", "HEAD") != plan["engine_source_commit"]:
+        raise ValueError("Engine Source commit changed")
     current = ledger_snapshot(plan["ledger"]["path"])
     prefix = plan["ledger_prefix"]
     ledger = Path(plan["ledger"]["path"])
@@ -335,7 +340,7 @@ def open_budget(plan, modules, deadline_utc, baseline):
 def preflight(args):
     plan = load_plan(args.plan)
     package = verify_plan(plan)
-    engine = Path(next(iter(plan["engine_files"].values()))["path"]).parents[1]
+    engine = Path(plan["engine_source_root"])
     modules = import_live(engine, package)
     credential(plan["credential_file"]["path"])
     snapshot = ledger_snapshot(plan["ledger"]["path"])
@@ -379,7 +384,7 @@ def resume_response(slot, turn, request):
 def run(args):
     plan = load_plan(args.plan)
     package = verify_plan(plan)
-    engine = Path(next(iter(plan["engine_files"].values()))["path"]).parents[1]
+    engine = Path(plan["engine_source_root"])
     modules = import_live(engine, package)
     output = Path(plan["output_root"])
     ledger = Path(plan["ledger"]["path"])
