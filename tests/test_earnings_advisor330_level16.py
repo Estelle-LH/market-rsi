@@ -3,10 +3,16 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from earnings_advisor330_level16 import level16_specs, load_fresh_revisions
+from earnings_advisor330_level16 import company_ids_from_plan, level16_specs, load_fresh_revisions
 
 
 class Advisor330Level16Tests(unittest.TestCase):
+    def test_company_order_is_exact_string_list(self):
+        companies = [f"CIK{index:010d}" for index in range(25)]
+        self.assertEqual(company_ids_from_plan({"companies": companies}), companies)
+        with self.assertRaises(ValueError):
+            company_ids_from_plan({"companies": [{"cik": cik} for cik in companies]})
+
     def test_sixteen_single_field_fresh_audit_specs(self):
         specs = level16_specs()
         self.assertEqual(len(specs), 16)

@@ -49,6 +49,15 @@ def load_fresh_revisions(run_root, company_ids):
     return revisions, bindings
 
 
+def company_ids_from_plan(plan):
+    company_ids = plan.get("companies")
+    if (not isinstance(company_ids, list) or len(company_ids) != 25
+            or any(not isinstance(cik, str) or not cik.startswith("CIK") for cik in company_ids)
+            or len(set(company_ids)) != 25):
+        raise ValueError("Exact 25-company run order required")
+    return company_ids
+
+
 def _proposal_matches(proposal, specs, parent_sha256, fresh_sha256, fresh_plan_sha256):
     expected = [(row["node_id"], row["mechanism_family"], row["changed_field"],
                  row["changed_value"], digest(row["policy"])) for row in specs]
@@ -85,8 +94,8 @@ def run(package, bundle, parent_path, fresh_path, fresh_plan_path,
             or fresh_plan.get("heldout_opened") is not False
             or fresh_plan.get("candidate_parent_sha256") != parent_sha256):
         raise ValueError("Fresh run plan does not bind the frozen parent")
-    company_ids = [row["cik"] for row in fresh_plan.get("companies", [])]
-    if len(company_ids) != 25 or len(set(company_ids)) != 25 or set(company_ids) != set(parent):
+    company_ids = company_ids_from_plan(fresh_plan)
+    if set(company_ids) != set(parent):
         raise ValueError("Exact 25-company run order required")
     revisions, audit_bindings = load_fresh_revisions(fresh_plan["output_root"], company_ids)
     specs = level16_specs()
