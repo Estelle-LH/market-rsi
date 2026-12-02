@@ -38,6 +38,18 @@ class Round18FreshLiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hash differs"):
             live.load_plan(path, "0" * 64)
 
+    def test_research_profiles_bind_exact_prompt(self):
+        self.assertEqual(live.RESEARCH_PROFILES["original"], None)
+        self.assertEqual(live.RESEARCH_PROFILES["amount_consistency_v1"],
+                         live.amount_profile.PROMPT_SHA256)
+        with patch.object(live.amount_profile, "configure", return_value={
+                "profile": "amount_consistency_v1",
+                "prompt_sha256": live.amount_profile.PROMPT_SHA256}):
+            applied = live.apply_research_profile({
+                "research_profile": "amount_consistency_v1",
+                "research_prompt_sha256": live.amount_profile.PROMPT_SHA256}, self.root)
+        self.assertEqual(applied["profile"], "amount_consistency_v1")
+
     def test_package_manifest_verifies_every_declared_byte(self):
         package = self.root / "package"
         package.mkdir()

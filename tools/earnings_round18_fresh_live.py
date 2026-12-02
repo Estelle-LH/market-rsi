@@ -29,6 +29,8 @@ import stat
 import subprocess
 import sys
 
+import earnings_amount_fresh_company as amount_profile
+
 sys.dont_write_bytecode = True
 
 
@@ -36,6 +38,10 @@ SCHEMA = "round18_fresh_evidence_live_plan_v1"
 ROLES = ("plan", "select", "forecast")
 ROLE_OUTPUT_TOKENS = {"plan": 8_000, "select": 8_000, "forecast": 16_000}
 HTTP_TIMEOUT_SECONDS = 600
+RESEARCH_PROFILES = {
+    "original": None,
+    amount_profile.PROFILE: amount_profile.PROMPT_SHA256,
+}
 ENGINE_NON_PYTHON_FILES = (
     "benchmarks/edgar_forecast/openai_runtime.json",
 )
@@ -462,6 +468,9 @@ def prepare(args):
     if not bundle.is_dir() or not engine_provenance.is_dir() or not ledger.is_file():
         raise ValueError("Bundle, engine Source, or sole ledger missing")
     forecasts, companies = baseline_shape(package, args.baseline)
+    research_profile = getattr(args, "research_profile", "original")
+    if research_profile not in RESEARCH_PROFILES:
+        raise ValueError("Unknown research profile")
     package_proof = package_manifest(package)
     key_info = key_file.stat()
     if (not key_file.is_file() or key_file.is_symlink() or key_info.st_uid != os.getuid()
@@ -487,6 +496,8 @@ def prepare(args):
         "run_id": args.run_id,
         "model": "gpt-6.1-sol",
         "reasoning_effort": "max",
+        "research_profile": research_profile,
+        "research_prompt_sha256": RESEARCH_PROFILES[research_profile],
         "evaluation_scope": "original_25_company_125_target_discovery",
         "heldout_opened": False,
         "source_commit": source_head,
@@ -528,7 +539,8 @@ def prepare(args):
         "run_id": args.run_id, "plan": plan_binding, "api_calls": 0,
         "cost_nano_usd": 0, "plain_language": (
             "Frozen the 3.32 Discovery parent, public advisor package, 25-company order, "
-            "engine Source and existing idle ledger. No model or private scorer was opened."),
+            f"{research_profile} research profile, engine Source and existing idle ledger. "
+            "No model or private scorer was opened."),
     })
     print(json.dumps({"status": "PREPARED", "plan": plan_binding,
                       "companies": len(companies), "expected_calls": 75}, sort_keys=True))
@@ -585,6 +597,8 @@ def verify_plan(plan):
     if (companies != plan["companies"] or tuple(companies) != EXPECTED_CIKS
             or plan.get("model") != "gpt-6.1-sol"
             or plan.get("reasoning_effort") != "max"
+            or plan.get("research_profile") not in RESEARCH_PROFILES
+            or plan.get("research_prompt_sha256") != RESEARCH_PROFILES[plan["research_profile"]]
             or plan.get("evaluation_scope") != "original_25_company_125_target_discovery"
             or plan.get("roles") != list(ROLES)
             or plan.get("role_max_output_tokens") != ROLE_OUTPUT_TOKENS
@@ -692,6 +706,18 @@ def import_live(engine, package, expected_files=None, excluded_files=None):
     return modules
 
 
+def apply_research_profile(plan, package):
+    profile = plan["research_profile"]
+    if profile == "original":
+        return {"profile": profile, "prompt_sha256": None}
+    if profile == amount_profile.PROFILE:
+        applied = amount_profile.configure(package)
+        if applied != {"profile": profile, "prompt_sha256": plan["research_prompt_sha256"]}:
+            raise ValueError("Applied research profile differs from frozen plan")
+        return applied
+    raise ValueError("Unknown frozen research profile")
+
+
 def open_budget(plan, modules, deadline_utc, baseline):
     return modules["additional500"].Additional500Budget(
         plan["ledger"]["path"],
@@ -711,6 +737,7 @@ def preflight(args):
     engine = Path(plan["engine_source_root"])
     sys.meta_path.insert(0, BoundSourceFinder(engine, plan["engine_files"]))
     modules = import_live(engine, package, plan["engine_files"], plan["engine_excluded_files"])
+    applied_profile = apply_research_profile(plan, package)
     credential(plan["credential_file"]["path"])
     deadline = (datetime.now(timezone.utc) + timedelta(seconds=300)).strftime("%Y-%m-%dT%H:%M:%SZ")
     with owner_lock(plan["ledger"]["path"]):
@@ -734,6 +761,7 @@ def preflight(args):
         "effective_total_cap_usd": summary["cap_usd"],
         "effective_model_cap_usd": summary["dispatch_model_caps_usd"]["gpt-6.1-sol"],
         "window_cap_usd": summary["night_cap_usd"],
+        "research_profile": applied_profile,
     }, sort_keys=True))
 
 
@@ -860,6 +888,7 @@ def run(args):
     engine = Path(plan["engine_source_root"])
     sys.meta_path.insert(0, BoundSourceFinder(engine, plan["engine_files"]))
     modules = import_live(engine, package, plan["engine_files"], plan["engine_excluded_files"])
+    apply_research_profile(plan, package)
     output = Path(plan["output_root"])
     ledger = Path(plan["ledger"]["path"])
     key = credential(plan["credential_file"]["path"])
@@ -939,6 +968,7 @@ def run(args):
                     "company_ordinal": completed, "company_id": cik,
                     "role_calls_complete": 3,
                     "window_charged_upper_bound_usd": summary["night_charged_upper_bound_usd"],
+                    "research_profile": plan["research_profile"],
                     "plain_language": (
                         "The model planned searches, selected filing passages and produced five "
                         "fresh estimates for one Discovery company. The public audit and candidate "
@@ -1077,6 +1107,7 @@ def main():
     for name in ("package", "bundle", "baseline", "engine-source", "ledger",
                  "key-file", "output", "run-id"):
         prep.add_argument("--" + name, required=True)
+    prep.add_argument("--research-profile", choices=tuple(RESEARCH_PROFILES), default="original")
     live = sub.add_parser("run")
     live.add_argument("--plan", required=True)
     live.add_argument("--expected-plan-sha256", required=True)
