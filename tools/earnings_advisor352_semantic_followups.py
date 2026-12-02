@@ -85,6 +85,7 @@ def run(package, bundle, parent_path, sweep_path, output, source_commit):
         _observation(sweep, "CIK0000936528", "T005", "125000000"),
         _observation(sweep, "CIK0000849146", "T004", "21800"),
     ]
+    digi_localization = _observation(sweep, "CIK0000854775", "T002", "350")
     if any(D(row["delta_points"]) <= 0 or len(row["source_families"]) < 2
            for row in candidates):
         raise ValueError("Candidate lacks positive localization or multi-family support")
@@ -109,6 +110,13 @@ def run(package, bundle, parent_path, sweep_path, output, source_commit):
         "parent_predictions_sha256": hashlib.sha256(canonical(parent)).hexdigest(),
         "sweep_result_sha256": sha256(sweep_path),
         "candidates": frozen, "rejected": rejected,
+        "mechanism_only_reversion": {
+            "company_id": digi_localization["company_id"],
+            "target_id": digi_localization["target_id"],
+            "from_value": digi_localization["candidate_value"],
+            "to_value": digi_localization["parent_value"],
+            "reason": "No same-definition historical quarterly series exists.",
+        },
         "selection_rule": (
             "positive frozen value, support from at least two public families, and no "
             "known metric/period/entity/unit collision"
@@ -131,10 +139,18 @@ def run(package, bundle, parent_path, sweep_path, output, source_commit):
                 before, after, parent if len(outcomes) == 0 else previous, combined)})
             previous = combined
         combined_scores = coauthor.scores(bundle, combined)
+        mechanism = apply_atomic(combined, {
+            "company_id": digi_localization["company_id"],
+            "target_id": digi_localization["target_id"],
+            "candidate_value": digi_localization["parent_value"],
+        })
+        mechanism_scores = coauthor.scores(bundle, mechanism)
     finally:
         sys.path.pop(0)
     candidate_binding = _write(output, "candidates/semantic-combined.json", combined)
+    mechanism_binding = _write(output, "candidates/mechanism-combined.json", mechanism)
     combined_score = _score_summary(parent_scores, combined_scores, parent, combined)
+    mechanism_score = _score_summary(parent_scores, mechanism_scores, parent, mechanism)
     result = {
         "schema": SCHEMA, "stage": "level_complete", "source_commit": source_commit,
         "pre_score_lock": pre_score, "parent_score": {
@@ -144,6 +160,8 @@ def run(package, bundle, parent_path, sweep_path, output, source_commit):
         "outcomes": outcomes, "rejected": rejected,
         "combined_candidate": candidate_binding, "combined_score": combined_score,
         "prediction_champion_id": "advisor352-semantic-combined",
+        "mechanism_candidate": mechanism_binding, "mechanism_score": mechanism_score,
+        "mechanism_champion_id": "advisor352-mechanism-combined",
         "evaluation_scope": "reused_panel_discovery", "confirmation_claim": False,
         "additional_panel_opened": False, "provider_calls": 0, "cost_nano_usd": 0,
     }
@@ -159,6 +177,7 @@ def main():
     result = run(args.package, args.bundle, args.parent_path, args.sweep_path,
                  args.output, args.source_commit)
     print(json.dumps({"combined_score": result["combined_score"],
+                      "mechanism_score": result["mechanism_score"],
                       "rejected": result["rejected"],
                       "provider_calls": 0, "cost_nano_usd": 0}, sort_keys=True))
 
