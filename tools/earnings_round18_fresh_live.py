@@ -252,6 +252,10 @@ def credential(path):
 
 
 def verify_plan(plan):
+    source_root = Path(__file__).resolve().parents[1]
+    if (git_value(source_root, "rev-parse", "HEAD") != plan["source_commit"]
+            or git_value(source_root, "status", "--porcelain")):
+        raise ValueError("Round18 Source commit or clean-tree identity changed")
     package = Path(plan["advisor_package"]["manifest"]["path"]).parent
     package_manifest(package)
     baseline_shape(package, plan["baseline"]["path"])
@@ -315,6 +319,45 @@ def import_live(engine, package):
     return modules
 
 
+def open_budget(plan, modules, deadline_utc, baseline):
+    return modules["additional500"].Additional500Budget(
+        plan["ledger"]["path"],
+        additional_amendment_binding=modules["additional500"].binding(),
+        amendment_binding=modules["population"].amendment_binding(),
+        model_amendment_binding=modules["model"].binding(),
+        baseline={key: baseline[key] for key in
+                  ("max_rowid", "request_count", "charged_nano_usd", "rows_sha256")},
+        deadline_utc=deadline_utc,
+        additional_cap_nano_usd=5_000_000_000,
+    )
+
+
+def preflight(args):
+    plan = load_plan(args.plan)
+    package = verify_plan(plan)
+    engine = Path(next(iter(plan["engine_files"].values()))["path"]).parents[1]
+    modules = import_live(engine, package)
+    credential(plan["credential_file"]["path"])
+    snapshot = ledger_snapshot(plan["ledger"]["path"])
+    deadline = (datetime.now(timezone.utc) + timedelta(seconds=300)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with owner_lock(plan["ledger"]["path"]):
+        with closing(open_budget(plan, modules, deadline, snapshot)) as budget:
+            budget.active()
+            summary = budget.summary()
+    print(json.dumps({
+        "status": "PASS",
+        "api_calls": 0,
+        "cost_nano_usd": 0,
+        "companies": 25,
+        "expected_logical_calls": 75,
+        "heldout_opened": False,
+        "ledger_pending": snapshot["pending"],
+        "effective_total_cap_usd": summary["cap_usd"],
+        "effective_model_cap_usd": summary["dispatch_model_caps_usd"]["gpt-6.1-sol"],
+        "window_cap_usd": summary["night_cap_usd"],
+    }, sort_keys=True))
+
+
 def resume_response(slot, turn, request):
     response_path = slot / f"{turn:02d}-response.json"
     request_path = slot / f"{turn:02d}-request.json"
@@ -364,16 +407,7 @@ def run(args):
             "max_new_liability_nano_usd": 5_000_000_000,
             "companies_complete_before": completed_before,
         })
-        budget = modules["additional500"].Additional500Budget(
-            ledger,
-            additional_amendment_binding=modules["additional500"].binding(),
-            amendment_binding=modules["population"].amendment_binding(),
-            model_amendment_binding=modules["model"].binding(),
-            baseline={key: snapshot[key] for key in
-                      ("max_rowid", "request_count", "charged_nano_usd", "rows_sha256")},
-            deadline_utc=deadline_utc,
-            additional_cap_nano_usd=5_000_000_000,
-        )
+        budget = open_budget(plan, modules, deadline_utc, snapshot)
         client = modules["openai"].OpenAIHTTP(key, timeout=180)
         deadline_client = modules["night"].DeadlineHTTP(
             client, deadline_utc=deadline_utc, rollout_seconds=args.window_seconds)
@@ -471,8 +505,11 @@ def main():
     live.add_argument("--max-companies", type=int, default=0)
     check = sub.add_parser("status")
     check.add_argument("--plan", required=True)
+    ready = sub.add_parser("preflight")
+    ready.add_argument("--plan", required=True)
     args = parser.parse_args()
-    {"prepare": prepare, "run": run, "status": status}[args.command](args)
+    {"prepare": prepare, "preflight": preflight,
+     "run": run, "status": status}[args.command](args)
 
 
 if __name__ == "__main__":

@@ -88,6 +88,31 @@ class Round18FreshLiveTests(unittest.TestCase):
         self.assertEqual(snapshot["pending"], 0)
         self.assertEqual(snapshot["charged_nano_usd"], 5)
 
+    def test_open_budget_passes_exact_activated_bindings_and_window(self):
+        calls = {}
+        class Budget:
+            def __init__(self, *args, **kwargs):
+                calls["args"] = args
+                calls["kwargs"] = kwargs
+        class Add500:
+            Additional500Budget = Budget
+            @staticmethod
+            def binding(): return {"path": "/grant500", "sha256": "5" * 64}
+        class Population:
+            @staticmethod
+            def amendment_binding(): return {"path": "/grant400", "sha256": "4" * 64}
+        class Model:
+            @staticmethod
+            def binding(): return {"path": "/grant300", "sha256": "3" * 64}
+        plan = {"ledger": {"path": "/ledger"}}
+        prefix = {"max_rowid": 1, "request_count": 1,
+                  "charged_nano_usd": 2, "rows_sha256": "a" * 64}
+        live.open_budget(plan, {"additional500": Add500, "population": Population,
+                                "model": Model}, "2026-12-02T02:00:00Z", prefix)
+        self.assertEqual(calls["args"], ("/ledger",))
+        self.assertEqual(calls["kwargs"]["additional_cap_nano_usd"], 5_000_000_000)
+        self.assertEqual(calls["kwargs"]["baseline"], prefix)
+
 
 if __name__ == "__main__":
     unittest.main()
