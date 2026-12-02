@@ -10,6 +10,7 @@ an explicit later phase in the advisor package.
 from __future__ import annotations
 
 import argparse
+import ast
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 import fcntl
@@ -31,6 +32,15 @@ ROLES = ("plan", "select", "forecast")
 ROLE_OUTPUT_TOKENS = {"plan": 8_000, "select": 8_000, "forecast": 16_000}
 ENGINE_NON_PYTHON_FILES = (
     "benchmarks/edgar_forecast/openai_runtime.json",
+)
+ENGINE_ROOT_MODULES = (
+    "edgar_forecast_openai",
+    "edgar_forecast_tools",
+    "earnings_night_budget",
+    "earnings_population_budget",
+    "earnings_population_model_budget",
+    "earnings_population_additional_budget",
+    "earnings_population_additional500_budget",
 )
 SHA256 = re.compile(r"[0-9a-f]{64}")
 CIK = re.compile(r"CIK[0-9]{10}")
@@ -91,6 +101,41 @@ def write_new(path, value, *, mode=0o600):
     return {"path": str(path.resolve()), "sha256": digest_bytes(raw)}
 
 
+def write_bytes_new(path, raw, *, mode=0o600):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            fd = None
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+    finally:
+        if fd is not None:
+            os.close(fd)
+
+
+def materialize_engine_source(provenance, commit, destination):
+    """Export every tracked local Python module plus the frozen runtime JSON."""
+    provenance = Path(provenance).resolve()
+    destination = Path(destination).resolve()
+    result = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", commit, "--", "tools",
+         *ENGINE_NON_PYTHON_FILES], cwd=provenance, check=True,
+        capture_output=True, text=True)
+    names = []
+    for name in result.stdout.splitlines():
+        if name in ENGINE_NON_PYTHON_FILES or (name.startswith("tools/") and name.endswith(".py")):
+            names.append(name)
+    names = sorted(set(names))
+    if not set(ENGINE_NON_PYTHON_FILES) <= set(names):
+        raise ValueError("Frozen engine runtime configuration is missing")
+    for name in names:
+        write_bytes_new(destination / name, committed_file(provenance, name, commit))
+    return names
+
+
 def git_value(root, *args):
     result = subprocess.run(["git", *args], cwd=root, check=True,
                             capture_output=True, text=True)
@@ -114,6 +159,85 @@ def loaded_engine_files(engine):
         if path.suffix == ".py" and path.is_relative_to(engine):
             result.add(str(path.relative_to(engine)))
     return result
+
+
+def engine_dependency_closure(engine):
+    """Return every local Python file reachable by a literal import.
+
+    Imports inside functions are included because AST walking is not limited to
+    module-level statements. Literal ``importlib.import_module`` and
+    ``__import__`` calls are included as well. The live import check later
+    rejects any loaded local module outside this precommitted closure.
+    """
+    engine = Path(engine).resolve()
+    tools = engine / "tools"
+    modules = {}
+    for path in tools.rglob("*.py"):
+        relative = path.relative_to(tools)
+        parts = list(relative.with_suffix("").parts)
+        if parts[-1] == "__init__":
+            parts = parts[:-1]
+        if parts:
+            modules[".".join(parts)] = path
+
+    def local_names(tree):
+        names = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                names.add(node.module)
+                names.update(node.module + "." + alias.name for alias in node.names)
+            elif (isinstance(node, ast.Call) and node.args
+                  and isinstance(node.args[0], ast.Constant)
+                  and isinstance(node.args[0].value, str)):
+                if isinstance(node.func, ast.Name) and node.func.id == "__import__":
+                    names.add(node.args[0].value)
+                elif (isinstance(node.func, ast.Attribute)
+                      and isinstance(node.func.value, ast.Name)
+                      and node.func.value.id == "importlib"
+                      and node.func.attr == "import_module"):
+                    names.add(node.args[0].value)
+        return names
+
+    pending = list(ENGINE_ROOT_MODULES)
+    visited = set()
+    files = set()
+    while pending:
+        name = pending.pop()
+        candidates = [name]
+        while "." in candidates[-1]:
+            candidates.append(candidates[-1].rsplit(".", 1)[0])
+        local = next((candidate for candidate in candidates if candidate in modules), None)
+        if local is None or local in visited:
+            continue
+        visited.add(local)
+        path = modules[local]
+        files.add(str(path.relative_to(engine)))
+        tree = ast.parse(path.read_bytes(), filename=str(path))
+        for imported in local_names(tree):
+            if imported in modules or any(imported.startswith(prefix + ".") for prefix in modules):
+                pending.append(imported)
+            else:
+                top = imported.split(".", 1)[0]
+                if top in modules:
+                    pending.append(top)
+    return files
+
+
+def verify_loaded_engine(engine, expected_files):
+    expected = set(expected_files)
+    closure = engine_dependency_closure(engine) | set(ENGINE_NON_PYTHON_FILES)
+    if not closure <= expected:
+        raise ValueError("Engine dependency closure escaped the frozen Source export")
+    loaded = loaded_engine_files(engine)
+    if not loaded <= expected:
+        raise ValueError("A loaded engine module is outside the frozen dependency closure")
+    for name in loaded:
+        item = expected_files[name]
+        if (Path(item["path"]) != Path(engine).resolve() / name
+                or digest_file(item["path"]) != item["sha256"]):
+            raise ValueError("Loaded engine dependency bytes changed")
 
 
 def package_manifest(package):
@@ -185,13 +309,13 @@ def ledger_snapshot(ledger):
 def prepare(args):
     package = Path(args.package).resolve()
     bundle = Path(args.bundle).resolve()
-    engine = Path(args.engine_source).resolve()
+    engine_provenance = Path(args.engine_source).resolve()
     ledger = Path(args.ledger).resolve()
     key_file = Path(args.key_file).resolve()
     output = Path(args.output).resolve()
     if output.exists():
         raise ValueError("Fresh output directory required")
-    if not bundle.is_dir() or not engine.is_dir() or not ledger.is_file():
+    if not bundle.is_dir() or not engine_provenance.is_dir() or not ledger.is_file():
         raise ValueError("Bundle, engine Source, or sole ledger missing")
     forecasts, companies = baseline_shape(package, args.baseline)
     package_proof = package_manifest(package)
@@ -199,13 +323,7 @@ def prepare(args):
     if (not key_file.is_file() or key_file.is_symlink() or key_info.st_uid != os.getuid()
             or stat.S_IMODE(key_info.st_mode) != 0o600):
         raise ValueError("Credential file must be an owner-only regular file")
-    engine_head = git_value(engine, "rev-parse", "HEAD")
-    import_live(engine, package)
-    engine_names = loaded_engine_files(engine) | set(ENGINE_NON_PYTHON_FILES)
-    engine_files = {name: binding(engine / name) for name in sorted(engine_names)}
-    for name, bound in engine_files.items():
-        if committed_file(engine, name, engine_head) != Path(bound["path"]).read_bytes():
-            raise ValueError("Loaded engine dependency differs from its Git commit")
+    engine_head = git_value(engine_provenance, "rev-parse", "HEAD")
     source_head = git_value(Path(__file__).resolve().parents[1], "rev-parse", "HEAD")
     snapshot = ledger_snapshot(ledger)
     if snapshot["pending"] or snapshot["config"][2] != 0:
@@ -213,6 +331,11 @@ def prepare(args):
     if any(snapshot["grant_counts"].get(name) != 1 for name in snapshot["grant_counts"]):
         raise ValueError("Activated append-only budget chain is incomplete")
     output.mkdir(parents=True, mode=0o700)
+    engine = output / "engine-source"
+    engine_names = materialize_engine_source(engine_provenance, engine_head, engine)
+    engine_files = {name: binding(engine / name) for name in engine_names}
+    if not engine_dependency_closure(engine) <= set(engine_names):
+        raise ValueError("Materialized engine dependency closure is incomplete")
     plan = {
         "schema": SCHEMA,
         "run_id": args.run_id,
@@ -223,6 +346,7 @@ def prepare(args):
         "source_commit": source_head,
         "engine_source_commit": engine_head,
         "engine_source_root": str(engine),
+        "engine_source_materialized_from_commit": True,
         "engine_files": engine_files,
         "advisor_package": package_proof,
         "bundle_root": str(bundle),
@@ -324,8 +448,14 @@ def verify_plan(plan):
             raise ValueError("Reviewed engine Source changed")
         if not Path(item["path"]).is_relative_to(Path(plan["engine_source_root"])):
             raise ValueError("Reviewed engine file escaped its Source root")
-    if git_value(plan["engine_source_root"], "rev-parse", "HEAD") != plan["engine_source_commit"]:
-        raise ValueError("Engine Source commit changed")
+    engine = Path(plan["engine_source_root"])
+    actual_engine_files = {str(path.relative_to(engine)) for path in (engine / "tools").rglob("*.py")}
+    actual_engine_files.update(ENGINE_NON_PYTHON_FILES)
+    if (plan.get("engine_source_materialized_from_commit") is not True
+            or SHA256.fullmatch(plan.get("engine_source_commit", "")) is None
+            or engine.parent != Path(plan["output_root"])
+            or actual_engine_files != set(plan["engine_files"])):
+        raise ValueError("Materialized engine Source identity changed")
     current = ledger_snapshot(plan["ledger"]["path"])
     prefix = plan["ledger_prefix"]
     ledger = Path(plan["ledger"]["path"])
@@ -384,15 +514,7 @@ def import_live(engine, package, expected_files=None):
     if not Path(modules["fresh"].__file__).resolve().is_relative_to(Path(package).resolve()):
         raise ValueError("Advisor module import escaped its frozen package")
     if expected_files is not None:
-        expected = set(expected_files)
-        loaded = loaded_engine_files(engine) | set(ENGINE_NON_PYTHON_FILES)
-        if loaded != expected:
-            raise ValueError("Loaded engine dependency closure differs from the frozen plan")
-        for name in loaded:
-            item = expected_files[name]
-            if (Path(item["path"]) != Path(engine).resolve() / name
-                    or digest_file(item["path"]) != item["sha256"]):
-                raise ValueError("Loaded engine dependency bytes changed")
+        verify_loaded_engine(engine, expected_files)
     return modules
 
 
@@ -421,7 +543,9 @@ def preflight(args):
         snapshot = ledger_snapshot(plan["ledger"]["path"])
         with closing(open_budget(plan, modules, deadline, snapshot)) as budget:
             budget.active()
+            verify_loaded_engine(engine, plan["engine_files"])
             summary = budget.summary()
+            verify_loaded_engine(engine, plan["engine_files"])
     print(json.dumps({
         "status": "PASS",
         "api_calls": 0,
@@ -518,6 +642,8 @@ def run(args):
             "companies_complete_before": completed_before,
         })
         budget = open_budget(plan, modules, deadline_utc, snapshot)
+        budget.active()
+        verify_loaded_engine(engine, plan["engine_files"])
         client = modules["openai"].OpenAIHTTP(key, timeout=180)
         deadline_client = modules["night"].DeadlineHTTP(
             client, deadline_utc=deadline_utc, rollout_seconds=args.window_seconds)
@@ -547,6 +673,7 @@ def run(args):
 
                 candidate, audit = modules["fresh"].fresh_company(
                     plan["bundle_root"], cik, baseline[cik], respond)
+                verify_loaded_engine(engine, plan["engine_files"])
                 if already_complete:
                     if read_json(candidate_path) != candidate or read_json(audit_path) != audit:
                         raise ValueError("Sealed company result differs from settled role responses")

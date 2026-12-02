@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -189,6 +190,36 @@ class Round18FreshLiveTests(unittest.TestCase):
         self.assertEqual(Path(plan["engine_source_root"]), Path("/engine"))
         self.assertNotEqual(Path(next(iter(plan["engine_files"].values()))["path"]).parents[1],
                             Path(plan["engine_source_root"]))
+
+    def test_dependency_closure_includes_function_local_imports(self):
+        engine = self.root / "engine"; tools = engine / "tools"; tools.mkdir(parents=True)
+        (tools / "root.py").write_text("def later():\n    import lazy_dep\n")
+        (tools / "lazy_dep.py").write_text("VALUE = 1\n")
+        with patch.object(live, "ENGINE_ROOT_MODULES", ("root",)):
+            self.assertEqual(live.engine_dependency_closure(engine),
+                             {"tools/root.py", "tools/lazy_dep.py"})
+
+    def test_materialized_engine_uses_committed_not_dirty_bytes(self):
+        source = self.root / "source"; (source / "tools").mkdir(parents=True)
+        runtime = source / live.ENGINE_NON_PYTHON_FILES[0]
+        runtime.parent.mkdir(parents=True)
+        (source / "tools" / "root.py").write_text("VALUE = 'committed'\n")
+        runtime.write_text("{}\n")
+        subprocess.run(["git", "init", "-q"], cwd=source, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.invalid"],
+                       cwd=source, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=source, check=True)
+        subprocess.run(["git", "add", "tools/root.py", str(runtime.relative_to(source))],
+                       cwd=source, check=True)
+        subprocess.run(["git", "commit", "-qm", "fixture"], cwd=source, check=True)
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=source, check=True,
+                                capture_output=True, text=True).stdout.strip()
+        (source / "tools" / "root.py").write_text("VALUE = 'dirty'\n")
+        exported = self.root / "exported"
+        names = live.materialize_engine_source(source, commit, exported)
+        self.assertEqual(set(names), {"tools/root.py", live.ENGINE_NON_PYTHON_FILES[0]})
+        self.assertEqual((exported / "tools" / "root.py").read_text(),
+                         "VALUE = 'committed'\n")
 
 
 if __name__ == "__main__":
