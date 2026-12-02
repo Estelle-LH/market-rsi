@@ -3,6 +3,7 @@ import unittest
 
 from earnings_advisor352_sequential_ratio import (
     forecast,
+    jackknife_forecast_range,
     latest_ratio_backtest,
     latest_ratio_forecast,
     rolling_ratio_backtest,
@@ -80,6 +81,14 @@ class SequentialRatioTests(unittest.TestCase):
         current = forecast("8237", sequential_ratios(q2, q3))
         self.assertGreater(current, D("8700"))
         self.assertLess(current, D("8800"))
+        stability = jackknife_forecast_range("8237", sequential_ratios(q2, q3))
+        self.assertGreater(stability["minimum"], D("8200"))
+        self.assertLess(stability["maximum"], D("9300"))
+        self.assertEqual(len(stability["leave_one_out"]), 4)
+
+    def test_jackknife_requires_four_ratios(self):
+        with self.assertRaises(ValueError):
+            jackknife_forecast_range("10", ["1", "2", "3"])
 
 
 if __name__ == "__main__":

@@ -53,6 +53,30 @@ def forecast(current_first_quarter, historical_ratios):
     return D(str(current_first_quarter)) * D(str(median(ratios)))
 
 
+def jackknife_forecast_range(current_first_quarter, historical_ratios):
+    """Return the full and leave-one-ratio-out forecasts.
+
+    This is a fragility diagnostic, not a candidate selector.  It answers
+    whether a median-ratio forecast is being held up by one historical pair.
+    At least four ratios are required so that every leave-one-out median still
+    has three observations.
+    """
+    ratios = [D(str(value)) for value in historical_ratios]
+    if len(ratios) < 4:
+        raise ValueError("At least four historical ratios are required")
+    current = D(str(current_first_quarter))
+    leave_one_out = []
+    for index in range(len(ratios)):
+        retained = ratios[:index] + ratios[index + 1:]
+        leave_one_out.append(current * D(str(median(retained))))
+    return {
+        "full": current * D(str(median(ratios))),
+        "leave_one_out": leave_one_out,
+        "minimum": min(leave_one_out),
+        "maximum": max(leave_one_out),
+    }
+
+
 def latest_ratio_backtest(first_quarter, second_quarter):
     """Replay the latest observed sequential ratio against prior-Q2 carry."""
     first = [D(str(value)) for value in first_quarter]
