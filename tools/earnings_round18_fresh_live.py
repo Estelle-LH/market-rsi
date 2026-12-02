@@ -13,6 +13,7 @@ import argparse
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 import fcntl
+from fractions import Fraction
 import hashlib
 import importlib
 import json
@@ -41,6 +42,19 @@ ENGINE_FILES = (
 )
 SHA256 = re.compile(r"[0-9a-f]{64}")
 CIK = re.compile(r"CIK[0-9]{10}")
+ADVISOR_MANIFEST_SHA256 = "7263b33ee639101fa5fc73c932d9f1dc9a2c1ca082c2ee3fce4436d3d92f0944"
+FIXED_INPUTS_SHA256 = "1a2b7ff5774f544e630842ef6171e9cfb7eb83eadc1db7553b1caf555ab8d97e"
+PARENT_SHA256 = "09c4a35e97b82ddbe3a3849774803a7f7a89c81939876f4374502feace71acba"
+PARENT_NODE_ID = "advisor330-l2-child-00@3.32"
+EXPECTED_CIKS = (
+    "CIK0000003545", "CIK0000004457", "CIK0000017313", "CIK0000021076",
+    "CIK0000037472", "CIK0000055242", "CIK0000057515", "CIK0000063296",
+    "CIK0000069633", "CIK0000080420", "CIK0000090896", "CIK0000100493",
+    "CIK0000278166", "CIK0000310354", "CIK0000352991", "CIK0000724004",
+    "CIK0000831378", "CIK0000849146", "CIK0000854775", "CIK0000876523",
+    "CIK0000880807", "CIK0000927653", "CIK0000936528", "CIK0000946581",
+    "CIK0001002638",
+)
 
 
 def canonical(value):
@@ -95,7 +109,8 @@ def git_value(root, *args):
 def package_manifest(package):
     package = Path(package).resolve()
     manifest = package / "MANIFEST.sha256"
-    if not manifest.is_file() or manifest.is_symlink():
+    if (not manifest.is_file() or manifest.is_symlink()
+            or digest_file(manifest) != ADVISOR_MANIFEST_SHA256):
         raise ValueError("Advisor package manifest missing")
     entries = {}
     for line in manifest.read_text(encoding="utf-8").splitlines():
@@ -110,13 +125,17 @@ def package_manifest(package):
                 "filing-manifests.json", "search-revisions.json", "coauthor.py"}
     if not required <= entries.keys():
         raise ValueError("Advisor package is incomplete")
+    if entries["fixed-inputs.json"] != FIXED_INPUTS_SHA256:
+        raise ValueError("Advisor fixed Discovery inputs differ")
     return {"manifest": binding(manifest), "entries": entries}
 
 
 def baseline_shape(package, baseline):
     companies = read_json(Path(package) / "fixed-inputs.json")["companies"]
     forecasts = read_json(baseline)
-    if set(forecasts) != set(companies) or len(companies) != 25:
+    if (digest_file(baseline) != PARENT_SHA256
+            or tuple(sorted(companies)) != EXPECTED_CIKS
+            or set(forecasts) != set(companies) or len(companies) != 25):
         raise ValueError("Expected the exact 25-company Discovery panel")
     for cik, questions in companies.items():
         if CIK.fullmatch(cik) is None:
@@ -209,6 +228,7 @@ def prepare(args):
         },
         "calls_expected": 75,
         "candidate_parent_sha256": digest_file(args.baseline),
+        "candidate_parent_node_id": PARENT_NODE_ID,
         "status": "PREPARED_NOT_LAUNCHED",
     }
     plan_binding = write_new(output / "plan.json", plan)
@@ -258,7 +278,8 @@ def verify_plan(plan):
             or git_value(source_root, "status", "--porcelain")):
         raise ValueError("Round18 Source commit or clean-tree identity changed")
     package = Path(plan["advisor_package"]["manifest"]["path"]).parent
-    package_manifest(package)
+    if package_manifest(package) != plan["advisor_package"]:
+        raise ValueError("Advisor package no longer matches the frozen plan")
     baseline_shape(package, plan["baseline"]["path"])
     if digest_file(plan["baseline"]["path"]) != plan["baseline"]["sha256"]:
         raise ValueError("Frozen baseline changed")
@@ -311,8 +332,8 @@ def owner_lock(ledger):
 
 
 def import_live(engine, package):
-    sys.path.insert(0, str(Path(engine) / "tools"))
     sys.path.insert(0, str(package))
+    sys.path.insert(0, str(Path(engine) / "tools"))
     modules = {
         "openai": importlib.import_module("edgar_forecast_openai"),
         "night": importlib.import_module("earnings_night_budget"),
@@ -321,6 +342,11 @@ def import_live(engine, package):
         "additional500": importlib.import_module("earnings_population_additional500_budget"),
         "fresh": importlib.import_module("fresh_company"),
     }
+    for name in ("openai", "night", "population", "model", "additional500"):
+        if not Path(modules[name].__file__).resolve().is_relative_to(Path(engine).resolve() / "tools"):
+            raise ValueError("Engine module import escaped its reviewed Source")
+    if not Path(modules["fresh"].__file__).resolve().is_relative_to(Path(package).resolve()):
+        raise ValueError("Advisor module import escaped its frozen package")
     return modules
 
 
@@ -363,21 +389,50 @@ def preflight(args):
     }, sort_keys=True))
 
 
-def resume_response(slot, turn, request):
+def rate_unit(value):
+    result = Fraction(value) * 1000
+    if result.denominator != 1 or result <= 0:
+        raise ValueError("Invalid frozen model rate")
+    return int(result)
+
+
+def response_charge(response, rates):
+    usage = response.get("usage", {})
+    inp = usage.get("input_tokens")
+    out = usage.get("output_tokens")
+    cached = usage.get("input_tokens_details", {}).get("cached_tokens")
+    if any(type(value) is not int or value < 0 for value in (inp, out, cached)) or cached > inp:
+        raise ValueError("Saved response usage is invalid")
+    ceiling = max(rate_unit(rates[key]) for key in ("input", "cached", "write")
+                  if rates[key] is not None)
+    return (inp - cached) * ceiling + cached * rate_unit(rates["cached"]) + out * rate_unit(rates["output"])
+
+
+def resume_response(slot, turn, request, ledger, rates):
     response_path = slot / f"{turn:02d}-response.json"
     request_path = slot / f"{turn:02d}-request.json"
     if not response_path.exists() and not request_path.exists():
         return None
     if not response_path.is_file() or not request_path.is_file():
         raise ValueError("Partial role request cannot be retried")
-    saved = read_json(request_path)["payload"]
-    expected = dict(request, max_output_tokens=saved.get("max_output_tokens"),
-                    service_tier="default", store=False)
-    if saved != expected:
+    request_record = read_json(request_path)
+    saved = request_record.get("payload")
+    if saved != request:
         raise ValueError("Saved role request differs from frozen payload")
     response = read_json(response_path)
-    if response.get("status") != "completed":
+    if (response.get("status") != "completed" or response.get("model") != rates["api_model"]
+            or response.get("service_tier") != "default"):
         raise ValueError("Only a completed settled role response may resume")
+    request_id = request_record.get("request_id")
+    reserved = request_record.get("reserved_nano_usd")
+    if type(request_id) is not str or type(reserved) is not int or reserved <= 0:
+        raise ValueError("Saved request reservation is invalid")
+    with closing(sqlite3.connect(f"file:{Path(ledger).resolve()}?mode=ro", uri=True)) as db:
+        row = db.execute("SELECT model,reserved,charged,status FROM requests WHERE id=?",
+                         (request_id,)).fetchone()
+    charge = response_charge(response, rates)
+    if row != (rates["api_model"], reserved, charge, "settled"):
+        raise ValueError("Saved role response does not match its settled sole-ledger row")
     return response
 
 
@@ -421,17 +476,20 @@ def run(args):
                 company = output / "companies" / cik
                 candidate_path = company / "candidate.json"
                 audit_path = company / "audit.json"
-                if candidate_path.is_file() and audit_path.is_file():
-                    continue
+                if candidate_path.exists() != audit_path.exists():
+                    raise ValueError("Partial company candidate cannot resume")
+                already_complete = candidate_path.is_file() and audit_path.is_file()
                 company.mkdir(parents=True, exist_ok=True)
 
                 def respond(role, payload):
                     if role not in ROLES:
                         raise ValueError("Unexpected advisor role")
                     turn = ROLES.index(role) + 1
-                    resumed = resume_response(company, turn, payload)
+                    resumed = resume_response(company, turn, payload, ledger, rates)
                     if resumed is not None:
                         return resumed
+                    if already_complete:
+                        raise ValueError("Completed company is missing a settled role response")
                     config = {"max_input_tokens": 100_000,
                               "max_output_tokens": ROLE_OUTPUT_TOKENS[role]}
                     return modules["openai"].budgeted_response(
@@ -439,6 +497,10 @@ def run(args):
 
                 candidate, audit = modules["fresh"].fresh_company(
                     plan["bundle_root"], cik, baseline[cik], respond)
+                if already_complete:
+                    if read_json(candidate_path) != candidate or read_json(audit_path) != audit:
+                        raise ValueError("Sealed company result differs from settled role responses")
+                    continue
                 write_new(candidate_path, candidate)
                 write_new(audit_path, audit)
                 completed = sum((output / "companies" / item / "candidate.json").is_file()

@@ -6,6 +6,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import earnings_round18_fresh_live as live
@@ -34,11 +35,38 @@ class Round18FreshLiveTests(unittest.TestCase):
             body = (name + "\n").encode()
             (package / name).write_bytes(body)
             lines.append(hashlib.sha256(body).hexdigest() + "  " + name)
-        (package / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
-        self.assertEqual(set(live.package_manifest(package)["entries"]), set(names))
-        (package / names[0]).write_text("changed")
-        with self.assertRaisesRegex(ValueError, "bytes differ"):
+        manifest = package / "MANIFEST.sha256"
+        manifest.write_text("\n".join(lines) + "\n")
+        with (patch.object(live, "ADVISOR_MANIFEST_SHA256", live.digest_file(manifest)),
+              patch.object(live, "FIXED_INPUTS_SHA256",
+                           hashlib.sha256(("fixed-inputs.json\n").encode()).hexdigest())):
+            self.assertEqual(set(live.package_manifest(package)["entries"]), set(names))
+            (package / names[0]).write_text("changed")
+            with self.assertRaisesRegex(ValueError, "bytes differ"):
+                live.package_manifest(package)
+
+    def test_package_and_rewritten_manifest_cannot_move_together(self):
+        package = self.root / "package2"; package.mkdir()
+        names = ["fresh_company.py", "fixed-inputs.json", "filing-packets.json",
+                 "filing-manifests.json", "search-revisions.json", "coauthor.py"]
+        def rewrite():
+            lines = []
+            for name in names:
+                body = (package / name).read_bytes()
+                lines.append(hashlib.sha256(body).hexdigest() + "  " + name)
+            (package / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
+        for name in names:
+            (package / name).write_text(name + "\n")
+        rewrite()
+        original_manifest = live.digest_file(package / "MANIFEST.sha256")
+        fixed_inputs = live.digest_file(package / "fixed-inputs.json")
+        with (patch.object(live, "ADVISOR_MANIFEST_SHA256", original_manifest),
+              patch.object(live, "FIXED_INPUTS_SHA256", fixed_inputs)):
             live.package_manifest(package)
+            (package / "fresh_company.py").write_text("changed\n")
+            rewrite()
+            with self.assertRaisesRegex(ValueError, "manifest missing"):
+                live.package_manifest(package)
 
     def test_baseline_requires_25_by_5_exact_panel(self):
         package = self.root / "package"
@@ -54,23 +82,54 @@ class Round18FreshLiveTests(unittest.TestCase):
         (package / "fixed-inputs.json").write_text(json.dumps({"companies": companies}))
         baseline = self.root / "baseline.json"
         baseline.write_text(json.dumps(forecasts))
-        _, order = live.baseline_shape(package, baseline)
-        self.assertEqual(len(order), 25)
-        forecasts.pop(next(iter(forecasts)))
-        baseline.write_text(json.dumps(forecasts))
-        with self.assertRaisesRegex(ValueError, "25-company"):
-            live.baseline_shape(package, baseline)
+        with (patch.object(live, "PARENT_SHA256", live.digest_file(baseline)),
+              patch.object(live, "EXPECTED_CIKS", tuple(sorted(companies)))):
+            _, order = live.baseline_shape(package, baseline)
+            self.assertEqual(len(order), 25)
+            forecasts.pop(next(iter(forecasts)))
+            baseline.write_text(json.dumps(forecasts))
+            with self.assertRaisesRegex(ValueError, "25-company"):
+                live.baseline_shape(package, baseline)
 
     def test_resume_requires_exact_completed_request(self):
         slot = self.root / "slot"
         slot.mkdir()
         request = {"model": "gpt-6.1-sol", "input": []}
-        saved = dict(request, max_output_tokens=8000, service_tier="default", store=False)
-        (slot / "01-request.json").write_text(json.dumps({"payload": saved}))
-        (slot / "01-response.json").write_text(json.dumps({"status": "completed"}))
-        self.assertEqual(live.resume_response(slot, 1, request)["status"], "completed")
+        rates = {"api_model": "gpt-6.1-sol", "input": "2", "cached": "0.1",
+                 "write": "2.5", "output": "10"}
+        response = {"status": "completed", "model": "gpt-6.1-sol",
+                    "service_tier": "default", "usage": {"input_tokens": 10,
+                    "output_tokens": 2, "input_tokens_details": {"cached_tokens": 0}}}
+        charge = live.response_charge(response, rates)
+        ledger = self.root / "ledger.sqlite3"
+        with sqlite3.connect(ledger) as db:
+            db.execute("create table requests(id text,model text,reserved integer,charged integer,status text)")
+            db.execute("insert into requests values(?,?,?,?,?)",
+                       ("internal", "gpt-6.1-sol", 100000, charge, "settled"))
+        (slot / "01-request.json").write_text(json.dumps({"request_id": "internal",
+            "reserved_nano_usd": 100000, "payload": request}))
+        (slot / "01-response.json").write_text(json.dumps(response))
+        self.assertEqual(live.resume_response(slot, 1, request, ledger, rates)["status"], "completed")
         with self.assertRaisesRegex(ValueError, "differs"):
-            live.resume_response(slot, 1, {"model": "other", "input": []})
+            live.resume_response(slot, 1, {"model": "other", "input": []}, ledger, rates)
+
+    def test_resume_rejects_unsettled_or_wrong_charge(self):
+        slot = self.root / "slot2"; slot.mkdir()
+        request = {"model": "gpt-6.1-sol", "input": []}
+        rates = {"api_model": "gpt-6.1-sol", "input": "2", "cached": "0.1",
+                 "write": "2.5", "output": "10"}
+        response = {"status": "completed", "model": "gpt-6.1-sol",
+                    "service_tier": "default", "usage": {"input_tokens": 10,
+                    "output_tokens": 2, "input_tokens_details": {"cached_tokens": 0}}}
+        ledger = self.root / "ledger2.sqlite3"
+        with sqlite3.connect(ledger) as db:
+            db.execute("create table requests(id text,model text,reserved integer,charged integer,status text)")
+            db.execute("insert into requests values('internal','gpt-6.1-sol',100000,1,'settled')")
+        (slot / "01-request.json").write_text(json.dumps({"request_id": "internal",
+            "reserved_nano_usd": 100000, "payload": request}))
+        (slot / "01-response.json").write_text(json.dumps(response))
+        with self.assertRaisesRegex(ValueError, "settled sole-ledger"):
+            live.resume_response(slot, 1, request, ledger, rates)
 
     def test_ledger_snapshot_counts_unresolved_without_opening_payloads(self):
         ledger = self.root / "ledger.sqlite3"
