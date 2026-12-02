@@ -369,9 +369,10 @@ def preflight(args):
     engine = Path(plan["engine_source_root"])
     modules = import_live(engine, package)
     credential(plan["credential_file"]["path"])
-    snapshot = ledger_snapshot(plan["ledger"]["path"])
     deadline = (datetime.now(timezone.utc) + timedelta(seconds=300)).strftime("%Y-%m-%dT%H:%M:%SZ")
     with owner_lock(plan["ledger"]["path"]):
+        verify_plan(plan)
+        snapshot = ledger_snapshot(plan["ledger"]["path"])
         with closing(open_budget(plan, modules, deadline, snapshot)) as budget:
             budget.active()
             summary = budget.summary()
@@ -450,10 +451,13 @@ def run(args):
     deadline_utc = deadline.strftime("%Y-%m-%dT%H:%M:%SZ")
     baseline = read_json(plan["baseline"]["path"])
     rates = read_json(engine / "benchmarks/edgar_forecast/openai_runtime.json")["models"]["gpt-6.1-sol"]
-    snapshot = ledger_snapshot(ledger)
     completed_before = sum((output / "companies" / cik / "candidate.json").is_file()
                            for cik in plan["companies"])
     with owner_lock(ledger):
+        # Close the verify-to-lock race: no foreign ledger row may appear
+        # between the initial read-only checks and the owner baseline.
+        verify_plan(plan)
+        snapshot = ledger_snapshot(ledger)
         window_number = len(list((output / "windows").glob("window-*.json"))) + 1 if (output / "windows").exists() else 1
         write_new(output / "windows" / f"window-{window_number:03d}.json", {
             "schema": "round18_fresh_evidence_window_v1",
