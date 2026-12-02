@@ -243,8 +243,11 @@ def prepare(args):
                       "companies": len(companies), "expected_calls": 75}, sort_keys=True))
 
 
-def load_plan(path):
+def load_plan(path, expected_sha256):
     path = Path(path).resolve()
+    if (type(expected_sha256) is not str or SHA256.fullmatch(expected_sha256) is None
+            or digest_file(path) != expected_sha256):
+        raise ValueError("Prepared live-plan hash differs")
     plan = read_json(path)
     if plan.get("schema") != SCHEMA or plan.get("status") != "PREPARED_NOT_LAUNCHED":
         raise ValueError("Exact prepared Round18 live plan required")
@@ -280,7 +283,25 @@ def verify_plan(plan):
     package = Path(plan["advisor_package"]["manifest"]["path"]).parent
     if package_manifest(package) != plan["advisor_package"]:
         raise ValueError("Advisor package no longer matches the frozen plan")
-    baseline_shape(package, plan["baseline"]["path"])
+    _, companies = baseline_shape(package, plan["baseline"]["path"])
+    expected_privacy = {
+        "provider_destination": "https://api.openai.com/v1/responses",
+        "public_filing_and_public_forecast_payloads_only": True,
+        "qa_read_during_generation": False,
+        "heldout_read": False,
+        "credentials_logged": False,
+    }
+    if (companies != plan["companies"] or tuple(companies) != EXPECTED_CIKS
+            or plan.get("model") != "gpt-6.1-sol"
+            or plan.get("reasoning_effort") != "max"
+            or plan.get("evaluation_scope") != "original_25_company_125_target_discovery"
+            or plan.get("roles") != list(ROLES)
+            or plan.get("role_max_output_tokens") != ROLE_OUTPUT_TOKENS
+            or plan.get("calls_expected") != 75
+            or plan.get("candidate_parent_sha256") != PARENT_SHA256
+            or plan.get("candidate_parent_node_id") != PARENT_NODE_ID
+            or plan.get("privacy") != expected_privacy):
+        raise ValueError("Prepared live-plan research identity changed")
     if digest_file(plan["baseline"]["path"]) != plan["baseline"]["sha256"]:
         raise ValueError("Frozen baseline changed")
     for item in plan["engine_files"].values():
@@ -364,7 +385,7 @@ def open_budget(plan, modules, deadline_utc, baseline):
 
 
 def preflight(args):
-    plan = load_plan(args.plan)
+    plan = load_plan(args.plan, args.expected_plan_sha256)
     package = verify_plan(plan)
     engine = Path(plan["engine_source_root"])
     modules = import_live(engine, package)
@@ -438,7 +459,7 @@ def resume_response(slot, turn, request, ledger, rates):
 
 
 def run(args):
-    plan = load_plan(args.plan)
+    plan = load_plan(args.plan, args.expected_plan_sha256)
     package = verify_plan(plan)
     engine = Path(plan["engine_source_root"])
     modules = import_live(engine, package)
@@ -534,15 +555,19 @@ def run(args):
     if len(completed) == 25:
         candidate = {cik: read_json(output / "companies" / cik / "candidate.json")
                      for cik in plan["companies"]}
-        if not (output / "candidate.json").exists():
-            write_new(output / "candidate.json", candidate)
+        final_path = output / "candidate.json"
+        if final_path.exists():
+            if not final_path.is_file() or read_json(final_path) != candidate:
+                raise ValueError("Full-panel candidate differs from reconstructed companies")
+        else:
+            write_new(final_path, candidate)
     print(json.dumps({"status": "COMPLETE" if len(completed) == 25 else "PARTIAL",
                       "companies_complete": len(completed), "total": 25,
                       "heldout_opened": False}, sort_keys=True))
 
 
 def status(args):
-    plan = load_plan(args.plan)
+    plan = load_plan(args.plan, args.expected_plan_sha256)
     output = Path(plan["output_root"])
     companies = []
     calls = 0
@@ -571,13 +596,16 @@ def main():
         prep.add_argument("--" + name, required=True)
     live = sub.add_parser("run")
     live.add_argument("--plan", required=True)
+    live.add_argument("--expected-plan-sha256", required=True)
     live.add_argument("--window-seconds", type=int, default=5_400,
                       choices=range(60, 5_401), metavar="[60-5400]")
     live.add_argument("--max-companies", type=int, default=0)
     check = sub.add_parser("status")
     check.add_argument("--plan", required=True)
+    check.add_argument("--expected-plan-sha256", required=True)
     ready = sub.add_parser("preflight")
     ready.add_argument("--plan", required=True)
+    ready.add_argument("--expected-plan-sha256", required=True)
     args = parser.parse_args()
     {"prepare": prepare, "preflight": preflight,
      "run": run, "status": status}[args.command](args)

@@ -25,6 +25,16 @@ class Round18FreshLiveTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             live.write_new(path, {"ok": False})
 
+    def test_load_plan_requires_external_exact_hash(self):
+        root = self.root / "out"; root.mkdir()
+        path = root / "plan.json"
+        path.write_text(json.dumps({"schema": live.SCHEMA,
+            "status": "PREPARED_NOT_LAUNCHED", "output_root": str(root.resolve())}))
+        sha = live.digest_file(path)
+        self.assertEqual(live.load_plan(path, sha)["schema"], live.SCHEMA)
+        with self.assertRaisesRegex(ValueError, "hash differs"):
+            live.load_plan(path, "0" * 64)
+
     def test_package_manifest_verifies_every_declared_byte(self):
         package = self.root / "package"
         package.mkdir()
