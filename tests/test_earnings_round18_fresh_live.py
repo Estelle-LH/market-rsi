@@ -216,10 +216,30 @@ class Round18FreshLiveTests(unittest.TestCase):
                                 capture_output=True, text=True).stdout.strip()
         (source / "tools" / "root.py").write_text("VALUE = 'dirty'\n")
         exported = self.root / "exported"
+        self.addCleanup(lambda: subprocess.run(
+            ["git", "worktree", "remove", "--force", str(exported)], cwd=source,
+            check=False, capture_output=True))
         names = live.materialize_engine_source(source, commit, exported)
         self.assertEqual(set(names), {"tools/root.py", live.ENGINE_NON_PYTHON_FILES[0]})
         self.assertEqual((exported / "tools" / "root.py").read_text(),
                          "VALUE = 'committed'\n")
+        self.assertEqual(live.git_value(exported, "rev-parse", "HEAD"), commit)
+        self.assertEqual(live.git_value(exported, "status", "--porcelain"), "")
+
+    def test_bundle_view_materializes_code_and_links_only_visible_snapshot(self):
+        bundle = self.root / "bundle"
+        tools = bundle / "source-portable" / "tools"; tools.mkdir(parents=True)
+        visible = bundle / "private" / "evaluation-inputs" / "visible"
+        visible.mkdir(parents=True)
+        (tools / "adaptive_search.py").write_text("VALUE = 1\n")
+        destination = self.root / "bundle-view"
+        names, original_visible = live.materialize_bundle_view(bundle, destination)
+        self.assertEqual(names, ["source-portable/tools/adaptive_search.py"])
+        self.assertEqual(original_visible, visible.resolve())
+        self.assertEqual((destination / names[0]).read_text(), "VALUE = 1\n")
+        link = destination / "private" / "evaluation-inputs" / "visible"
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(link.resolve(), visible.resolve())
 
 
 if __name__ == "__main__":

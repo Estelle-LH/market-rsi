@@ -26,6 +26,8 @@ import stat
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True
+
 
 SCHEMA = "round18_fresh_evidence_live_plan_v1"
 ROLES = ("plan", "select", "forecast")
@@ -43,6 +45,7 @@ ENGINE_ROOT_MODULES = (
     "earnings_population_additional500_budget",
 )
 SHA256 = re.compile(r"[0-9a-f]{64}")
+GIT_SHA = re.compile(r"[0-9a-f]{40}")
 CIK = re.compile(r"CIK[0-9]{10}")
 ADVISOR_MANIFEST_SHA256 = "7263b33ee639101fa5fc73c932d9f1dc9a2c1ca082c2ee3fce4436d3d92f0944"
 FIXED_INPUTS_SHA256 = "1a2b7ff5774f544e630842ef6171e9cfb7eb83eadc1db7553b1caf555ab8d97e"
@@ -117,9 +120,11 @@ def write_bytes_new(path, raw, *, mode=0o600):
 
 
 def materialize_engine_source(provenance, commit, destination):
-    """Export every tracked local Python module plus the frozen runtime JSON."""
+    """Create a detached clean worktree and bind every executable local module."""
     provenance = Path(provenance).resolve()
     destination = Path(destination).resolve()
+    subprocess.run(["git", "worktree", "add", "--detach", str(destination), commit],
+                   cwd=provenance, check=True, capture_output=True, text=True)
     result = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", commit, "--", "tools",
          *ENGINE_NON_PYTHON_FILES], cwd=provenance, check=True,
@@ -132,8 +137,28 @@ def materialize_engine_source(provenance, commit, destination):
     if not set(ENGINE_NON_PYTHON_FILES) <= set(names):
         raise ValueError("Frozen engine runtime configuration is missing")
     for name in names:
-        write_bytes_new(destination / name, committed_file(provenance, name, commit))
+        if (destination / name).read_bytes() != committed_file(provenance, name, commit):
+            raise ValueError("Detached engine worktree differs from its Git commit")
     return names
+
+
+def materialize_bundle_view(bundle, destination):
+    """Copy only executable portable source and link the unchanged visible filings."""
+    bundle = Path(bundle).resolve()
+    destination = Path(destination).resolve()
+    source = bundle / "source-portable" / "tools"
+    visible = bundle / "private" / "evaluation-inputs" / "visible"
+    if not source.is_dir() or not visible.is_dir():
+        raise ValueError("Portable source or fixed visible filing snapshot is missing")
+    names = []
+    for path in sorted(source.rglob("*.py")):
+        name = str(Path("source-portable/tools") / path.relative_to(source))
+        write_bytes_new(destination / name, path.read_bytes())
+        names.append(name)
+    link = destination / "private" / "evaluation-inputs" / "visible"
+    link.parent.mkdir(parents=True, mode=0o700)
+    os.symlink(str(visible), link, target_is_directory=True)
+    return names, visible
 
 
 def git_value(root, *args):
@@ -159,6 +184,30 @@ def loaded_engine_files(engine):
         if path.suffix == ".py" and path.is_relative_to(engine):
             result.add(str(path.relative_to(engine)))
     return result
+
+
+def loaded_root_files(root):
+    root = Path(root).resolve()
+    result = set()
+    for module in tuple(sys.modules.values()):
+        path = getattr(module, "__file__", None)
+        if not path:
+            continue
+        resolved = Path(path).resolve()
+        if resolved.is_relative_to(root) and resolved.suffix == ".py":
+            result.add(str(resolved.relative_to(root)))
+    return result
+
+
+def verify_loaded_root(root, expected_files):
+    loaded = loaded_root_files(root)
+    if not loaded <= set(expected_files):
+        raise ValueError("A loaded portable module is outside the frozen Source view")
+    for name in loaded:
+        item = expected_files[name]
+        if (Path(item["path"]) != Path(root).resolve() / name
+                or digest_file(item["path"]) != item["sha256"]):
+            raise ValueError("Loaded portable Source bytes changed")
 
 
 def engine_dependency_closure(engine):
@@ -336,6 +385,9 @@ def prepare(args):
     engine_files = {name: binding(engine / name) for name in engine_names}
     if not engine_dependency_closure(engine) <= set(engine_names):
         raise ValueError("Materialized engine dependency closure is incomplete")
+    bundle_view = output / "bundle-view"
+    bundle_names, visible_root = materialize_bundle_view(bundle, bundle_view)
+    bundle_source_files = {name: binding(bundle_view / name) for name in bundle_names}
     plan = {
         "schema": SCHEMA,
         "run_id": args.run_id,
@@ -349,7 +401,10 @@ def prepare(args):
         "engine_source_materialized_from_commit": True,
         "engine_files": engine_files,
         "advisor_package": package_proof,
-        "bundle_root": str(bundle),
+        "bundle_root": str(bundle_view),
+        "bundle_provenance_root": str(bundle),
+        "bundle_visible_root": str(visible_root),
+        "bundle_source_files": bundle_source_files,
         "baseline": binding(args.baseline),
         "companies": companies,
         "roles": list(ROLES),
@@ -452,10 +507,27 @@ def verify_plan(plan):
     actual_engine_files = {str(path.relative_to(engine)) for path in (engine / "tools").rglob("*.py")}
     actual_engine_files.update(ENGINE_NON_PYTHON_FILES)
     if (plan.get("engine_source_materialized_from_commit") is not True
-            or SHA256.fullmatch(plan.get("engine_source_commit", "")) is None
+            or GIT_SHA.fullmatch(plan.get("engine_source_commit", "")) is None
             or engine.parent != Path(plan["output_root"])
             or actual_engine_files != set(plan["engine_files"])):
         raise ValueError("Materialized engine Source identity changed")
+    if (git_value(engine, "rev-parse", "HEAD") != plan["engine_source_commit"]
+            or git_value(engine, "status", "--porcelain")):
+        raise ValueError("Detached engine Source worktree changed")
+    bundle = Path(plan["bundle_root"])
+    actual_bundle_files = {
+        str(path.relative_to(bundle))
+        for path in (bundle / "source-portable" / "tools").rglob("*.py")
+    }
+    visible_link = bundle / "private" / "evaluation-inputs" / "visible"
+    if (bundle.parent != Path(plan["output_root"])
+            or actual_bundle_files != set(plan.get("bundle_source_files", {}))
+            or not visible_link.is_symlink()
+            or visible_link.resolve() != Path(plan.get("bundle_visible_root", "")).resolve()):
+        raise ValueError("Materialized portable bundle Source identity changed")
+    for item in plan["bundle_source_files"].values():
+        if digest_file(item["path"]) != item["sha256"]:
+            raise ValueError("Materialized portable bundle Source changed")
     current = ledger_snapshot(plan["ledger"]["path"])
     prefix = plan["ledger_prefix"]
     ledger = Path(plan["ledger"]["path"])
@@ -544,8 +616,10 @@ def preflight(args):
         with closing(open_budget(plan, modules, deadline, snapshot)) as budget:
             budget.active()
             verify_loaded_engine(engine, plan["engine_files"])
+            verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
             summary = budget.summary()
             verify_loaded_engine(engine, plan["engine_files"])
+            verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
     print(json.dumps({
         "status": "PASS",
         "api_calls": 0,
@@ -644,6 +718,7 @@ def run(args):
         budget = open_budget(plan, modules, deadline_utc, snapshot)
         budget.active()
         verify_loaded_engine(engine, plan["engine_files"])
+        verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
         client = modules["openai"].OpenAIHTTP(key, timeout=180)
         deadline_client = modules["night"].DeadlineHTTP(
             client, deadline_utc=deadline_utc, rollout_seconds=args.window_seconds)
@@ -674,6 +749,7 @@ def run(args):
                 candidate, audit = modules["fresh"].fresh_company(
                     plan["bundle_root"], cik, baseline[cik], respond)
                 verify_loaded_engine(engine, plan["engine_files"])
+                verify_loaded_root(plan["bundle_root"], plan["bundle_source_files"])
                 if already_complete:
                     if read_json(candidate_path) != candidate or read_json(audit_path) != audit:
                         raise ValueError("Sealed company result differs from settled role responses")
