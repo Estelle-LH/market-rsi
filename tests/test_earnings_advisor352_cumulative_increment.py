@@ -5,6 +5,8 @@ from earnings_advisor352_cumulative_increment import (
     cumulative_bridge_backtest,
     forecast,
     median_increment_forecast,
+    period_extension_backtest,
+    period_extension_forecast,
     rolling_backtest,
     second_quarter_increments,
 )
@@ -67,6 +69,22 @@ class CumulativeIncrementTests(unittest.TestCase):
             median_increment_forecast("93", increments),
             D("273.5"),
         )
+
+    def test_period_extension_beats_carry_for_uhaul_interest(self):
+        # Each six-month cumulative plus its disclosed second quarter forecasts
+        # the corresponding nine-month target by extending the latest quarter.
+        observed = ["124541", "138716"]
+        latest = ["63943", "71498"]
+        target = ["191991", "215297"]
+        rows, mae = period_extension_backtest(observed, latest, target)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["period_extension"], D("210214"))
+        self.assertLess(mae["period_extension"], mae["prior_target_carry"])
+        self.assertEqual(period_extension_forecast("172635", "90305"), D("262940"))
+
+    def test_period_extension_rejects_misaligned_series(self):
+        with self.assertRaises(ValueError):
+            period_extension_backtest(["1", "2"], ["3"], ["4", "5"])
 
 
 if __name__ == "__main__":
