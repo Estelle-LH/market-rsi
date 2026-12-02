@@ -161,7 +161,8 @@ def run(package, bundle, parent_path, fresh_path, fresh_plan_path,
     parent = json.loads(parent_path.read_text())
     fresh = json.loads(fresh_path.read_text())
     fresh_plan = json.loads(fresh_plan_path.read_text())
-    if (fresh_plan.get("status") != "prepared" or fresh_plan.get("heldout_opened") is not False
+    if (fresh_plan.get("status") != "PREPARED_NOT_LAUNCHED"
+            or fresh_plan.get("heldout_opened") is not False
             or fresh_plan.get("candidate_parent_sha256") != parent_sha256):
         raise ValueError("Fresh evidence plan does not bind the frozen parent")
     specs = level15_specs()
