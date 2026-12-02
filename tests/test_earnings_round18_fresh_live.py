@@ -333,6 +333,49 @@ class Round18FreshLiveTests(unittest.TestCase):
         self.assertEqual(module.VALUE, "source")
         sys.modules.pop(name, None)
 
+    def test_additional500_timeout_reconcile_preserves_liability_and_closes_only_row(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("create table config(id integer primary key,cap integer,model_cap integer,blocked integer)")
+        db.execute("insert into config values(1,400000000000,100000000000,1)")
+        db.execute("create table requests(id text,model text,reserved integer,charged integer,status text)")
+        db.execute("insert into requests values('req','gpt-6.1-sol',230860000,0,'uncertain')")
+        db.execute("create table reconciliations(request_id text primary key,evidence_sha256 text,prior_status text,prior_charge integer,ceiling integer,policy text)")
+
+        class Old:
+            CAP = 400_000_000_000
+            FULL_MODEL_CAP = 100_000_000_000
+        class Financial:
+            old = Old
+            @staticmethod
+            def binding(): return {"path": "/grant", "sha256": "a" * 64}
+            @staticmethod
+            def read_grant(db, required_binding=None): return {"grant": True}
+            @staticmethod
+            def liabilities(db):
+                rows = db.execute("select reserved,charged,status from requests").fetchall()
+                return (sum(charged + (reserved if status not in
+                        ('settled','settled_upper_bound') else 0)
+                        for reserved,charged,status in rows), {"gpt-6.1-sol": 230860000})
+            @staticmethod
+            def dispatch_totals(db, model, amount, optin):
+                if amount != 0: raise AssertionError("uncertain liability was counted twice")
+                return (230860000, 230860000, 900000000000)
+
+        evidence = {"schema": "round18_provider_uncertainty_evidence_v1",
+                    "request_id": "req", "reserved_nano_usd": 230860000,
+                    "response_file_present": False, "provider_response_id_known": False,
+                    "retry_performed": False, "candidate_complete": False,
+                    "_binding": {"sha256": "b" * 64}}
+        request = {"request_id": "req", "reserved_nano_usd": 230860000}
+        result = live.reconcile_additional500_timeout(db, evidence, request, Financial)
+        self.assertEqual(result["status"], "settled_upper_bound")
+        self.assertEqual(db.execute("select charged,status from requests").fetchone(),
+                         (230860000, "settled_upper_bound"))
+        self.assertEqual(db.execute("select blocked from config").fetchone(), (0,))
+        self.assertEqual(db.execute("select ceiling,policy from reconciliations").fetchone(),
+                         (230860000, "operator_additional500_full_ceiling_actual_charge_unknown"))
+
 
 if __name__ == "__main__":
     unittest.main()

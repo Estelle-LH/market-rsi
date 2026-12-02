@@ -753,6 +753,52 @@ def response_charge(response, rates):
     return (inp - cached) * ceiling + cached * rate_unit(rates["cached"]) + out * rate_unit(rates["output"])
 
 
+def reconcile_additional500_timeout(db, evidence, request, financial):
+    """Conservatively book one sole provider-uncertain request at its ceiling."""
+    request_id = evidence.get("request_id")
+    reserved = evidence.get("reserved_nano_usd")
+    model = "gpt-6.1-sol"
+    expected = (request_id, model, reserved, 0, "uncertain")
+    if (evidence.get("schema") != "round18_provider_uncertainty_evidence_v1"
+            or evidence.get("response_file_present") is not False
+            or evidence.get("provider_response_id_known") is not False
+            or evidence.get("retry_performed") is not False
+            or evidence.get("candidate_complete") is not False
+            or type(request_id) is not str or not request_id
+            or type(reserved) is not int or reserved <= 0
+            or request.get("request_id") != request_id
+            or request.get("reserved_nano_usd") != reserved):
+        raise ValueError("Exact provider uncertainty evidence and request required")
+    config = db.execute("SELECT cap,model_cap,blocked FROM config WHERE id=1").fetchone()
+    if config != (financial.old.CAP, financial.old.FULL_MODEL_CAP, 1):
+        raise ValueError("Original cumulative400/model100 blocked configuration required")
+    rows = db.execute("SELECT id,model,reserved,charged,status FROM requests "
+                      "WHERE status NOT IN ('settled','settled_upper_bound')").fetchall()
+    if rows != [expected]:
+        raise ValueError("Only the exact sole uncertain request may reconcile")
+    if financial.read_grant(db, required_binding=financial.binding()) is None:
+        raise ValueError("Activated additional500 grant required")
+    before = financial.liabilities(db)
+    financial.dispatch_totals(db, model, 0, financial.binding())
+    if db.execute("SELECT 1 FROM reconciliations WHERE request_id=?", (request_id,)).fetchone():
+        raise ValueError("Uncertain request was already reconciled")
+    db.execute("INSERT INTO reconciliations "
+               "(request_id,evidence_sha256,prior_status,prior_charge,ceiling,policy) "
+               "VALUES(?,?,?,?,?,?)", (request_id, evidence["_binding"]["sha256"],
+               "uncertain", 0, reserved,
+               "operator_additional500_full_ceiling_actual_charge_unknown"))
+    db.execute("UPDATE requests SET charged=reserved,status='settled_upper_bound' WHERE id=?",
+               (request_id,))
+    financial.read_grant(db, required_binding=financial.binding())
+    after = financial.liabilities(db)
+    if (after != before or db.execute("SELECT 1 FROM requests WHERE status NOT IN "
+            "('settled','settled_upper_bound')").fetchone()):
+        raise ValueError("Conservative reconciliation changed liabilities or left unresolved rows")
+    db.execute("UPDATE config SET blocked=0 WHERE id=1")
+    return {"request_id": request_id, "charged_nano_usd": reserved,
+            "status": "settled_upper_bound"}
+
+
 def resume_response(slot, turn, request, ledger, rates):
     response_path = slot / f"{turn:02d}-response.json"
     request_path = slot / f"{turn:02d}-request.json"
@@ -916,6 +962,68 @@ def status(args):
                      indent=2, sort_keys=True))
 
 
+def reconcile_timeout(args):
+    plan = load_plan(args.plan, args.expected_plan_sha256)
+    output = Path(plan["output_root"]).resolve()
+    evidence_path = Path(args.evidence).resolve()
+    if (digest_file(evidence_path) != args.expected_evidence_sha256
+            or evidence_path.parent != output / "events"):
+        raise ValueError("Exact local uncertainty evidence binding required")
+    evidence = read_json(evidence_path)
+    evidence["_binding"] = binding(evidence_path)
+    company = evidence.get("company")
+    turn = evidence.get("turn")
+    if company not in plan["companies"] or turn != 3:
+        raise ValueError("Only the failed forecast turn in the frozen panel may reconcile")
+    request_path = output / "companies" / str(company) / f"{turn:02d}-request.json"
+    response_path = output / "companies" / str(company) / f"{turn:02d}-response.json"
+    if (not request_path.is_file() or response_path.exists()
+            or digest_file(request_path) != evidence.get("request_file_sha256")):
+        raise ValueError("Saved request/absent response differs from uncertainty evidence")
+    request = read_json(request_path)
+    source_root = Path(__file__).resolve().parents[1]
+    if git_value(source_root, "status", "--porcelain"):
+        raise ValueError("Operator Source must be committed and clean")
+    engine = Path(plan["engine_source_root"])
+    if (git_value(engine, "rev-parse", "HEAD") != plan["engine_source_commit"]
+            or source_status(engine) != plan["engine_worktree_status"]):
+        raise ValueError("Frozen engine Source state changed")
+    sys.meta_path.insert(0, BoundSourceFinder(engine, plan["engine_files"]))
+    sys.path.insert(0, str(engine / "tools"))
+    financial = importlib.import_module("earnings_population_additional500_budget")
+    verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
+    ledger = Path(plan["ledger"]["path"])
+    with owner_lock(ledger):
+        db = financial.old.connect_existing(ledger)
+        try:
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                result = reconcile_additional500_timeout(db, evidence, request, financial)
+                db.execute("COMMIT")
+            except BaseException:
+                db.execute("ROLLBACK")
+                raise
+        finally:
+            db.close()
+    current = ledger_snapshot(ledger)
+    if current["pending"] or current["config"][2] != 0:
+        raise ValueError("Ledger remained blocked after conservative reconciliation")
+    receipt = write_new(output / "events" / "002-forecast-timeout-reconciled.json", {
+        "schema": "round18_provider_uncertainty_reconciliation_v1",
+        "run_id": plan["run_id"],
+        "evidence": evidence["_binding"],
+        **result,
+        "actual_charge_known": False,
+        "response_recovered": False,
+        "request_retry_authorized": False,
+        "candidate_complete": False,
+        "ledger_pending": current["pending"],
+        "ledger_blocked": bool(current["config"][2]),
+    })
+    print(json.dumps({"status": "RECONCILED_AT_FULL_CEILING", "receipt": receipt,
+                      **result, "candidate_complete": False}, sort_keys=True))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -935,9 +1043,15 @@ def main():
     ready = sub.add_parser("preflight")
     ready.add_argument("--plan", required=True)
     ready.add_argument("--expected-plan-sha256", required=True)
+    reconcile = sub.add_parser("reconcile-timeout")
+    reconcile.add_argument("--plan", required=True)
+    reconcile.add_argument("--expected-plan-sha256", required=True)
+    reconcile.add_argument("--evidence", required=True)
+    reconcile.add_argument("--expected-evidence-sha256", required=True)
     args = parser.parse_args()
     {"prepare": prepare, "preflight": preflight,
-     "run": run, "status": status}[args.command](args)
+     "run": run, "status": status,
+     "reconcile-timeout": reconcile_timeout}[args.command](args)
 
 
 if __name__ == "__main__":
