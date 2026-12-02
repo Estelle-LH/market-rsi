@@ -22,22 +22,14 @@ from pathlib import Path
 import re
 import sqlite3
 import stat
+import subprocess
 import sys
 
 
 SCHEMA = "round18_fresh_evidence_live_plan_v1"
 ROLES = ("plan", "select", "forecast")
 ROLE_OUTPUT_TOKENS = {"plan": 8_000, "select": 8_000, "forecast": 16_000}
-ENGINE_FILES = (
-    "tools/edgar_forecast_openai.py",
-    "tools/edgar_forecast_budget.py",
-    "tools/edgar_forecast_model_pilot.py",
-    "tools/edgar_forecast_tools.py",
-    "tools/earnings_night_budget.py",
-    "tools/earnings_population_budget.py",
-    "tools/earnings_population_model_budget.py",
-    "tools/earnings_population_additional_budget.py",
-    "tools/earnings_population_additional500_budget.py",
+ENGINE_NON_PYTHON_FILES = (
     "benchmarks/edgar_forecast/openai_runtime.json",
 )
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -100,10 +92,28 @@ def write_new(path, value, *, mode=0o600):
 
 
 def git_value(root, *args):
-    import subprocess
     result = subprocess.run(["git", *args], cwd=root, check=True,
                             capture_output=True, text=True)
     return result.stdout.strip()
+
+
+def committed_file(root, relative, commit):
+    result = subprocess.run(["git", "show", f"{commit}:{relative}"], cwd=root,
+                            check=True, capture_output=True)
+    return result.stdout
+
+
+def loaded_engine_files(engine):
+    engine = Path(engine).resolve()
+    result = set()
+    for module in tuple(sys.modules.values()):
+        source = getattr(module, "__file__", None)
+        if not source:
+            continue
+        path = Path(source).resolve()
+        if path.suffix == ".py" and path.is_relative_to(engine):
+            result.add(str(path.relative_to(engine)))
+    return result
 
 
 def package_manifest(package):
@@ -189,8 +199,13 @@ def prepare(args):
     if (not key_file.is_file() or key_file.is_symlink() or key_info.st_uid != os.getuid()
             or stat.S_IMODE(key_info.st_mode) != 0o600):
         raise ValueError("Credential file must be an owner-only regular file")
-    engine_files = {name: binding(engine / name) for name in ENGINE_FILES}
     engine_head = git_value(engine, "rev-parse", "HEAD")
+    import_live(engine, package)
+    engine_names = loaded_engine_files(engine) | set(ENGINE_NON_PYTHON_FILES)
+    engine_files = {name: binding(engine / name) for name in sorted(engine_names)}
+    for name, bound in engine_files.items():
+        if committed_file(engine, name, engine_head) != Path(bound["path"]).read_bytes():
+            raise ValueError("Loaded engine dependency differs from its Git commit")
     source_head = git_value(Path(__file__).resolve().parents[1], "rev-parse", "HEAD")
     snapshot = ledger_snapshot(ledger)
     if snapshot["pending"] or snapshot["config"][2] != 0:
@@ -352,7 +367,7 @@ def owner_lock(ledger):
         yield
 
 
-def import_live(engine, package):
+def import_live(engine, package, expected_files=None):
     sys.path.insert(0, str(package))
     sys.path.insert(0, str(Path(engine) / "tools"))
     modules = {
@@ -368,6 +383,16 @@ def import_live(engine, package):
             raise ValueError("Engine module import escaped its reviewed Source")
     if not Path(modules["fresh"].__file__).resolve().is_relative_to(Path(package).resolve()):
         raise ValueError("Advisor module import escaped its frozen package")
+    if expected_files is not None:
+        expected = set(expected_files)
+        loaded = loaded_engine_files(engine) | set(ENGINE_NON_PYTHON_FILES)
+        if loaded != expected:
+            raise ValueError("Loaded engine dependency closure differs from the frozen plan")
+        for name in loaded:
+            item = expected_files[name]
+            if (Path(item["path"]) != Path(engine).resolve() / name
+                    or digest_file(item["path"]) != item["sha256"]):
+                raise ValueError("Loaded engine dependency bytes changed")
     return modules
 
 
@@ -388,7 +413,7 @@ def preflight(args):
     plan = load_plan(args.plan, args.expected_plan_sha256)
     package = verify_plan(plan)
     engine = Path(plan["engine_source_root"])
-    modules = import_live(engine, package)
+    modules = import_live(engine, package, plan["engine_files"])
     credential(plan["credential_file"]["path"])
     deadline = (datetime.now(timezone.utc) + timedelta(seconds=300)).strftime("%Y-%m-%dT%H:%M:%SZ")
     with owner_lock(plan["ledger"]["path"]):
@@ -462,7 +487,7 @@ def run(args):
     plan = load_plan(args.plan, args.expected_plan_sha256)
     package = verify_plan(plan)
     engine = Path(plan["engine_source_root"])
-    modules = import_live(engine, package)
+    modules = import_live(engine, package, plan["engine_files"])
     output = Path(plan["output_root"])
     ledger = Path(plan["ledger"]["path"])
     key = credential(plan["credential_file"]["path"])
