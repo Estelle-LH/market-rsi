@@ -208,6 +208,41 @@ class Round18FreshLiveTests(unittest.TestCase):
         self.assertEqual(snapshot["pending"], 0)
         self.assertEqual(snapshot["charged_nano_usd"], 5)
 
+    def test_carry_forward_materializes_only_consecutive_complete_prefix(self):
+        source = self.root / "source-run"
+        source.mkdir()
+        (source / "plan.json").write_text(json.dumps({"output_root": str(source.resolve())}))
+        companies = ["CIK0000000001", "CIK0000000002", "CIK0000000003"]
+        required = [f"{turn:02d}-{kind}.json" for turn in range(1, 4)
+                    for kind in ("count", "request", "response")] + ["candidate.json", "audit.json"]
+        for cik in companies[:2]:
+            company = source / "companies" / cik
+            company.mkdir(parents=True)
+            for name in required:
+                (company / name).write_text(json.dumps({"file": name, "company": cik}))
+        output = self.root / "successor"
+        output.mkdir()
+        carried = live.materialize_carry_forward(source, output, companies)
+        self.assertEqual(carried["companies"], companies[:2])
+        self.assertEqual(set(carried["files"]), set(companies[:2]))
+        self.assertTrue((output / "companies" / companies[0] / "candidate.json").is_file())
+
+    def test_carry_forward_rejects_completed_company_after_gap(self):
+        source = self.root / "gapped-run"
+        source.mkdir()
+        (source / "plan.json").write_text(json.dumps({"output_root": str(source.resolve())}))
+        companies = ["CIK0000000001", "CIK0000000002", "CIK0000000003"]
+        required = [f"{turn:02d}-{kind}.json" for turn in range(1, 4)
+                    for kind in ("count", "request", "response")] + ["candidate.json", "audit.json"]
+        company = source / "companies" / companies[2]
+        company.mkdir(parents=True)
+        for name in required:
+            (company / name).write_text("{}")
+        output = self.root / "gapped-successor"
+        output.mkdir()
+        with self.assertRaisesRegex(ValueError, "consecutive panel prefix"):
+            live.materialize_carry_forward(source, output, companies)
+
     def test_open_budget_passes_exact_activated_bindings_and_window(self):
         calls = {}
         class Budget:

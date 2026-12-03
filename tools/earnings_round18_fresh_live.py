@@ -24,6 +24,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sqlite3
 import stat
 import subprocess
@@ -36,7 +37,7 @@ import earnings_next_experiment_proposal as next_proposal
 sys.dont_write_bytecode = True
 
 
-SCHEMA = "round18_fresh_evidence_live_plan_v2"
+SCHEMA = "round18_fresh_evidence_live_plan_v3"
 ROLES = ("plan", "select", "forecast")
 ROLE_OUTPUT_TOKENS = {"plan": 8_000, "select": 8_000, "forecast": 16_000}
 HTTP_TIMEOUT_SECONDS = 600
@@ -469,6 +470,45 @@ def ledger_snapshot(ledger):
     }
 
 
+def materialize_carry_forward(source_root, output, companies):
+    """Copy one consecutive prefix of fully completed companies into a successor."""
+    if source_root is None:
+        return {"source_plan": None, "companies": [], "files": {}}
+    source_root = Path(source_root).resolve()
+    source_plan = source_root / "plan.json"
+    if not source_root.is_dir() or not source_plan.is_file() or source_plan.is_symlink():
+        raise ValueError("Carry-forward source plan missing")
+    source_value = read_json(source_plan)
+    if source_value.get("output_root") != str(source_root):
+        raise ValueError("Carry-forward source root differs from its plan")
+    carried = []
+    files = {}
+    gap_seen = False
+    required = [f"{turn:02d}-{kind}.json" for turn in range(1, 4)
+                for kind in ("count", "request", "response")] + ["candidate.json", "audit.json"]
+    destination_root = Path(output) / "companies"
+    destination_root.mkdir(parents=True, exist_ok=True)
+    for cik in companies:
+        source = source_root / "companies" / cik
+        complete = source.is_dir() and all((source / name).is_file() for name in required)
+        if not complete:
+            gap_seen = True
+            continue
+        if gap_seen:
+            raise ValueError("Carry-forward companies must be one consecutive panel prefix")
+        if any((source / name).is_symlink() for name in required):
+            raise ValueError("Carry-forward files must be regular local files")
+        destination = destination_root / cik
+        shutil.copytree(source, destination, copy_function=shutil.copy2)
+        unexpected = sorted(path.name for path in destination.iterdir()
+                            if path.name not in required)
+        if unexpected:
+            raise ValueError("Carry-forward company contains unexpected files")
+        carried.append(cik)
+        files[cik] = {name: binding(destination / name) for name in required}
+    return {"source_plan": binding(source_plan), "companies": carried, "files": files}
+
+
 def prepare(args):
     package = Path(args.package).resolve()
     bundle = Path(args.bundle).resolve()
@@ -505,6 +545,8 @@ def prepare(args):
     bundle_view = output / "bundle-view"
     bundle_names, visible_root = materialize_bundle_view(bundle, bundle_view)
     bundle_source_files = {name: binding(bundle_view / name) for name in bundle_names}
+    carry_forward = materialize_carry_forward(
+        getattr(args, "carry_root", None), output, companies)
     plan = {
         "schema": SCHEMA,
         "run_id": args.run_id,
@@ -534,6 +576,7 @@ def prepare(args):
         "http_timeout_seconds": HTTP_TIMEOUT_SECONDS,
         "ledger": binding(ledger),
         "ledger_prefix": snapshot,
+        "carry_forward": carry_forward,
         "credential_file": {"path": str(key_file), "mode": "0600", "value_logged": False},
         "output_root": str(output),
         "privacy": {
@@ -664,6 +707,7 @@ def verify_plan(plan):
     current = ledger_snapshot(plan["ledger"]["path"])
     prefix = plan["ledger_prefix"]
     ledger = Path(plan["ledger"]["path"])
+    output = Path(plan["output_root"])
     with closing(sqlite3.connect(f"file:{ledger}?mode=ro", uri=True)) as db:
         rows = db.execute("SELECT rowid,id,model,reserved,charged,status FROM requests "
                           "WHERE rowid<=? ORDER BY rowid", (prefix["max_rowid"],)).fetchall()
@@ -677,13 +721,57 @@ def verify_plan(plan):
                               (prefix["max_rowid"],)).fetchall()
     if historical != {key: prefix[key] for key in historical}:
         raise ValueError("Sole-ledger historical prefix changed")
+    carry = plan.get("carry_forward")
+    if not isinstance(carry, dict) or set(carry) != {"source_plan", "companies", "files"}:
+        raise ValueError("Exact carry-forward contract required")
+    carried_companies = carry["companies"]
+    if (not isinstance(carried_companies, list)
+            or carried_companies != plan["companies"][:len(carried_companies)]
+            or set(carry["files"]) != set(carried_companies)):
+        raise ValueError("Carry-forward must be one exact company prefix")
+    source_plan = carry["source_plan"]
+    if carried_companies:
+        if (not isinstance(source_plan, dict)
+                or set(source_plan) != {"path", "sha256"}
+                or not Path(source_plan["path"]).is_file()
+                or digest_file(source_plan["path"]) != source_plan["sha256"]):
+            raise ValueError("Exact carry-forward source plan binding required")
+    elif source_plan is not None:
+        raise ValueError("Empty carry-forward must not name a source plan")
+    carried_ids = set()
+    historical_rows = {row[1]: tuple(row[2:]) for row in rows}
+    required = {f"{turn:02d}-{kind}.json" for turn in range(1, 4)
+                for kind in ("count", "request", "response")} | {"candidate.json", "audit.json"}
+    for cik in carried_companies:
+        company_files = carry["files"][cik]
+        if set(company_files) != required:
+            raise ValueError("Exact carried company files required")
+        for name, item in company_files.items():
+            expected = output / "companies" / cik / name
+            if (Path(item.get("path", "")) != expected
+                    or not expected.is_file() or expected.is_symlink()
+                    or digest_file(expected) != item.get("sha256")):
+                raise ValueError("Carried company bytes changed")
+        for turn in range(1, 4):
+            request = read_json(output / "companies" / cik / f"{turn:02d}-request.json")
+            response = read_json(output / "companies" / cik / f"{turn:02d}-response.json")
+            request_id = request.get("request_id")
+            reserved = request.get("reserved_nano_usd")
+            row = historical_rows.get(request_id)
+            if (type(request_id) is not str or request_id in carried_ids
+                    or type(reserved) is not int or reserved <= 0
+                    or row is None or row[0] != "gpt-6.1-sol" or row[1] != reserved
+                    or row[2] != response_charge(response, read_json(
+                        engine / "benchmarks/edgar_forecast/openai_runtime.json")["models"]["gpt-6.1-sol"])
+                    or row[3] != "settled"):
+                raise ValueError("Carried response differs from historical settled ledger row")
+            carried_ids.add(request_id)
     owned = set()
-    output = Path(plan["output_root"])
     for request_path in (output / "companies").glob("*/??-request.json") if (output / "companies").exists() else ():
         record = read_json(request_path)
         if isinstance(record.get("request_id"), str):
             owned.add(record["request_id"])
-    if ({row[0] for row in appended} != owned
+    if ({row[0] for row in appended} != owned - carried_ids
             or any(row[1] not in {"settled", "settled_upper_bound"} for row in appended)
             or current["pending"]):
         raise ValueError("Sole ledger has foreign or unresolved post-plan requests")
@@ -1135,6 +1223,7 @@ def main():
     for name in ("package", "bundle", "baseline", "proposal", "engine-source", "ledger",
                  "key-file", "output", "run-id"):
         prep.add_argument("--" + name, required=True)
+    prep.add_argument("--carry-root")
     prep.add_argument("--research-profile", choices=tuple(RESEARCH_PROFILES), default="original")
     live = sub.add_parser("run")
     live.add_argument("--plan", required=True)
