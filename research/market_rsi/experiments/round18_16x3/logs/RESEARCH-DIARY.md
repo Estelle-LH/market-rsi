@@ -1474,3 +1474,35 @@ The 3.80 candidate remains the sole canonical champion. The 3.74 candidate, exac
 **Next**
 
 Keep 3.80, archive 3.74, and test only a small predeclared evidence-quality or abstention gate. Do not use the three revealed losses as answer-specific repair instructions.
+
+## Step 47: Freeze a reward-independent selective gate before scoring
+
+- Event: `round18-foundation-047`
+- Status: `PASS`
+- Change layer(s): `research_process, data`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We built a strict filter that keeps almost all 3.80 answers and allows only three fresh answers with direct, varied and highly novel public evidence.
+
+**Why**
+
+The last experiment showed that more fresh information is not automatically better. The next question is whether only the strongest-supported revisions deserve to change the champion.
+
+**What happened**
+
+The filter reduced the broad child to three accepted target changes out of 125. It has not been scored yet, so this is a frozen hypothesis rather than an improvement claim.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The exact gate Source, tests, parent and fresh-child hashes, three threshold values, frozen 25-company candidate hash and no-reward claim boundary persist before evaluation.
+
+**Next**
+
+Commit the exact filter and candidate, then score that frozen candidate once on the reused Discovery panel and keep 3.80 unless the result genuinely improves.

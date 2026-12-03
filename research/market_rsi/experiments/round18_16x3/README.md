@@ -151,6 +151,13 @@ Pending:
 - one small reward-independent evidence-quality or abstention hypothesis;
 - sealed independent confirmation only after the Discovery champion is ready.
 
+The next frozen Discovery child implements the first pending item. It accepts a
+fresh value only when the sealed public audit contains at least two opened rows
+from at least two distinct SEC filings and weighted novelty is at least 0.75;
+otherwise it keeps the exact 3.80 parent value. The gate admitted 3 of 125
+targets and was frozen before scoring. This is a selective evidence test, not a
+claim that those three targets are correct.
+
 Run the current zero-cost focused suite with:
 
 ```sh
@@ -180,10 +187,11 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_research_policy.py \
   tests/test_earnings_evolution_trajectory.py \
   tests/test_earnings_advisor352_transfer_gate.py \
-  tests/test_earnings_next_experiment_proposal.py
+  tests/test_earnings_next_experiment_proposal.py \
+  tests/test_earnings_fresh_evidence_gate.py
 ```
 
-Expected result: 186 tests pass.  The current Python 3.14 run also emits known
+Expected result: 189 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.

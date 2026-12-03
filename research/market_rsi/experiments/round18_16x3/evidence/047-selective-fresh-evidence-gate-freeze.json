@@ -1,0 +1,45 @@
+{
+  "schema": "round18_selective_fresh_evidence_gate_freeze_v1",
+  "event_id": "round18-foundation-047",
+  "prediction_parent": {
+    "node_id": "advisor352-full-discovery@3.80",
+    "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286"
+  },
+  "rejected_child": {
+    "node_id": "round18-level26-broad-fresh-evidence@3.74",
+    "candidate_sha256": "5ce6bbb0f28f10118521c9e0e02b17208a5208a3ea0baca35285d42a24631ff2"
+  },
+  "predeclared_gate": {
+    "min_opened_rows": 2,
+    "min_distinct_filings": 2,
+    "min_weighted_novelty_ratio": "0.75",
+    "fallback": "retain exact parent prediction",
+    "target_reward_input": false,
+    "heldout_input": false
+  },
+  "implementation": {
+    "path": "tools/earnings_fresh_evidence_gate.py",
+    "sha256": "df3ac074e996d124e32c8f0045573a669b59b98617db648758f35d616041d67e"
+  },
+  "tests": {
+    "path": "tests/test_earnings_fresh_evidence_gate.py",
+    "sha256": "4add8cd8819618c092923d12aceca91fc3df6a90689cf1feecbb1567811b0178",
+    "tests_run": 3,
+    "failures": 0
+  },
+  "frozen_output": {
+    "candidate_sha256": "9497929b3d02f60c47149ee87f83f81da6eb5508f90332e1c856594e24a0f8c8",
+    "receipt_sha256": "b85fe1064de74e89c94a2ba38d75882457c3a9a80c968b5e9c897743afbd6e1f",
+    "issuers": 25,
+    "targets": 125,
+    "fresh_values_different_from_parent": 63,
+    "accepted_fresh_values": 3
+  },
+  "evaluation": {
+    "status": "NOT_SCORED_AT_FREEZE",
+    "scope_if_scored": "reused 25-company Discovery panel",
+    "confirmation_claim_allowed": false
+  },
+  "hypothesis": "The broad child failed because weak or single-filing novelty was allowed to move the parent. Requiring direct multi-filing support and high weighted novelty may retain only the strongest transferable fresh revisions.",
+  "claim_boundary": "The gate and exact child were frozen before their score. The hypothesis was proposed after observing the broad child's negative aggregate result, so any later score remains reused-panel Discovery evidence only."
+}

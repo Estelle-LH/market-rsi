@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-047",
+  "experiment_id": "round18-16x3",
+  "step": "Freeze a reward-independent selective gate before scoring",
+  "status": "PASS",
+  "change_layers": [
+    "research_process",
+    "data"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-046",
+    "advisor352-full-discovery@3.80",
+    "round18-level26-broad-fresh-evidence@3.74"
+  ],
+  "observed_problem": "The broad fresh-evidence child changed many parent values without requiring direct multi-filing support or high evidence novelty, then lowered the Discovery score. Retrying broad replacement would repeat a rejected mechanism.",
+  "proposed_change": "Before any new score, freeze one deterministic gate that accepts a fresh value only with at least two opened evidence rows, at least two distinct SEC filings and weighted novelty of at least 0.75; otherwise retain the exact 3.80 parent value.",
+  "expected_benefit": "Test whether strong public provenance can separate a small potentially useful subset from the harmful broad replacement while avoiding answer-specific repairs.",
+  "actual_result_or_uncertainty": "Three synthetic tests pass. The exact frozen gate keeps the 3.80 parent for 122 targets and admits fresh values for 3 targets. No score, provider call, fee or heldout access occurred, so prediction benefit remains unknown.",
+  "what_persists": "The exact gate Source, tests, parent and fresh-child hashes, three threshold values, frozen 25-company candidate hash and no-reward claim boundary persist before evaluation.",
+  "plain_language": {
+    "what": "We built a strict filter that keeps almost all 3.80 answers and allows only three fresh answers with direct, varied and highly novel public evidence.",
+    "why": "The last experiment showed that more fresh information is not automatically better. The next question is whether only the strongest-supported revisions deserve to change the champion.",
+    "observed": "The filter reduced the broad child to three accepted target changes out of 125. It has not been scored yet, so this is a frozen hypothesis rather than an improvement claim.",
+    "next": "Commit the exact filter and candidate, then score that frozen candidate once on the reused Discovery panel and keep 3.80 unless the result genuinely improves."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/047-selective-fresh-evidence-gate-freeze.json",
+      "sha256": "4c3f659217d4a489b5e21862d31f985423c1856cb5b8cdbbc0cea8000c7efc12"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The deterministic filter reduced 63 numerically different fresh values to 3 structurally eligible changes before reward; prediction benefit is not yet measured.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/047-selective-fresh-evidence-gate-freeze.json",
+      "sha256": "4c3f659217d4a489b5e21862d31f985423c1856cb5b8cdbbc0cea8000c7efc12"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Commit this exact pre-score checkpoint, then evaluate only candidate 9497929b3d02f60c47149ee87f83f81da6eb5508f90332e1c856594e24a0f8c8 once on Discovery."
+}
