@@ -1,0 +1,50 @@
+{
+  "schema": "round18_frontier_capacity_convergence_evidence_v1",
+  "stage": "future_tree_rule_implemented_and_tested",
+  "implementation": {
+    "path": "tools/earnings_frontier16.py",
+    "sha256": "c5643ac396766e272ec47cdc9af2c0aa4a8f35c273c115ff03d9e3c7b5cf3a08"
+  },
+  "tests": {
+    "path": "tests/test_earnings_frontier16.py",
+    "sha256": "06f624d708825021d11655edf55221f829458c660c5668d0e7a9ed7d302fefd1"
+  },
+  "previous_rule": {
+    "children_per_level": "exactly_16",
+    "terminal_outcomes_required": 16,
+    "effect": "The validator rejected a scientifically valid zero-child or sparse level even when no new hypothesis met admission."
+  },
+  "new_rule": {
+    "children_per_level": "0_to_16_admitted",
+    "terminal_outcomes_required": "one_per_declared_child",
+    "zero_child_behavior": "retain_existing_prediction_champion_and_select_no_future_parent",
+    "historical_levels_modified": false
+  },
+  "initial_focused_run": {
+    "tests_run": 40,
+    "failures": 2,
+    "errors": 5,
+    "classification": "remaining_exactly_16_harness_assumptions",
+    "findings": [
+      "mutation_signature_count_still_compared_against_16",
+      "legacy_error_text_case_did_not_match_existing_assertion"
+    ]
+  },
+  "corrected_focused_run": {
+    "tests_run": 40,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "full_regression_run": {
+    "tests_run": 151,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS",
+    "known_legacy_resource_warnings": true
+  },
+  "research_effect": "The future tree may expand only when evidence-admitted hypotheses exist and may converge naturally to one existing champion without manufacturing children. Up to three retained nodes remain temporary research alternatives, not three production predictors.",
+  "prediction_decision": "not_evaluated",
+  "provider_calls": 0,
+  "cost_nano_usd": 0
+}

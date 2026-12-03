@@ -1,4 +1,4 @@
-"""Prospective 16-child / top-three frontier contract.
+"""Prospective up-to-16-child / top-three frontier contract.
 
 This module validates offline plans and completed Discovery outcomes. It does
 not prepare runtimes, grant money, call a provider, or alter historical trees.
@@ -24,6 +24,7 @@ SELECTION_RULE = {
     "diversity_field": "mechanism_family",
     "prediction_champion_separate": True,
 }
+MAX_CHILDREN = 16
 COMPONENTS = {"research_policy", "memory_policy", "tool_interface", "evidence_selection"}
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 COMMIT = re.compile(r"[0-9a-f]{40}\Z")
@@ -190,17 +191,17 @@ def validate_plan(plan):
         if shortfall:
             _text(plan["retention_shortfall_reason"], "retention shortfall reason")
     children = plan["children"]
-    if not isinstance(children, list) or len(children) != 16:
-        raise ValueError("Exactly 16 total children required per level")
+    if not isinstance(children, list) or len(children) > MAX_CHILDREN:
+        raise ValueError("Zero to sixteen admitted children required per level")
     for child in children:
         _child(child, parents, plan["shared_memory"])
-    if len({child["node_id"] for child in children}) != 16:
-        raise ValueError("Sixteen distinct child IDs required")
-    if len({child["hypothesis"] for child in children}) != 16:
-        raise ValueError("Sixteen distinct hypotheses required")
+    if len({child["node_id"] for child in children}) != len(children):
+        raise ValueError("distinct child IDs required")
+    if len({child["hypothesis"] for child in children}) != len(children):
+        raise ValueError("distinct child hypotheses required")
     signatures = [tuple(sorted((mutation["component"], mutation["field"], mutation["value_sha256"])
                                for mutation in child["mutations"])) for child in children]
-    if len(set(signatures)) != 16:
+    if len(set(signatures)) != len(children):
         raise ValueError("Duplicate mutation recipes are not distinct children")
     reference = plan["prediction_reference"]
     if not isinstance(reference, dict) or set(reference) != {"node_id", "score", "evidence"}:
@@ -222,7 +223,7 @@ def validate_plan(plan):
     if (budget["estimated_level_cost_nano_usd"] != required
             or budget["shortfall_nano_usd"] != shortfall
             or budget["launch_ready"] is not (shortfall == 0)):
-        raise ValueError("Budget readiness must equal the exact 16-child estimate")
+        raise ValueError("Budget readiness must equal the exact admitted-child estimate")
     return plan
 
 
@@ -237,8 +238,9 @@ def validate_outcomes(plan, outcomes):
         raise ValueError("Outcomes must bind the exact frontier16 plan")
     rows = outcomes["outcomes"]
     planned = {child["node_id"]: child for child in plan["children"]}
-    if not isinstance(rows, list) or len(rows) != 16 or {row.get("node_id") for row in rows} != set(planned):
-        raise ValueError("All 16 declared children require one terminal outcome")
+    if (not isinstance(rows, list) or len(rows) != len(planned)
+            or {row.get("node_id") for row in rows} != set(planned)):
+        raise ValueError("Every declared child requires one terminal outcome")
     for row in rows:
         fields = {"node_id", "parent_ids", "mechanism_family", "status", "score",
                   "evaluation_scope", "evidence", "closure", "branch_memory_delta",
@@ -306,7 +308,7 @@ def validate_selection(plan, outcomes, selection):
         raise ValueError("Selection must bind the exact Discovery generation")
     rows = {row["node_id"]: row for row in outcomes["outcomes"]}
     qualifications = selection["qualification"]
-    if (not isinstance(qualifications, list) or len(qualifications) != 16
+    if (not isinstance(qualifications, list) or len(qualifications) != len(rows)
             or {row.get("node_id") for row in qualifications} != set(rows)):
         raise ValueError("One qualification is required for every child")
     for item in qualifications:

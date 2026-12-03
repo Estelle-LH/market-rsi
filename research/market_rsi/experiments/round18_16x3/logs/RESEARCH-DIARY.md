@@ -1250,3 +1250,35 @@ The zero-child decision, complete disposition bindings and external trigger for 
 **Next**
 
 Reopen only when new public evidence or a separately frozen unseen batch creates a concrete hypothesis; preregister it before any score is visible.
+
+## Step 40: Replace the exactly-sixteen quota with zero-to-sixteen admitted frontier capacity
+
+- Event: `round18-foundation-040`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We changed the actual tree code so it can stop branching when there is no good new idea instead of being forced to invent sixteen children.
+
+**Why**
+
+The tree should explore broadly when evidence supports alternatives and then collapse when the alternatives are resolved.
+
+**What happened**
+
+A zero-child layer now closes cleanly, keeps the current champion and creates no side branch; all 151 regression tests pass.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+Sixteen is now executable maximum capacity, not a quota. Future plans may contain zero to sixteen distinct admitted hypotheses, and all declared children still require terminal closure before selection.
+
+**Next**
+
+Keep at most three temporary research alternatives only while they answer genuinely different unresolved questions, then archive the losing branches and continue from one evidence-gated canonical predictor.

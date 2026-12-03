@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-040",
+  "experiment_id": "round18-16x3",
+  "step": "Replace the exactly-sixteen quota with zero-to-sixteen admitted frontier capacity",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-039"
+  ],
+  "observed_problem": "The frozen research policy treated sixteen children as maximum capacity, but the executable frontier validator still required exactly sixteen children and sixteen outcomes. This could force weak branches after the evidence had already converged.",
+  "proposed_change": "Allow zero to sixteen evidence-admitted children, require one terminal outcome for every child actually declared, and make a zero-child level select no new parent while preserving the existing prediction champion.",
+  "expected_benefit": "Align executable tree growth with the intended explore-then-converge policy and prevent child-count quotas from generating unsupported hypotheses.",
+  "actual_result_or_uncertainty": "Focused forty-test and full 151-test runs pass after removing two remaining exactly-sixteen assumptions. A synthetic zero-child level validates, selects no future branch and retains the existing champion. Historical sixteen-child levels remain unchanged.",
+  "what_persists": "Sixteen is now executable maximum capacity, not a quota. Future plans may contain zero to sixteen distinct admitted hypotheses, and all declared children still require terminal closure before selection.",
+  "plain_language": {
+    "what": "We changed the actual tree code so it can stop branching when there is no good new idea instead of being forced to invent sixteen children.",
+    "why": "The tree should explore broadly when evidence supports alternatives and then collapse when the alternatives are resolved.",
+    "observed": "A zero-child layer now closes cleanly, keeps the current champion and creates no side branch; all 151 regression tests pass.",
+    "next": "Keep at most three temporary research alternatives only while they answer genuinely different unresolved questions, then archive the losing branches and continue from one evidence-gated canonical predictor."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/040-frontier-capacity-convergence-rule.json",
+      "sha256": "9bf70858daaebb42f2ad7ba03ce1a8ff3078db8aad63744b31526fd776d93cec"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The executable contract now accepts valid levels with 0, 1, 3, 15 or 16 admitted children, rejects 17, and closes a zero-child level without changing the champion.",
+  "improvement_claims": [
+    "execution_harness_improvement",
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/040-frontier-capacity-convergence-rule.json",
+      "sha256": "9bf70858daaebb42f2ad7ba03ce1a8ff3078db8aad63744b31526fd776d93cec"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Use one canonical evidence-gated predictor as the forward root; open temporary side branches only for distinct admitted hypotheses and archive them after resolution."
+}

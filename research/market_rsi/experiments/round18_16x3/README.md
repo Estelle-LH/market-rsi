@@ -1,7 +1,7 @@
 # Round 18 16-to-3 research tree
 
 This directory records the prospective implementation of a new search policy:
-16 total children per level, global retention of at most three qualified nodes,
+zero to sixteen evidence-admitted children per level, global retention of at most three qualified nodes,
 and explicit compatible multi-parent combinations in later levels.
 
 This is an **offline engineering and reused-panel Discovery workspace**, not a
@@ -60,10 +60,12 @@ Completed and focused-tested:
 - append-only hash-chained event log;
 - deterministic plain-language diary;
 - explicit harness/research/prediction/variance claim guards;
-- exactly 16 total children per level;
+- zero to sixteen evidence-admitted children per level; sixteen is capacity,
+  not a quota;
 - explicit one-to-three-parent lineage and compatible combination policy;
 - sibling-isolated memory inputs;
-- complete 16-outcome requirement before selection;
+- one terminal outcome for every declared child before selection, including a
+  valid zero-child convergence level;
 - global score-and-mechanism-diversity top-three selection;
 - branch-only candidate lessons and selected-only shared-memory merging;
 - explicit conflict records for differing accepted lessons.
@@ -126,7 +128,7 @@ Pending:
 - any paid experiment.
 - the frozen Level 15 live Discovery batch: obtain fresh model-selected filing
   evidence for all 25 original companies, score it once, then materialize and
-  evaluate the next exactly-16-child level from that frozen evidence.
+  evaluate zero to sixteen admitted children from that frozen evidence.
 
 Run the current zero-cost focused suite with:
 
@@ -158,7 +160,7 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_advisor352_transfer_gate.py
 ```
 
-Expected result: 150 tests pass.  The current Python 3.14 run also emits known
+Expected result: 151 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.

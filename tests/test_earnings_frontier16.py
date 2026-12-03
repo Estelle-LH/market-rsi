@@ -79,19 +79,30 @@ class Frontier16Tests(unittest.TestCase):
     def setUp(self):
         self.plan = plan_fixture()
 
-    def test_exact_16_plan_and_budget(self):
+    def resize_plan(self, plan, count):
+        plan["children"] = plan["children"][:count]
+        required = sum(child["estimated_cost_nano_usd"] for child in plan["children"])
+        available = plan["budget"]["available_nano_usd"]
+        plan["budget"].update(
+            estimated_level_cost_nano_usd=required,
+            launch_ready=required <= available,
+            shortfall_nano_usd=max(0, required - available),
+        )
+        return plan
+
+    def test_zero_to_sixteen_admitted_children_and_exact_budget(self):
         self.assertIs(frontier.validate_plan(self.plan), self.plan)
-        for count in (0, 3, 15, 17):
-            bad = deepcopy(self.plan)
-            if count <= 16:
-                bad["children"] = bad["children"][:count]
-            else:
-                extra = deepcopy(bad["children"][-1])
-                extra.update(node_id="level1-child-16", hypothesis="Distinct observable hypothesis 16")
-                extra["mutations"][0].update(field="field_16", value_sha256=f"{32:064x}")
-                bad["children"].append(extra)
-            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "Exactly 16"):
-                frontier.validate_plan(bad)
+        for count in (0, 1, 3, 15, 16):
+            plan = self.resize_plan(deepcopy(self.plan), count)
+            with self.subTest(count=count):
+                self.assertIs(frontier.validate_plan(plan), plan)
+        bad = deepcopy(self.plan)
+        extra = deepcopy(bad["children"][-1])
+        extra.update(node_id="level1-child-16", hypothesis="Distinct observable hypothesis 16")
+        extra["mutations"][0].update(field="field_16", value_sha256=f"{32:064x}")
+        bad["children"].append(extra)
+        with self.assertRaisesRegex(ValueError, "Zero to sixteen"):
+            frontier.validate_plan(bad)
 
     def test_children_are_distinct(self):
         for field in ("node_id", "hypothesis"):
@@ -167,12 +178,22 @@ class Frontier16Tests(unittest.TestCase):
         bad["budget"].update(launch_ready=False, shortfall_nano_usd=76_000_000_000)
         self.assertIs(frontier.validate_plan(bad), bad)
 
-    def test_all_16_children_need_terminal_outcomes(self):
+    def test_every_declared_child_needs_terminal_outcome(self):
         outcomes = outcomes_fixture(self.plan)
         self.assertIs(frontier.validate_outcomes(self.plan, outcomes), outcomes)
         outcomes["outcomes"].pop()
-        with self.assertRaisesRegex(ValueError, "All 16"):
+        with self.assertRaisesRegex(ValueError, "Every declared child"):
             frontier.validate_outcomes(self.plan, outcomes)
+
+    def test_zero_child_level_converges_to_existing_champion(self):
+        plan = self.resize_plan(deepcopy(self.plan), 0)
+        outcomes = outcomes_fixture(plan)
+        self.assertIs(frontier.validate_outcomes(plan, outcomes), outcomes)
+        selected, champion = frontier.expected_selection(plan, outcomes)
+        self.assertEqual(selected, [])
+        self.assertEqual(champion, "root-324")
+        selection = selection_fixture(plan, outcomes)
+        self.assertIs(frontier.validate_selection(plan, outcomes, selection), selection)
 
     def test_failure_cannot_fabricate_score_or_memory(self):
         outcomes = outcomes_fixture(self.plan)
