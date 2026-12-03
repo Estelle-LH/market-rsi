@@ -183,6 +183,18 @@ binding are frozen before results. No provider call, candidate or score exists
 for Level 29 yet, so this is research-design readiness rather than prediction
 improvement.
 
+The complete Level 29 experiment then ran the frozen profile across all 25
+companies and 125 targets. All 75 logical calls settled for `$3.527510000`
+with no provider failure, retry or pending ledger row. Every target had one
+well-formed model decision, but all 125 decisions retained the parent; the
+verifier therefore accepted zero revisions. The candidate changed zero
+targets and scored **3.80**, tying all 25 companies. Decision: retain the 3.80
+champion and stop this exact proof-generation recipe. This is evidence that
+the formal loop can now run continuously, but it is not prediction gain. A
+later experiment should improve proof construction from already opened public
+spans while preserving the same fail-closed verifier; it must not weaken the
+gate after seeing this tie.
+
 Run the current zero-cost focused suite with:
 
 ```sh

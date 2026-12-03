@@ -1666,3 +1666,35 @@ The exact Level 29 proposal, prompt hash, typed proof profile, deterministic ver
 **Next**
 
 Commit the frozen profile, rerun the full regression suite, then create a zero-call immutable live plan. Only after that preflight passes should the full 25-company candidate be considered.
+
+## Step 53: Complete and score the machine-verified amount-proof experiment
+
+- Event: `round18-foundation-053`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `attributed`
+- Cost: `$3.527510000`
+
+**What we did**
+
+We ran the full formal experiment. The system did not break: every company completed, every call settled and the candidate was scored once.
+
+**Why**
+
+We needed to learn whether a strict, checkable calculation rule could safely improve 3.80 instead of trusting another careful-sounding prompt.
+
+**What happened**
+
+The rule was safe but too conservative. The model retained all 125 parent values, so the score stayed exactly 3.80 and no prediction improvement occurred.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains the sole champion. The complete Level 29 candidate, exact cost, zero-change score and over-conservative abstention finding remain evidence; this exact proof-generation recipe is resolved and stopped.
+
+**Next**
+
+Keep 3.80 and stop this exact recipe. The next small mechanism should build arithmetic candidates deterministically from already opened public spans and then use the same verifier; do not weaken the verifier after seeing this tie.

@@ -439,3 +439,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/050-amount-cons
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/052-verified-amount-profile-freeze.json` (`62e3a1b64dc849e4367474033ee8b6522727073a9ed4a6f8694377aa023f1502`)
 
+## Level 30: Complete machine-verified public amount-proof Discovery run
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 29 froze a deterministic amount-proof profile after prompt-only amount consistency lost, but its real proof proposal and abstention rates were unknown.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — All 125 model decisions retained the parent, so the candidate changed zero targets and all 25 companies tied.
+- Decision: `stop_recipe`
+
+**Research learning:** The formal experiment loop now runs continuously and cleanly, but the exact proof-generation prompt is over-conservative. A safe no-op is not prediction progress; proposal construction must improve before verification can create useful selectivity.
+
+**Used next:** Keep 3.80 as the sole champion, archive the resolved Level 29 child, and test a separate deterministic proof-builder over already opened public spans while preserving the same fail-closed verifier and sealed heldout boundary.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/053-verified-amount-proof-discovery-tie.json` (`ab0c0c5f38c8066f57336eb4e55ec07f2209968da0bff72df4fcdaa8f9491325`)
+

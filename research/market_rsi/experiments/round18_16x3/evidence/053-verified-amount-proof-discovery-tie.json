@@ -1,0 +1,52 @@
+{
+  "schema": "round18_verified_amount_proof_discovery_tie_v1",
+  "event_id": "round18-foundation-053",
+  "status": "COMPLETE",
+  "prediction_parent": {
+    "id": "advisor352-full-discovery@3.80",
+    "score": 3.8,
+    "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286"
+  },
+  "experiment": {
+    "profile": "verified_amount_proof_v1",
+    "plan_sha256": "bd15c73441fb42d60a3a15ad0cd5cdc368030fe4bc066d7ddb587f740b9a8f1d",
+    "candidate_sha256": "5da7faba7503e647cfba2c99261836ec4fd12b2005b1e7a7e599422471a9c7f1",
+    "external_result_receipt_sha256": "9ffdd5cc062d9db5a1cac4acc169953cd3c04ae08bda8d76dbcaaf6f1cbfc5b4"
+  },
+  "execution": {
+    "companies": 25,
+    "targets": 125,
+    "logical_calls": 75,
+    "provider_failures": 0,
+    "retries": 0,
+    "charged_nano_usd": 3527510000,
+    "ledger_rows_settled": 75,
+    "ledger_pending": 0,
+    "heldout_opened": false
+  },
+  "proof_outcome": {
+    "unique_model_decisions": 125,
+    "model_abstentions": 125,
+    "accepted_revisions": 0,
+    "changed_targets": 0
+  },
+  "discovery_score": {
+    "parent_points": 95.0,
+    "candidate_points": 95.0,
+    "parent_mean": 3.8,
+    "candidate_mean": 3.8,
+    "mean_change": 0.0,
+    "companies_tied": 25,
+    "companies_higher": 0,
+    "companies_lower": 0
+  },
+  "decision": "RETAIN_PARENT_AND_STOP_EXACT_RECIPE",
+  "research_learning": "The formal 25-company loop now runs continuously, but the exact proof-generation contract is over-conservative: it generated 125 valid abstentions and no proposed revision. Safety alone is not research improvement. A later mechanism should deterministically construct candidate arithmetic from already opened spans before applying the unchanged verifier, rather than weakening verification or tuning against reward.",
+  "tree_state": {
+    "canonical_champion": "advisor352-full-discovery@3.80",
+    "canonical_champion_count": 1,
+    "temporary_challenger_count": 1,
+    "resolved_level29_child_archived": true
+  },
+  "claim_limit": "Reused-panel Discovery tie only; no prediction improvement or generalization claim."
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-053",
+  "experiment_id": "round18-16x3",
+  "step": "Complete and score the machine-verified amount-proof experiment",
+  "status": "COMPLETE",
+  "change_layers": [
+    "research_process",
+    "data",
+    "evaluation"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-052",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "Level 28 proved that model-only semantic discipline was unsafe, while Level 29 introduced a deterministic proof boundary whose real proposal and abstention behavior had not been measured.",
+  "proposed_change": "Run the exact frozen verified-amount profile across all 25 companies, seal all 75 role calls, audit every proof decision and score the complete candidate once without changing the profile or opening heldout.",
+  "expected_benefit": "Determine whether machine verification can admit a small number of reproducible public amount revisions without reintroducing the 3.74 losses.",
+  "actual_result_or_uncertainty": "The run completed 25 companies and 75 calls for $3.52751 with no failure, retry or pending ledger row. All 125 decisions were explicit model abstentions, so no revision was accepted and the candidate exactly tied the 3.80 parent on all 25 companies.",
+  "what_persists": "The 3.80 parent remains the sole champion. The complete Level 29 candidate, exact cost, zero-change score and over-conservative abstention finding remain evidence; this exact proof-generation recipe is resolved and stopped.",
+  "plain_language": {
+    "what": "We ran the full formal experiment. The system did not break: every company completed, every call settled and the candidate was scored once.",
+    "why": "We needed to learn whether a strict, checkable calculation rule could safely improve 3.80 instead of trusting another careful-sounding prompt.",
+    "observed": "The rule was safe but too conservative. The model retained all 125 parent values, so the score stayed exactly 3.80 and no prediction improvement occurred.",
+    "next": "Keep 3.80 and stop this exact recipe. The next small mechanism should build arithmetic candidates deterministically from already opened public spans and then use the same verifier; do not weaken the verifier after seeing this tie."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/053-verified-amount-proof-discovery-tie.json",
+      "sha256": "ab0c0c5f38c8066f57336eb4e55ec07f2209968da0bff72df4fcdaa8f9491325"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The complete run separates a reliable continuous harness from an over-conservative research mechanism: 25/25 execution succeeded while prediction delta was exactly zero.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/053-verified-amount-proof-discovery-tie.json",
+      "sha256": "ab0c0c5f38c8066f57336eb4e55ec07f2209968da0bff72df4fcdaa8f9491325"
+    }
+  ],
+  "cost_nano_usd": 3527510000,
+  "next_action": "Design one frozen deterministic proof-builder that extracts bounded numeric operands from already opened public spans before the unchanged verifier, with no reward-aware threshold tuning."
+}
