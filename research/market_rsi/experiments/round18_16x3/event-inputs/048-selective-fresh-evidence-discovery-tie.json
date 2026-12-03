@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-048",
+  "experiment_id": "round18-16x3",
+  "step": "Score the frozen selective fresh-evidence gate once",
+  "status": "COMPLETE",
+  "change_layers": [
+    "research_process",
+    "data",
+    "evaluation"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-047",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The broad fresh-evidence child was harmful, while the stricter gate had reduced it to three pre-score accepted revisions whose prediction effect remained unknown.",
+  "proposed_change": "Score only the exact precommitted selective candidate once on the original Discovery panel, retain the 3.80 parent unless the candidate improves, and do not tune thresholds after seeing the score.",
+  "expected_benefit": "Determine whether direct multi-filing high-novelty revisions preserve or improve prediction quality without repeating broad replacement.",
+  "actual_result_or_uncertainty": "The candidate scored 95.0 points and 3.80 mean, exactly tying the parent across all 25 companies. Two targets changed effectively under the scorer; no company improved or declined. Heldout remained sealed and no provider call or fee occurred.",
+  "what_persists": "The 3.80 parent remains the sole canonical champion. The exact tied gate remains one temporary mechanism-distinct challenger, while the no-threshold-tuning conclusion and reused-panel boundary persist in memory.",
+  "plain_language": {
+    "what": "We scored the strict three-change filter that was frozen before evaluation.",
+    "why": "The filter first had to prove it could avoid the broad experiment's damage without using revealed answers to choose what to keep.",
+    "observed": "It recovered from 3.74 to 3.80 and no company lost points, but no company gained either. That makes it a useful safety idea, not a better model.",
+    "next": "Keep 3.80 as champion, keep this tied mechanism only temporarily, and move to a different small hypothesis instead of tuning the same thresholds on a tie."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "retain_followup",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/048-selective-fresh-evidence-discovery-tie.json",
+      "sha256": "24f2dc241a95dc8eb6796681815134fd50b644a89fcca02fe6a67390325a547e"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The gate prevented every company-level loss from the broad 3.74 child and restored the 3.80 parent score, but it added zero prediction points.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/048-selective-fresh-evidence-discovery-tie.json",
+      "sha256": "24f2dc241a95dc8eb6796681815134fd50b644a89fcca02fe6a67390325a547e"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Freeze a different small public mechanism or pre-target validation hypothesis; do not tune opened-row, filing-count or novelty thresholds against this reused-panel tie."
+}

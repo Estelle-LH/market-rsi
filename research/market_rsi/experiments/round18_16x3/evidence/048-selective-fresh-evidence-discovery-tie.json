@@ -1,0 +1,34 @@
+{
+  "schema": "round18_selective_fresh_evidence_discovery_tie_v1",
+  "event_id": "round18-foundation-048",
+  "pre_score_checkpoint": {
+    "source_commit": "d7eca4813a",
+    "freeze_event_id": "round18-foundation-047",
+    "freeze_evidence_sha256": "4c3f659217d4a489b5e21862d31f985423c1856cb5b8cdbbc0cea8000c7efc12",
+    "candidate_sha256": "9497929b3d02f60c47149ee87f83f81da6eb5508f90332e1c856594e24a0f8c8"
+  },
+  "evaluation": {
+    "scope": "reused 25-company Discovery panel",
+    "parent_points": "95.0",
+    "parent_mean": "3.80",
+    "candidate_points": "95.0",
+    "candidate_mean": "3.80",
+    "delta_mean": "0.00",
+    "scorer_changed_targets": 2,
+    "companies_higher": 0,
+    "companies_tied": 25,
+    "companies_lower": 0,
+    "heldout_opened": false,
+    "provider_calls": 0,
+    "cost_nano_usd": 0
+  },
+  "decision": {
+    "canonical_champion": "advisor352-full-discovery@3.80",
+    "prediction_decision": "RETAIN_PARENT",
+    "challenger": "round18-level27-selective-fresh-evidence@3.80",
+    "challenger_status": "TEMPORARY_NON_LOSING_MECHANISM_DISTINCT",
+    "research_learning": "Direct multi-filing support plus high novelty is sufficient to prevent the broad fresh-evidence losses, but the two score-effective changes are below this panel's company-score resolution. Threshold tuning on the same panel would not establish a better predictor.",
+    "next_round_use": "Keep the gate as one temporary challenger and retain 3.80 as the only prediction champion. A later level must test a different small mechanism or independent pre-target validation rather than tuning these thresholds against the tie."
+  },
+  "claim_boundary": "This tie is Discovery evidence on a reused panel. It is not prediction improvement or independent confirmation."
+}

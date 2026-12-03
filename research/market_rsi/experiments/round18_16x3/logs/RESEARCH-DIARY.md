@@ -1506,3 +1506,35 @@ The exact gate Source, tests, parent and fresh-child hashes, three threshold val
 **Next**
 
 Commit the exact filter and candidate, then score that frozen candidate once on the reused Discovery panel and keep 3.80 unless the result genuinely improves.
+
+## Step 48: Score the frozen selective fresh-evidence gate once
+
+- Event: `round18-foundation-048`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We scored the strict three-change filter that was frozen before evaluation.
+
+**Why**
+
+The filter first had to prove it could avoid the broad experiment's damage without using revealed answers to choose what to keep.
+
+**What happened**
+
+It recovered from 3.74 to 3.80 and no company lost points, but no company gained either. That makes it a useful safety idea, not a better model.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+The 3.80 parent remains the sole canonical champion. The exact tied gate remains one temporary mechanism-distinct challenger, while the no-threshold-tuning conclusion and reused-panel boundary persist in memory.
+
+**Next**
+
+Keep 3.80 as champion, keep this tied mechanism only temporarily, and move to a different small hypothesis instead of tuning the same thresholds on a tie.

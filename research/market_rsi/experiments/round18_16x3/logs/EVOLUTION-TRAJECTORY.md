@@ -394,3 +394,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/045-post380-liv
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/046-fresh-public-evidence-negative-result.json` (`ec39b40cf64c56858f4b5e26d612635a52e3496f0f3edd9d4adf097c4a0fd53f`)
 
+## Level 27: Selective multi-filing high-novelty acceptance gate
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 26 showed that broad fresh-evidence replacement was harmful, motivating a frozen reward-independent gate for only direct, multi-filing and highly novel evidence.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — The frozen gate produced two score-effective target changes; all 25 companies tied and no prediction gain occurred.
+- Decision: `retain_parent`
+
+**Research learning:** The provenance gate removed all three broad-child losses, but its surviving revisions were below company-score resolution. This supports selective abstention as a safety mechanism, not a higher-scoring predictor, and rejects threshold tuning on the same tie.
+
+**Used next:** Keep 3.80 as the sole champion and retain the tied gate only as one temporary mechanism-distinct challenger; test a different small mechanism or pre-target validation rather than adjusting novelty thresholds against reward.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/048-selective-fresh-evidence-discovery-tie.json` (`24f2dc241a95dc8eb6796681815134fd50b644a89fcca02fe6a67390325a547e`)
+
