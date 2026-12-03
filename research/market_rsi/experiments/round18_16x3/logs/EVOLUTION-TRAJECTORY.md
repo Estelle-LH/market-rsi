@@ -334,3 +334,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/041-canonical-champion-bounded-challengers.json` (`a07214184d63a76fa45b64adba125d57aebd420beceb53b712c1fa7027bf58da`)
 
+## Level 23: Freeze one attributable fresh-public-evidence experiment from the canonical 3.80 parent
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The only frozen next-experiment proposal still referenced the obsolete 3.32 parent and legacy keep-top-three selector.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Proposal and fail-closed validation only; no model call or prediction evaluation occurred.
+- Decision: `retain_parent`
+
+**Research learning:** A valid next experiment must bind the actual champion and current memory before results exist; otherwise an old research plan can silently reintroduce a superseded tree policy.
+
+**Used next:** Use only the frozen Level 23 proposal for future fresh-evidence admission; reject the old 3.32/top-three plan before provider access.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/043-post380-fresh-evidence-proposal-freeze.json` (`694a31576719b069cbff4d6324523b8d3600d121b6c31b2423dd79f15137d720`)
+

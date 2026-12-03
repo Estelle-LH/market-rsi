@@ -1346,3 +1346,35 @@ Prospective memory merge v2, all-terminal reusable learning, live-branch-only re
 **Next**
 
 Use this convergent memory path for the next real evidence-admitted mechanism; do not create a branch merely to exercise capacity.
+
+## Step 43: Replace the stale 3.32 top-three next-experiment entry with a frozen post-3.80 proposal
+
+- Event: `round18-foundation-043`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We replaced the outdated next-run instructions with a sealed experiment that starts from the actual 3.80 champion and changes only how new public filing evidence is collected.
+
+**Why**
+
+Using the old 3.32 instructions would mix two tree generations and make any later score impossible to attribute cleanly.
+
+**What happened**
+
+The new plan passes every check, while old parents, old top-three behavior, reward exposure, heldout opening, excessive children and Source or memory drift all fail before a model can be called.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The frozen Level 23 proposal, exact validator, six drift-rejection tests, Discovery-only claim boundary and 160-test receipt persist in Source; historical Level 15 remains immutable evidence of the earlier plan.
+
+**Next**
+
+Complete current runtime, input, financial, privacy and fixed-window admission for this exact frozen proposal, then run the fresh-evidence batch once.

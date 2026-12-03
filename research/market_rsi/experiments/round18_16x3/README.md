@@ -164,10 +164,11 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_advisor330_level12.py \
   tests/test_earnings_research_policy.py \
   tests/test_earnings_evolution_trajectory.py \
-  tests/test_earnings_advisor352_transfer_gate.py
+  tests/test_earnings_advisor352_transfer_gate.py \
+  tests/test_earnings_next_experiment_proposal.py
 ```
 
-Expected result: 154 tests pass.  The current Python 3.14 run also emits known
+Expected result: 160 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.
@@ -197,6 +198,19 @@ python3.14 tools/earnings_advisor352_transfer_gate.py \
 
 The expected decision is `ELIGIBLE_ZERO_REWARD`.  This fixture proves only the
 gate behavior; it is not a real-company forecast or a prediction result.
+
+Validate the frozen next-experiment proposal with:
+
+```sh
+PYTHONPATH=tools python3.14 tools/earnings_next_experiment_proposal.py \
+  --proposal research/market_rsi/experiments/round18_16x3/proposals/level23-fresh-public-evidence-v2.json
+```
+
+This proposal supersedes the stale Level 15 plan prospectively without
+rewriting it. It binds the sole 3.80 development champion, keeps heldout data
+sealed, makes reward unavailable during proposal generation, and uses the
+canonical one-champion/zero-to-two-challenger rule. Validation is preparation
+only: it sends no provider request and creates no prediction result.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

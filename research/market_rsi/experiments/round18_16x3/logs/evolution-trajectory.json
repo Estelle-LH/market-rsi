@@ -287,6 +287,19 @@
       "decision": "retain_parent",
       "next_round_use": "Start every future level from the active champion, admit zero to sixteen evidence-backed children, keep at most two qualifying temporary challengers, and archive every resolved loser after its memory delta is recorded.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/041-canonical-champion-bounded-challengers.json", "sha256": "a07214184d63a76fa45b64adba125d57aebd420beceb53b712c1fa7027bf58da"}
+    },
+    {
+      "level": 23,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "The only frozen next-experiment proposal still referenced the obsolete 3.32 parent and legacy keep-top-three selector.",
+      "changed_component": "Freeze one attributable fresh-public-evidence experiment from the canonical 3.80 parent",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Proposal and fail-closed validation only; no model call or prediction evaluation occurred."},
+      "research_learning": "A valid next experiment must bind the actual champion and current memory before results exist; otherwise an old research plan can silently reintroduce a superseded tree policy.",
+      "decision": "retain_parent",
+      "next_round_use": "Use only the frozen Level 23 proposal for future fresh-evidence admission; reject the old 3.32/top-three plan before provider access.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/043-post380-fresh-evidence-proposal-freeze.json", "sha256": "694a31576719b069cbff4d6324523b8d3600d121b6c31b2423dd79f15137d720"}
     }
   ]
 }

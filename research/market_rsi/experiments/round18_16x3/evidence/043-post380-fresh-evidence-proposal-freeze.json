@@ -1,0 +1,34 @@
+{
+  "schema": "round18_post380_fresh_evidence_proposal_freeze_v1",
+  "event_id": "round18-foundation-043",
+  "prediction_result": "not_evaluated",
+  "active_prediction_parent": "advisor352-full-discovery@3.80",
+  "superseded_prospectively": {
+    "proposal": "round18-level15-fresh-model-evidence",
+    "reason": "bound to obsolete 3.32 parent and legacy keep-top-three policy",
+    "historical_file_rewritten": false
+  },
+  "frozen_proposal": {
+    "path": "research/market_rsi/experiments/round18_16x3/proposals/level23-fresh-public-evidence-v2.json",
+    "sha256": "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e",
+    "mechanism_change": "fresh public filing evidence acquisition only",
+    "provider_calls": 0,
+    "cost_nano_usd": 0
+  },
+  "fail_closed_checks": [
+    "exact 3.80 canonical parent",
+    "exact pre-proposal Source and memory head",
+    "no reward or target answer during proposal generation",
+    "heldout remains sealed",
+    "zero-to-sixteen child capacity",
+    "one active champion and at most two temporary challengers",
+    "Discovery-only claim boundary"
+  ],
+  "verification": {
+    "focused_tests": 6,
+    "full_regression_tests": 160,
+    "failures": 0,
+    "errors": 0,
+    "known_warning": "legacy synthetic SQLite fixtures may emit unclosed-connection ResourceWarning messages"
+  }
+}

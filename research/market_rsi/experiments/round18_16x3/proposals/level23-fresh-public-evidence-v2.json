@@ -1,0 +1,69 @@
+{
+  "schema": "round18_next_experiment_proposal_v2",
+  "proposal_id": "round18-level23-fresh-public-evidence",
+  "status": "FROZEN_BEFORE_LIVE_RESULTS",
+  "evaluation_scope": "original_25_company_125_target_discovery",
+  "source_parent_commit": "ab3db7c8e2198a4c6fa04e188f53bb575da595a9",
+  "active_prediction_parent": {
+    "id": "advisor352-full-discovery@3.80",
+    "discovery_score": 3.8,
+    "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "evaluation_scope": "reused_25_company_125_target_development_panel",
+    "confirmation_status": "not_independently_confirmed"
+  },
+  "memory_head": {
+    "path": "research/market_rsi/experiments/round18_16x3/logs/events.jsonl",
+    "sha256": "f2a9b8f9bd5d9eaddc5aed59a1643db1462a6f6dab1fb57ce80fda842e8c2928"
+  },
+  "hypothesis": "The frozen 3.80 champion has exhausted transformations of its existing evidence, but a fresh no-reward public filing search may expose genuinely new components, exact events or longer same-definition histories that justify target changes.",
+  "mechanism_change": "Change only evidence acquisition: reacquire public filing evidence under a frozen search protocol while keeping the 3.80 predictor, scoring rule and development panel fixed.",
+  "support_observation": "At least one newly frozen public evidence item passes the zero-reward transfer gate and produces an attributable child that strictly improves the 3.80 parent on the complete development panel.",
+  "refute_observation": "No new public evidence passes the transfer gate, or every admitted child ties or loses to 3.80; in that case retain the champion, archive every resolved child and preserve the terminal lessons.",
+  "research_design": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "max",
+    "companies": 25,
+    "targets": 125,
+    "logical_calls_per_company": 3,
+    "expected_logical_calls": 75,
+    "stages": [
+      "plan literal searches without target answers or reward",
+      "select and open allowed public filing passages",
+      "produce five company-level forecasts from the frozen 3.80 champion",
+      "seal every company candidate and public audit before scoring",
+      "score the complete development panel once",
+      "admit zero to sixteen attributable children from frozen evidence",
+      "promote one strict winner or retain the champion and archive resolved children"
+    ]
+  },
+  "selection_policy": {
+    "rule": {
+      "schema": "canonical_champion_challengers_v2",
+      "active_prediction_parents": 1,
+      "max_temporary_challengers": 2,
+      "primary": "score_desc",
+      "diversity_field": "mechanism_family",
+      "challenger_floor": "not_below_prediction_reference",
+      "strict_champion_promotion": true
+    },
+    "child_capacity": {
+      "minimum": 0,
+      "maximum": 16
+    },
+    "one_active_prediction_champion": true,
+    "temporary_challengers_maximum": 2
+  },
+  "controls": {
+    "reward_or_target_answer_available_during_proposal": false,
+    "same_development_rows_for_parent_and_candidates": true,
+    "heldout_remains_sealed": true,
+    "single_existing_ledger": true,
+    "fresh_fixed_owner_windows_required": true,
+    "shared_window_limit_usd": "5",
+    "no_replay_of_completed_company": true,
+    "no_child_before_fresh_evidence_is_frozen": true
+  },
+  "success_criterion": "A fully frozen, attributable child strictly exceeds 3.80 on the complete development panel; any positive result remains Discovery until independent confirmation.",
+  "failure_learning": "Separate absence of new admissible evidence from forecast-direction error, insufficient transfer history and scorer-insensitive changes; do not relabel harness completion or model activity as prediction gain.",
+  "claim_limit": "Discovery only; no confirmation or generalization claim."
+}

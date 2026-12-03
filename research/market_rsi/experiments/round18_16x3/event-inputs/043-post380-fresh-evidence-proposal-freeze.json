@@ -1,0 +1,50 @@
+{
+  "event_id": "round18-foundation-043",
+  "experiment_id": "round18-16x3",
+  "step": "Replace the stale 3.32 top-three next-experiment entry with a frozen post-3.80 proposal",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-042",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The only checked-in fresh-evidence proposal was frozen before the 3.80 continuation and still bound the 3.32 candidate plus the legacy keep-top-three policy. Running it would have revived a superseded parent and tree rule.",
+  "proposed_change": "Preserve the old proposal as history, freeze a new proposal whose only experimental change is fresh public filing evidence acquisition from the exact 3.80 champion, and reject parent, memory, reward, heldout, child-capacity or selection-policy drift before provider access.",
+  "expected_benefit": "Make the next paid experiment attributable to one new information mechanism while preserving the current champion, privacy boundary and convergent tree semantics.",
+  "actual_result_or_uncertainty": "The new frozen proposal validates from the exact 3.80 candidate, pre-proposal Source and memory head. Six focused rejection tests and all 160 regression tests pass. The old 3.32/top-three proposal is prospectively superseded but unchanged. No provider call, fee or prediction result was produced.",
+  "what_persists": "The frozen Level 23 proposal, exact validator, six drift-rejection tests, Discovery-only claim boundary and 160-test receipt persist in Source; historical Level 15 remains immutable evidence of the earlier plan.",
+  "plain_language": {
+    "what": "We replaced the outdated next-run instructions with a sealed experiment that starts from the actual 3.80 champion and changes only how new public filing evidence is collected.",
+    "why": "Using the old 3.32 instructions would mix two tree generations and make any later score impossible to attribute cleanly.",
+    "observed": "The new plan passes every check, while old parents, old top-three behavior, reward exposure, heldout opening, excessive children and Source or memory drift all fail before a model can be called.",
+    "next": "Complete current runtime, input, financial, privacy and fixed-window admission for this exact frozen proposal, then run the fresh-evidence batch once."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/043-post380-fresh-evidence-proposal-freeze.json",
+      "sha256": "694a31576719b069cbff4d6324523b8d3600d121b6c31b2423dd79f15137d720"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The validator accepts only the exact post-3.80 no-reward proposal and blocks six tested stale or unsafe variants before provider access; the integrated suite passes 160 tests.",
+  "improvement_claims": [
+    "execution_harness_improvement",
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/043-post380-fresh-evidence-proposal-freeze.json",
+      "sha256": "694a31576719b069cbff4d6324523b8d3600d121b6c31b2423dd79f15137d720"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Build and verify current admission artifacts for the exact frozen Level 23 proposal without opening heldout data or generating a child before fresh evidence is sealed."
+}
