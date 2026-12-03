@@ -243,6 +243,23 @@ class Round18FreshLiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "consecutive panel prefix"):
             live.materialize_carry_forward(source, output, companies)
 
+    def test_carried_request_ids_exclude_exact_historical_requests(self):
+        output = self.root / "carry-ids"
+        company = output / "companies" / "CIK0000000001"
+        company.mkdir(parents=True)
+        files = {}
+        for turn in range(1, 4):
+            path = company / f"{turn:02d}-request.json"
+            path.write_text(json.dumps({"request_id": f"historical-{turn}"}))
+            files[path.name] = live.binding(path)
+        plan = {"carry_forward": {"companies": ["CIK0000000001"],
+                                  "files": {"CIK0000000001": files}}}
+        self.assertEqual(live.carried_request_ids(plan, output),
+                         {"historical-1", "historical-2", "historical-3"})
+        files["01-request.json"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "binding changed"):
+            live.carried_request_ids(plan, output)
+
     def test_open_budget_passes_exact_activated_bindings_and_window(self):
         calls = {}
         class Budget:

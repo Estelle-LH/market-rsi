@@ -509,6 +509,27 @@ def materialize_carry_forward(source_root, output, companies):
     return {"source_plan": binding(source_plan), "companies": carried, "files": files}
 
 
+def carried_request_ids(plan, output):
+    """Return only request IDs from exact plan-bound historical carry files."""
+    output = Path(output).resolve()
+    carry = plan.get("carry_forward", {})
+    result = set()
+    for cik in carry.get("companies", []):
+        company_files = carry.get("files", {}).get(cik, {})
+        for turn in range(1, 4):
+            name = f"{turn:02d}-request.json"
+            item = company_files.get(name, {})
+            path = output / "companies" / cik / name
+            if (Path(item.get("path", "")) != path or not path.is_file()
+                    or digest_file(path) != item.get("sha256")):
+                raise ValueError("Carried request binding changed")
+            request_id = read_json(path).get("request_id")
+            if type(request_id) is not str or not request_id or request_id in result:
+                raise ValueError("Carried request identity is malformed or duplicated")
+            result.add(request_id)
+    return result
+
+
 def prepare(args):
     package = Path(args.package).resolve()
     bundle = Path(args.bundle).resolve()
@@ -1167,11 +1188,14 @@ def reconcile_timeout(args):
     verify_loaded_engine(engine, plan["engine_files"], plan["engine_excluded_files"])
     ledger = Path(plan["ledger"]["path"])
     rates = read_json(engine / "benchmarks/edgar_forecast/openai_runtime.json")["models"]["gpt-6.1-sol"]
+    carried_ids = carried_request_ids(plan, output)
     owned_rows = {}
     for saved_request in sorted((output / "companies").glob("*/??-request.json")):
         saved = read_json(saved_request)
         saved_id = saved.get("request_id")
         saved_reserved = saved.get("reserved_nano_usd")
+        if saved_id in carried_ids:
+            continue
         saved_response = saved_request.with_name(saved_request.name.replace("-request", "-response"))
         if (type(saved_id) is not str or not saved_id or type(saved_reserved) is not int
                 or saved_reserved <= 0 or saved_id in owned_rows):
