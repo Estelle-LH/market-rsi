@@ -1,0 +1,50 @@
+{
+  "schema": "round18_amount_consistency_negative_result_v1",
+  "event_id": "round18-foundation-050",
+  "experiment": {
+    "proposal_id": "round18-level28-amount-consistency",
+    "proposal_sha256": "e9014946e4067e6a3b0e63ae823ea6c0bcb81241b2747dae13a8474fe73e37c5",
+    "research_profile": "amount_consistency_v1",
+    "prompt_sha256": "a17711d74addf5b5d487e436009f086dc244acb4643cf5abd81c2f7deef44921",
+    "parent_candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "plan_sha256": "18a35e4d1fd22b8b06021246b1a79da948201133e9da3427b4f6ff4a64eb2a41",
+    "candidate_sha256": "ff4cd287271cef40a0d82cc0a1a504b98264aab13b91b3a6c5f049f1d181d360"
+  },
+  "execution": {
+    "companies_complete": 25,
+    "targets_complete": 125,
+    "logical_calls_complete": 75,
+    "candidate_complete": true,
+    "cost_nano_usd": 4142582500,
+    "pending_requests": 0,
+    "provider_failures": 0,
+    "successor_plans": 0,
+    "heldout_opened": false
+  },
+  "discovery_score": {
+    "parent_points": "95.0",
+    "parent_mean": "3.80",
+    "candidate_points": "93.5",
+    "candidate_mean": "3.74",
+    "delta_mean": "-0.06",
+    "changed_targets": 43,
+    "companies_higher": 0,
+    "companies_tied": 22,
+    "companies_lower": 3
+  },
+  "comparison_with_level26_broad_child": {
+    "broad_candidate_sha256": "5ce6bbb0f28f10118521c9e0e02b17208a5208a3ea0baca35285d42a24631ff2",
+    "numeric_target_differences": 42,
+    "companies_with_numeric_differences": 22,
+    "discovery_score_same": true,
+    "company_outcome_counts_same": true
+  },
+  "decision": {
+    "prediction": "REVERT",
+    "canonical_champion": "advisor352-full-discovery@3.80",
+    "temporary_challenger_retained": false,
+    "recipe_status": "STOP_AMOUNT_CONSISTENCY_PROMPT_ONLY",
+    "research_learning": "A natural-language amount-consistency instruction materially changed the generated values but not the negative company-level result. Prompt-only discipline is not an enforceable transfer gate. A later attempt must require machine-verifiable period, unit, scope and arithmetic evidence before a value can replace the parent."
+  },
+  "claim_boundary": "Negative reused-panel Discovery result; heldout remains unopened and no generalization claim is made."
+}

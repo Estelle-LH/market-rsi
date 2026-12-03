@@ -161,12 +161,17 @@ The parent remains the sole champion. The gate is retained only as one
 temporary, non-losing and mechanism-distinct challenger; it is a safety result,
 not a prediction improvement.
 
-The next distinct proposal is frozen as Level 28 preparation. It changes only
+Level 28 changed only
 the final model contract: a material move from 3.80 requires matching entity,
 metric, period and unit plus direction agreement with the public cross-family
 median. Search, passage selection, parent, scoring and heldout boundary remain
-fixed. The exact amount-consistency proposal and prompt are Source-bound; no
-provider call or score has occurred at this checkpoint.
+fixed. The full 25-company run completed 75 calls for `$4.142582500` with no
+provider failure and no pending request. It scored **3.74**, lowering three
+companies and improving none. Although it differed numerically from the broad
+Level 26 child on 42 targets across 22 companies, its score and company outcome
+counts were identical. Decision: `REVERT` and stop prompt-only amount
+consistency. A later child must carry deterministic proof fields and pass a
+machine verifier before replacing a parent value.
 
 Run the current zero-cost focused suite with:
 

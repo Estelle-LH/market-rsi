@@ -1570,3 +1570,35 @@ The Level 28 proposal, exact 3.80 parent, current memory head, amount-consistenc
 **Next**
 
 Commit this exact Source, build one immutable live plan from it, pass zero-call preflight, then run the complete candidate without changing the prompt after results begin.
+
+## Step 50: Complete and score the amount-consistency experiment
+
+- Event: `round18-foundation-050`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `attributed`
+- Cost: `$4.142582500`
+
+**What we did**
+
+We ran the full new experiment that told the model to reconcile the exact measure, period, unit and business scope before changing 3.80.
+
+**Why**
+
+This tested whether the prior failure came from using relevant evidence for the wrong numerical question.
+
+**What happened**
+
+The model produced many different numbers, but the panel still fell from 3.80 to 3.74 in the same three-company pattern. The run was technically complete, so this is a real negative research result.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains the sole champion. The complete Level 28 candidate, cost, score and negative comparison remain evidence; the prompt-only amount-consistency recipe is stopped. Future fresh revisions require deterministic proof fields and verification.
+
+**Next**
+
+Keep 3.80 and stop rewriting the prompt. The next mechanism must return structured proof that code can verify before any fresh value is accepted.

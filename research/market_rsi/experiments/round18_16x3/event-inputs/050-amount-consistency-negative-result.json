@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-050",
+  "experiment_id": "round18-16x3",
+  "step": "Complete and score the amount-consistency experiment",
+  "status": "COMPLETE",
+  "change_layers": [
+    "research_process",
+    "data",
+    "evaluation"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-049",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The tied structural gate could not determine whether fresh numeric values matched the requested period, unit, scope and measure, so the distinct amount-consistency final-turn contract required a complete evaluation.",
+  "proposed_change": "Run the exact frozen amount-consistency profile across all 25 companies, seal its complete candidate and score it once without prompt changes, retries, heldout access or partial-score feedback.",
+  "expected_benefit": "Determine whether semantic period, unit, scope and direction discipline can turn public filing search into a reliable improvement over 3.80.",
+  "actual_result_or_uncertainty": "The run completed 25 companies and 75 logical calls for $4.1425825 with zero provider failures and zero pending requests. The candidate scored 3.74: three companies lower, 22 tied, none higher. It differed numerically from the broad 3.74 child on 42 targets across 22 companies but produced the same score and company outcome counts.",
+  "what_persists": "The 3.80 parent remains the sole champion. The complete Level 28 candidate, cost, score and negative comparison remain evidence; the prompt-only amount-consistency recipe is stopped. Future fresh revisions require deterministic proof fields and verification.",
+  "plain_language": {
+    "what": "We ran the full new experiment that told the model to reconcile the exact measure, period, unit and business scope before changing 3.80.",
+    "why": "This tested whether the prior failure came from using relevant evidence for the wrong numerical question.",
+    "observed": "The model produced many different numbers, but the panel still fell from 3.80 to 3.74 in the same three-company pattern. The run was technically complete, so this is a real negative research result.",
+    "next": "Keep 3.80 and stop rewriting the prompt. The next mechanism must return structured proof that code can verify before any fresh value is accepted."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/050-amount-consistency-negative-result.json",
+      "sha256": "a0e1cfc212c532ffb6e5c4fe379a1e01710c6df84eae28df4d7230a375aa7c43"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "No prediction benefit: mean fell 0.06. The attributable negative result rejects prompt-only semantic discipline despite 42 numeric target differences from the earlier broad child.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/050-amount-consistency-negative-result.json",
+      "sha256": "a0e1cfc212c532ffb6e5c4fe379a1e01710c6df84eae28df4d7230a375aa7c43"
+    }
+  ],
+  "cost_nano_usd": 4142582500,
+  "next_action": "Design a structured public calculation-proof schema and deterministic fail-closed verifier before considering another paid child; do not tune the amount-consistency prompt against this panel."
+}

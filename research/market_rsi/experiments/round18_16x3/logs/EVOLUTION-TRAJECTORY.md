@@ -409,3 +409,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/046-fresh-publi
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/048-selective-fresh-evidence-discovery-tie.json` (`24f2dc241a95dc8eb6796681815134fd50b644a89fcca02fe6a67390325a547e`)
 
+## Level 28: Amount-consistency final-turn model contract
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 27 showed that structural novelty gating prevented damage but did not improve, leaving semantic amount consistency as a distinct untested mechanism.
+- Score: **3.74**
+- Delta mean: **-0.06**
+- Improvement origin: `none` — The complete candidate lowered three companies, tied 22 and improved none despite changing 42 numeric targets versus the broad Level 26 child.
+- Decision: `stop_recipe`
+
+**Research learning:** Prompting for entity, metric, period, unit and family-direction consistency changed many outputs but reproduced the same negative company-level result. Natural-language discipline is not a machine-verifiable transfer gate and should not be tuned further on this panel.
+
+**Used next:** Keep 3.80 as sole champion, archive the 3.74 child, and require deterministic proof fields plus fail-closed verification before any later fresh value can replace the parent.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/050-amount-consistency-negative-result.json` (`a0e1cfc212c532ffb6e5c4fe379a1e01710c6df84eae28df4d7230a375aa7c43`)
+
