@@ -1,0 +1,54 @@
+{
+  "schema": "advisor352_zero_reward_transfer_gate_evidence_v1",
+  "stage": "offline_policy_and_tests_pass",
+  "policy": {
+    "path": "research/market_rsi/experiments/round18_16x3/rules/advisor352-zero-reward-transfer-policy.json",
+    "sha256": "08304c6a509b8fa222c63ef4499014d0643528d3bdafc72f1df0753978e5c9f5"
+  },
+  "implementation": {
+    "path": "tools/earnings_advisor352_transfer_gate.py",
+    "sha256": "247f61303d40115846a15591b6158e09a08caecb9ec0037506c937d61721b14c"
+  },
+  "tests": {
+    "path": "tests/test_earnings_advisor352_transfer_gate.py",
+    "sha256": "b2a8a857be0603ca22d07814a4f4550371c728be0b1e84f1ec51a914d68fc60b"
+  },
+  "initial_focused_run": {
+    "tests_run": 22,
+    "failures": 1,
+    "errors": 0,
+    "classification": "stale_harness_assertion",
+    "cause": "The existing trajectory test required exactly fourteen entries after the auditable continuation extended it to twenty-one."
+  },
+  "correction": "Update the existing trajectory test to require twenty-one entries and assert the distinct-root boundary and final reproducibility seal.",
+  "final_focused_run": {
+    "tests_run": 22,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "synthetic_cases": {
+    "exact_period_identity_eligible_without_reward": true,
+    "overlapping_periods_abstain": true,
+    "incomplete_component_reconciliation_abstains": true,
+    "two_trial_short_history_abstains": true,
+    "three_of_three_short_history_with_lower_mae_is_eligible": true,
+    "current_target_reward_seen_abstains": true,
+    "semantic_mismatch_abstains": true,
+    "reward_derived_parameter_source_is_rejected": true
+  },
+  "policy_effect": {
+    "tier_A_exact_identity_or_reconciled_components": "eligible_when_all_semantic_checks_pass_without_current reward",
+    "short_history_mechanisms": "require_at_least_three_pre_target_trials_majority_wins_and_lower_mae_than_baseline",
+    "otherwise": "ABSTAIN"
+  },
+  "boundaries": {
+    "real_company_predictions_created": 0,
+    "scores_read": 0,
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "confirmation_claim": false
+  },
+  "decision": "ADOPT_AS_PROSPECTIVE_ADMISSION_GATE",
+  "next_action": "Use the gate before any unseen-company candidate is materialized; freeze all candidates for a batch before one-shot reward disclosure."
+}

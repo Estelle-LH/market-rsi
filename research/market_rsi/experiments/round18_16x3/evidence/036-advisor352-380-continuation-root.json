@@ -1,0 +1,93 @@
+{
+  "schema": "advisor352_continuation_root_evidence_v1",
+  "stage": "frozen_discovery_checkpoint_import",
+  "source_commit": "3be424034ae5c7bdff12e2c9994acc6742b4c857",
+  "source_workspace_artifacts": {
+    "final_checkpoint": {
+      "path": "artifacts/round18-advisor352-two-hour-final-checkpoint-20261202.json",
+      "sha256": "53e144e6ee0a2a0e9fdb4d0bfd846670561f9f1a7ac9a119d335bb0b9af9d5c1"
+    },
+    "trajectory": {
+      "path": "artifacts/round18-advisor352-two-hour-evolution-trajectory-20261202.json",
+      "sha256": "054438a15c01c8c05630239763c0febdd5695ba57a94782c4a80ceb69dc7fab6"
+    },
+    "mechanism_memory": {
+      "path": "artifacts/round18-advisor352-mechanism-memory-20261202.json",
+      "sha256": "2a2f24ff6275b32f3f1322fada0ceefb0b5d9c1a8df0b294965d60fee42d5995"
+    },
+    "champion_ablation": {
+      "path": "artifacts/round18-advisor352-champion-ablation-20261202.json",
+      "sha256": "44ebb63041bfbe0768244eeb25c640be82a775db2345287ff656405c63e61f7e"
+    }
+  },
+  "start": {
+    "prediction_points": "92.5",
+    "prediction_mean": "3.70",
+    "strict_points": "90.5",
+    "strict_mean": "3.62"
+  },
+  "finish": {
+    "prediction_points": "95.0",
+    "prediction_mean": "3.80",
+    "prediction_candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "strict_points": "93.0",
+    "strict_mean": "3.72",
+    "strict_candidate_sha256": "3169403cf115f89962dcc0f5eba1ce4d054ff1fbeb4be5ad17ed3c0762b39649",
+    "exact_additive_gain_points_each_branch": "2.5"
+  },
+  "steps": [
+    {
+      "sequence": 1,
+      "mechanism": "latest_increment_cumulative_bridge",
+      "delta_mean_each_branch": "0.02",
+      "decision": "KEEP_DISCOVERY_TIER_B"
+    },
+    {
+      "sequence": 2,
+      "mechanism": "complete_cash_financing_cost_components",
+      "delta_mean_each_branch": "0.02",
+      "decision": "KEEP_DISCOVERY_TIER_A"
+    },
+    {
+      "sequence": 3,
+      "mechanism": "segment_gross_profit_seasonal_ratio",
+      "delta_mean_each_branch": "0.04",
+      "decision": "KEEP_DISCOVERY_TIER_B"
+    },
+    {
+      "sequence": 4,
+      "mechanism": "same_business_latest_period_cumulative_bridge",
+      "delta_mean_each_branch": "0.02",
+      "decision": "KEEP_DISCOVERY_TIER_A"
+    },
+    {
+      "sequence": 5,
+      "mechanism": "complete_headroom_disposition",
+      "delta_mean_each_branch": "0.00",
+      "decision": "FREEZE_CHAMPIONS"
+    },
+    {
+      "sequence": 6,
+      "mechanism": "reproducibility_and_integrity_seal",
+      "delta_mean_each_branch": "0.00",
+      "decision": "FREEZE_REPRODUCIBLE_DISCOVERY_CHECKPOINT"
+    }
+  ],
+  "validation": {
+    "focused_tests": 70,
+    "focused_test_failures": 0,
+    "independent_score_processes": 2,
+    "exact_score_match": true,
+    "accepted_evidence_hashes_checked": 16,
+    "accepted_evidence_hash_mismatches": 0
+  },
+  "boundaries": {
+    "evaluation_scope": "reused_25_company_125_target_development_panel",
+    "confirmation_claim": false,
+    "additional_panel_scored": false,
+    "additional_panel_parsed": false,
+    "provider_calls": 0,
+    "cost_nano_usd": 0
+  },
+  "next_action": "Use this frozen root for append-only future steps. Admit zero to sixteen children only when a new public mechanism satisfies a predeclared gate; never use target reward during proposal generation."
+}

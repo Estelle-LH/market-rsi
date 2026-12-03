@@ -100,6 +100,18 @@ Completed and focused-tested:
   frozen 3.32 parent, fixed owner windows and resumable per-company receipts.
   This capability is engineering readiness only until an admitted live batch
   actually completes and is scored.
+- the distinct advisor352 continuation is now part of the same validated
+  evolution trajectory.  Level 15 records the non-comparable root boundary;
+  levels 16-19 record four exactly attributed changes from full Discovery
+  3.70 to 3.80 and mechanism-conservative 3.62 to 3.72; levels 20-21 record
+  the negative headroom result and reproducibility seal.  This import does not
+  relabel the older advisor330 3.32 result as the parent of 3.70.
+- a tested zero-reward transfer gate now separates legitimate use of
+  pre-target public history from reward hacking.  Exact period identities and
+  fully reconciled component arithmetic may pass exact semantic checks;
+  latest-increment and seasonal-ratio rules additionally require at least
+  three pre-target rolling trials, majority wins and lower MAE than baseline.
+  Any current-target answer or reward exposure forces `ABSTAIN`.
 
 The 3.32 result is a **Discovery result on the reused 25-company panel**, not a
 sealed confirmation claim. The candidate is frozen and further selection on
@@ -142,10 +154,40 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_advisor330_level11.py \
   tests/test_earnings_advisor330_level12.py \
   tests/test_earnings_research_policy.py \
-  tests/test_earnings_evolution_trajectory.py
+  tests/test_earnings_evolution_trajectory.py \
+  tests/test_earnings_advisor352_transfer_gate.py
 ```
 
-Expected result: 141 tests pass.
+Expected result: 150 tests pass.  The current Python 3.14 run also emits known
+`ResourceWarning` messages from legacy test fixtures that leave synthetic
+SQLite connections open; these warnings are tracked separately and are not
+prediction or research failures.
+
+Run the advisor352 continuation log and zero-reward transfer checks with:
+
+```sh
+PYTHONPATH=tools python3.14 -m unittest \
+  tests.test_earnings_progress_log \
+  tests.test_earnings_evolution_trajectory \
+  tests.test_earnings_advisor352_transfer_gate
+
+python3.14 tools/earnings_progress_log.py verify \
+  --log research/market_rsi/experiments/round18_16x3/logs/events.jsonl
+
+PYTHONPATH=tools python3.14 tools/earnings_evolution_trajectory.py verify \
+  --trajectory research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json
+```
+
+Evaluate the checked-in synthetic no-reward example with:
+
+```sh
+python3.14 tools/earnings_advisor352_transfer_gate.py \
+  --policy research/market_rsi/experiments/round18_16x3/rules/advisor352-zero-reward-transfer-policy.json \
+  --candidate research/market_rsi/experiments/round18_16x3/fixtures/advisor352-zero-reward-exact-identity.json
+```
+
+The expected decision is `ELIGIBLE_ZERO_REWARD`.  This fixture proves only the
+gate behavior; it is not a real-company forecast or a prediction result.
 
 Create and independently re-verify the zero-cost materialized dry run with:
 

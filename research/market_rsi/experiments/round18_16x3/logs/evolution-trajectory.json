@@ -183,6 +183,97 @@
       "decision": "retain_parent",
       "next_round_use": "Retain 3.32, preserve research-variant agreement only as diagnostic memory, and stop other family nudges and disagreement reverts.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/034-advisor330-level14-sparse-family-search.json", "sha256": "2a680cc3877f80c89677f866aebd41eaddd620543b62fb9ea640c0617ceac5e6"}
+    },
+    {
+      "level": 15,
+      "prediction_parent": "advisor352-frozen-parent@full-discovery-3.70+mechanism-conservative-3.62",
+      "memory_trigger": "The advisor352 reproduction established a distinct, fully auditable parent after the earlier advisor330 trajectory. The scores are not treated as a delta from level fourteen because the root and predictor differ.",
+      "changed_component": "Import distinct advisor352 frozen parent",
+      "prediction_score": "3.70",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Root import only; no gain is attributed across incomparable advisor330 and advisor352 parents."},
+      "research_learning": "A trajectory may continue from a distinct reproducible root only when the boundary and non-comparability are explicit.",
+      "decision": "retain_parent",
+      "next_round_use": "Use 3.70 full Discovery and 3.62 mechanism-conservative as the exact parents for single-mechanism attribution.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
+    },
+    {
+      "level": 16,
+      "prediction_parent": "advisor352-full-discovery@3.70+mechanism-conservative@3.62",
+      "memory_trigger": "A stable cumulative disclosure exposed a latest same-definition increment that could be replayed against a trailing-median baseline.",
+      "changed_component": "Latest-increment cumulative bridge for CIK0000352991/T005",
+      "prediction_score": "3.72",
+      "delta_mean": "0.02",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "One predeclared target changed and added exactly 0.5 point on both branches."},
+      "research_learning": "The rule improved locally, but only one of two rolling windows won; it remains a target-local Discovery mechanism.",
+      "decision": "advance",
+      "next_round_use": "Carry the result in both branches but require a new observation before transferring the family.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
+    },
+    {
+      "level": 17,
+      "prediction_parent": "advisor352-full-discovery@3.72+mechanism-conservative@3.64",
+      "memory_trigger": "Debt principal times coupon omitted a disclosed unused-commitment fee and required a complete same-scope financing-cost reconciliation.",
+      "changed_component": "Complete cash financing-cost components for CIK0000003545/T003",
+      "prediction_score": "3.74",
+      "delta_mean": "0.02",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "One predeclared target changed and added exactly 0.5 point on both branches."},
+      "research_learning": "Component arithmetic is reusable only when the public components reconcile to the historical same-scope total.",
+      "decision": "advance",
+      "next_round_use": "Promote complete component enumeration as a Tier-A candidate generator; reject incomplete reconciliations before scoring.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
+    },
+    {
+      "level": 18,
+      "prediction_parent": "advisor352-full-discovery@3.74+mechanism-conservative@3.66",
+      "memory_trigger": "Mesa Calibration Solutions had a same-segment seasonal gross-profit relation with two genuine rolling comparisons.",
+      "changed_component": "Same-segment seasonal gross-profit ratio for CIK0000724004/T005",
+      "prediction_score": "3.78",
+      "delta_mean": "0.04",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "One predeclared target changed and added exactly 1.0 point on both branches."},
+      "research_learning": "Two of two rolling wins support local use, while leave-one- and leave-two-out ranges remain too wide for global transfer.",
+      "decision": "advance",
+      "next_round_use": "Retain locally and require at least three genuine rolling observations before unseen-company activation.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
+    },
+    {
+      "level": 19,
+      "prediction_parent": "advisor352-full-discovery@3.78+mechanism-conservative@3.70",
+      "memory_trigger": "The filing disclosed two same-business, same-definition periods that exactly tiled the target horizon.",
+      "changed_component": "Exact same-business period identity for CIK0000880807/T003",
+      "prediction_score": "3.80",
+      "delta_mean": "0.02",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "One predeclared target changed and added exactly 0.5 point on both branches."},
+      "research_learning": "Exact non-overlapping period identities can transfer as a procedure when metric, entity, unit and horizon all match.",
+      "decision": "advance",
+      "next_round_use": "Prefer exact identities over estimated seasonality and reject any cross-definition addition.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
+    },
+    {
+      "level": 20,
+      "prediction_parent": "advisor352-full-discovery@3.80+mechanism-conservative@3.72",
+      "memory_trigger": "All remaining 12 half-award and 24 zero-award targets required an explicit disposition before another child could be admitted.",
+      "changed_component": "Complete headroom disposition and bounded post-champion search",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Five locked half-target candidates lost 0.5 point, one tied, and no new mechanism advanced."},
+      "research_learning": "A scoring gap is not a mechanism; neighboring values and weak duplicates must not be generated to fill child capacity.",
+      "decision": "retain_parent",
+      "next_round_use": "Open zero to sixteen children only after a new public component, exact event or longer same-definition history appears.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
+    },
+    {
+      "level": 21,
+      "prediction_parent": "advisor352-frozen-champions@3.80+3.72",
+      "memory_trigger": "The final branch required separation of prediction gain from file drift, cache state, score variance and harness invocation errors.",
+      "changed_component": "Candidate, evidence, score and test reproducibility seal",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Verification only; the seal does not create prediction gain."},
+      "research_learning": "The four changes are exactly additive and reproducible, while 3.80 remains a reused-panel Discovery score rather than independent confirmation.",
+      "decision": "retain_parent",
+      "next_round_use": "Use the frozen hashes as the sole parent of future steps and log proposal, lock, execution, decision and memory delta before any later score claim.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
     }
   ]
 }

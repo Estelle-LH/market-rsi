@@ -1,0 +1,50 @@
+{
+  "event_id": "round18-foundation-037",
+  "experiment_id": "round18-16x3",
+  "step": "Adopt a fail-closed zero-reward transfer gate for unseen companies",
+  "status": "PASS",
+  "change_layers": [
+    "research_process",
+    "evaluation"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-036",
+    "advisor352-full-discovery@3.80",
+    "advisor352-mechanism-conservative@3.72"
+  ],
+  "observed_problem": "The current mechanisms were discovered on a reused development panel. Repeatedly reading a new company's current-target reward and changing its value would measure reward adaptation rather than cross-company generalization.",
+  "proposed_change": "Freeze an executable transfer policy that rejects any candidate after current-target answer or reward exposure, requires exact semantic alignment for every mechanism, permits exact identities or reconciled components directly, and requires at least three pre-target rolling trials, majority wins and lower MAE for short-history rules.",
+  "expected_benefit": "Separate legitimate pre-target historical gating from reward hacking and make unseen-company candidate admission deterministic, inspectable and reproducible.",
+  "actual_result_or_uncertainty": "Eight synthetic policy cases pass, including reward exposure, semantic mismatch, period overlap, incomplete component reconciliation and insufficient-history abstention. No real-company forecast or score was produced, so predictive generalization remains unmeasured.",
+  "what_persists": "The frozen JSON policy, deterministic evaluator and tests remain in Source. A future unseen-company batch must pass this gate before candidate materialization and must reveal rewards only after the whole batch is frozen.",
+  "plain_language": {
+    "what": "We turned the no-reward rule into code: the system either admits one frozen mechanism from information available before the target or explicitly abstains.",
+    "why": "Without a hard gate, repeatedly looking at the new company's score and editing the answer could masquerade as generalization.",
+    "observed": "The gate passes exact identities and fully reconciled component arithmetic, rejects reward exposure and semantic mismatches, and refuses short-history rules with fewer than three genuine prior trials.",
+    "next": "Run any genuinely unseen batch once through this gate, freeze all outputs, and disclose reward only after the complete batch is sealed."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/037-advisor352-zero-reward-transfer-gate.json",
+      "sha256": "80a2c452be8fc63314f41a7ff2b2bc7328d823909ae2907e4acbb454c1971d0e"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "Eight synthetic transfer cases now fail closed on reward exposure, semantic mismatch, incomplete identities or components and insufficient pre-target history.",
+  "improvement_claims": [
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/037-advisor352-zero-reward-transfer-gate.json",
+      "sha256": "80a2c452be8fc63314f41a7ff2b2bc7328d823909ae2907e4acbb454c1971d0e"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Materialize no prediction until a concrete public mechanism meets this gate; then preregister and log the single candidate before any scoring."
+}

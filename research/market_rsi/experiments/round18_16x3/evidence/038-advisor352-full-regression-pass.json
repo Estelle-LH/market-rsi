@@ -1,0 +1,33 @@
+{
+  "schema": "advisor352_full_regression_evidence_v1",
+  "stage": "full_zero_cost_suite_pass_with_known_warnings",
+  "python": "3.14.8",
+  "tests_run": 150,
+  "failures": 0,
+  "errors": 0,
+  "status": "PASS",
+  "warnings": {
+    "kind": "ResourceWarning",
+    "message_class": "unclosed synthetic SQLite connections in legacy test fixtures",
+    "counted_as_research_failure": false,
+    "counted_as_prediction_failure": false,
+    "followup": "Retain as harness cleanup debt; do not block the zero-reward gate or trajectory continuation."
+  },
+  "validated_components": [
+    "append_only_progress_log",
+    "frontier16",
+    "branch_memory",
+    "materialized_dryrun",
+    "evaluation_protocol",
+    "live_admission",
+    "local_bridge",
+    "root_template",
+    "advisor330_levels_1_through_14",
+    "research_policy",
+    "twenty_one_level_evolution_trajectory",
+    "advisor352_zero_reward_transfer_gate"
+  ],
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "prediction_decision": "not_evaluated"
+}

@@ -1,0 +1,42 @@
+{
+  "event_id": "round18-foundation-038",
+  "experiment_id": "round18-16x3",
+  "step": "Run the full zero-cost regression suite after trajectory and transfer-gate integration",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-037"
+  ],
+  "observed_problem": "The focused twenty-two-test run proved the new policy and log path locally but did not establish that the existing frontier, memory, evaluation and admission components remained intact.",
+  "proposed_change": "Run the full checked-in zero-cost Round18 suite under CPython 3.14.8 and record failures, errors and warnings separately.",
+  "expected_benefit": "Demonstrate that the current trajectory and zero-reward policy integrate without regressing the established harness contracts.",
+  "actual_result_or_uncertainty": "All 150 tests passed with zero failures and zero errors. Legacy fixtures emitted ResourceWarning messages for unclosed synthetic SQLite connections; the warnings are preserved as harness cleanup debt and do not affect prediction evidence.",
+  "what_persists": "The full-suite receipt, explicit warning classification and 150-test expectation remain in Source. Future changes must preserve this suite or explain an intentional count change.",
+  "plain_language": {
+    "what": "We ran the whole local harness test set after connecting the 3.80 trajectory and adding the no-reward gate.",
+    "why": "A new safety rule is useful only if it does not silently break the existing tree, memory, evaluation or admission wiring.",
+    "observed": "All 150 tests passed. The only output needing follow-up is an older resource-cleanup warning from synthetic SQLite fixtures.",
+    "next": "Keep the warning as engineering debt and allow only a preregistered public mechanism to create the next prediction child."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "not_applicable",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": "The integrated source passes all 150 established and new zero-cost tests with no failures or errors.",
+  "improvement_claims": [
+    "execution_harness_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/038-advisor352-full-regression-pass.json",
+      "sha256": "16c7bb1c9e9cd9b11818123ec91f6580d67f908869a4d8139fd2e612413a1e5b"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Do not create a score-seeking child. Wait for a concrete public mechanism, preregister it in the hash chain, run it once, then append KEEP or REVERT and the memory consequence."
+}

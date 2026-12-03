@@ -1,0 +1,44 @@
+{
+  "schema": "advisor352_zero_reward_transfer_policy_v1",
+  "policy_id": "advisor352-zero-reward-transfer-v1",
+  "common_requirements": {
+    "metric_match": true,
+    "entity_match": true,
+    "unit_match": true,
+    "horizon_match": true,
+    "current_target_answer_seen": false,
+    "current_target_reward_seen": false,
+    "allowed_parameter_sources": [
+      "frozen_rule",
+      "pre_target_public_history"
+    ]
+  },
+  "mechanisms": {
+    "exact_period_identity": {
+      "required_check": "periods_tile_exactly",
+      "minimum_rolling_trials": 0
+    },
+    "complete_component_arithmetic": {
+      "required_checks": [
+        "components_complete",
+        "components_reconcile"
+      ],
+      "minimum_rolling_trials": 0
+    },
+    "latest_increment_cumulative_bridge": {
+      "minimum_rolling_trials": 3,
+      "require_majority_wins": true,
+      "require_candidate_mae_below_baseline": true
+    },
+    "same_definition_seasonal_ratio": {
+      "minimum_rolling_trials": 3,
+      "require_majority_wins": true,
+      "require_candidate_mae_below_baseline": true
+    }
+  },
+  "decisions": [
+    "ELIGIBLE_ZERO_REWARD",
+    "ABSTAIN"
+  ],
+  "evaluation_boundary": "This policy decides whether a mechanism may produce one frozen unseen-company candidate. It never reads or accepts the current target answer or reward, and it does not claim confirmed improvement before a batch-level one-shot evaluation."
+}

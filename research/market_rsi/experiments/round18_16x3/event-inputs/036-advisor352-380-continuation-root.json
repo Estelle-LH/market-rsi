@@ -1,0 +1,56 @@
+{
+  "event_id": "round18-foundation-036",
+  "experiment_id": "round18-16x3",
+  "step": "Import the frozen advisor352 3.80 and 3.72 continuation with complete attribution",
+  "status": "COMPLETE",
+  "change_layers": [
+    "mixed"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "advisor352-full-discovery@3.70",
+    "advisor352-mechanism-conservative@3.62"
+  ],
+  "observed_problem": "The frozen advisor352 research artifacts recorded the 3.70 to 3.80 and 3.62 to 3.72 paths, but the main Round18 hash-chained trajectory still ended at the older advisor330 branch and could not show the current parent at a glance.",
+  "proposed_change": "Add a distinct-root boundary and seven validated trajectory entries covering parent import, four attributable predictor changes, complete headroom disposition and the reproducibility seal. Bind the exact public checkpoint and candidate hashes without claiming comparability to the older advisor330 score.",
+  "expected_benefit": "Make the current champion, conservative branch, improvement origins, rejected search and next-use rules reproducible from the existing append-only research record.",
+  "actual_result_or_uncertainty": "The machine trajectory now validates twenty-one consecutive entries. Levels fifteen through twenty-one explicitly record the distinct advisor352 root, four exact gains totaling 2.5 points per branch, the non-advancing headroom audit and the final reproducibility seal.",
+  "what_persists": "The older advisor330 history remains unchanged; the distinct-root boundary prevents a false 3.32-to-3.70 attribution; future work must use the frozen 3.80 and 3.72 candidate hashes and append proposal, evidence, result, decision and memory use.",
+  "plain_language": {
+    "what": "We connected the current 3.80 research result back into the existing tamper-evident trajectory instead of leaving it in a separate pile of receipts.",
+    "why": "A score is not reproducible unless the exact parent, each change, its evidence, its individual gain, the rejected follow-ups and the final frozen hashes stay linked.",
+    "observed": "The complete trajectory validates with twenty-one levels. The four new mechanisms add exactly 2.5 points to both the full Discovery and conservative branches; no gain is attributed across the earlier, different advisor330 root.",
+    "next": "Use these frozen hashes as the only parent and log every future hypothesis before scoring, then append the result and memory consequence without rewriting history."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "discovery_advance",
+  "development_decision": "advance_prediction_branch",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json",
+      "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json",
+      "sha256": "73855cb9e1d4ce083f7ae5a23cdee6d6bf374631fa156f4cb01e12f865ad6c52"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The main validated trajectory now contains the current distinct root, four exact improvements totaling 2.5 points per branch, the complete negative headroom result and the frozen 3.80 and 3.72 continuation boundary.",
+  "improvement_claims": [
+    "prediction_discovery_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json",
+      "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/logs/evolution-trajectory.json",
+      "sha256": "73855cb9e1d4ce083f7ae5a23cdee6d6bf374631fa156f4cb01e12f865ad6c52"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Freeze a no-reward unseen-company transfer policy and admit no new child until a public mechanism meets that predeclared policy."
+}

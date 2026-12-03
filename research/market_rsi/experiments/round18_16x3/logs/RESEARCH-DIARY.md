@@ -1122,3 +1122,99 @@ Both original receipts remain immutable, the correction binds their hashes and f
 **Next**
 
 Use the corrected distributions for reporting and continue from the unchanged 3.32 parent.
+
+## Step 36: Import the frozen advisor352 3.80 and 3.72 continuation with complete attribution
+
+- Event: `round18-foundation-036`
+- Status: `COMPLETE`
+- Change layer(s): `mixed`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We connected the current 3.80 research result back into the existing tamper-evident trajectory instead of leaving it in a separate pile of receipts.
+
+**Why**
+
+A score is not reproducible unless the exact parent, each change, its evidence, its individual gain, the rejected follow-ups and the final frozen hashes stay linked.
+
+**What happened**
+
+The complete trajectory validates with twenty-one levels. The four new mechanisms add exactly 2.5 points to both the full Discovery and conservative branches; no gain is attributed across the earlier, different advisor330 root.
+
+**Decision**
+
+Prediction: `discovery_advance`. Development: `advance_prediction_branch`.
+
+**What persists**
+
+The older advisor330 history remains unchanged; the distinct-root boundary prevents a false 3.32-to-3.70 attribution; future work must use the frozen 3.80 and 3.72 candidate hashes and append proposal, evidence, result, decision and memory use.
+
+**Next**
+
+Use these frozen hashes as the only parent and log every future hypothesis before scoring, then append the result and memory consequence without rewriting history.
+
+## Step 37: Adopt a fail-closed zero-reward transfer gate for unseen companies
+
+- Event: `round18-foundation-037`
+- Status: `PASS`
+- Change layer(s): `research_process, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We turned the no-reward rule into code: the system either admits one frozen mechanism from information available before the target or explicitly abstains.
+
+**Why**
+
+Without a hard gate, repeatedly looking at the new company's score and editing the answer could masquerade as generalization.
+
+**What happened**
+
+The gate passes exact identities and fully reconciled component arithmetic, rejects reward exposure and semantic mismatches, and refuses short-history rules with fewer than three genuine prior trials.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The frozen JSON policy, deterministic evaluator and tests remain in Source. A future unseen-company batch must pass this gate before candidate materialization and must reveal rewards only after the whole batch is frozen.
+
+**Next**
+
+Run any genuinely unseen batch once through this gate, freeze all outputs, and disclose reward only after the complete batch is sealed.
+
+## Step 38: Run the full zero-cost regression suite after trajectory and transfer-gate integration
+
+- Event: `round18-foundation-038`
+- Status: `PASS`
+- Change layer(s): `execution_harness`
+- Attribution: `not_applicable`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We ran the whole local harness test set after connecting the 3.80 trajectory and adding the no-reward gate.
+
+**Why**
+
+A new safety rule is useful only if it does not silently break the existing tree, memory, evaluation or admission wiring.
+
+**What happened**
+
+All 150 tests passed. The only output needing follow-up is an older resource-cleanup warning from synthetic SQLite fixtures.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The full-suite receipt, explicit warning classification and 150-test expectation remain in Source. Future changes must preserve this suite or explain an intentional count change.
+
+**Next**
+
+Keep the warning as engineering debt and allow only a preregistered public mechanism to create the next prediction child.

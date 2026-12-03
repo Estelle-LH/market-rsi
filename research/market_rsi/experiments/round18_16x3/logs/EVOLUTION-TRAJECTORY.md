@@ -214,3 +214,108 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/033-advisor330-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/034-advisor330-level14-sparse-family-search.json` (`2a680cc3877f80c89677f866aebd41eaddd620543b62fb9ea640c0617ceac5e6`)
 
+## Level 15: Import distinct advisor352 frozen parent
+
+- Prediction parent: `advisor352-frozen-parent@full-discovery-3.70+mechanism-conservative-3.62`
+- Memory trigger: The advisor352 reproduction established a distinct, fully auditable parent after the earlier advisor330 trajectory. The scores are not treated as a delta from level fourteen because the root and predictor differ.
+- Score: **3.70**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Root import only; no gain is attributed across incomparable advisor330 and advisor352 parents.
+- Decision: `retain_parent`
+
+**Research learning:** A trajectory may continue from a distinct reproducible root only when the boundary and non-comparability are explicit.
+
+**Used next:** Use 3.70 full Discovery and 3.62 mechanism-conservative as the exact parents for single-mechanism attribution.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
+
+## Level 16: Latest-increment cumulative bridge for CIK0000352991/T005
+
+- Prediction parent: `advisor352-full-discovery@3.70+mechanism-conservative@3.62`
+- Memory trigger: A stable cumulative disclosure exposed a latest same-definition increment that could be replayed against a trailing-median baseline.
+- Score: **3.72**
+- Delta mean: **0.02**
+- Improvement origin: `predictor_rule` — One predeclared target changed and added exactly 0.5 point on both branches.
+- Decision: `advance`
+
+**Research learning:** The rule improved locally, but only one of two rolling windows won; it remains a target-local Discovery mechanism.
+
+**Used next:** Carry the result in both branches but require a new observation before transferring the family.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
+
+## Level 17: Complete cash financing-cost components for CIK0000003545/T003
+
+- Prediction parent: `advisor352-full-discovery@3.72+mechanism-conservative@3.64`
+- Memory trigger: Debt principal times coupon omitted a disclosed unused-commitment fee and required a complete same-scope financing-cost reconciliation.
+- Score: **3.74**
+- Delta mean: **0.02**
+- Improvement origin: `predictor_rule` — One predeclared target changed and added exactly 0.5 point on both branches.
+- Decision: `advance`
+
+**Research learning:** Component arithmetic is reusable only when the public components reconcile to the historical same-scope total.
+
+**Used next:** Promote complete component enumeration as a Tier-A candidate generator; reject incomplete reconciliations before scoring.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
+
+## Level 18: Same-segment seasonal gross-profit ratio for CIK0000724004/T005
+
+- Prediction parent: `advisor352-full-discovery@3.74+mechanism-conservative@3.66`
+- Memory trigger: Mesa Calibration Solutions had a same-segment seasonal gross-profit relation with two genuine rolling comparisons.
+- Score: **3.78**
+- Delta mean: **0.04**
+- Improvement origin: `predictor_rule` — One predeclared target changed and added exactly 1.0 point on both branches.
+- Decision: `advance`
+
+**Research learning:** Two of two rolling wins support local use, while leave-one- and leave-two-out ranges remain too wide for global transfer.
+
+**Used next:** Retain locally and require at least three genuine rolling observations before unseen-company activation.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
+
+## Level 19: Exact same-business period identity for CIK0000880807/T003
+
+- Prediction parent: `advisor352-full-discovery@3.78+mechanism-conservative@3.70`
+- Memory trigger: The filing disclosed two same-business, same-definition periods that exactly tiled the target horizon.
+- Score: **3.80**
+- Delta mean: **0.02**
+- Improvement origin: `predictor_rule` — One predeclared target changed and added exactly 0.5 point on both branches.
+- Decision: `advance`
+
+**Research learning:** Exact non-overlapping period identities can transfer as a procedure when metric, entity, unit and horizon all match.
+
+**Used next:** Prefer exact identities over estimated seasonality and reject any cross-definition addition.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
+
+## Level 20: Complete headroom disposition and bounded post-champion search
+
+- Prediction parent: `advisor352-full-discovery@3.80+mechanism-conservative@3.72`
+- Memory trigger: All remaining 12 half-award and 24 zero-award targets required an explicit disposition before another child could be admitted.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Five locked half-target candidates lost 0.5 point, one tied, and no new mechanism advanced.
+- Decision: `retain_parent`
+
+**Research learning:** A scoring gap is not a mechanism; neighboring values and weak duplicates must not be generated to fill child capacity.
+
+**Used next:** Open zero to sixteen children only after a new public component, exact event or longer same-definition history appears.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
+
+## Level 21: Candidate, evidence, score and test reproducibility seal
+
+- Prediction parent: `advisor352-frozen-champions@3.80+3.72`
+- Memory trigger: The final branch required separation of prediction gain from file drift, cache state, score variance and harness invocation errors.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Verification only; the seal does not create prediction gain.
+- Decision: `retain_parent`
+
+**Research learning:** The four changes are exactly additive and reproducible, while 3.80 remains a reused-panel Discovery score rather than independent confirmation.
+
+**Used next:** Use the frozen hashes as the sole parent of future steps and log proposal, lock, execution, decision and memory delta before any later score claim.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
+
