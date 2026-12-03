@@ -1602,3 +1602,35 @@ The 3.80 parent remains the sole champion. The complete Level 28 candidate, cost
 **Next**
 
 Keep 3.80 and stop rewriting the prompt. The next mechanism must return structured proof that code can verify before any fresh value is accepted.
+
+## Step 51: Implement the fail-closed machine-verifiable amount proof contract
+
+- Event: `round18-foundation-051`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We replaced a verbal request to be careful with a code rule that demands checkable evidence and arithmetic for every changed number.
+
+**Why**
+
+The last experiment proved that the model can say it checked period and units while still producing a losing candidate. Code must verify the claim instead of trusting the wording.
+
+**What happened**
+
+The verifier accepts a correct public calculation and rejects wrong units, missing evidence, absent numbers and bad arithmetic, always falling back to 3.80 on failure.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The exact proof schema, five allowed arithmetic operations, public evidence checks, fail-closed parent fallback and four-test receipt persist as the required boundary for a future verified-revision profile.
+
+**Next**
+
+Connect this exact verifier to a new structured model output, test the full abstention path, freeze a new proposal and only then decide whether another paid run is justified.

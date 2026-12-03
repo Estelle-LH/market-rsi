@@ -1,0 +1,50 @@
+{
+  "schema": "round18_machine_verified_amount_proof_contract_v1",
+  "event_id": "round18-foundation-051",
+  "trigger": {
+    "level28_result": "3.74 versus 3.80 parent",
+    "level28_numeric_differences_from_level26": 42,
+    "learning": "Natural-language consistency instructions changed outputs but did not enforce transferable numeric evidence."
+  },
+  "contract": {
+    "source_path": "tools/earnings_verified_amount_proof.py",
+    "source_sha256": "6900473a07ef8c9d3c322ee2526249f7aa9f0b5034ff7cfc6e9f3c64927bf9d7",
+    "allowed_actions": [
+      "retain_parent",
+      "revise"
+    ],
+    "allowed_operations": [
+      "direct",
+      "sum",
+      "difference",
+      "ratio",
+      "product"
+    ],
+    "revision_requirements": [
+      "exact target identity",
+      "exact issuer identity",
+      "exact question title",
+      "exact requested unit",
+      "one to four operands",
+      "every operand cites an opened evidence ID",
+      "every operand number appears in the cited public text",
+      "opened evidence mentions the requested period year",
+      "deterministic arithmetic equals the proposed value"
+    ],
+    "failure_behavior": "retain exact parent value"
+  },
+  "tests": {
+    "path": "tests/test_earnings_verified_amount_proof.py",
+    "sha256": "0b62596cdd5199e84928fe435779fc01eba3de52a394bf968f5742a113c30416",
+    "tests_run": 4,
+    "failures": 0
+  },
+  "current_boundary": {
+    "integrated_into_live_profile": false,
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "prediction_result": "NOT_EVALUATED",
+    "heldout_opened": false
+  },
+  "next_required_step": "Integrate the exact proof schema into a distinct model profile, test malformed and honest-abstention paths, freeze a new proposal, and only then consider a paid run."
+}
