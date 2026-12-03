@@ -1,0 +1,47 @@
+{
+  "event_id": "round18-foundation-054",
+  "experiment_id": "round18-16x3",
+  "step": "Build bounded direct candidates from already opened public evidence",
+  "status": "PASS",
+  "change_layers": [
+    "research_process",
+    "data"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-053",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The complete verified-proof experiment produced 125 abstentions, but a read-only audit found that 118 targets already had opened public text containing both the requested year and numbers.",
+  "proposed_change": "Add a deterministic builder that extracts at most eight direct-value candidates per target only when year, metric terms, explicit unit and target scale match within already opened public evidence, while leaving prediction selection and the verifier separate.",
+  "expected_benefit": "Reduce model proof-construction burden without weakening the final acceptance boundary or using reward to tune candidate generation.",
+  "actual_result_or_uncertainty": "Five builder tests plus four verifier tests pass. On the sealed public audits, 94 of 125 targets receive candidates, 31 safely receive none, and all 707 generated candidates pass the unchanged verifier. Prediction value remains untested.",
+  "what_persists": "The bounded extraction rules, same-scale restriction, 8-candidate maximum, 94-target coverage and zero-reward offline audit persist as the sole input to a possible later selection experiment.",
+  "plain_language": {
+    "what": "We made the program do the mechanical part first: find public numbers that already match the year, metric words and unit, then package them as checkable options.",
+    "why": "The previous model saw the evidence but had to invent the entire proof format itself, so it chose not to change anything 125 times.",
+    "observed": "The program found checkable options for 94 targets, and all 707 options passed the existing verifier. This is an extraction capability, not a score improvement.",
+    "next": "Freeze a model-selection profile that can choose only parent or one of these options. Keep extraction and verification unchanged during the complete evaluation."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/054-public-direct-candidate-builder.json",
+      "sha256": "62edb68ff19718fece9c96662bcce67417eeb10b87d26c287b4243f96dd58725"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The builder converted previously unstructured opened public spans into 707 verifier-compatible direct candidates across 94 targets with zero provider calls.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/054-public-direct-candidate-builder.json",
+      "sha256": "62edb68ff19718fece9c96662bcce67417eeb10b87d26c287b4243f96dd58725"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Create one frozen parent-or-bounded-candidate selection profile and proposal; do not alter the builder or verifier after any score is observed."
+}

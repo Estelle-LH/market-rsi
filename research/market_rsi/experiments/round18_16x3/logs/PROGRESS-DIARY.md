@@ -1698,3 +1698,35 @@ The 3.80 parent remains the sole champion. The complete Level 29 candidate, exac
 **Next**
 
 Keep 3.80 and stop this exact recipe. The next small mechanism should build arithmetic candidates deterministically from already opened public spans and then use the same verifier; do not weaken the verifier after seeing this tie.
+
+## Step 54: Build bounded direct candidates from already opened public evidence
+
+- Event: `round18-foundation-054`
+- Status: `PASS`
+- Change layer(s): `research_process, data`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made the program do the mechanical part first: find public numbers that already match the year, metric words and unit, then package them as checkable options.
+
+**Why**
+
+The previous model saw the evidence but had to invent the entire proof format itself, so it chose not to change anything 125 times.
+
+**What happened**
+
+The program found checkable options for 94 targets, and all 707 options passed the existing verifier. This is an extraction capability, not a score improvement.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The bounded extraction rules, same-scale restriction, 8-candidate maximum, 94-target coverage and zero-reward offline audit persist as the sole input to a possible later selection experiment.
+
+**Next**
+
+Freeze a model-selection profile that can choose only parent or one of these options. Keep extraction and verification unchanged during the complete evaluation.

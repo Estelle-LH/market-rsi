@@ -195,6 +195,14 @@ later experiment should improve proof construction from already opened public
 spans while preserving the same fail-closed verifier; it must not weaken the
 gate after seeing this tie.
 
+The next zero-cost step separates proof construction from prediction. A
+deterministic builder now extracts at most eight direct candidates per target
+from the already opened public spans, requiring the requested year, metric
+term overlap, an explicit unit and the same source/target scale. On the sealed
+Level 29 public audits it found 707 verifier-compatible candidates across 94
+of 125 targets; 31 targets safely had none. This is only an offline extraction
+capability. It has not selected a candidate or changed the 3.80 score.
+
 Run the current zero-cost focused suite with:
 
 ```sh
@@ -229,10 +237,11 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_amount_consistency_proposal.py \
   tests/test_earnings_verified_amount_proof.py \
   tests/test_earnings_verified_amount_company.py \
-  tests/test_earnings_verified_amount_proposal.py
+  tests/test_earnings_verified_amount_proposal.py \
+  tests/test_earnings_public_amount_candidates.py
 ```
 
-Expected result: 204 tests pass.  The current Python 3.14 run also emits known
+Expected result: 209 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.

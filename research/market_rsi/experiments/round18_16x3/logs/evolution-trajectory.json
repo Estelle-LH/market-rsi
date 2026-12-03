@@ -421,6 +421,25 @@
         "path": "research/market_rsi/experiments/round18_16x3/evidence/053-verified-amount-proof-discovery-tie.json",
         "sha256": "ab0c0c5f38c8066f57336eb4e55ec07f2209968da0bff72df4fcdaa8f9491325"
       }
+    },
+    {
+      "level": 31,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "The complete Level 29 proof run abstained on all 125 targets despite 118 targets having opened public text with the requested year and numbers.",
+      "changed_component": "Bounded direct-candidate builder over opened public spans",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {
+        "kind": "none",
+        "description": "Offline candidate construction only; no provider call, candidate prediction or score evaluation occurred."
+      },
+      "research_learning": "Proof extraction and prediction selection should be separate. Deterministic same-year, same-metric and same-unit extraction can produce verifier-compatible options for 94 targets without making a prediction claim or weakening the final gate.",
+      "decision": "retain_parent",
+      "next_round_use": "Keep 3.80 as champion and freeze a profile that may choose only parent or one bounded candidate, with the builder and verifier fixed before the complete Discovery evaluation.",
+      "evidence": {
+        "path": "research/market_rsi/experiments/round18_16x3/evidence/054-public-direct-candidate-builder.json",
+        "sha256": "62edb68ff19718fece9c96662bcce67417eeb10b87d26c287b4243f96dd58725"
+      }
     }
   ]
 }
