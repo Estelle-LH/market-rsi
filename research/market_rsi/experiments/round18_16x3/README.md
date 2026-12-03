@@ -173,12 +173,15 @@ counts were identical. Decision: `REVERT` and stop prompt-only amount
 consistency. A later child must carry deterministic proof fields and pass a
 machine verifier before replacing a parent value.
 
-The first deterministic proof contract is now implemented offline. A revision
+The deterministic proof contract is now connected to the frozen Level 29 live
+profile. A revision
 must cite opened public evidence, reproduce each operand from the cited text,
 match the exact issuer/title/unit, mention the requested period year and pass
 exact arithmetic for a bounded operation. Any malformed or unverifiable proof
-falls back to the exact parent. This contract has not yet been integrated into
-a live model profile and creates no prediction claim.
+falls back to the exact parent. The proposal, prompt, verifier and live-runner
+binding are frozen before results. No provider call, candidate or score exists
+for Level 29 yet, so this is research-design readiness rather than prediction
+improvement.
 
 Run the current zero-cost focused suite with:
 
@@ -212,10 +215,12 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_next_experiment_proposal.py \
   tests/test_earnings_fresh_evidence_gate.py \
   tests/test_earnings_amount_consistency_proposal.py \
-  tests/test_earnings_verified_amount_proof.py
+  tests/test_earnings_verified_amount_proof.py \
+  tests/test_earnings_verified_amount_company.py \
+  tests/test_earnings_verified_amount_proposal.py
 ```
 
-Expected result: 196 tests pass.  The current Python 3.14 run also emits known
+Expected result: 204 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.

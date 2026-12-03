@@ -1,0 +1,47 @@
+{
+  "event_id": "round18-foundation-052",
+  "experiment_id": "round18-16x3",
+  "step": "Freeze the machine-verified public amount-proof profile",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-051",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The deterministic proof boundary existed offline but no complete company profile required model decisions to pass it before changing the 3.80 parent.",
+  "proposed_change": "Connect the exact proof verifier to a three-turn public-search profile, freeze its typed output contract and Level 29 proposal, and bind live preparation to their exact hashes before any provider access.",
+  "expected_benefit": "Test whether public filing research can produce a small number of reproducible numeric revisions while automatically abstaining from every unsupported change.",
+  "actual_result_or_uncertainty": "The profile, proposal validator and live-runner binding pass 39 focused tests. A valid synthetic public calculation is accepted, bad arithmetic falls back to the exact parent, and missing or duplicate model decisions abstain. No provider call, fee, candidate or score exists yet.",
+  "what_persists": "The exact Level 29 proposal, prompt hash, typed proof profile, deterministic verifier, fail-closed audit fields, 3.80 parent and heldout-sealed controls persist as the only next machine-verified amount experiment.",
+  "plain_language": {
+    "what": "We connected the model to a strict checkpoint: it may suggest a new number, but code independently checks the cited public numbers and arithmetic before the number is allowed into the candidate.",
+    "why": "The previous model-only instruction sounded careful but still lost. The research loop needs to distinguish a plausible sentence from a calculation that can actually be reproduced.",
+    "observed": "The complete offline path accepts a correct 10 minus 3 proof, rejects an incorrect result and preserves 3.80 whenever a decision is missing, duplicated or malformed.",
+    "next": "Commit the frozen profile, rerun the full regression suite, then create a zero-call immutable live plan. Only after that preflight passes should the full 25-company candidate be considered."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/052-verified-amount-profile-freeze.json",
+      "sha256": "62e3a1b64dc849e4367474033ee8b6522727073a9ed4a6f8694377aa023f1502"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The live profile now enforces the offline proof boundary end to end on synthetic public evidence; prediction benefit remains unmeasured.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/052-verified-amount-profile-freeze.json",
+      "sha256": "62e3a1b64dc849e4367474033ee8b6522727073a9ed4a6f8694377aa023f1502"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Commit the exact Level 29 profile and proposal, pass the full selected regression suite, then prepare one immutable zero-call live plan from the existing ledger and 3.80 parent."
+}

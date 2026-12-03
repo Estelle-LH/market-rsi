@@ -34,6 +34,8 @@ import earnings_amount_fresh_company as amount_profile
 import earnings_amount_consistency_proposal as amount_proposal
 import earnings_family_selector_company as selector_profile
 import earnings_next_experiment_proposal as next_proposal
+import earnings_verified_amount_company as verified_profile
+import earnings_verified_amount_proposal as verified_proposal
 
 sys.dont_write_bytecode = True
 
@@ -46,6 +48,7 @@ RESEARCH_PROFILES = {
     "original": None,
     amount_profile.PROFILE: amount_profile.PROMPT_SHA256,
     selector_profile.PROFILE: selector_profile.PROMPT_SHA256,
+    verified_profile.PROFILE: verified_profile.PROMPT_SHA256,
 }
 ENGINE_NON_PYTHON_FILES = (
     "benchmarks/edgar_forecast/openai_runtime.json",
@@ -69,6 +72,7 @@ PARENT_NODE_ID = "advisor352-full-discovery@3.80"
 PROPOSAL_SHA256_BY_PROFILE = {
     "original": "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e",
     amount_profile.PROFILE: "e9014946e4067e6a3b0e63ae823ea6c0bcb81241b2747dae13a8474fe73e37c5",
+    verified_profile.PROFILE: "ea13c8085cc4950512098bf9395663723c00aa21bd572f93d4666c33603bd7ce",
 }
 EXPECTED_CIKS = (
     "CIK0000003545", "CIK0000004457", "CIK0000017313", "CIK0000021076",
@@ -450,6 +454,8 @@ def experiment_proposal(path, research_profile="original"):
         next_proposal.validate(value)
     elif research_profile == amount_profile.PROFILE:
         amount_proposal.validate(value)
+    elif research_profile == verified_profile.PROFILE:
+        verified_proposal.validate(value)
     else:
         raise ValueError("Research profile has no frozen experiment proposal")
     return {"binding": binding(path), "proposal_id": value["proposal_id"]}
@@ -859,6 +865,11 @@ def apply_research_profile(plan, package, modules=None):
         if modules is None or "fresh" not in modules:
             raise ValueError("Family selector requires the frozen advisor module")
         applied = selector_profile.configure(package, modules["fresh"])
+        if applied != {"profile": profile, "prompt_sha256": plan["research_prompt_sha256"]}:
+            raise ValueError("Applied research profile differs from frozen plan")
+        return applied
+    if profile == verified_profile.PROFILE:
+        applied = verified_profile.configure(package)
         if applied != {"profile": profile, "prompt_sha256": plan["research_prompt_sha256"]}:
             raise ValueError("Applied research profile differs from frozen plan")
         return applied

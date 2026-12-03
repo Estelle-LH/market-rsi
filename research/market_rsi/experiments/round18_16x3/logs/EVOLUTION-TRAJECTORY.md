@@ -424,3 +424,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/048-selective-f
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/050-amount-consistency-negative-result.json` (`a0e1cfc212c532ffb6e5c4fe379a1e01710c6df84eae28df4d7230a375aa7c43`)
 
+## Level 29: Machine-verified public amount-proof profile
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 28 showed that a natural-language amount-consistency instruction can change many outputs while reproducing the same 3.74 loss, so a later revision must be executable rather than merely plausible.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Profile, proposal, deterministic verifier and admission binding only; no provider call or prediction evaluation occurred.
+- Decision: `retain_parent`
+
+**Research learning:** The harness can now distinguish a model's proposed number from an accepted prediction: only exact identity, unit, period, visible public operands and reproducible arithmetic can cross the gate; every other path preserves the parent.
+
+**Used next:** Keep 3.80 as the sole champion, commit this exact profile and use only its frozen Level 29 proposal for a zero-call immutable plan before any complete paid evaluation.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/052-verified-amount-profile-freeze.json` (`62e3a1b64dc849e4367474033ee8b6522727073a9ed4a6f8694377aa023f1502`)
+
