@@ -1762,3 +1762,35 @@ The exact Level 32 proposal, prompt, 8-candidate limit, parent-or-candidate outp
 **Next**
 
 Commit the frozen profile, pass the complete regression suite, create an immutable zero-call plan and then run the full panel without changing the menu builder or verifier.
+
+## Step 56: Complete and score the bounded direct-candidate selection experiment
+
+- Event: `round18-foundation-056`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `attributed`
+- Cost: `$3.551967500`
+
+**What we did**
+
+We ran the full controlled-menu experiment. It completed cleanly, but the model rejected every listed public number and kept all parent values.
+
+**Why**
+
+This isolated whether proof formatting was the reason for universal abstention. The model no longer had to invent a number or proof.
+
+**What happened**
+
+Even with 668 checkable options, the score remained 3.80 because current or historical public values were not direct answers to future forecast targets.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains the sole champion. The complete Level 32 candidate, cost, 668-candidate audit and universal parent-selection result persist; direct-value selection is resolved and stopped.
+
+**Next**
+
+Stop direct-value menus. The next small experiment must freeze an explicit forecast bridge from parent plus public growth or guidance to a future estimate, while keeping heldout sealed and reward unavailable during design.

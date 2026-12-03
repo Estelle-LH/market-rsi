@@ -1,0 +1,31 @@
+{
+  "event_id": "round18-foundation-056",
+  "experiment_id": "round18-16x3",
+  "step": "Complete and score the bounded direct-candidate selection experiment",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "data", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-055", "advisor352-full-discovery@3.80"],
+  "observed_problem": "Level 29 abstained universally while asking the model to construct its own proof, leaving open whether a deterministic menu of verifier-compatible public values would enable selective movement.",
+  "proposed_change": "Run the exact frozen parent-or-bounded-candidate profile across all 25 companies, seal all 75 calls and score once without modifying candidate extraction, selection instructions or verification.",
+  "expected_benefit": "Determine whether direct public values can create safe score-effective revisions after proof-construction burden is removed.",
+  "actual_result_or_uncertainty": "The run completed 25 companies and 75 calls for $3.5519675 with no failure, retry or pending ledger row. Code generated 668 bounded candidates, but the model selected parent for all 125 targets; the candidate exactly tied 3.80 on all companies.",
+  "what_persists": "The 3.80 parent remains the sole champion. The complete Level 32 candidate, cost, 668-candidate audit and universal parent-selection result persist; direct-value selection is resolved and stopped.",
+  "plain_language": {
+    "what": "We ran the full controlled-menu experiment. It completed cleanly, but the model rejected every listed public number and kept all parent values.",
+    "why": "This isolated whether proof formatting was the reason for universal abstention. The model no longer had to invent a number or proof.",
+    "observed": "Even with 668 checkable options, the score remained 3.80 because current or historical public values were not direct answers to future forecast targets.",
+    "next": "Stop direct-value menus. The next small experiment must freeze an explicit forecast bridge from parent plus public growth or guidance to a future estimate, while keeping heldout sealed and reward unavailable during design."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "attributed",
+  "attribution_evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/056-bounded-direct-selection-discovery-tie.json", "sha256": "087f17ddc50191b8359c8e744b75386e7e8053a27bf20e5118e4c71299349943"}],
+  "actual_use": true,
+  "measured_benefit": "The complete run resolves the next bottleneck: extraction and validation work, but direct current/historical values do not supply the forecast bridge needed to move the predictor.",
+  "improvement_claims": [],
+  "evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/056-bounded-direct-selection-discovery-tie.json", "sha256": "087f17ddc50191b8359c8e744b75386e7e8053a27bf20e5118e4c71299349943"}],
+  "cost_nano_usd": 3551967500,
+  "next_action": "Design one frozen reward-independent forecast bridge using the parent and explicitly disclosed public growth or guidance; do not repeat direct-value selection or weaken verification."
+}

@@ -484,3 +484,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/054-public-dire
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/055-bounded-direct-selection-profile-freeze.json` (`3e8e367d775da7a7b095c593e5ee111e13150b0b1d332989bdc1ae55bd8162d7`)
 
+## Level 33: Complete bounded direct-candidate selection Discovery run
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 32 froze a bounded menu after Level 29 universal abstention, testing whether proof-construction burden rather than forecast relevance prevented movement.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — The model selected parent for all 125 targets despite 668 bounded candidates, so all 25 companies tied.
+- Decision: `stop_recipe`
+
+**Research learning:** Direct public values are usually current, historical or comparative facts, not future forecast answers. Candidate extraction and verification now work; the unresolved mechanism is an explicit, reward-independent bridge from public guidance or growth to the future target.
+
+**Used next:** Keep 3.80 as sole champion, archive the resolved Level 32 child and design one small forecast-bridge mechanism without repeating direct-value menus or weakening the verifier.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/056-bounded-direct-selection-discovery-tie.json` (`087f17ddc50191b8359c8e744b75386e7e8053a27bf20e5118e4c71299349943`)
+

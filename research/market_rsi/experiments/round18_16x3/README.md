@@ -210,6 +210,14 @@ direct proof and the unchanged verifier remains authoritative. Forty-four
 focused tests pass. No provider request or prediction evaluation has occurred
 for this profile yet.
 
+The complete Level 32 run supplied 668 bounded candidates across the 25-company
+panel. All 75 calls settled for `$3.551967500` with no provider failure, retry
+or pending row. The model nevertheless selected `parent` for all 125 targets;
+zero revisions were admitted and the candidate scored **3.80**, tying all 25
+companies. This resolves the proof-format question: the missing mechanism is
+not extraction or validation, but a forecast bridge from current facts and
+public guidance to future-period estimates. Direct-value selection is stopped.
+
 Run the current zero-cost focused suite with:
 
 ```sh

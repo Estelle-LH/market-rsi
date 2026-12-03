@@ -453,6 +453,19 @@
       "decision": "retain_parent",
       "next_round_use": "Keep 3.80 as champion and use only the frozen Level 32 proposal for an immutable zero-call plan and complete Discovery test.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/055-bounded-direct-selection-profile-freeze.json", "sha256": "3e8e367d775da7a7b095c593e5ee111e13150b0b1d332989bdc1ae55bd8162d7"}
+    },
+    {
+      "level": 33,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "Level 32 froze a bounded menu after Level 29 universal abstention, testing whether proof-construction burden rather than forecast relevance prevented movement.",
+      "changed_component": "Complete bounded direct-candidate selection Discovery run",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "The model selected parent for all 125 targets despite 668 bounded candidates, so all 25 companies tied."},
+      "research_learning": "Direct public values are usually current, historical or comparative facts, not future forecast answers. Candidate extraction and verification now work; the unresolved mechanism is an explicit, reward-independent bridge from public guidance or growth to the future target.",
+      "decision": "stop_recipe",
+      "next_round_use": "Keep 3.80 as sole champion, archive the resolved Level 32 child and design one small forecast-bridge mechanism without repeating direct-value menus or weakening the verifier.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/056-bounded-direct-selection-discovery-tie.json", "sha256": "087f17ddc50191b8359c8e744b75386e7e8053a27bf20e5118e4c71299349943"}
     }
   ]
 }
