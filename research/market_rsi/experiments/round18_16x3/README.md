@@ -147,6 +147,7 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_frontier16_dryrun.py \
   tests/test_earnings_evaluation_protocol.py \
   tests/test_earnings_round18_live_admission.py \
+  tests/test_earnings_round18_fresh_live.py \
   tests/test_earnings_live_admission.py \
   tests/test_earnings_round18_local_bridge.py \
   tests/test_earnings_round18_root_template.py \
@@ -168,7 +169,7 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_next_experiment_proposal.py
 ```
 
-Expected result: 160 tests pass.  The current Python 3.14 run also emits known
+Expected result: 183 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.

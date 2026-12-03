@@ -349,3 +349,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/041-canonical-c
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/043-post380-fresh-evidence-proposal-freeze.json` (`694a31576719b069cbff4d6324523b8d3600d121b6c31b2423dd79f15137d720`)
 
+## Level 24: Bind live preparation and execution to the exact 3.80 candidate and Level 23 proposal
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The actual live fresh-evidence runner still hard-coded the obsolete 3.32 candidate even after the next experiment proposal moved to 3.80.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Runner identity and admission repair only; no provider call or prediction evaluation occurred.
+- Decision: `retain_parent`
+
+**Research learning:** A correct proposal is insufficient when the execution program independently hard-codes an older parent; parent identity must be shared and verified across proposal, prepare, preflight and run.
+
+**Used next:** Prepare only live-plan v2 with the exact 3.80 candidate hash and frozen Level 23 proposal; reject any drift before provider access.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/044-live-runner-post380-parent-binding.json` (`bb2b26be7ad5209208660f0096d465e602a8795c4419feeb2bfe1cfd89aa4da8`)
+

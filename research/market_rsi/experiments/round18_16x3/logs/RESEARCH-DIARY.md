@@ -1378,3 +1378,35 @@ The frozen Level 23 proposal, exact validator, six drift-rejection tests, Discov
 **Next**
 
 Complete current runtime, input, financial, privacy and fixed-window admission for this exact frozen proposal, then run the fresh-evidence batch once.
+
+## Step 44: Bind the actual fresh-evidence runner to the 3.80 champion and frozen Level 23 proposal
+
+- Event: `round18-foundation-044`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We fixed the program that will actually run the next experiment so it can no longer start from the old 3.32 model while the plan says 3.80.
+
+**Why**
+
+A reviewed plan is meaningless if the launch program quietly uses a different parent. That mismatch makes scores look random and destroys attribution.
+
+**What happened**
+
+The real 3.80 candidate fits all 25 companies and 125 targets expected by the public package, and the runner now refuses any other candidate or proposal before sending a request.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+Live-plan v2, exact 3.80 parent identity, frozen-proposal binding, drift rejection, baseline-shape verification and the 183-test receipt persist in Source.
+
+**Next**
+
+Commit this exact runner Source, then build a fresh local preparation package and inspect the remaining current admission blockers without launching paid work.

@@ -128,6 +128,30 @@ class Round18FreshLiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "25-company"):
                 live.baseline_shape(package, baseline)
 
+    def test_live_runner_is_bound_to_post_380_parent_and_proposal(self):
+        proposal = (Path(__file__).resolve().parents[1] / "research" / "market_rsi"
+                    / "experiments" / "round18_16x3" / "proposals"
+                    / "level23-fresh-public-evidence-v2.json")
+        proof = live.experiment_proposal(proposal)
+        self.assertEqual(live.PARENT_NODE_ID, "advisor352-full-discovery@3.80")
+        self.assertEqual(live.PARENT_SHA256,
+                         "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286")
+        self.assertEqual(proof["proposal_id"], "round18-level23-fresh-public-evidence")
+
+    def test_live_runner_rejects_proposal_copy_or_drift(self):
+        source = (Path(__file__).resolve().parents[1] / "research" / "market_rsi"
+                  / "experiments" / "round18_16x3" / "proposals"
+                  / "level23-fresh-public-evidence-v2.json")
+        copied = self.root / "proposal.json"
+        copied.write_bytes(source.read_bytes())
+        self.assertEqual(live.experiment_proposal(copied)["proposal_id"],
+                         "round18-level23-fresh-public-evidence")
+        value = json.loads(copied.read_text())
+        value["active_prediction_parent"]["id"] = "advisor330-l2-child-00@3.32"
+        copied.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, "Exact frozen post-3.80"):
+            live.experiment_proposal(copied)
+
     def test_resume_requires_exact_completed_request(self):
         slot = self.root / "slot"
         slot.mkdir()

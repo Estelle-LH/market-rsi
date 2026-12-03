@@ -1,0 +1,35 @@
+{
+  "schema": "round18_live_runner_post380_parent_binding_v1",
+  "event_id": "round18-foundation-044",
+  "prediction_result": "not_evaluated",
+  "old_runner_parent": {
+    "node_id": "advisor330-l2-child-00@3.32",
+    "status": "superseded_for_future_preparation"
+  },
+  "new_runner_parent": {
+    "node_id": "advisor352-full-discovery@3.80",
+    "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "companies": 25,
+    "targets_per_company": 5,
+    "advisor_package_manifest_sha256": "7263b33ee639101fa5fc73c932d9f1dc9a2c1ca082c2ee3fce4436d3d92f0944",
+    "baseline_shape_verified": true
+  },
+  "proposal_binding": {
+    "proposal_id": "round18-level23-fresh-public-evidence",
+    "proposal_sha256": "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e",
+    "required_for_prepare": true,
+    "required_for_preflight_and_run": true
+  },
+  "runner_contract": {
+    "schema": "round18_fresh_evidence_live_plan_v2",
+    "provider_calls": 0,
+    "cost_nano_usd": 0
+  },
+  "verification": {
+    "focused_runner_tests": 23,
+    "full_regression_tests": 183,
+    "failures": 0,
+    "errors": 0,
+    "known_warning": "legacy synthetic SQLite fixtures may emit unclosed-connection ResourceWarning messages"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "event_id": "round18-foundation-044",
+  "experiment_id": "round18-16x3",
+  "step": "Bind the actual fresh-evidence runner to the 3.80 champion and frozen Level 23 proposal",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-043",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The frozen next-experiment proposal correctly named the 3.80 champion, but the executable prepare and run program independently hard-coded the old 3.32 parent hash and node ID. A launch could therefore have executed a different experiment than the reviewed proposal.",
+  "proposed_change": "Upgrade the live-plan schema, replace the hard-coded parent with the exact frozen 3.80 candidate, require the exact Level 23 proposal during prepare and every later verification, and update the human-readable prepared receipt.",
+  "expected_benefit": "Ensure proposal, candidate, Source preparation, preflight and provider execution all describe one attributable experiment rather than silently mixing generations.",
+  "actual_result_or_uncertainty": "The 3.80 candidate hash was located and verified as a complete 25-company, five-target-per-company baseline against the original public advisor package. The runner now requires that candidate and exact Level 23 proposal. Twenty-three focused runner tests and all 183 integrated tests pass. No provider call, fee or prediction result was produced.",
+  "what_persists": "Live-plan v2, exact 3.80 parent identity, frozen-proposal binding, drift rejection, baseline-shape verification and the 183-test receipt persist in Source.",
+  "plain_language": {
+    "what": "We fixed the program that will actually run the next experiment so it can no longer start from the old 3.32 model while the plan says 3.80.",
+    "why": "A reviewed plan is meaningless if the launch program quietly uses a different parent. That mismatch makes scores look random and destroys attribution.",
+    "observed": "The real 3.80 candidate fits all 25 companies and 125 targets expected by the public package, and the runner now refuses any other candidate or proposal before sending a request.",
+    "next": "Commit this exact runner Source, then build a fresh local preparation package and inspect the remaining current admission blockers without launching paid work."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/044-live-runner-post380-parent-binding.json",
+      "sha256": "bb2b26be7ad5209208660f0096d465e602a8795c4419feeb2bfe1cfd89aa4da8"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The future runner now binds proposal, parent hash and 25-by-5 baseline to one experiment; tested parent or proposal drift fails before provider access, and 183 integrated tests pass.",
+  "improvement_claims": [
+    "execution_harness_improvement",
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/044-live-runner-post380-parent-binding.json",
+      "sha256": "bb2b26be7ad5209208660f0096d465e602a8795c4419feeb2bfe1cfd89aa4da8"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Commit the exact live-plan v2 Source, then materialize a fresh zero-call preparation package and report only current admission facts."
+}

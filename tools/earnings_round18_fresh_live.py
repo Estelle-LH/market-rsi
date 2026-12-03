@@ -31,11 +31,12 @@ import sys
 
 import earnings_amount_fresh_company as amount_profile
 import earnings_family_selector_company as selector_profile
+import earnings_next_experiment_proposal as next_proposal
 
 sys.dont_write_bytecode = True
 
 
-SCHEMA = "round18_fresh_evidence_live_plan_v1"
+SCHEMA = "round18_fresh_evidence_live_plan_v2"
 ROLES = ("plan", "select", "forecast")
 ROLE_OUTPUT_TOKENS = {"plan": 8_000, "select": 8_000, "forecast": 16_000}
 HTTP_TIMEOUT_SECONDS = 600
@@ -61,8 +62,9 @@ GIT_SHA = re.compile(r"[0-9a-f]{40}")
 CIK = re.compile(r"CIK[0-9]{10}")
 ADVISOR_MANIFEST_SHA256 = "7263b33ee639101fa5fc73c932d9f1dc9a2c1ca082c2ee3fce4436d3d92f0944"
 FIXED_INPUTS_SHA256 = "1a2b7ff5774f544e630842ef6171e9cfb7eb83eadc1db7553b1caf555ab8d97e"
-PARENT_SHA256 = "09c4a35e97b82ddbe3a3849774803a7f7a89c81939876f4374502feace71acba"
-PARENT_NODE_ID = "advisor330-l2-child-00@3.32"
+PARENT_SHA256 = "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286"
+PARENT_NODE_ID = "advisor352-full-discovery@3.80"
+PROPOSAL_SHA256 = "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e"
 EXPECTED_CIKS = (
     "CIK0000003545", "CIK0000004457", "CIK0000017313", "CIK0000021076",
     "CIK0000037472", "CIK0000055242", "CIK0000057515", "CIK0000063296",
@@ -432,6 +434,15 @@ def baseline_shape(package, baseline):
     return forecasts, sorted(companies)
 
 
+def experiment_proposal(path):
+    path = Path(path).resolve()
+    if not path.is_file() or path.is_symlink() or digest_file(path) != PROPOSAL_SHA256:
+        raise ValueError("Exact frozen post-3.80 experiment proposal required")
+    value = read_json(path)
+    next_proposal.validate(value)
+    return {"binding": binding(path), "proposal_id": value["proposal_id"]}
+
+
 def ledger_snapshot(ledger):
     ledger = Path(ledger).resolve()
     with closing(sqlite3.connect(f"file:{ledger}?mode=ro", uri=True)) as db:
@@ -470,6 +481,7 @@ def prepare(args):
     if not bundle.is_dir() or not engine_provenance.is_dir() or not ledger.is_file():
         raise ValueError("Bundle, engine Source, or sole ledger missing")
     forecasts, companies = baseline_shape(package, args.baseline)
+    proposal_proof = experiment_proposal(args.proposal)
     research_profile = getattr(args, "research_profile", "original")
     if research_profile not in RESEARCH_PROFILES:
         raise ValueError("Unknown research profile")
@@ -501,6 +513,7 @@ def prepare(args):
         "research_profile": research_profile,
         "research_prompt_sha256": RESEARCH_PROFILES[research_profile],
         "evaluation_scope": "original_25_company_125_target_discovery",
+        "experiment_proposal": proposal_proof,
         "heldout_opened": False,
         "source_commit": source_head,
         "engine_source_commit": engine_head,
@@ -540,7 +553,7 @@ def prepare(args):
         "schema": "round18_fresh_evidence_event_v1", "event": "prepared",
         "run_id": args.run_id, "plan": plan_binding, "api_calls": 0,
         "cost_nano_usd": 0, "plain_language": (
-            "Frozen the 3.32 Discovery parent, public advisor package, 25-company order, "
+            "Frozen the 3.80 Discovery parent, exact post-3.80 proposal, public advisor package, 25-company order, "
             f"{research_profile} research profile, engine Source and existing idle ledger. "
             "No model or private scorer was opened."),
     })
@@ -589,6 +602,7 @@ def verify_plan(plan):
     if package_manifest(package) != plan["advisor_package"]:
         raise ValueError("Advisor package no longer matches the frozen plan")
     _, companies = baseline_shape(package, plan["baseline"]["path"])
+    proposal = experiment_proposal(plan["experiment_proposal"]["binding"]["path"])
     expected_privacy = {
         "provider_destination": "https://api.openai.com/v1/responses",
         "public_filing_and_public_forecast_payloads_only": True,
@@ -597,6 +611,7 @@ def verify_plan(plan):
         "credentials_logged": False,
     }
     if (companies != plan["companies"] or tuple(companies) != EXPECTED_CIKS
+            or plan.get("experiment_proposal") != proposal
             or plan.get("model") != "gpt-6.1-sol"
             or plan.get("reasoning_effort") != "max"
             or plan.get("research_profile") not in RESEARCH_PROFILES
@@ -1117,7 +1132,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     prep = sub.add_parser("prepare")
-    for name in ("package", "bundle", "baseline", "engine-source", "ledger",
+    for name in ("package", "bundle", "baseline", "proposal", "engine-source", "ledger",
                  "key-file", "output", "run-id"):
         prep.add_argument("--" + name, required=True)
     prep.add_argument("--research-profile", choices=tuple(RESEARCH_PROFILES), default="original")
