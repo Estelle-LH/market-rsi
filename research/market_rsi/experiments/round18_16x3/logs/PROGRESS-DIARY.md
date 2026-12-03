@@ -1730,3 +1730,35 @@ The bounded extraction rules, same-scale restriction, 8-candidate maximum, 94-ta
 **Next**
 
 Freeze a model-selection profile that can choose only parent or one of these options. Keep extraction and verification unchanged during the complete evaluation.
+
+## Step 55: Freeze the parent-or-bounded-candidate selection profile
+
+- Event: `round18-foundation-055`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We converted the extracted public numbers into a controlled menu. The model cannot invent a new number; it can only keep 3.80's value or choose one listed option.
+
+**Why**
+
+This directly applies the previous lesson: help the model construct a proof, but do not weaken the final safety check.
+
+**What happened**
+
+Offline tests accept a valid listed value, reject an unknown choice and preserve the parent whenever the selection is malformed.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The exact Level 32 proposal, prompt, 8-candidate limit, parent-or-candidate output space, deterministic proof construction, unchanged verifier and 3.80 parent persist as the next live research question.
+
+**Next**
+
+Commit the frozen profile, pass the complete regression suite, create an immutable zero-call plan and then run the full panel without changing the menu builder or verifier.

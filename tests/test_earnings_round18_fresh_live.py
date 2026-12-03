@@ -70,6 +70,15 @@ class Round18FreshLiveTests(unittest.TestCase):
                 "research_profile": "verified_amount_proof_v1",
                 "research_prompt_sha256": live.verified_profile.PROMPT_SHA256}, self.root)
         self.assertEqual(applied["profile"], "verified_amount_proof_v1")
+        self.assertEqual(live.RESEARCH_PROFILES["bounded_direct_candidate_v1"],
+                         live.bounded_profile.PROMPT_SHA256)
+        with patch.object(live.bounded_profile, "configure", return_value={
+                "profile": "bounded_direct_candidate_v1",
+                "prompt_sha256": live.bounded_profile.PROMPT_SHA256}):
+            applied = live.apply_research_profile({
+                "research_profile": "bounded_direct_candidate_v1",
+                "research_prompt_sha256": live.bounded_profile.PROMPT_SHA256}, self.root)
+        self.assertEqual(applied["profile"], "bounded_direct_candidate_v1")
 
     def test_package_manifest_verifies_every_declared_byte(self):
         package = self.root / "package"
@@ -164,6 +173,15 @@ class Round18FreshLiveTests(unittest.TestCase):
         self.assertEqual(proof["proposal_id"], "round18-level29-verified-amount-proof")
         with self.assertRaisesRegex(ValueError, "Exact frozen post-3.80"):
             live.experiment_proposal(proposal, "amount_consistency_v1")
+
+    def test_bounded_direct_profile_requires_its_exact_frozen_proposal(self):
+        proposal = (Path(__file__).resolve().parents[1] / "research" / "market_rsi"
+                    / "experiments" / "round18_16x3" / "proposals"
+                    / "level32-bounded-direct-selection-v1.json")
+        proof = live.experiment_proposal(proposal, "bounded_direct_candidate_v1")
+        self.assertEqual(proof["proposal_id"], "round18-level32-bounded-direct-selection")
+        with self.assertRaisesRegex(ValueError, "Exact frozen post-3.80"):
+            live.experiment_proposal(proposal, "verified_amount_proof_v1")
 
     def test_live_runner_rejects_proposal_copy_or_drift(self):
         source = (Path(__file__).resolve().parents[1] / "research" / "market_rsi"

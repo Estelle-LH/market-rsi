@@ -469,3 +469,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/053-verified-am
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/054-public-direct-candidate-builder.json` (`62edb68ff19718fece9c96662bcce67417eeb10b87d26c287b4243f96dd58725`)
 
+## Level 32: Parent-or-bounded-direct-candidate selection profile
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 31 built verifier-compatible public candidates for 94 targets, leaving model selection as the next unresolved step.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Profile, proposal and live admission only; no provider call or prediction evaluation occurred.
+- Decision: `retain_parent`
+
+**Research learning:** The model's useful role can be narrowed to semantic selection while deterministic code handles extraction and proof construction. This preserves a closed output space and the unchanged fail-closed verifier.
+
+**Used next:** Keep 3.80 as champion and use only the frozen Level 32 proposal for an immutable zero-call plan and complete Discovery test.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/055-bounded-direct-selection-profile-freeze.json` (`3e8e367d775da7a7b095c593e5ee111e13150b0b1d332989bdc1ae55bd8162d7`)
+

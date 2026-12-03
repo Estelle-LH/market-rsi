@@ -1,0 +1,74 @@
+{
+  "schema": "round18_bounded_direct_selection_proposal_v1",
+  "proposal_id": "round18-level32-bounded-direct-selection",
+  "status": "FROZEN_BEFORE_LIVE_RESULTS",
+  "evaluation_scope": "original_25_company_125_target_discovery",
+  "source_parent_commit": "7519f86b562752442cd7a46e3e436e56024c3bc2",
+  "active_prediction_parent": {
+    "id": "advisor352-full-discovery@3.80",
+    "discovery_score": 3.8,
+    "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "evaluation_scope": "reused_25_company_125_target_development_panel",
+    "confirmation_status": "not_independently_confirmed"
+  },
+  "memory_head": {
+    "path": "research/market_rsi/experiments/round18_16x3/logs/events.jsonl",
+    "sha256": "3a1186888ef2c0f83502954986e4906d1c2e14f00b5b6b3b3359ec1610ec48f4"
+  },
+  "research_profile": {
+    "name": "bounded_direct_candidate_v1",
+    "prompt_sha256": "6589199bf7ccba42a983086b9219df6ed39f8ae1a24e5455a442b8b0b17601e9"
+  },
+  "hypothesis": "Level 29 tied because one model turn had to discover evidence, invent proof structure and verify arithmetic. Deterministically enumerating verifier-compatible public values first may allow selective movement without weakening the final gate.",
+  "mechanism_change": "Keep the exact search planner, passage selector, 3.80 parent and verifier. Add a frozen same-year, metric-matched, same-unit candidate builder and restrict the final model to parent or one numbered candidate; code constructs the direct proof and verifies it.",
+  "support_observation": "The complete frozen candidate strictly exceeds 3.80, or ties with at least one accepted revision and no company loss, while all changes remain machine verified.",
+  "refute_observation": "The candidate loses, makes no accepted revision, or changes only targets whose direct public values do not improve company outcomes; retain 3.80 and stop this exact selection profile.",
+  "research_design": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "max",
+    "companies": 25,
+    "targets": 125,
+    "logical_calls_per_company": 3,
+    "expected_logical_calls": 75,
+    "stages": [
+      "plan literal searches without target answers or reward",
+      "select and open allowed public filing passages",
+      "build at most eight same-year same-metric same-unit direct candidates per target",
+      "select only parent or one bounded candidate",
+      "construct and verify the direct public proof deterministically",
+      "seal every company candidate and public audit before scoring",
+      "score the complete development panel once",
+      "promote one strict winner or retain the champion and archive resolved children"
+    ]
+  },
+  "selection_policy": {
+    "rule": {
+      "schema": "canonical_champion_challengers_v2",
+      "active_prediction_parents": 1,
+      "max_temporary_challengers": 2,
+      "primary": "score_desc",
+      "diversity_field": "mechanism_family",
+      "challenger_floor": "not_below_prediction_reference",
+      "strict_champion_promotion": true
+    },
+    "child_capacity": {"minimum": 0, "maximum": 16},
+    "one_active_prediction_champion": true,
+    "temporary_challengers_maximum": 2
+  },
+  "controls": {
+    "reward_or_target_answer_available_during_proposal": false,
+    "same_development_rows_for_parent_and_candidates": true,
+    "heldout_remains_sealed": true,
+    "single_existing_ledger": true,
+    "fresh_fixed_owner_windows_required": true,
+    "shared_window_limit_usd": "5",
+    "no_replay_of_completed_company": true,
+    "no_prompt_change_after_first_count": true,
+    "model_cannot_write_free_numeric_value": true,
+    "unverified_revision_falls_back_to_exact_parent": true,
+    "candidate_limit_per_target": 8
+  },
+  "success_criterion": "A fully frozen attributable child strictly exceeds 3.80 on the complete Discovery panel; any positive result remains Discovery until independent confirmation.",
+  "failure_learning": "Separate extraction coverage, model selection rate, verifier acceptance, score-effective changes and company outcomes; do not label candidate enumeration or abstention as prediction gain.",
+  "claim_limit": "Discovery only; no confirmation or generalization claim."
+}

@@ -203,6 +203,13 @@ Level 29 public audits it found 707 verifier-compatible candidates across 94
 of 125 targets; 31 targets safely had none. This is only an offline extraction
 capability. It has not selected a candidate or changed the 3.80 score.
 
+The frozen Level 32 profile adds only the missing selection step. For each
+target the model may return `parent` or one numbered deterministic candidate;
+it cannot write a free numeric value. Code converts a valid selection into a
+direct proof and the unchanged verifier remains authoritative. Forty-four
+focused tests pass. No provider request or prediction evaluation has occurred
+for this profile yet.
+
 Run the current zero-cost focused suite with:
 
 ```sh
@@ -238,10 +245,12 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_verified_amount_proof.py \
   tests/test_earnings_verified_amount_company.py \
   tests/test_earnings_verified_amount_proposal.py \
-  tests/test_earnings_public_amount_candidates.py
+  tests/test_earnings_public_amount_candidates.py \
+  tests/test_earnings_bounded_direct_company.py \
+  tests/test_earnings_bounded_direct_proposal.py
 ```
 
-Expected result: 209 tests pass.  The current Python 3.14 run also emits known
+Expected result: 216 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.

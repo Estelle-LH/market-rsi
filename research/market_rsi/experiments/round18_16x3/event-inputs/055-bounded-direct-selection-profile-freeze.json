@@ -1,0 +1,31 @@
+{
+  "event_id": "round18-foundation-055",
+  "experiment_id": "round18-16x3",
+  "step": "Freeze the parent-or-bounded-candidate selection profile",
+  "status": "PASS",
+  "change_layers": ["execution_harness", "research_process"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-054", "advisor352-full-discovery@3.80"],
+  "observed_problem": "The offline builder produced verifier-compatible candidates for 94 targets, but no frozen model profile could select among them without regaining free-form numeric output.",
+  "proposed_change": "Restrict the final model to parent or one numbered deterministic candidate, construct the direct proof in code and require the unchanged verifier before modifying the 3.80 parent.",
+  "expected_benefit": "Turn public candidate coverage into selective forecast movement without reintroducing unsupported numbers, arithmetic or reward-aware threshold tuning.",
+  "actual_result_or_uncertainty": "Forty-four focused tests pass for extraction, selection, invalid-choice fallback, proof verification, exact proposal binding and live profile admission. No provider call or prediction result exists yet.",
+  "what_persists": "The exact Level 32 proposal, prompt, 8-candidate limit, parent-or-candidate output space, deterministic proof construction, unchanged verifier and 3.80 parent persist as the next live research question.",
+  "plain_language": {
+    "what": "We converted the extracted public numbers into a controlled menu. The model cannot invent a new number; it can only keep 3.80's value or choose one listed option.",
+    "why": "This directly applies the previous lesson: help the model construct a proof, but do not weaken the final safety check.",
+    "observed": "Offline tests accept a valid listed value, reject an unknown choice and preserve the parent whenever the selection is malformed.",
+    "next": "Commit the frozen profile, pass the complete regression suite, create an immutable zero-call plan and then run the full panel without changing the menu builder or verifier."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/055-bounded-direct-selection-profile-freeze.json", "sha256": "3e8e367d775da7a7b095c593e5ee111e13150b0b1d332989bdc1ae55bd8162d7"}],
+  "actual_use": true,
+  "measured_benefit": "The complete offline selection path constrains model output to bounded public candidates and retains the exact parent on any invalid choice; prediction benefit remains unmeasured.",
+  "improvement_claims": [],
+  "evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/055-bounded-direct-selection-profile-freeze.json", "sha256": "3e8e367d775da7a7b095c593e5ee111e13150b0b1d332989bdc1ae55bd8162d7"}],
+  "cost_nano_usd": 0,
+  "next_action": "Commit the exact Level 32 profile and proposal, pass the full selected regression suite and prepare one immutable zero-call live plan."
+}
