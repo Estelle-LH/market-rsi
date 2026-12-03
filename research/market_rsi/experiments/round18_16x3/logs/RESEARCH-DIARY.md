@@ -1538,3 +1538,35 @@ The 3.80 parent remains the sole canonical champion. The exact tied gate remains
 **Next**
 
 Keep 3.80 as champion, keep this tied mechanism only temporarily, and move to a different small hypothesis instead of tuning the same thresholds on a tie.
+
+## Step 49: Freeze the distinct amount-consistency experiment proposal
+
+- Event: `round18-foundation-049`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We prepared a new experiment that asks the model to change a number only after matching exactly what the question measures and when it measures it.
+
+**Why**
+
+The previous fresh search found evidence, but evidence can still describe the wrong period, unit or business scope. That is a different failure from weak novelty.
+
+**What happened**
+
+The new experiment is frozen and all focused checks pass. Nothing has been sent to the model yet, so there is no score or improvement claim.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The Level 28 proposal, exact 3.80 parent, current memory head, amount-consistency prompt, no-reward controls and strict champion policy persist as the only next paid research question.
+
+**Next**
+
+Commit this exact Source, build one immutable live plan from it, pass zero-call preflight, then run the complete candidate without changing the prompt after results begin.

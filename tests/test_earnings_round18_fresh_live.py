@@ -138,6 +138,15 @@ class Round18FreshLiveTests(unittest.TestCase):
                          "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286")
         self.assertEqual(proof["proposal_id"], "round18-level23-fresh-public-evidence")
 
+    def test_amount_profile_requires_its_exact_frozen_proposal(self):
+        proposal = (Path(__file__).resolve().parents[1] / "research" / "market_rsi"
+                    / "experiments" / "round18_16x3" / "proposals"
+                    / "level28-amount-consistency-v1.json")
+        proof = live.experiment_proposal(proposal, "amount_consistency_v1")
+        self.assertEqual(proof["proposal_id"], "round18-level28-amount-consistency")
+        with self.assertRaisesRegex(ValueError, "Exact frozen post-3.80"):
+            live.experiment_proposal(proposal, "original")
+
     def test_live_runner_rejects_proposal_copy_or_drift(self):
         source = (Path(__file__).resolve().parents[1] / "research" / "market_rsi"
                   / "experiments" / "round18_16x3" / "proposals"

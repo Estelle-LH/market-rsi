@@ -1,0 +1,32 @@
+{
+  "schema": "round18_amount_consistency_proposal_freeze_v1",
+  "event_id": "round18-foundation-049",
+  "proposal": {
+    "proposal_id": "round18-level28-amount-consistency",
+    "path": "research/market_rsi/experiments/round18_16x3/proposals/level28-amount-consistency-v1.json",
+    "sha256": "e9014946e4067e6a3b0e63ae823ea6c0bcb81241b2747dae13a8474fe73e37c5",
+    "parent_candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "memory_head_sha256": "c9f733f7f8f0396d62fd7bf02717d793f63be29707f825684d9bacac1412961b"
+  },
+  "mechanism": {
+    "research_profile": "amount_consistency_v1",
+    "prompt_sha256": "a17711d74addf5b5d487e436009f086dc244acb4643cf5abd81c2f7deef44921",
+    "single_change": "Require entity, metric, period and unit consistency plus cross-family direction agreement in the final forecast turn before a material move from the 3.80 parent.",
+    "reward_used_during_proposal": false,
+    "heldout_opened": false
+  },
+  "source": {
+    "proposal_validator_sha256": "18caa92eadb018f0300bf1f7efc94de85a962509f3f788a97f87654055188540",
+    "live_runner_sha256": "e1a54ff83831c616495ea1d768c29d7411657c8aada262133e93ce3d674d0708",
+    "proposal_tests_sha256": "064a896c6f215a4e60ecbb4cb4c3602bc1e2f58cabc509054ffef365596087fb",
+    "live_runner_tests_sha256": "d9b63c6ad0b0b263fbb8632a3ddd272c94bf0d9cc65ffbd5671b7e78e00ea37f"
+  },
+  "validation": {
+    "focused_tests": 31,
+    "failures": 0,
+    "api_calls": 0,
+    "cost_nano_usd": 0,
+    "prediction_result": "NOT_EVALUATED"
+  },
+  "claim_boundary": "This freezes a new attributable Discovery question and executable proposal binding. It does not establish provider readiness, experiment completion or prediction gain."
+}

@@ -31,6 +31,7 @@ import subprocess
 import sys
 
 import earnings_amount_fresh_company as amount_profile
+import earnings_amount_consistency_proposal as amount_proposal
 import earnings_family_selector_company as selector_profile
 import earnings_next_experiment_proposal as next_proposal
 
@@ -65,7 +66,10 @@ ADVISOR_MANIFEST_SHA256 = "7263b33ee639101fa5fc73c932d9f1dc9a2c1ca082c2ee3fce443
 FIXED_INPUTS_SHA256 = "1a2b7ff5774f544e630842ef6171e9cfb7eb83eadc1db7553b1caf555ab8d97e"
 PARENT_SHA256 = "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286"
 PARENT_NODE_ID = "advisor352-full-discovery@3.80"
-PROPOSAL_SHA256 = "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e"
+PROPOSAL_SHA256_BY_PROFILE = {
+    "original": "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e",
+    amount_profile.PROFILE: "e9014946e4067e6a3b0e63ae823ea6c0bcb81241b2747dae13a8474fe73e37c5",
+}
 EXPECTED_CIKS = (
     "CIK0000003545", "CIK0000004457", "CIK0000017313", "CIK0000021076",
     "CIK0000037472", "CIK0000055242", "CIK0000057515", "CIK0000063296",
@@ -435,12 +439,19 @@ def baseline_shape(package, baseline):
     return forecasts, sorted(companies)
 
 
-def experiment_proposal(path):
+def experiment_proposal(path, research_profile="original"):
     path = Path(path).resolve()
-    if not path.is_file() or path.is_symlink() or digest_file(path) != PROPOSAL_SHA256:
+    expected = PROPOSAL_SHA256_BY_PROFILE.get(research_profile)
+    if (expected is None or not path.is_file() or path.is_symlink()
+            or digest_file(path) != expected):
         raise ValueError("Exact frozen post-3.80 experiment proposal required")
     value = read_json(path)
-    next_proposal.validate(value)
+    if research_profile == "original":
+        next_proposal.validate(value)
+    elif research_profile == amount_profile.PROFILE:
+        amount_proposal.validate(value)
+    else:
+        raise ValueError("Research profile has no frozen experiment proposal")
     return {"binding": binding(path), "proposal_id": value["proposal_id"]}
 
 
@@ -542,10 +553,10 @@ def prepare(args):
     if not bundle.is_dir() or not engine_provenance.is_dir() or not ledger.is_file():
         raise ValueError("Bundle, engine Source, or sole ledger missing")
     forecasts, companies = baseline_shape(package, args.baseline)
-    proposal_proof = experiment_proposal(args.proposal)
     research_profile = getattr(args, "research_profile", "original")
     if research_profile not in RESEARCH_PROFILES:
         raise ValueError("Unknown research profile")
+    proposal_proof = experiment_proposal(args.proposal, research_profile)
     package_proof = package_manifest(package)
     key_info = key_file.stat()
     if (not key_file.is_file() or key_file.is_symlink() or key_info.st_uid != os.getuid()
@@ -666,7 +677,10 @@ def verify_plan(plan):
     if package_manifest(package) != plan["advisor_package"]:
         raise ValueError("Advisor package no longer matches the frozen plan")
     _, companies = baseline_shape(package, plan["baseline"]["path"])
-    proposal = experiment_proposal(plan["experiment_proposal"]["binding"]["path"])
+    proposal = experiment_proposal(
+        plan["experiment_proposal"]["binding"]["path"],
+        plan.get("research_profile"),
+    )
     expected_privacy = {
         "provider_destination": "https://api.openai.com/v1/responses",
         "public_filing_and_public_forecast_payloads_only": True,

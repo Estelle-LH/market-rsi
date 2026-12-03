@@ -1,0 +1,47 @@
+{
+  "event_id": "round18-foundation-049",
+  "experiment_id": "round18-16x3",
+  "step": "Freeze the distinct amount-consistency experiment proposal",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-048",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "Novelty and multi-filing provenance prevented broad damage but produced no gain because they did not prove that a fresh numeric value matched the requested entity, measure, period and unit.",
+  "proposed_change": "Freeze a new final-turn contract that requires amount consistency and public cross-family direction agreement before moving materially from 3.80, while keeping search, passage selection, parent, scorer and privacy boundary fixed.",
+  "expected_benefit": "Test a different and more semantically precise mechanism rather than tuning the tied novelty thresholds or repeating broad replacement.",
+  "actual_result_or_uncertainty": "The exact proposal, prompt hash, validator and profile-to-proposal runner binding pass 31 focused tests. No plan, provider call, fee or prediction result exists yet.",
+  "what_persists": "The Level 28 proposal, exact 3.80 parent, current memory head, amount-consistency prompt, no-reward controls and strict champion policy persist as the only next paid research question.",
+  "plain_language": {
+    "what": "We prepared a new experiment that asks the model to change a number only after matching exactly what the question measures and when it measures it.",
+    "why": "The previous fresh search found evidence, but evidence can still describe the wrong period, unit or business scope. That is a different failure from weak novelty.",
+    "observed": "The new experiment is frozen and all focused checks pass. Nothing has been sent to the model yet, so there is no score or improvement claim.",
+    "next": "Commit this exact Source, build one immutable live plan from it, pass zero-call preflight, then run the complete candidate without changing the prompt after results begin."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/049-amount-consistency-proposal-freeze.json",
+      "sha256": "6cd9a4739956082577e8e24c4ed627c58b3abb6473e1e59cfda8327752f02b18"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The runner now rejects a mismatched original proposal for the amount profile and binds the exact new prompt and memory head before provider access; prediction benefit remains unmeasured.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/049-amount-consistency-proposal-freeze.json",
+      "sha256": "6cd9a4739956082577e8e24c4ed627c58b3abb6473e1e59cfda8327752f02b18"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Commit the exact Level 28 Source and proposal, then materialize one zero-call amount-consistency live plan from the existing ledger and 3.80 parent."
+}

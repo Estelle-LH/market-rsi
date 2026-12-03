@@ -161,6 +161,13 @@ The parent remains the sole champion. The gate is retained only as one
 temporary, non-losing and mechanism-distinct challenger; it is a safety result,
 not a prediction improvement.
 
+The next distinct proposal is frozen as Level 28 preparation. It changes only
+the final model contract: a material move from 3.80 requires matching entity,
+metric, period and unit plus direction agreement with the public cross-family
+median. Search, passage selection, parent, scoring and heldout boundary remain
+fixed. The exact amount-consistency proposal and prompt are Source-bound; no
+provider call or score has occurred at this checkpoint.
+
 Run the current zero-cost focused suite with:
 
 ```sh
@@ -191,10 +198,11 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_evolution_trajectory.py \
   tests/test_earnings_advisor352_transfer_gate.py \
   tests/test_earnings_next_experiment_proposal.py \
-  tests/test_earnings_fresh_evidence_gate.py
+  tests/test_earnings_fresh_evidence_gate.py \
+  tests/test_earnings_amount_consistency_proposal.py
 ```
 
-Expected result: 189 tests pass.  The current Python 3.14 run also emits known
+Expected result: 192 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.
