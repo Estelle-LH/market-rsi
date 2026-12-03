@@ -1410,3 +1410,35 @@ Live-plan v2, exact 3.80 parent identity, frozen-proposal binding, drift rejecti
 **Next**
 
 Commit this exact runner Source, then build a fresh local preparation package and inspect the remaining current admission blockers without launching paid work.
+
+## Step 45: Materialize and preflight the exact post-3.80 fresh-evidence live plan
+
+- Event: `round18-foundation-045`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We assembled the real next experiment from the 3.80 model and checked the exact files, ledger and safety limits that the launch will use.
+
+**Why**
+
+Tests alone can pass while the real launch combines mismatched files. A frozen launch plan catches that before money is spent.
+
+**What happened**
+
+The 25-company plan now passes every local preflight check, has no unfinished request and has spent nothing. This does not yet prove the remote key works or that the predictions improve.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The immutable plan hash, exact Source commit, parent and proposal bindings, zero-call status and preflight boundary persist as the launch checkpoint.
+
+**Next**
+
+Use this exact plan for the one paid evidence batch only after the current run boundary is confirmed; do not rebuild it with different inputs after observing results.

@@ -128,14 +128,22 @@ that panel stops here.
 
 Pending:
 
-- private clean-room materialization for historical artifact-bound regressions;
-- Source review and reviewed live runtime integration;
-- recipient credential, ledger, Docker and formal preflight;
-- sealed independent confirmation of the frozen 3.32 candidate;
-- any paid experiment.
-- the frozen Level 15 live Discovery batch: obtain fresh model-selected filing
-  evidence for all 25 original companies, score it once, then materialize and
-  evaluate zero to sixteen admitted children from that frozen evidence.
+- sealed independent confirmation of the frozen development champion;
+- the paid post-3.80 fresh-public-evidence batch;
+- scoring the resulting 25-company candidate once on the original Discovery
+  panel, then admitting zero to sixteen children from the frozen evidence.
+
+Current zero-call launch checkpoint:
+
+- canonical parent: `advisor352-full-discovery@3.80`;
+- frozen proposal: `round18-level23-fresh-public-evidence`;
+- 25 companies, 125 targets and 75 expected logical calls;
+- exact plan, candidate, proposal, Source, ledger and owner preflight passed;
+- zero API calls, zero new charge, zero pending requests and heldout sealed.
+
+This checkpoint proves local launch consistency, not remote authentication,
+experiment completion or prediction improvement. The older 3.32/Level 15
+plan remains historical evidence and must not be used for future preparation.
 
 Run the current zero-cost focused suite with:
 

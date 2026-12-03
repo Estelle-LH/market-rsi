@@ -364,3 +364,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/043-post380-fre
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/044-live-runner-post380-parent-binding.json` (`bb2b26be7ad5209208660f0096d465e602a8795c4419feeb2bfe1cfd89aa4da8`)
 
+## Level 25: Materialize and preflight the exact post-3.80 fresh-evidence launch plan
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The committed post-3.80 proposal and runner needed one real immutable plan proving that the exact Source, candidate, proposal, ledger and ownership checks agree before provider access.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Zero-call launch preparation only; no provider request or prediction evaluation occurred.
+- Decision: `retain_parent`
+
+**Research learning:** A reproducible experiment needs an immutable launch artifact in addition to tests; readiness must state exactly what was and was not exercised.
+
+**Used next:** Use only plan 513efcfd0e4a446e2305eb813128e81bfe9b16e4bc667843826e7d9d878473df for the next paid fresh-evidence batch and preserve its zero-call boundary until launch.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/045-post380-live-plan-preflight.json` (`cd9d661aae9187179516393a2d3baef801b63716fa1187b17457ede34abcddd7`)
+

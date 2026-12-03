@@ -1,0 +1,50 @@
+{
+  "event_id": "round18-foundation-045",
+  "experiment_id": "round18-16x3",
+  "step": "Materialize and preflight the exact post-3.80 fresh-evidence live plan",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-044",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "Passing unit tests did not prove that the exact committed Source, frozen Level 23 proposal, 3.80 candidate, current ledger, credential-file contract and ownership checks could coexist in one real launch plan.",
+  "proposed_change": "Materialize one fresh live-plan v2 from the exact committed runner and run its read-only status plus zero-provider-call preflight without opening heldout data.",
+  "expected_benefit": "Replace abstract readiness with a single immutable launch artifact whose current local admission facts can be verified before any paid request.",
+  "actual_result_or_uncertainty": "Plan 513efcfd0e4a446e2305eb813128e81bfe9b16e4bc667843826e7d9d878473df prepared successfully for 25 companies, 125 targets and 75 expected logical calls. Status and preflight passed with zero completed calls, zero new charge, zero pending requests and heldout sealed. Provider authentication and prediction quality remain untested because no API request was sent.",
+  "what_persists": "The immutable plan hash, exact Source commit, parent and proposal bindings, zero-call status and preflight boundary persist as the launch checkpoint.",
+  "plain_language": {
+    "what": "We assembled the real next experiment from the 3.80 model and checked the exact files, ledger and safety limits that the launch will use.",
+    "why": "Tests alone can pass while the real launch combines mismatched files. A frozen launch plan catches that before money is spent.",
+    "observed": "The 25-company plan now passes every local preflight check, has no unfinished request and has spent nothing. This does not yet prove the remote key works or that the predictions improve.",
+    "next": "Use this exact plan for the one paid evidence batch only after the current run boundary is confirmed; do not rebuild it with different inputs after observing results."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/045-post380-live-plan-preflight.json",
+      "sha256": "cd9d661aae9187179516393a2d3baef801b63716fa1187b17457ede34abcddd7"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "One exact 25-company live plan now passes status and preflight with 0 calls, 0 charge, 0 pending requests and no heldout access.",
+  "improvement_claims": [
+    "execution_harness_improvement",
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/045-post380-live-plan-preflight.json",
+      "sha256": "cd9d661aae9187179516393a2d3baef801b63716fa1187b17457ede34abcddd7"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Preserve the exact plan and confirm the paid-run boundary before the first provider request; the next score, if any, must be attributed only after the frozen batch completes."
+}

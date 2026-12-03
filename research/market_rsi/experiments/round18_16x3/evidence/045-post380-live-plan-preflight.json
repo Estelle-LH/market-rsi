@@ -1,0 +1,41 @@
+{
+  "schema": "round18_post380_live_plan_preflight_v1",
+  "event_id": "round18-foundation-045",
+  "prediction_result": "not_evaluated",
+  "prepared_plan": {
+    "run_id": "round18-live-fresh-evidence-level23-v1",
+    "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-live-fresh-evidence-level23-20261202-v1/plan.json",
+    "sha256": "513efcfd0e4a446e2305eb813128e81bfe9b16e4bc667843826e7d9d878473df",
+    "schema": "round18_fresh_evidence_live_plan_v2",
+    "source_commit": "75c95a8344950eccbedb19ddab490b191f034503"
+  },
+  "experiment_binding": {
+    "parent_node_id": "advisor352-full-discovery@3.80",
+    "parent_candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "proposal_id": "round18-level23-fresh-public-evidence",
+    "proposal_sha256": "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e",
+    "companies": 25,
+    "targets": 125,
+    "expected_logical_calls": 75
+  },
+  "zero_call_status": {
+    "companies_complete": 0,
+    "calls_complete": 0,
+    "candidate_complete": false,
+    "new_charged_nano_usd": 0,
+    "pending_requests": 0,
+    "heldout_opened": false
+  },
+  "preflight": {
+    "status": "PASS",
+    "api_calls": 0,
+    "cost_nano_usd": 0,
+    "ledger_pending": 0,
+    "research_profile": "original",
+    "effective_total_cap_usd": 1000,
+    "effective_model_cap_usd": 900,
+    "window_cap_usd": 5.0,
+    "heldout_opened": false
+  },
+  "claim_boundary": "This proves current local plan, Source, candidate, proposal, credential-file shape, ledger, budget and ownership preflight consistency only. It is not a provider-authentication proof, a completed experiment or a prediction improvement."
+}
