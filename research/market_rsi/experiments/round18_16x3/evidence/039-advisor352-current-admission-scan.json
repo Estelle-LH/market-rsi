@@ -1,0 +1,51 @@
+{
+  "schema": "advisor352_current_admission_scan_v1",
+  "stage": "current_frontier_scanned",
+  "parents": {
+    "full_discovery": {
+      "mean": "3.80",
+      "points": "95.0",
+      "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286"
+    },
+    "mechanism_conservative": {
+      "mean": "3.72",
+      "points": "93.0",
+      "candidate_sha256": "3169403cf115f89962dcc0f5eba1ce4d054ff1fbeb4be5ad17ed3c0762b39649"
+    }
+  },
+  "source_dispositions": [
+    {
+      "path": "artifacts/round18-advisor352-half-target-disposition-20261202.json",
+      "sha256": "c0bd6a6afe2e090b877fdca10c3f3256a618a2a03bd5197badd4759c3137afc7",
+      "targets": 12
+    },
+    {
+      "path": "artifacts/round18-advisor352-zero-target-disposition-20261202.json",
+      "sha256": "79453e8e1b4473453b2a8fb6d78881d08a7a2578b960f19d650486c770870773",
+      "targets": 24
+    },
+    {
+      "path": "artifacts/round18-advisor352-branching-admission-policy-20261202.json",
+      "sha256": "28212b3b497641cd68d0261a75e88ca26395a54470f1f025d0bfff56e80f07c4"
+    }
+  ],
+  "gate": {
+    "path": "research/market_rsi/experiments/round18_16x3/rules/advisor352-zero-reward-transfer-policy.json",
+    "sha256": "08304c6a509b8fa222c63ef4499014d0643528d3bdafc72f1df0753978e5c9f5"
+  },
+  "scan_result": {
+    "half_award_targets_with_disposition": 12,
+    "zero_award_targets_with_disposition": 24,
+    "targets_missing_disposition": 0,
+    "new_public_components_since_frozen_audit": 0,
+    "new_exact_events_since_frozen_audit": 0,
+    "new_longer_same_definition_histories_since_frozen_audit": 0,
+    "eligible_new_children": 0
+  },
+  "decision": "RETAIN_FROZEN_PARENTS_AND_OPEN_ZERO_CHILDREN",
+  "interpretation": "Sixteen children is maximum capacity, not a quota. A score gap does not admit a candidate without a predeclared public mechanism and gate.",
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "confirmation_claim": false,
+  "next_trigger": "A genuinely new public component, exact same-definition event, longer pre-target history or a separately frozen unseen-company batch."
+}

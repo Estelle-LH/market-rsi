@@ -1,0 +1,42 @@
+{
+  "event_id": "round18-foundation-039",
+  "experiment_id": "round18-16x3",
+  "step": "Close the current post-3.80 admission scan at zero eligible children",
+  "status": "COMPLETE",
+  "change_layers": [
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-038",
+    "advisor352-full-discovery@3.80",
+    "advisor352-mechanism-conservative@3.72"
+  ],
+  "observed_problem": "The current score still has twelve half-award and twenty-four zero-award targets, but score headroom alone does not establish a public mechanism or justify filling all sixteen child slots.",
+  "proposed_change": "Reconcile every headroom target to its frozen disposition and apply the new mechanism-admission policy without opening current-target answers, searching neighboring values or repeating already closed recipes.",
+  "expected_benefit": "Make the next-branch decision explicit and prevent development reward from silently turning score gaps into unsupported candidates.",
+  "actual_result_or_uncertainty": "All thirty-six headroom targets have a recorded disposition and none has a new public component, exact event or longer same-definition history. The eligible child count is zero, so both parents remain frozen.",
+  "what_persists": "The zero-child decision, complete disposition bindings and external trigger for reopening remain in the append-only record. Sixteen remains a maximum rather than a quota.",
+  "plain_language": {
+    "what": "We checked every remaining score gap against the evidence rules instead of generating more nearby guesses.",
+    "why": "A half or zero score says where points remain, but it does not explain what the correct prediction should be.",
+    "observed": "All thirty-six gaps are accounted for and none currently supplies a new admissible mechanism, so the honest next layer contains zero children.",
+    "next": "Reopen only when new public evidence or a separately frozen unseen batch creates a concrete hypothesis; preregister it before any score is visible."
+  },
+  "evaluation_scope": "none",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "not_applicable",
+  "attribution_evidence": [],
+  "actual_use": true,
+  "measured_benefit": null,
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/039-advisor352-current-admission-scan.json",
+      "sha256": "f1a7dc751ca215df7971656b8f0f952955ecb564947f604c6a6ff1abcb552220"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Keep both parents frozen and wait for a concrete external evidence trigger; do not score another current-panel child without one."
+}

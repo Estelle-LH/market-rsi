@@ -1218,3 +1218,35 @@ The full-suite receipt, explicit warning classification and 150-test expectation
 **Next**
 
 Keep the warning as engineering debt and allow only a preregistered public mechanism to create the next prediction child.
+
+## Step 39: Close the current post-3.80 admission scan at zero eligible children
+
+- Event: `round18-foundation-039`
+- Status: `COMPLETE`
+- Change layer(s): `research_process`
+- Attribution: `not_applicable`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We checked every remaining score gap against the evidence rules instead of generating more nearby guesses.
+
+**Why**
+
+A half or zero score says where points remain, but it does not explain what the correct prediction should be.
+
+**What happened**
+
+All thirty-six gaps are accounted for and none currently supplies a new admissible mechanism, so the honest next layer contains zero children.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The zero-child decision, complete disposition bindings and external trigger for reopening remain in the append-only record. Sixteen remains a maximum rather than a quota.
+
+**Next**
+
+Reopen only when new public evidence or a separately frozen unseen batch creates a concrete hypothesis; preregister it before any score is visible.
