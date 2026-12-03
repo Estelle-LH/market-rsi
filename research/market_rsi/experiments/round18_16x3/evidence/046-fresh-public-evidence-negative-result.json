@@ -1,0 +1,103 @@
+{
+  "schema": "round18_fresh_public_evidence_negative_result_v1",
+  "event_id": "round18-foundation-046",
+  "experiment": {
+    "parent_node_id": "advisor352-full-discovery@3.80",
+    "parent_candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "proposal_id": "round18-level23-fresh-public-evidence",
+    "proposal_sha256": "e3f7dae0e98fda2ee9178fa3f892ee1ce0f909785df620b0cded995164eb9a2e",
+    "changed_component": "fresh public filing evidence acquisition",
+    "evaluation_scope": "reused 25-company Discovery panel",
+    "heldout_opened": false
+  },
+  "execution": {
+    "companies_complete": 25,
+    "targets_complete": 125,
+    "logical_calls_complete": 75,
+    "candidate_complete": true,
+    "candidate_sha256": "5ce6bbb0f28f10118521c9e0e02b17208a5208a3ea0baca35285d42a24631ff2",
+    "ledger_pending_after_completion": 0,
+    "successor_plans": [
+      {
+        "run_id": "round18-live-fresh-evidence-level23-v2",
+        "plan_sha256": "d0ef997a813e467805c56f37bff59176db813d2a44b6c8ff277222ea916c5239",
+        "companies_completed_in_run": 14,
+        "cost_nano_usd": 3392790000
+      },
+      {
+        "run_id": "round18-live-fresh-evidence-level23-v4",
+        "plan_sha256": "602389c700d4cf8194bdfa0b07f10e71ee0c1d96eceed1a346f0bb537d44980b",
+        "companies_carried": 14,
+        "companies_completed_in_run": 6,
+        "cost_nano_usd": 1604000000
+      },
+      {
+        "run_id": "round18-live-fresh-evidence-level23-v5",
+        "plan_sha256": "f3ad299db42d31862b10777e2f51ed59ea38110b128c012ee8ad54394449e149",
+        "companies_carried": 20,
+        "companies_completed_in_run": 5,
+        "cost_nano_usd": 1094152500
+      }
+    ],
+    "total_cost_nano_usd": 6090942500,
+    "interrupted_request_closures": [
+      {
+        "kind": "forecast_timeout",
+        "evidence_sha256": "5cce56f9d16a176d4e9ba4111fbee3056b0033c8ec6a027b9f5ffa310951b2fc",
+        "reconciliation_sha256": "be2c4533729fda0dad699fdabe4984bc9320d6d90be52dc66572c69675397d9c",
+        "charged_nano_usd": 211622500,
+        "retried": false
+      },
+      {
+        "kind": "forecast_http_520",
+        "evidence_sha256": "638b3967b816693fa40a7ae2ba6b61973a07023dfc2936b7e03feeed2563df2e",
+        "reconciliation_sha256": "16682c90b6a30da19d05d9bb06a539696a06dd7726fffb64f5e46b0dbadace0b",
+        "charged_nano_usd": 214127500,
+        "retried": false
+      }
+    ]
+  },
+  "discovery_score": {
+    "parent_points": "95.0",
+    "parent_mean": "3.80",
+    "candidate_points": "93.5",
+    "candidate_mean": "3.74",
+    "delta_mean": "-0.06",
+    "changed_targets": 43,
+    "companies_higher": 0,
+    "companies_tied": 22,
+    "companies_lower": 3,
+    "loss_boundaries": [
+      {
+        "company_id": "CIK0000003545",
+        "target_id": "T002",
+        "parent_target_points": "1.0",
+        "candidate_target_points": "0.5",
+        "company_delta_points": "-0.5"
+      },
+      {
+        "company_id": "CIK0000057515",
+        "target_id": "T003",
+        "parent_target_points": "1.0",
+        "candidate_target_points": "0.5",
+        "company_delta_points": "-0.5"
+      },
+      {
+        "company_id": "CIK0000724004",
+        "target_id": "T005",
+        "parent_target_points": "1.0",
+        "candidate_target_points": "0.5",
+        "company_delta_points": "-0.5"
+      }
+    ]
+  },
+  "decision": {
+    "prediction": "REVERT",
+    "canonical_champion_after_decision": "advisor352-full-discovery@3.80",
+    "temporary_challenger_retained": false,
+    "recipe_status": "STOP_BROAD_FRESH_EVIDENCE_REPLACEMENT",
+    "research_learning": "Fresh public filing evidence by itself is not a reliable replacement policy. It changed 43 targets, improved no company and crossed three half-point loss boundaries. A future child must predeclare a selective acceptance or abstention rule from public evidence quality; it must not repair these three answers after seeing reward.",
+    "harness_learning": "The resume path can carry exact settled companies across immutable successor plans and conservatively reconcile uncertain provider failures without replay. That engineering capability was necessary for completion but did not create prediction gain."
+  },
+  "claim_boundary": "This is a negative Discovery result on the reused 25-company panel. It is not confirmation evidence, and the heldout set remains unopened."
+}

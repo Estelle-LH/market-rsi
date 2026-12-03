@@ -1,0 +1,48 @@
+{
+  "event_id": "round18-foundation-046",
+  "experiment_id": "round18-16x3",
+  "step": "Complete and score the post-3.80 fresh-public-evidence experiment",
+  "status": "COMPLETE",
+  "change_layers": [
+    "execution_harness",
+    "data",
+    "evaluation"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-045",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The 3.80 champion had not been tested against a full newly researched public-filing candidate, and provider interruptions could previously strand a long batch before a complete attributable score existed.",
+  "proposed_change": "Run the frozen fresh-public-evidence proposal across all 25 companies, preserve every settled company across immutable successor plans, conservatively close uncertain provider failures without replay, freeze the completed candidate, and score it once on the original Discovery panel.",
+  "expected_benefit": "Measure whether newly acquired public filing evidence improves the 3.80 champion while also proving that a long paid batch can finish reproducibly across provider interruptions.",
+  "actual_result_or_uncertainty": "The batch completed 25 companies, 125 targets and 75 logical calls for $6.0909425 with zero pending requests and heldout sealed. The candidate changed 43 targets but scored 3.74 versus the 3.80 parent: three companies lost 0.5 points, 22 tied and none improved. The prediction child is rejected.",
+  "what_persists": "The 3.80 candidate remains the sole canonical champion. The 3.74 candidate, exact plan chain, costs, failure reconciliations and negative result remain immutable evidence. Exact carry-forward and successor reconciliation remain adopted harness capabilities.",
+  "plain_language": {
+    "what": "We finished the full experiment that asks whether fresh public filing research should replace the current 3.80 answers.",
+    "why": "Fresh information sounds helpful, but only a complete frozen candidate and one consistent score can tell us whether it actually improves predictions.",
+    "observed": "The new research changed 43 answers but helped no company and hurt three. The run itself completed correctly after one timeout and one provider error, so the negative score is a research result rather than an unfinished harness artifact.",
+    "next": "Keep 3.80, archive 3.74, and test only a small predeclared evidence-quality or abstention gate. Do not use the three revealed losses as answer-specific repair instructions."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/046-fresh-public-evidence-negative-result.json",
+      "sha256": "ec39b40cf64c56858f4b5e26d612635a52e3496f0f3edd9d4adf097c4a0fd53f"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "Engineering: exact settled-company carry-forward and conservative uncertain-request closure completed a 75-call batch with zero pending rows. Prediction: no benefit; mean score fell by 0.06.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/046-fresh-public-evidence-negative-result.json",
+      "sha256": "ec39b40cf64c56858f4b5e26d612635a52e3496f0f3edd9d4adf097c4a0fd53f"
+    }
+  ],
+  "cost_nano_usd": 6090942500,
+  "next_action": "Derive one small reward-independent acceptance or abstention hypothesis from public audit structure, preregister it before another score, and preserve the 3.80 champion unless that child actually improves."
+}

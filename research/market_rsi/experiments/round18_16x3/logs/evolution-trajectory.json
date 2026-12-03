@@ -326,6 +326,25 @@
       "decision": "retain_parent",
       "next_round_use": "Use only plan 513efcfd0e4a446e2305eb813128e81bfe9b16e4bc667843826e7d9d878473df for the next paid fresh-evidence batch and preserve its zero-call boundary until launch.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/045-post380-live-plan-preflight.json", "sha256": "cd9d661aae9187179516393a2d3baef801b63716fa1187b17457ede34abcddd7"}
+    },
+    {
+      "level": 26,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "The frozen Level 23 proposal asked whether fresh public filing evidence could improve the exact 3.80 champion without target reward or heldout access.",
+      "changed_component": "Fresh public filing evidence acquisition across the full 25-company panel",
+      "prediction_score": "3.74",
+      "delta_mean": "-0.06",
+      "prediction_improvement_origin": {
+        "kind": "none",
+        "description": "The candidate changed 43 targets, lowered three companies by 0.5 points each and improved none."
+      },
+      "research_learning": "Broadly replacing the champion with newly researched filing answers is harmful even when every company receives fresh public evidence. New evidence needs a predeclared acceptance or abstention gate; the three observed losses must not be hand-repaired after reward exposure.",
+      "decision": "stop_recipe",
+      "next_round_use": "Keep 3.80 as the sole canonical champion, archive the 3.74 child, and admit a later child only if it tests one small reward-independent evidence-quality gate rather than another broad answer replacement.",
+      "evidence": {
+        "path": "research/market_rsi/experiments/round18_16x3/evidence/046-fresh-public-evidence-negative-result.json",
+        "sha256": "ec39b40cf64c56858f4b5e26d612635a52e3496f0f3edd9d4adf097c4a0fd53f"
+      }
     }
   ]
 }

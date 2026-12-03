@@ -379,3 +379,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/044-live-runner
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/045-post380-live-plan-preflight.json` (`cd9d661aae9187179516393a2d3baef801b63716fa1187b17457ede34abcddd7`)
 
+## Level 26: Fresh public filing evidence acquisition across the full 25-company panel
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The frozen Level 23 proposal asked whether fresh public filing evidence could improve the exact 3.80 champion without target reward or heldout access.
+- Score: **3.74**
+- Delta mean: **-0.06**
+- Improvement origin: `none` — The candidate changed 43 targets, lowered three companies by 0.5 points each and improved none.
+- Decision: `stop_recipe`
+
+**Research learning:** Broadly replacing the champion with newly researched filing answers is harmful even when every company receives fresh public evidence. New evidence needs a predeclared acceptance or abstention gate; the three observed losses must not be hand-repaired after reward exposure.
+
+**Used next:** Keep 3.80 as the sole canonical champion, archive the 3.74 child, and admit a later child only if it tests one small reward-independent evidence-quality gate rather than another broad answer replacement.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/046-fresh-public-evidence-negative-result.json` (`ec39b40cf64c56858f4b5e26d612635a52e3496f0f3edd9d4adf097c4a0fd53f`)
+

@@ -126,24 +126,30 @@ The 3.32 result is a **Discovery result on the reused 25-company panel**, not a
 sealed confirmation claim. The candidate is frozen and further selection on
 that panel stops here.
 
+Latest completed experiment:
+
+- the paid post-3.80 fresh-public-evidence batch completed all 25 companies,
+  125 targets and 75 logical calls;
+- two uncertain provider failures were conservatively charged and closed, then
+  settled companies were carried byte-for-byte into immutable successor plans;
+- total new charge was `$6.090942500`, with zero pending ledger rows;
+- the resulting candidate scored **3.74**, below the canonical **3.80** parent;
+  43 targets changed, three companies lost 0.5 points, and none improved;
+- decision: `REVERT`, archive the 3.74 child, keep 3.80 as the sole champion;
+- heldout remains sealed. This is a reused-panel Discovery result, not an
+  independent confirmation claim.
+
+The scientific lesson is that fresh filing evidence is not automatically
+better evidence. A later child must test a small, predeclared and
+reward-independent acceptance or abstention gate. It must not hand-repair the
+three losing answers after seeing their scores. The engineering lesson is
+separate: exact cross-window carry-forward and conservative failure
+reconciliation now work and were used to complete the batch.
+
 Pending:
 
-- sealed independent confirmation of the frozen development champion;
-- the paid post-3.80 fresh-public-evidence batch;
-- scoring the resulting 25-company candidate once on the original Discovery
-  panel, then admitting zero to sixteen children from the frozen evidence.
-
-Current zero-call launch checkpoint:
-
-- canonical parent: `advisor352-full-discovery@3.80`;
-- frozen proposal: `round18-level23-fresh-public-evidence`;
-- 25 companies, 125 targets and 75 expected logical calls;
-- exact plan, candidate, proposal, Source, ledger and owner preflight passed;
-- zero API calls, zero new charge, zero pending requests and heldout sealed.
-
-This checkpoint proves local launch consistency, not remote authentication,
-experiment completion or prediction improvement. The older 3.32/Level 15
-plan remains historical evidence and must not be used for future preparation.
+- one small reward-independent evidence-quality or abstention hypothesis;
+- sealed independent confirmation only after the Discovery champion is ready.
 
 Run the current zero-cost focused suite with:
 
@@ -177,7 +183,7 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_next_experiment_proposal.py
 ```
 
-Expected result: 183 tests pass.  The current Python 3.14 run also emits known
+Expected result: 186 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.

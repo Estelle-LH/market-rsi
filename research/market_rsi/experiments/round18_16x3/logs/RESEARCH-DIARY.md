@@ -1442,3 +1442,35 @@ The immutable plan hash, exact Source commit, parent and proposal bindings, zero
 **Next**
 
 Use this exact plan for the one paid evidence batch only after the current run boundary is confirmed; do not rebuild it with different inputs after observing results.
+
+## Step 46: Complete and score the post-3.80 fresh-public-evidence experiment
+
+- Event: `round18-foundation-046`
+- Status: `COMPLETE`
+- Change layer(s): `execution_harness, data, evaluation`
+- Attribution: `mixed`
+- Cost: `$6.090942500`
+
+**What we did**
+
+We finished the full experiment that asks whether fresh public filing research should replace the current 3.80 answers.
+
+**Why**
+
+Fresh information sounds helpful, but only a complete frozen candidate and one consistent score can tell us whether it actually improves predictions.
+
+**What happened**
+
+The new research changed 43 answers but helped no company and hurt three. The run itself completed correctly after one timeout and one provider error, so the negative score is a research result rather than an unfinished harness artifact.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 candidate remains the sole canonical champion. The 3.74 candidate, exact plan chain, costs, failure reconciliations and negative result remain immutable evidence. Exact carry-forward and successor reconciliation remain adopted harness capabilities.
+
+**Next**
+
+Keep 3.80, archive 3.74, and test only a small predeclared evidence-quality or abstention gate. Do not use the three revealed losses as answer-specific repair instructions.
