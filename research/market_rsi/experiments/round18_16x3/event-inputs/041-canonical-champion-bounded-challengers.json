@@ -1,0 +1,50 @@
+{
+  "event_id": "round18-foundation-041",
+  "experiment_id": "round18-16x3",
+  "step": "Separate one canonical prediction champion from zero-to-two temporary research challengers",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "research_process"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-040",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The historical selector stored three high-scoring nodes as retained parents even though its separate champion field identified only one prediction winner. That representation could let losing or redundant branches continue as if they were coequal production predictors.",
+  "proposed_change": "Preserve historical v1 selections unchanged, but require prospective v2 levels to identify exactly one active prediction champion, zero to two temporary research challengers, and an explicit archive of every other child. A challenger must not score below the incoming reference and must add a distinct mechanism family.",
+  "expected_benefit": "Make the tree explore broadly and then converge without losing branch learning, while preventing a research alternative from silently becoming a second official prediction model.",
+  "actual_result_or_uncertainty": "Seventeen focused frontier tests and all 154 regression tests pass. All-losing children now produce zero challengers; a strict winner promotes exactly one champion; at most two non-losing mechanism-distinct challengers remain; every other terminal child is explicitly archived. No prediction was run and the reused-panel score remains 3.80.",
+  "what_persists": "The prospective executable contract, legacy compatibility, exact champion-first parent order, bounded challenger rule, explicit archive and terminal memory requirements persist in Source and the evolution trajectory.",
+  "plain_language": {
+    "what": "We changed the tree so only one model is the official predictor. Up to two other branches may stay briefly as research questions, but they are not parallel answers.",
+    "why": "Exploring several ideas is useful; carrying several official predictors after the evidence has resolved them is not. The tree needs a clear way to narrow again.",
+    "observed": "Weak branches now disappear from the live frontier instead of filling seats. Their completed lessons stay in memory, and the old historical tree still verifies exactly as recorded.",
+    "next": "Use 3.80 as the sole active development champion. Open a challenger only for a concrete new mechanism, compare it once under the frozen protocol, then either promote it or archive it."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/041-canonical-champion-bounded-challengers.json",
+      "sha256": "a07214184d63a76fa45b64adba125d57aebd420beceb53b712c1fa7027bf58da"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The selector now closes an all-losing level with one champion and zero challengers, promotes one strict winner, retains no more than two diverse non-losing challengers, archives all other children and passes 154 regression tests.",
+  "improvement_claims": [
+    "execution_harness_improvement",
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/041-canonical-champion-bounded-challengers.json",
+      "sha256": "a07214184d63a76fa45b64adba125d57aebd420beceb53b712c1fa7027bf58da"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Keep advisor352 full Discovery 3.80 as the only active development champion and wait for a new evidence-admitted mechanism before opening the next bounded child."
+}

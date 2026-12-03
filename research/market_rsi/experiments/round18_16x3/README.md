@@ -66,8 +66,15 @@ Completed and focused-tested:
 - sibling-isolated memory inputs;
 - one terminal outcome for every declared child before selection, including a
   valid zero-child convergence level;
-- global score-and-mechanism-diversity top-three selection;
-- branch-only candidate lessons and selected-only shared-memory merging;
+- historical score-and-mechanism-diversity top-three selections remain
+  verifiable, while all prospective levels use one active canonical champion
+  plus zero to two temporary research challengers;
+- prospective challengers must at least tie the incoming champion and add a
+  different mechanism family; losing children are archived after their
+  terminal memory delta, never retained merely to fill three seats;
+- branch-only candidate lessons plus shared-memory learning from every fully
+  evaluated terminal child; only the active champion and unresolved temporary
+  challengers retain live branch memory;
 - explicit conflict records for differing accepted lessons.
 - one complete 74-file synthetic level with real content hashes, 16 terminal
   outcomes, top-three selection and selected-memory merge.
@@ -160,7 +167,7 @@ PYTHONPATH=tools:tests python3.14 -m unittest \
   tests/test_earnings_advisor352_transfer_gate.py
 ```
 
-Expected result: 151 tests pass.  The current Python 3.14 run also emits known
+Expected result: 154 tests pass.  The current Python 3.14 run also emits known
 `ResourceWarning` messages from legacy test fixtures that leave synthetic
 SQLite connections open; these warnings are tracked separately and are not
 prediction or research failures.
@@ -202,6 +209,9 @@ python3.14 tools/earnings_frontier16_dryrun.py verify \
   --output /tmp/round18-16x3-dryrun
 ```
 
-The checked-in example is `dryrun-level1/manifest.json`. Its scores and memory
-lessons are explicitly synthetic: it proves the wiring closes, not that the
-research or predictor improved.
+The checked-in `dryrun-level1/manifest.json` preserves the historical v1
+top-three example. A newly created dry run uses the prospective v2 contract:
+all sixteen deliberately losing synthetic children are archived, the existing
+champion remains active, zero challengers survive, and all sixteen reusable
+terminal lessons reach shared memory. Both examples are explicitly synthetic:
+they prove the wiring closes, not that the research or predictor improved.

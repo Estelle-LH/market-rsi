@@ -1,0 +1,43 @@
+{
+  "schema": "round18_canonical_champion_bounded_challengers_v1",
+  "event_id": "round18-foundation-041",
+  "change_classification": "execution_harness_and_research_process_only",
+  "prediction_result": "not_evaluated",
+  "incoming_discovery_champion": {
+    "id": "advisor352-full-discovery",
+    "score": 3.8,
+    "scope": "reused_development_panel"
+  },
+  "archived_diagnostic_control": {
+    "id": "advisor352-mechanism-conservative",
+    "score": 3.72,
+    "active_prediction_parent": false
+  },
+  "prospective_rule": {
+    "active_prediction_champions": 1,
+    "temporary_research_challengers_min": 0,
+    "temporary_research_challengers_max": 2,
+    "child_capacity_min": 0,
+    "child_capacity_max": 16,
+    "champion_promotion": "strict_discovery_improvement",
+    "challenger_floor": "not_below_incoming_prediction_reference",
+    "challenger_diversity": "new_mechanism_family",
+    "losing_branch_action": "archive_after_terminal_memory_delta",
+    "historical_v1_records_rewritten": false
+  },
+  "tests": {
+    "focused_frontier_tests": 17,
+    "full_regression_tests": 154,
+    "failures": 0,
+    "errors": 0,
+    "known_warning": "legacy synthetic SQLite fixtures may emit unclosed-connection ResourceWarning messages"
+  },
+  "verified_cases": [
+    "all children lose: retain champion, zero challengers, archive every child",
+    "strict winner: promote exactly one champion",
+    "eligible alternatives: retain at most two mechanism-distinct challengers",
+    "canonical later level: active champion must be the first retained parent",
+    "legacy v1 selections remain independently verifiable"
+  ],
+  "cost_nano_usd": 0
+}

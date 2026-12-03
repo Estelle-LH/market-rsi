@@ -1,0 +1,33 @@
+{
+  "schema": "round18_pruned_branches_preserve_terminal_learning_v1",
+  "event_id": "round18-foundation-042",
+  "change_classification": "execution_harness_and_memory_only",
+  "prediction_result": "not_evaluated",
+  "synthetic_end_to_end_result": {
+    "children": 16,
+    "active_prediction_champion_id": "dry-root-324",
+    "temporary_research_challengers": 0,
+    "archived_children": 16,
+    "terminal_learning_deltas_merged": 16,
+    "api_calls": 0,
+    "cost_nano_usd": 0,
+    "materialized_files": 74
+  },
+  "compatibility_result": {
+    "historical_v1_checked_in_dryrun_valid": true,
+    "prospective_v2_new_dryrun_valid": true,
+    "historical_records_rewritten": false
+  },
+  "full_regression": {
+    "tests": 154,
+    "failures": 0,
+    "errors": 0,
+    "known_warning": "legacy synthetic SQLite fixtures may emit unclosed-connection ResourceWarning messages"
+  },
+  "memory_semantics": {
+    "shared_memory_inputs": "all fully evaluated terminal child deltas",
+    "live_branch_memory": "new child champion if promoted plus temporary challengers only",
+    "archive": "every resolved non-live child",
+    "candidate_specific_lessons": "remain branch_only"
+  }
+}

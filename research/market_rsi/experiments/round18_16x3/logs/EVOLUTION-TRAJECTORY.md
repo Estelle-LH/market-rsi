@@ -319,3 +319,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json` (`f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543`)
 
+## Level 22: One canonical champion plus zero-to-two bounded temporary challengers
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The old executable selector retained three scored nodes even when only one was the prediction champion, so losing side branches could continue as formal parents.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Tree-governance change only; no prediction was run and no score gain is claimed.
+- Decision: `retain_parent`
+
+**Research learning:** Exploration breadth and production prediction are different roles: exactly one canonical predictor moves forward, while only unresolved non-losing and mechanism-distinct alternatives remain temporary challengers.
+
+**Used next:** Start every future level from the active champion, admit zero to sixteen evidence-backed children, keep at most two qualifying temporary challengers, and archive every resolved loser after its memory delta is recorded.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/041-canonical-champion-bounded-challengers.json` (`a07214184d63a76fa45b64adba125d57aebd420beceb53b712c1fa7027bf58da`)
+

@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-042",
+  "experiment_id": "round18-16x3",
+  "step": "Preserve terminal learning when resolved challenger branches are pruned",
+  "status": "PASS",
+  "change_layers": [
+    "execution_harness",
+    "memory"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-041"
+  ],
+  "observed_problem": "Separating one champion from temporary challengers would still lose useful negative and reusable lessons if the memory merge accepted only live branches. Pruning the candidate must not erase completed research learning.",
+  "proposed_change": "For prospective canonical levels, merge reusable lessons from every fully evaluated terminal child while retaining live branch memory only for a newly promoted child champion and unresolved challengers. Keep candidate-specific lessons branch-only and archive every resolved child explicitly.",
+  "expected_benefit": "Allow the tree to shrink its active frontier without repeating failed ideas or discarding reusable evidence learned by pruned branches.",
+  "actual_result_or_uncertainty": "A materialized 74-file synthetic level now closes sixteen losing children, retains the existing champion, keeps zero challengers, archives all sixteen children and carries all sixteen reusable terminal lessons into shared memory. The historical v1 dry run and prospective v2 dry run both verify; all 154 regression tests pass. This is wiring evidence only, not prediction improvement.",
+  "what_persists": "Prospective memory merge v2, all-terminal reusable learning, live-branch-only retention, exact archive binding, legacy verification and the 154-test receipt persist in Source.",
+  "plain_language": {
+    "what": "We made pruning safe: a losing branch disappears as an active option, but the useful thing it taught us stays in memory.",
+    "why": "Otherwise the tree would either keep too many branches forever or forget failures and repeat them after cutting the branches.",
+    "observed": "In the end-to-end synthetic layer, all sixteen alternatives lost and were removed, yet all sixteen completed lessons survived in shared memory and the single old champion remained.",
+    "next": "Use this convergent memory path for the next real evidence-admitted mechanism; do not create a branch merely to exercise capacity."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/042-pruned-branches-preserve-terminal-learning.json",
+      "sha256": "f7d1fd03617b4ac5b4a346bc8147364f5b9730451a8d6e7be3aebedd44fccf14"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The prospective dry run proves that sixteen archived losing children can contribute sixteen reusable terminal lessons while the live tree converges to one champion and zero challengers; legacy and prospective formats both verify and 154 tests pass.",
+  "improvement_claims": [
+    "execution_harness_improvement",
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/042-pruned-branches-preserve-terminal-learning.json",
+      "sha256": "f7d1fd03617b4ac5b4a346bc8147364f5b9730451a8d6e7be3aebedd44fccf14"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Keep 3.80 as the sole active development champion and admit the next child only when a new public mechanism passes the zero-reward transfer gate."
+}

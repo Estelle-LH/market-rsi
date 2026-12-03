@@ -1282,3 +1282,67 @@ Sixteen is now executable maximum capacity, not a quota. Future plans may contai
 **Next**
 
 Keep at most three temporary research alternatives only while they answer genuinely different unresolved questions, then archive the losing branches and continue from one evidence-gated canonical predictor.
+
+## Step 41: Separate one canonical prediction champion from zero-to-two temporary research challengers
+
+- Event: `round18-foundation-041`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We changed the tree so only one model is the official predictor. Up to two other branches may stay briefly as research questions, but they are not parallel answers.
+
+**Why**
+
+Exploring several ideas is useful; carrying several official predictors after the evidence has resolved them is not. The tree needs a clear way to narrow again.
+
+**What happened**
+
+Weak branches now disappear from the live frontier instead of filling seats. Their completed lessons stay in memory, and the old historical tree still verifies exactly as recorded.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The prospective executable contract, legacy compatibility, exact champion-first parent order, bounded challenger rule, explicit archive and terminal memory requirements persist in Source and the evolution trajectory.
+
+**Next**
+
+Use 3.80 as the sole active development champion. Open a challenger only for a concrete new mechanism, compare it once under the frozen protocol, then either promote it or archive it.
+
+## Step 42: Preserve terminal learning when resolved challenger branches are pruned
+
+- Event: `round18-foundation-042`
+- Status: `PASS`
+- Change layer(s): `execution_harness, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made pruning safe: a losing branch disappears as an active option, but the useful thing it taught us stays in memory.
+
+**Why**
+
+Otherwise the tree would either keep too many branches forever or forget failures and repeat them after cutting the branches.
+
+**What happened**
+
+In the end-to-end synthetic layer, all sixteen alternatives lost and were removed, yet all sixteen completed lessons survived in shared memory and the single old champion remained.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+Prospective memory merge v2, all-terminal reusable learning, live-branch-only retention, exact archive binding, legacy verification and the 154-test receipt persist in Source.
+
+**Next**
+
+Use this convergent memory path for the next real evidence-admitted mechanism; do not create a branch merely to exercise capacity.

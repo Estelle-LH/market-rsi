@@ -1,4 +1,4 @@
-"""Prospective up-to-16-child / top-three frontier contract.
+"""Prospective up-to-16-child / convergent frontier contract.
 
 This module validates offline plans and completed Discovery outcomes. It does
 not prepare runtimes, grant money, call a provider, or alter historical trees.
@@ -16,14 +16,26 @@ import re
 PLAN_SCHEMA = "earnings_frontier16_plan_v1"
 OUTCOMES_SCHEMA = "earnings_frontier16_outcomes_v1"
 SELECTION_SCHEMA = "earnings_frontier16_selection_v1"
+CANONICAL_SELECTION_SCHEMA = "earnings_frontier16_selection_v2"
 MERGE_SCHEMA = "compatible_field_merge_v1"
-SELECTION_RULE = {
+LEGACY_SELECTION_RULE = {
     "schema": "score_diversity_v1",
     "width": 3,
     "primary": "score_desc",
     "diversity_field": "mechanism_family",
     "prediction_champion_separate": True,
 }
+SELECTION_RULE = LEGACY_SELECTION_RULE
+CANONICAL_SELECTION_RULE = {
+    "schema": "canonical_champion_challengers_v2",
+    "active_prediction_parents": 1,
+    "max_temporary_challengers": 2,
+    "primary": "score_desc",
+    "diversity_field": "mechanism_family",
+    "challenger_floor": "not_below_prediction_reference",
+    "strict_champion_promotion": True,
+}
+DEFAULT_SELECTION_RULE = CANONICAL_SELECTION_RULE
 MAX_CHILDREN = 16
 COMPONENTS = {"research_policy", "memory_policy", "tool_interface", "evidence_selection"}
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -210,8 +222,11 @@ def validate_plan(plan):
     if type(reference["score"]) not in (int, float) or type(reference["score"]) is bool or not 0 <= reference["score"] <= 5:
         raise ValueError("Prediction reference score must be in [0,5]")
     _evidence(reference["evidence"], "prediction reference")
-    if plan["selection_rule"] != SELECTION_RULE:
-        raise ValueError("Frozen score/diversity top-three rule required")
+    if plan["selection_rule"] not in (LEGACY_SELECTION_RULE, CANONICAL_SELECTION_RULE):
+        raise ValueError("Supported frozen frontier selection rule required")
+    if plan["selection_rule"] == CANONICAL_SELECTION_RULE:
+        if retained[0]["node_id"] != reference["node_id"]:
+            raise ValueError("Canonical frontier requires the active champion as first parent")
     budget = plan["budget"]
     if (not isinstance(budget, dict)
             or set(budget) != {"available_nano_usd", "estimated_level_cost_nano_usd", "launch_ready", "shortfall_nano_usd"}
@@ -267,6 +282,8 @@ def validate_outcomes(plan, outcomes):
 
 def expected_selection(plan, outcomes):
     validate_outcomes(plan, outcomes)
+    if plan["selection_rule"] != LEGACY_SELECTION_RULE:
+        raise ValueError("Legacy top-three selection requires the v1 frontier rule")
     eligible = [row for row in outcomes["outcomes"] if row["status"] == "FULL_EVALUATION"]
     ranked = sorted(eligible, key=lambda row: (-row["score"], row["node_id"]))
     selected = []
@@ -292,23 +309,50 @@ def expected_selection(plan, outcomes):
     return [row["node_id"] for row in selected], champion
 
 
-def validate_selection(plan, outcomes, selection):
+def expected_canonical_selection(plan, outcomes):
+    """Return one active champion, zero-to-two challengers and the archive.
+
+    Challengers are research hypotheses, not parallel production predictors.
+    They must at least tie the incoming prediction reference and contribute a
+    mechanism family not already represented by the active champion or another
+    challenger.  Every remaining child is archived after its terminal lesson
+    has been written to memory.
+    """
     validate_outcomes(plan, outcomes)
-    fields = {"schema", "experiment_id", "generation", "plan_sha256", "outcomes_sha256",
-              "decision_scope", "selection_rule", "selected_node_ids",
-              "prediction_champion_id", "qualification"}
-    if (not isinstance(selection, dict) or set(selection) != fields
-            or selection["schema"] != SELECTION_SCHEMA
-            or selection["experiment_id"] != plan["experiment_id"]
-            or selection["generation"] != plan["generation"]
-            or selection["plan_sha256"] != digest(plan)
-            or selection["outcomes_sha256"] != digest(outcomes)
-            or selection["decision_scope"] != "discovery"
-            or selection["selection_rule"] != SELECTION_RULE):
-        raise ValueError("Selection must bind the exact Discovery generation")
+    if plan["selection_rule"] != CANONICAL_SELECTION_RULE:
+        raise ValueError("Canonical selection requires the v2 frontier rule")
+    eligible = [row for row in outcomes["outcomes"] if row["status"] == "FULL_EVALUATION"]
+    ranked = sorted(eligible, key=lambda row: (-row["score"], row["node_id"]))
+    reference = plan["prediction_reference"]
+    champion = reference["node_id"]
+    champion_family = next(
+        (parent["mechanism_family"] for parent in plan["retained_parents"]
+         if parent["node_id"] == champion), None)
+    if ranked and ranked[0]["score"] > reference["score"]:
+        champion = ranked[0]["node_id"]
+        champion_family = ranked[0]["mechanism_family"]
+    families = {champion_family} if champion_family is not None else set()
+    challengers = []
+    for row in ranked:
+        if row["node_id"] == champion or row["score"] < reference["score"]:
+            continue
+        if row["mechanism_family"] in families:
+            continue
+        challengers.append(row["node_id"])
+        families.add(row["mechanism_family"])
+        if len(challengers) == CANONICAL_SELECTION_RULE["max_temporary_challengers"]:
+            break
+    live = set(challengers)
+    if champion != reference["node_id"]:
+        live.add(champion)
+    archived = [row["node_id"] for row in outcomes["outcomes"] if row["node_id"] not in live]
+    return champion, challengers, archived
+
+
+def _validate_qualifications(outcomes, qualifications):
     rows = {row["node_id"]: row for row in outcomes["outcomes"]}
-    qualifications = selection["qualification"]
     if (not isinstance(qualifications, list) or len(qualifications) != len(rows)
+            or any(not isinstance(row, dict) for row in qualifications)
             or {row.get("node_id") for row in qualifications} != set(rows)):
         raise ValueError("One qualification is required for every child")
     for item in qualifications:
@@ -323,6 +367,45 @@ def validate_selection(plan, outcomes, selection):
                       "execution_harness_capability"):
             _text(item[label], label)
         _evidence(item["evidence"], "qualification")
+
+
+def validate_selection(plan, outcomes, selection):
+    validate_outcomes(plan, outcomes)
+    if plan["selection_rule"] == CANONICAL_SELECTION_RULE:
+        fields = {"schema", "experiment_id", "generation", "plan_sha256", "outcomes_sha256",
+                  "decision_scope", "selection_rule", "active_prediction_champion_id",
+                  "temporary_research_challenger_ids", "archived_child_ids", "qualification"}
+        if (not isinstance(selection, dict) or set(selection) != fields
+                or selection["schema"] != CANONICAL_SELECTION_SCHEMA
+                or selection["experiment_id"] != plan["experiment_id"]
+                or selection["generation"] != plan["generation"]
+                or selection["plan_sha256"] != digest(plan)
+                or selection["outcomes_sha256"] != digest(outcomes)
+                or selection["decision_scope"] != "discovery"
+                or selection["selection_rule"] != CANONICAL_SELECTION_RULE):
+            raise ValueError("Canonical selection must bind the exact Discovery generation")
+        _validate_qualifications(outcomes, selection["qualification"])
+        champion, challengers, archived = expected_canonical_selection(plan, outcomes)
+        if selection["active_prediction_champion_id"] != champion:
+            raise ValueError("Active champion changes only on strict Discovery improvement")
+        if selection["temporary_research_challenger_ids"] != challengers:
+            raise ValueError("Temporary challengers must follow the bounded diversity rule")
+        if selection["archived_child_ids"] != archived:
+            raise ValueError("Every non-live child must be archived after terminal learning")
+        return selection
+    fields = {"schema", "experiment_id", "generation", "plan_sha256", "outcomes_sha256",
+              "decision_scope", "selection_rule", "selected_node_ids",
+              "prediction_champion_id", "qualification"}
+    if (not isinstance(selection, dict) or set(selection) != fields
+            or selection["schema"] != SELECTION_SCHEMA
+            or selection["experiment_id"] != plan["experiment_id"]
+            or selection["generation"] != plan["generation"]
+            or selection["plan_sha256"] != digest(plan)
+            or selection["outcomes_sha256"] != digest(outcomes)
+            or selection["decision_scope"] != "discovery"
+            or selection["selection_rule"] != LEGACY_SELECTION_RULE):
+        raise ValueError("Selection must bind the exact Discovery generation")
+    _validate_qualifications(outcomes, selection["qualification"])
     expected, champion = expected_selection(plan, outcomes)
     if selection["selected_node_ids"] != expected:
         raise ValueError("Selection must follow frozen score/diversity top-three rule")

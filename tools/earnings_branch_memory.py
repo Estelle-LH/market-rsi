@@ -9,6 +9,7 @@ import earnings_frontier16 as frontier
 
 DELTA_SCHEMA = "earnings_branch_memory_delta_v2"
 MERGE_SCHEMA = "earnings_selected_memory_merge_v1"
+CANONICAL_MERGE_SCHEMA = "earnings_canonical_memory_merge_v2"
 KINDS = {
     "observed_fact", "reusable_research_lesson", "candidate_specific",
     "negative_result", "unresolved_hypothesis", "harness_lesson",
@@ -72,16 +73,31 @@ def _lookup(deltas):
 def validate_merge(plan, outcomes, selection, delta_bindings, deltas, merge):
     frontier.validate_selection(plan, outcomes, selection)
     deltas = _lookup(deltas)
-    selected = selection["selected_node_ids"]
-    if set(deltas) != set(selected) or set(delta_bindings) != set(selected):
-        raise ValueError("Only and all selected branches may enter memory merge")
-    for node_id in selected:
+    canonical = plan["selection_rule"] == frontier.CANONICAL_SELECTION_RULE
+    if canonical:
+        learning = [row["node_id"] for row in outcomes["outcomes"]
+                    if row["status"] == "FULL_EVALUATION"]
+        child_ids = {row["node_id"] for row in outcomes["outcomes"]}
+        champion = selection["active_prediction_champion_id"]
+        retained = ([champion] if champion in child_ids else []) + selection["temporary_research_challenger_ids"]
+        if set(deltas) != set(learning) or set(delta_bindings) != set(learning):
+            raise ValueError("Every fully evaluated branch must enter canonical learning merge")
+    else:
+        learning = selection["selected_node_ids"]
+        retained = learning
+        if set(deltas) != set(learning) or set(delta_bindings) != set(learning):
+            raise ValueError("Only and all selected branches may enter memory merge")
+    for node_id in learning:
         validate_delta(plan, outcomes, delta_bindings[node_id], deltas[node_id])
+    delta_field = "terminal_learning_deltas" if canonical else "selected_deltas"
     fields = {"schema", "experiment_id", "generation", "plan_sha256",
               "outcomes_sha256", "selection_sha256", "previous_shared_memory",
-              "selected_deltas", "accepted_shared_lessons", "retained_branch_memories",
+              delta_field, "accepted_shared_lessons", "retained_branch_memories",
               "conflicts", "output_shared_memory"}
-    if (not isinstance(merge, dict) or set(merge) != fields or merge["schema"] != MERGE_SCHEMA
+    if canonical:
+        fields.add("archived_child_ids")
+    expected_schema = CANONICAL_MERGE_SCHEMA if canonical else MERGE_SCHEMA
+    if (not isinstance(merge, dict) or set(merge) != fields or merge["schema"] != expected_schema
             or merge["experiment_id"] != plan["experiment_id"]
             or merge["generation"] != plan["generation"]
             or merge["plan_sha256"] != frontier.digest(plan)
@@ -89,17 +105,22 @@ def validate_merge(plan, outcomes, selection, delta_bindings, deltas, merge):
             or merge["selection_sha256"] != frontier.digest(selection)
             or merge["previous_shared_memory"] != plan["shared_memory"]):
         raise ValueError("Memory merge must bind exact completed selection")
-    declared = merge["selected_deltas"]
-    if (not isinstance(declared, list) or {row.get("node_id") for row in declared} != set(selected)
+    declared = merge[delta_field]
+    if (not isinstance(declared, list) or any(not isinstance(row, dict) for row in declared)
+            or {row.get("node_id") for row in declared} != set(learning)
             or any(not isinstance(row, dict) or set(row) != {"node_id", "binding"}
                    or row["binding"] != delta_bindings[row["node_id"]] for row in declared)):
-        raise ValueError("Merge must bind each selected branch delta exactly")
-    retained = merge["retained_branch_memories"]
-    if (not isinstance(retained, list) or {row.get("node_id") for row in retained} != set(selected)
+        raise ValueError("Merge must bind each learning branch delta exactly")
+    retained_rows = merge["retained_branch_memories"]
+    if (not isinstance(retained_rows, list) or any(not isinstance(row, dict) for row in retained_rows)
+            or {row.get("node_id") for row in retained_rows} != set(retained)
             or any(not isinstance(row, dict) or set(row) != {"node_id", "branch_memory"}
-                   or row["branch_memory"] != deltas[row["node_id"]]["output_branch_memory"] for row in retained)):
-        raise ValueError("Each selected branch retains its own exact memory")
-    entries = {(node_id, entry["lesson_id"]): entry for node_id in selected
+                   or row["branch_memory"] != deltas[row["node_id"]]["output_branch_memory"]
+                   for row in retained_rows)):
+        raise ValueError("Each live child branch retains its own exact memory")
+    if canonical and merge["archived_child_ids"] != selection["archived_child_ids"]:
+        raise ValueError("Canonical memory merge must archive the exact resolved children")
+    entries = {(node_id, entry["lesson_id"]): entry for node_id in learning
                for entry in deltas[node_id]["entries"]}
     accepted = merge["accepted_shared_lessons"]
     if not isinstance(accepted, list) or len(accepted) != len({(row.get("node_id"), row.get("lesson_id")) for row in accepted}):

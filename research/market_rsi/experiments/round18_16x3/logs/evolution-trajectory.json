@@ -274,6 +274,19 @@
       "decision": "retain_parent",
       "next_round_use": "Use the frozen hashes as the sole parent of future steps and log proposal, lock, execution, decision and memory delta before any later score claim.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json", "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"}
+    },
+    {
+      "level": 22,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "The old executable selector retained three scored nodes even when only one was the prediction champion, so losing side branches could continue as formal parents.",
+      "changed_component": "One canonical champion plus zero-to-two bounded temporary challengers",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Tree-governance change only; no prediction was run and no score gain is claimed."},
+      "research_learning": "Exploration breadth and production prediction are different roles: exactly one canonical predictor moves forward, while only unresolved non-losing and mechanism-distinct alternatives remain temporary challengers.",
+      "decision": "retain_parent",
+      "next_round_use": "Start every future level from the active champion, admit zero to sixteen evidence-backed children, keep at most two qualifying temporary challengers, and archive every resolved loser after its memory delta is recorded.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/041-canonical-champion-bounded-challengers.json", "sha256": "a07214184d63a76fa45b64adba125d57aebd420beceb53b712c1fa7027bf58da"}
     }
   ]
 }

@@ -129,7 +129,7 @@ def materialize(output, *, source_commit=SOURCE_COMMIT):
         "children": children,
         "prediction_reference": {"node_id": parent["node_id"], "score": 3.24,
                                  "evidence": [root_score]},
-        "selection_rule": deepcopy(frontier.SELECTION_RULE),
+        "selection_rule": deepcopy(frontier.DEFAULT_SELECTION_RULE),
         "budget": {"available_nano_usd": 16_000_000,
                    "estimated_level_cost_nano_usd": 16_000_000,
                    "launch_ready": True, "shortfall_nano_usd": 0},
@@ -194,16 +194,17 @@ def materialize(output, *, source_commit=SOURCE_COMMIT):
         memory.validate_delta(plan, outcomes, delta_bindings[node_id], delta)
     outcomes_binding = _write_json(output, "level/outcomes.json", outcomes)
 
-    selected, champion = frontier.expected_selection(plan, outcomes)
+    champion, challengers, archived = frontier.expected_canonical_selection(plan, outcomes)
     selection = {
-        "schema": frontier.SELECTION_SCHEMA,
+        "schema": frontier.CANONICAL_SELECTION_SCHEMA,
         "experiment_id": plan["experiment_id"], "generation": 1,
         "plan_sha256": frontier.digest(plan),
         "outcomes_sha256": frontier.digest(outcomes),
         "decision_scope": "discovery",
-        "selection_rule": deepcopy(frontier.SELECTION_RULE),
-        "selected_node_ids": selected,
-        "prediction_champion_id": champion,
+        "selection_rule": deepcopy(frontier.CANONICAL_SELECTION_RULE),
+        "active_prediction_champion_id": champion,
+        "temporary_research_challenger_ids": challengers,
+        "archived_child_ids": archived,
         "qualification": [{
             "node_id": row["node_id"], "eligible": True,
             "prediction_quality": "Synthetic score present; no prediction claim",
@@ -216,30 +217,33 @@ def materialize(output, *, source_commit=SOURCE_COMMIT):
     frontier.validate_selection(plan, outcomes, selection)
     selection_binding = _write_json(output, "level/selection.json", selection)
 
+    learning = [row["node_id"] for row in outcomes["outcomes"] if row["status"] == "FULL_EVALUATION"]
+    live_children = ([champion] if champion in deltas else []) + challengers
     next_shared = _write_json(output, "memory/shared-memory-level2.json", {
-        "classification": "synthetic", "selected_node_ids": selected,
-        "entries": [deltas[node_id]["entries"][0]["lesson_id"] for node_id in selected]})
-    selected_bindings = {node_id: delta_bindings[node_id] for node_id in selected}
-    selected_deltas = {node_id: deltas[node_id] for node_id in selected}
+        "classification": "synthetic", "active_prediction_champion_id": champion,
+        "temporary_research_challenger_ids": challengers,
+        "archived_child_ids": archived,
+        "entries": [deltas[node_id]["entries"][0]["lesson_id"] for node_id in learning]})
     merge = {
-        "schema": memory.MERGE_SCHEMA,
+        "schema": memory.CANONICAL_MERGE_SCHEMA,
         "experiment_id": plan["experiment_id"], "generation": 1,
         "plan_sha256": frontier.digest(plan),
         "outcomes_sha256": frontier.digest(outcomes),
         "selection_sha256": frontier.digest(selection),
         "previous_shared_memory": shared,
-        "selected_deltas": [{"node_id": node_id, "binding": selected_bindings[node_id]}
-                            for node_id in selected],
+        "terminal_learning_deltas": [{"node_id": node_id, "binding": delta_bindings[node_id]}
+                                     for node_id in learning],
         "accepted_shared_lessons": [{"node_id": node_id,
-            "lesson_id": selected_deltas[node_id]["entries"][0]["lesson_id"]}
-            for node_id in selected],
+            "lesson_id": deltas[node_id]["entries"][0]["lesson_id"]}
+            for node_id in learning],
         "retained_branch_memories": [{"node_id": node_id,
-            "branch_memory": selected_deltas[node_id]["output_branch_memory"]}
-            for node_id in selected],
+            "branch_memory": deltas[node_id]["output_branch_memory"]}
+            for node_id in live_children],
+        "archived_child_ids": archived,
         "conflicts": [],
         "output_shared_memory": next_shared,
     }
-    memory.validate_merge(plan, outcomes, selection, selected_bindings, selected_deltas, merge)
+    memory.validate_merge(plan, outcomes, selection, delta_bindings, deltas, merge)
     merge_binding = _write_json(output, "level/memory-merge.json", merge)
 
     files = sorted(path.relative_to(output).as_posix() for path in output.rglob("*") if path.is_file())
@@ -316,12 +320,26 @@ def verify(output):
         memory.validate_delta(plan, outcomes, item["binding"], deltas[node_id])
         for binding in _walk_bindings(deltas[node_id]):
             _verify_binding(output, binding)
-    selected = selection["selected_node_ids"]
-    memory.validate_merge(plan, outcomes, selection,
-                          {node_id: delta_bindings[node_id] for node_id in selected},
-                          {node_id: deltas[node_id] for node_id in selected}, merge)
+    if plan["selection_rule"] == frontier.CANONICAL_SELECTION_RULE:
+        learning = [row["node_id"] for row in outcomes["outcomes"]
+                    if row["status"] == "FULL_EVALUATION"]
+        memory.validate_merge(plan, outcomes, selection,
+                              {node_id: delta_bindings[node_id] for node_id in learning},
+                              {node_id: deltas[node_id] for node_id in learning}, merge)
+        champion = selection["active_prediction_champion_id"]
+        challengers = selection["temporary_research_challenger_ids"]
+        archived = selection["archived_child_ids"]
+    else:
+        selected = selection["selected_node_ids"]
+        memory.validate_merge(plan, outcomes, selection,
+                              {node_id: delta_bindings[node_id] for node_id in selected},
+                              {node_id: deltas[node_id] for node_id in selected}, merge)
+        champion = selection["prediction_champion_id"]
+        challengers = selected
+        archived = []
     return {"valid": True, "synthetic_only": True, "children": 16,
-            "selected": selected, "prediction_champion_id": selection["prediction_champion_id"],
+            "temporary_challengers": challengers, "archived_children": archived,
+            "prediction_champion_id": champion,
             "api_calls": 0, "cost_nano_usd": 0, "files": len(actual_files) + 1}
 
 

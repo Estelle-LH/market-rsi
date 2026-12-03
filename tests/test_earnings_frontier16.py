@@ -75,6 +75,24 @@ def selection_fixture(plan, outcomes):
                 "evidence": row["evidence"]} for row in outcomes["outcomes"]]}
 
 
+def canonical_selection_fixture(plan, outcomes):
+    champion, challengers, archived = frontier.expected_canonical_selection(plan, outcomes)
+    return {"schema": frontier.CANONICAL_SELECTION_SCHEMA,
+            "experiment_id": plan["experiment_id"], "generation": plan["generation"],
+            "plan_sha256": frontier.digest(plan),
+            "outcomes_sha256": frontier.digest(outcomes), "decision_scope": "discovery",
+            "selection_rule": deepcopy(frontier.CANONICAL_SELECTION_RULE),
+            "active_prediction_champion_id": champion,
+            "temporary_research_challenger_ids": challengers,
+            "archived_child_ids": archived,
+            "qualification": [{"node_id": row["node_id"], "eligible": True,
+                "prediction_quality": "Completed bounded Discovery score",
+                "research_capability": "A distinct hypothesis was genuinely evaluated",
+                "candidate_h_capability": "Candidate H effect is stated separately",
+                "execution_harness_capability": "No outer-harness gain inferred from score",
+                "evidence": row["evidence"]} for row in outcomes["outcomes"]]}
+
+
 class Frontier16Tests(unittest.TestCase):
     def setUp(self):
         self.plan = plan_fixture()
@@ -226,6 +244,62 @@ class Frontier16Tests(unittest.TestCase):
         selected, champion = frontier.expected_selection(self.plan, outcomes)
         self.assertEqual(len(selected), 3)
         self.assertEqual(champion, "root-324")
+
+    def test_canonical_rule_keeps_one_champion_and_zero_losing_challengers(self):
+        plan = deepcopy(self.plan)
+        plan["selection_rule"] = deepcopy(frontier.CANONICAL_SELECTION_RULE)
+        outcomes = outcomes_fixture(plan)
+        champion, challengers, archived = frontier.expected_canonical_selection(plan, outcomes)
+        self.assertEqual(champion, "root-324")
+        self.assertEqual(challengers, [])
+        self.assertEqual(archived, [row["node_id"] for row in outcomes["outcomes"]])
+        selection = canonical_selection_fixture(plan, outcomes)
+        self.assertIs(frontier.validate_selection(plan, outcomes, selection), selection)
+
+    def test_canonical_rule_promotes_strict_winner_and_bounds_diverse_challengers(self):
+        plan = deepcopy(self.plan)
+        plan["selection_rule"] = deepcopy(frontier.CANONICAL_SELECTION_RULE)
+        outcomes = outcomes_fixture(plan)
+        outcomes["outcomes"][15]["score"] = 3.50  # evidence_selection champion
+        outcomes["outcomes"][14]["score"] = 3.40  # tool_interface challenger
+        outcomes["outcomes"][13]["score"] = 3.30  # memory_policy challenger
+        outcomes["outcomes"][12]["score"] = 3.29  # research_policy archived by cap
+        outcomes["outcomes"][11]["score"] = 3.45  # duplicate champion family, archived
+        champion, challengers, archived = frontier.expected_canonical_selection(plan, outcomes)
+        self.assertEqual(champion, "level1-child-15")
+        self.assertEqual(challengers, ["level1-child-14", "level1-child-13"])
+        self.assertIn("level1-child-11", archived)
+        self.assertIn("level1-child-12", archived)
+        selection = canonical_selection_fixture(plan, outcomes)
+        self.assertIs(frontier.validate_selection(plan, outcomes, selection), selection)
+        bad = deepcopy(selection)
+        bad["temporary_research_challenger_ids"].reverse()
+        with self.assertRaisesRegex(ValueError, "bounded diversity"):
+            frontier.validate_selection(plan, outcomes, bad)
+
+    def test_canonical_later_generation_requires_champion_first(self):
+        plan = deepcopy(self.plan)
+        plan["selection_rule"] = deepcopy(frontier.CANONICAL_SELECTION_RULE)
+        plan["generation"] = 2
+        champion = {"node_id": "root-324", "generation": 1,
+                    "candidate": binding("candidate-root", "1"),
+                    "branch_memory": binding("memory-root", "2"),
+                    "mechanism_family": "root"}
+        challenger = {"node_id": "challenger", "generation": 1,
+                      "candidate": binding("candidate-challenger", "8"),
+                      "branch_memory": binding("memory-challenger", "9"),
+                      "mechanism_family": "evidence_selection"}
+        plan["retained_parents"] = [champion, challenger]
+        plan["retention_shortfall"] = 1
+        plan["retention_shortfall_reason"] = "Only one temporary challenger remains unresolved"
+        for child in plan["children"]:
+            child["memory_inputs"]["parents"] = [
+                {"node_id": "root-324", "branch_memory": champion["branch_memory"]}]
+        self.assertIs(frontier.validate_plan(plan), plan)
+        bad = deepcopy(plan)
+        bad["retained_parents"] = [challenger, champion]
+        with self.assertRaisesRegex(ValueError, "active champion as first parent"):
+            frontier.validate_plan(bad)
 
     def test_selection_requires_four_separate_capability_fields(self):
         outcomes = outcomes_fixture(self.plan)
