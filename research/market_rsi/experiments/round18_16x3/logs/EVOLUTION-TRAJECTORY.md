@@ -709,3 +709,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/069-local-score
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/070-clean-trajectory-rerun-report.json` (`d74b187bfc67040d8bb264801037bb49d93fb59e65a59f340a1316e229e4d295`)
 
+## Level 48: Continuous advisor-rule and audited-mechanism composition on one frozen parent
+
+- Prediction parent: `historical-round17@3.18`
+- Memory trigger: The clean trajectory exposed that advisor330 and advisor352 were independent roots; their mechanisms had never been composed on the exact early champion.
+- Score: **3.46**
+- Delta mean: **0.28**
+- Improvement origin: `predictor_rule` — A selective evidence gate, the advisor installment rule, one integration block and three score-positive audited local mechanisms were recomputed in sequence on the same 3.18 parent; one additional mechanism was score-neutral.
+- Decision: `advance`
+
+**Research learning:** The later rules are partially composable and parent-dependent: the advisor root rule is neutral on 3.00, while the selective variant and local accounting mechanisms advance the 3.18 parent to 3.46. The remaining 3.80 checkpoint differs on 105 targets and cannot be called continuous evolution.
+
+**Used next:** Freeze 3.46 as the continuous Discovery checkpoint and analyze residual mechanism families without copying the 3.80 checkpoint or opening heldout.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/071-continuous-composition-replay.json` (`f541e81289abf4c3adcd5b9e7e1b55b974356cdcd7f03b775a0a57733798ceb4`)
+

@@ -2242,3 +2242,35 @@ The 3.80 champion, every failed child, both external-root labels, the sealed hel
 **Next**
 
 Use the report for advisor review, then pre-register a matched memory/no-memory and width ablation before any one-time unseen evaluation.
+
+## Step 71: Run a continuous single-parent composition from the 3.00 lineage toward the 3.80 checkpoint
+
+- Event: `round18-foundation-071`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_R, evaluation, research_process`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We started from the actual early champion and applied every later reusable rule to the same forecasts instead of jumping between unrelated roots.
+
+**Why**
+
+A list of high scores did not prove that the improvements could be combined into one evolving predictor.
+
+**What happened**
+
+The transferable mechanisms raised 3.18 to 3.46. The last jump to 3.80 would replace 105 predictions and is therefore an imported portfolio, not a learned bridge.
+
+**Decision**
+
+Prediction: `discovery_advance`. Development: `advance_prediction_branch`.
+
+**What persists**
+
+The historical 3.00-to-3.18 KEEP decisions, all external checkpoints, every failed or neutral transfer, the private scorer boundary and unopened heldout remain unchanged.
+
+**Next**
+
+Freeze 3.46 as the continuous composition checkpoint and study the residual portfolio with predeclared mechanism families rather than copying the 3.80 answers.

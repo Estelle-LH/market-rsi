@@ -1,0 +1,32 @@
+{
+  "schema": "earnings_continuous_composition_evidence_v1",
+  "stage": "continuous_composition_replay_complete",
+  "historical_replayed_path": ["3.00", "3.12", "3.14", "3.18"],
+  "recomputed_path": ["3.18", "3.24", "3.32", "3.38", "3.40", "3.40", "3.44", "3.46"],
+  "continuous_final": {"points": "86.5", "mean": "3.46", "sha256": "04768faf85c07ec34c5eb92f14508879502f6836017159abe3a9f6e0f945a661"},
+  "terminal_control": {
+    "parent": "3.46",
+    "candidate": "3.80",
+    "residual_targets_replaced": 105,
+    "classification": "wholesale_checkpoint_import_not_research_improvement"
+  },
+  "artifacts": {
+    "report": {"path": "research/market_rsi/experiments/round18_16x3/analysis/CONTINUOUS-COMPOSITION-REPORT-3.00-TO-3.80-20261204.md", "sha256": "4bdd84c8ad297ce840325f517e3997323b928aaff795c0fe894668dce5eeb705"},
+    "receipt": {"path": "research/market_rsi/experiments/round18_16x3/analysis/continuous-composition-replay-receipt-20261204.json", "sha256": "6b6e5e38da7a7634df7ccb06a5bf36a28d6f1d5844135e0c6b5692fb72caba99"},
+    "runner": {"path": "tools/earnings_300_to_330_bridge.py", "sha256": "09709b2149d2f23232294d2b1a83acbbd3d34f667af6cb40062821a2384f2593"},
+    "test": {"path": "tests/test_earnings_300_to_330_bridge.py", "sha256": "149ff8ea17cb06b5062d5817ab00a37f18ebc28f7864f44af5667bfdb5bdac5f"}
+  },
+  "research_findings": {
+    "advisor_rule_parent_dependent": true,
+    "local_mechanisms_partially_composable": true,
+    "financing_component_transfer_score_neutral": true,
+    "remaining_portfolio_gap_is_large": true
+  },
+  "boundaries": {
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "heldout_opened": false,
+    "confirmation_claim": false,
+    "continuous_mechanism_claim_stops_at": "3.46"
+  }
+}

@@ -648,6 +648,19 @@
       "decision": "retain_parent",
       "next_round_use": "Use the clean report as the canonical advisor-facing narrative and pre-register matched memory, width and top-k ablations before one unopened evaluation.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/070-clean-trajectory-rerun-report.json", "sha256": "d74b187bfc67040d8bb264801037bb49d93fb59e65a59f340a1316e229e4d295"}
+    },
+    {
+      "level": 48,
+      "prediction_parent": "historical-round17@3.18",
+      "memory_trigger": "The clean trajectory exposed that advisor330 and advisor352 were independent roots; their mechanisms had never been composed on the exact early champion.",
+      "changed_component": "Continuous advisor-rule and audited-mechanism composition on one frozen parent",
+      "prediction_score": "3.46",
+      "delta_mean": "0.28",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "A selective evidence gate, the advisor installment rule, one integration block and three score-positive audited local mechanisms were recomputed in sequence on the same 3.18 parent; one additional mechanism was score-neutral."},
+      "research_learning": "The later rules are partially composable and parent-dependent: the advisor root rule is neutral on 3.00, while the selective variant and local accounting mechanisms advance the 3.18 parent to 3.46. The remaining 3.80 checkpoint differs on 105 targets and cannot be called continuous evolution.",
+      "decision": "advance",
+      "next_round_use": "Freeze 3.46 as the continuous Discovery checkpoint and analyze residual mechanism families without copying the 3.80 checkpoint or opening heldout.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/071-continuous-composition-replay.json", "sha256": "f541e81289abf4c3adcd5b9e7e1b55b974356cdcd7f03b775a0a57733798ceb4"}
     }
   ]
 }

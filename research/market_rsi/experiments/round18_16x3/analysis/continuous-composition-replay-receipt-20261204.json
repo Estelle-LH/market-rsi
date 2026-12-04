@@ -1,0 +1,36 @@
+{
+  "schema": "earnings_continuous_composition_replay_receipt_v1",
+  "status": "PASS",
+  "scope": "reused_25_company_125_target_development_panel",
+  "historical_replayed_path": ["3.00", "3.12", "3.14", "3.18"],
+  "recomputed_composition_path": ["3.18", "3.24", "3.32", "3.38", "3.40", "3.40", "3.44", "3.46"],
+  "checks": {
+    "advisor_rule_on_3_00": {"parent": "3.00", "candidate": "3.00", "changed_targets": 20},
+    "advisor_rule_on_3_18": {"parent": "3.18", "candidate": "3.22", "changed_targets": 20},
+    "selective_gate_on_3_18": {"parent": "3.18", "candidate": "3.24", "children": 16, "distribution": {"3.22": 4, "3.24": 12}},
+    "advisor352_root_transfer": {"parent": "3.24", "candidate": "3.32", "changed_targets": 4},
+    "integration_block_transfer": {"parent": "3.32", "candidate": "3.38", "effective_changed_targets": 5, "classification": "batch_transfer_not_one_factor_attribution"},
+    "latest_increment": {"parent": "3.38", "candidate": "3.40", "changed_targets": 1},
+    "financing_components": {"parent": "3.40", "candidate": "3.40", "changed_targets": 1},
+    "segment_seasonal_ratio": {"parent": "3.40", "candidate": "3.44", "changed_targets": 1},
+    "exact_period_identity": {"parent": "3.44", "candidate": "3.46", "changed_targets": 1}
+  },
+  "continuous_final": {
+    "points": "86.5",
+    "mean": "3.46",
+    "candidate_sha256": "04768faf85c07ec34c5eb92f14508879502f6836017159abe3a9f6e0f945a661"
+  },
+  "terminal_checkpoint_control": {
+    "parent": "3.46",
+    "candidate": "3.80",
+    "residual_targets_replaced": 105,
+    "classification": "wholesale_checkpoint_import_not_research_improvement"
+  },
+  "boundaries": {
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "heldout_opened": false,
+    "confirmation_claim": false,
+    "continuous_mechanism_claim_stops_at": "3.46"
+  }
+}

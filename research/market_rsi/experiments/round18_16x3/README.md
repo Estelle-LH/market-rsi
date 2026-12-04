@@ -20,6 +20,15 @@ Canonical clean report and one-command rerun:
 - [`analysis/clean-trajectory-replay-plan.json`](analysis/clean-trajectory-replay-plan.json)
 - runner: `tools/earnings_clean_trajectory_replay.py`
 
+Continuous single-parent composition analysis:
+
+- [`analysis/CONTINUOUS-COMPOSITION-REPORT-3.00-TO-3.80-20261204.md`](analysis/CONTINUOUS-COMPOSITION-REPORT-3.00-TO-3.80-20261204.md)
+- [`analysis/continuous-composition-replay-receipt-20261204.json`](analysis/continuous-composition-replay-receipt-20261204.json)
+- runner: `tools/earnings_300_to_330_bridge.py`
+
+This recomputes a mechanism-composition path through 3.46 and measures the
+remaining 105-target portfolio gap to the imported 3.80 checkpoint.
+
 This directory records the prospective implementation of a new search policy:
 zero to sixteen evidence-admitted children per level, global retention of at most three qualified nodes,
 and explicit compatible multi-parent combinations in later levels.

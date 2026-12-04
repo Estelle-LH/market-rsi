@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-071",
+  "experiment_id": "round18-16x3",
+  "step": "Run a continuous single-parent composition from the 3.00 lineage toward the 3.80 checkpoint",
+  "status": "COMPLETE",
+  "change_layers": ["predictor_R", "evaluation", "research_process"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-070", "historical-round17@3.18"],
+  "observed_problem": "The clean report still connected independent advisor roots rather than testing whether their frozen mechanisms actually compose on the exact early 3.18 champion.",
+  "proposed_change": "Reconstruct the exact 3.00 and 3.18 panels, transfer the advisor330 root and selective gates, then apply the advisor352 root, integration block and four audited mechanisms in order while rescoring every parent-child pair with one scorer.",
+  "expected_benefit": "Replace the visual 3.18-to-3.80 gap with a measured continuous path and quantify any remaining portfolio difference without relabelling checkpoint import as learning.",
+  "actual_result_or_uncertainty": "The same advisor rule was neutral on 3.00, improved 3.18 to 3.22 and improved to 3.24 under the selective gate. Subsequent frozen mechanisms reached 3.46. Reproducing 3.80 from that parent required wholesale replacement of 105 of 125 predictions, so the continuous mechanism claim stops at 3.46.",
+  "what_persists": "The historical 3.00-to-3.18 KEEP decisions, all external checkpoints, every failed or neutral transfer, the private scorer boundary and unopened heldout remain unchanged.",
+  "plain_language": {
+    "what": "We started from the actual early champion and applied every later reusable rule to the same forecasts instead of jumping between unrelated roots.",
+    "why": "A list of high scores did not prove that the improvements could be combined into one evolving predictor.",
+    "observed": "The transferable mechanisms raised 3.18 to 3.46. The last jump to 3.80 would replace 105 predictions and is therefore an imported portfolio, not a learned bridge.",
+    "next": "Freeze 3.46 as the continuous composition checkpoint and study the residual portfolio with predeclared mechanism families rather than copying the 3.80 answers."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "discovery_advance",
+  "development_decision": "advance_prediction_branch",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/071-continuous-composition-replay.json", "sha256": "f541e81289abf4c3adcd5b9e7e1b55b974356cdcd7f03b775a0a57733798ceb4"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "The matched composition added 7.0 points to the exact 3.18 parent, reaching 86.5/125 or 3.46 with zero provider calls; it also measured the remaining checkpoint difference as 105 targets.",
+  "improvement_claims": ["prediction_discovery_improvement"],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/071-continuous-composition-replay.json", "sha256": "f541e81289abf4c3adcd5b9e7e1b55b974356cdcd7f03b775a0a57733798ceb4"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/CONTINUOUS-COMPOSITION-REPORT-3.00-TO-3.80-20261204.md", "sha256": "4bdd84c8ad297ce840325f517e3997323b928aaff795c0fe894668dce5eeb705"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/continuous-composition-replay-receipt-20261204.json", "sha256": "6b6e5e38da7a7634df7ccb06a5bf36a28d6f1d5844135e0c6b5692fb72caba99"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Treat 3.46 as the continuous Discovery checkpoint; cluster the 105 residual differences into predeclared mechanisms and test them without importing the 3.80 answers or opening heldout."
+}
