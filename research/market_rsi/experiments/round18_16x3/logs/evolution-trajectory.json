@@ -544,6 +544,19 @@
       "decision": "retain_parent",
       "next_round_use": "Pause same-panel mutation, jointly review the four accepted mechanisms and freeze a prospective protocol before observing any new outcome.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/062-complete-target-map-review-checkpoint.json", "sha256": "e27cbbf7489905a4d08abbb0b53bff0e4c454a2f2a1a7525cdee449ccb0c9731"}
+    },
+    {
+      "level": 40,
+      "prediction_parent": "advisor330-root@3.30 (distinct ablation root; current 3.80 champion unchanged)",
+      "memory_trigger": "The paper review identified memory benefit as an untested causal claim, requiring an explicit no-prior-memory baseline before any stronger statement.",
+      "changed_component": "No-prior-memory 16-child Discovery baseline",
+      "prediction_score": "3.30",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Eleven children tied 3.30 and five scored 3.28; no prediction gain occurred."},
+      "research_learning": "The no-memory search did not improve its parent. The later 3.32 memory-guided result is suggestive, but candidate generation changed and therefore prevents a memory-only causal attribution.",
+      "decision": "retain_parent",
+      "next_round_use": "Use this as a pilot baseline and run repeated matched trials with the same researcher and candidate generator, changing only prior-memory visibility.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-ablation-pilot.json", "sha256": "57e83a1d934b6f581e8c27ec97590e11feb3c0d8a2c14a58732668ba6f9c5ad2"}
     }
   ]
 }

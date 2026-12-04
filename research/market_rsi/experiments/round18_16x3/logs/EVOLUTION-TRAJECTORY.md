@@ -589,3 +589,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/061-public-walk
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/062-complete-target-map-review-checkpoint.json` (`e27cbbf7489905a4d08abbb0b53bff0e4c454a2f2a1a7525cdee449ccb0c9731`)
 
+## Level 40: No-prior-memory 16-child Discovery baseline
+
+- Prediction parent: `advisor330-root@3.30 (distinct ablation root; current 3.80 champion unchanged)`
+- Memory trigger: The paper review identified memory benefit as an untested causal claim, requiring an explicit no-prior-memory baseline before any stronger statement.
+- Score: **3.30**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Eleven children tied 3.30 and five scored 3.28; no prediction gain occurred.
+- Decision: `retain_parent`
+
+**Research learning:** The no-memory search did not improve its parent. The later 3.32 memory-guided result is suggestive, but candidate generation changed and therefore prevents a memory-only causal attribution.
+
+**Used next:** Use this as a pilot baseline and run repeated matched trials with the same researcher and candidate generator, changing only prior-memory visibility.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-ablation-pilot.json` (`57e83a1d934b6f581e8c27ec97590e11feb3c0d8a2c14a58732668ba6f9c5ad2`)
+

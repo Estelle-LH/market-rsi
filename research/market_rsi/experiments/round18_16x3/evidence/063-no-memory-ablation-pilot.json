@@ -1,0 +1,68 @@
+{
+  "schema": "round18_no_memory_ablation_pilot_v1",
+  "event_id": "round18-foundation-063",
+  "status": "DISCOVERY_COMPLETE",
+  "research_question": "Can the frozen first 16-child level improve the 3.30 root without prior research memory?",
+  "evaluation_scope": "reused_25_company_125_target_discovery",
+  "no_memory_condition": {
+    "parent": "advisor330-root@3.30",
+    "prior_memory_supplied": false,
+    "post_run_memory_can_affect_current_level": false,
+    "children_predeclared": 16,
+    "children_evaluated": 16,
+    "score_distribution": {
+      "3.30": 11,
+      "3.28": 5
+    },
+    "best_score": 3.3,
+    "delta_mean": 0.0,
+    "best_child_companies": {
+      "higher": 1,
+      "lower": 1,
+      "tied": 23
+    },
+    "prediction_champion": "advisor330-root",
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "artifact_directory_basename": "round18-no-memory-ablation-level1-20261204",
+    "result_sha256": "6b778e691535180026d43f20f199d1cce096d22ff53b3d3490489c0eb1281ac5",
+    "manifest_sha256": "5d1fa22055ebcf658d37f18aac7b0ba1d20a7e796354fed2874c9416b6571ed9",
+    "prescore_lock_sha256": "45f77b737f960a9fa2d1ccaed4d805fac3da86297a19417f64b1d2aa112c13f0"
+  },
+  "memory_guided_reference": {
+    "parent": "advisor330-root@3.30",
+    "prior_level_failures_used_to_redesign_search": true,
+    "children_predeclared": 16,
+    "children_evaluated": 16,
+    "score_distribution": {
+      "3.32": 12,
+      "3.30": 4
+    },
+    "best_score": 3.32,
+    "delta_mean": 0.02,
+    "best_child_companies": {
+      "higher": 1,
+      "lower": 0,
+      "tied": 24
+    },
+    "prediction_champion": "advisor330-l2-child-00",
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "existing_evidence": "research/market_rsi/experiments/round18_16x3/evidence/018-advisor330-level2-discovery-advance.json"
+  },
+  "decision": {
+    "current_prediction_champion": "advisor352-full-discovery@3.80",
+    "prediction_decision": "RETAIN_CURRENT_CHAMPION",
+    "development_decision": "RETAIN_FOR_STRICT_MEMORY_ABLATION",
+    "claim": "The no-prior-memory search did not improve 3.30, while a later memory-guided redesign reached 3.32.",
+    "causal_claim_allowed": false
+  },
+  "confound": "The memory-guided condition changed the child proposal by converting the previous level's failure pattern into conditional evidence gates. Candidate generation is therefore not held identical.",
+  "controls": {
+    "heldout_opened": false,
+    "target_answers_emitted": false,
+    "private_paths_emitted": false,
+    "current_3_80_champion_modified": false
+  },
+  "next_action": "Run repeated matched trials with an identical researcher prompt and candidate-generation protocol, varying only whether frozen prior trajectory memory is supplied."
+}

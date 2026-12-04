@@ -1986,3 +1986,35 @@ The 3.80 candidate remains the sole prediction champion. The complete target map
 **Next**
 
 Review the four accepted mechanisms together and freeze a prospective protocol before looking at any new outcome.
+
+## Step 63: Run a no-prior-memory 16-child Discovery ablation pilot
+
+- Event: `round18-foundation-063`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We reran the first 16-child search without giving it any lessons from an earlier research round.
+
+**Why**
+
+The paper needs to distinguish improvement from memory from improvement that merely comes from trying another search recipe.
+
+**What happened**
+
+Without prior memory, no child beat 3.30. A later memory-guided level reached 3.32, but it also used a redesigned conditional search, so the comparison is suggestive rather than causal.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+The current 3.80 champion is unchanged. The no-memory aggregate result and its confound persist as a paper pilot and define the stricter matched ablation that must follow.
+
+**Next**
+
+Freeze one common researcher and candidate-generation protocol, then repeat matched runs that differ only in whether prior trajectory memory is visible.

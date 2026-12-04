@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-063",
+  "experiment_id": "round18-16x3",
+  "step": "Run a no-prior-memory 16-child Discovery ablation pilot",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-062", "advisor330-root@3.30"],
+  "observed_problem": "The trajectory showed that memory changed later research behavior, but the project had not isolated a no-prior-memory baseline suitable for the planned paper.",
+  "proposed_change": "Replay the frozen first 16-child level from the 3.30 root with no prior-memory input, the same 25-company Discovery panel and the existing deterministic scoring contract.",
+  "expected_benefit": "Measure what the search achieves before receiving any prior trajectory lessons and establish the first explicit memory-ablation baseline.",
+  "actual_result_or_uncertainty": "All 16 children completed. Eleven scored 3.30 and five scored 3.28; the best score remained 3.30. The memory-guided historical follow-up reached 3.32, but it also redesigned the candidate set, so this pilot does not isolate a causal memory effect.",
+  "what_persists": "The current 3.80 champion is unchanged. The no-memory aggregate result and its confound persist as a paper pilot and define the stricter matched ablation that must follow.",
+  "plain_language": {
+    "what": "We reran the first 16-child search without giving it any lessons from an earlier research round.",
+    "why": "The paper needs to distinguish improvement from memory from improvement that merely comes from trying another search recipe.",
+    "observed": "Without prior memory, no child beat 3.30. A later memory-guided level reached 3.32, but it also used a redesigned conditional search, so the comparison is suggestive rather than causal.",
+    "next": "Freeze one common researcher and candidate-generation protocol, then repeat matched runs that differ only in whether prior trajectory memory is visible."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "retain_followup",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-ablation-pilot.json",
+      "sha256": "57e83a1d934b6f581e8c27ec97590e11feb3c0d8a2c14a58732668ba6f9c5ad2"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The run completed 16 of 16 predeclared children and established a 3.30 no-prior-memory baseline with zero provider calls, zero cost and no heldout exposure.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-ablation-pilot.json",
+      "sha256": "57e83a1d934b6f581e8c27ec97590e11feb3c0d8a2c14a58732668ba6f9c5ad2"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/NO-MEMORY-ABLATION-PILOT-20261204.md",
+      "sha256": "06f97457280322f86a492b526c2e4abee4a3651b9be2ad126a5026751e7f49a9"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Implement and repeat a matched candidate-generation ablation in which prior memory is the only changed input."
+}
