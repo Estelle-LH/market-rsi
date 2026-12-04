@@ -2082,3 +2082,99 @@ The full paper draft, baseline trajectory audit and explicit foundation-model cl
 **Next**
 
 Audit any historical named-model comparisons before assigning separate scores to foundation-model names, then pre-register the matched ablation matrix.
+
+## Step 66: Recover and audit the historical named-model baselines
+
+- Event: `round18-foundation-066`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We found the older three-model experiment and recomputed it on exactly the same 25 companies used by the later evolution work.
+
+**Why**
+
+Without this comparison, the paper could not tell whether improvement came from using a stronger model or from the research system changing its prediction mechanisms.
+
+**What happened**
+
+The three plain models scored 2.48, 2.66 and 2.96. A later repeat of the strongest model scored 3.00, so the remembered result that the baselines were around 3.0 is supported.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The paper now contains the named-model baseline table, a machine-readable audit binds both the 50-company source batch and exact 25-company subset, and the 3.80 Discovery champion remains unchanged.
+
+**Next**
+
+Use these named-model scores as the fixed baseline table and keep later mechanism, memory, retrieval and search ablations separate.
+
+## Step 67: Restructure the paper around three separate evidence stages
+
+- Event: `round18-foundation-067`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We rewrote the paper so the reader sees three separate experiments instead of a stream of unexplained scores.
+
+**Why**
+
+The two teacher-provided candidates were independent starting materials, not steps produced by the system, and introducing them late made the story misleading.
+
+**What happened**
+
+Each section now states its fixed starting point, the question being tested, the action taken and the conclusion it supports. Exact mechanism attribution is limited to 3.70 through 3.80.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The underlying scores, candidate files, model audit and 3.80 Discovery champion are unchanged. Only the research narrative and claim boundaries were clarified.
+
+**Next**
+
+Use the three-stage structure for the advisor review and keep appendices for file hashes, detailed logs and implementation history.
+
+## Step 68: Build a verifiable reproduction ladder from the 3.00 baseline to the 3.80 development champion
+
+- Event: `round18-foundation-068`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We turned the scattered history into one replayable ladder that says what each step tried, its score and whether it was kept.
+
+**Why**
+
+A single list of scores hid the fact that two roots came from the advisor and that several gains were not isolated experiments.
+
+**What happened**
+
+The historical records and packages are intact. We can replay the evidence now, but a third party still cannot recompute the entire 3.70 to 3.80 segment from a public clone alone.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The 3.80 development champion, every failed candidate, the unopened heldout boundary and both external-root boundaries are unchanged.
+
+**Next**
+
+Package the 3.70 frozen parent, four target-local inputs and scorer receipts with relative paths; either reconstruct 3.52 to 3.70 checkpoints or mark that integration gap permanently.

@@ -1,5 +1,16 @@
 # Round 18 16-to-3 research tree
 
+## Reproduce the score trajectory
+
+The reproduction ladder separates the actual `3.00→3.18` early lineage, the
+parallel advisor330 `3.30→3.32` tree/memory study, and the distinct advisor352
+`3.52→3.80` mechanism study. It records KEEP/REJECT decisions and marks external
+imports and attribution gaps explicitly:
+
+- [`analysis/REPRODUCTION-LADDER-3.00-TO-3.80.md`](analysis/REPRODUCTION-LADDER-3.00-TO-3.80.md)
+- [`analysis/reproduction-ladder-3.00-to-3.80.json`](analysis/reproduction-ladder-3.00-to-3.80.json)
+- verifier: `tools/earnings_reproduction_ladder.py`
+
 This directory records the prospective implementation of a new search policy:
 zero to sixteen evidence-admitted children per level, global retention of at most three qualified nodes,
 and explicit compatible multi-parent combinations in later levels.

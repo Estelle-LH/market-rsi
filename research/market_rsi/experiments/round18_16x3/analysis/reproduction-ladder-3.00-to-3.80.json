@@ -1,0 +1,90 @@
+{
+  "schema": "earnings_reproduction_ladder_v1",
+  "status": "EVIDENCE_REPLAY_READY_FULL_RECOMPUTE_REQUIRES_PRIVATE_ASSETS",
+  "panel": {
+    "companies": 25,
+    "targets_per_company": 5,
+    "targets": 125,
+    "maximum_points": 125,
+    "mean_scale": 5,
+    "role": "reused_development_panel_not_heldout"
+  },
+  "claim_boundary": {
+    "continuous_autonomous_3_00_to_3_80": false,
+    "reason": "The history contains two externally supplied advisor roots. The 3.30 root starts a parallel tree/memory study; the 3.52 root starts the mechanism path that reaches 3.80.",
+    "primary_score_path": [3.0, 3.12, 3.14, 3.18, 3.52, 3.7, 3.72, 3.74, 3.78, 3.8],
+    "parallel_tree_path": [3.3, 3.32]
+  },
+  "checked_in_bindings": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/baseline-trajectory-audit.json",
+      "sha256": "70c968f347f0bbbee686c4a22b57e933a1ecc90e188d7b20d4d5f468ce6e4d83"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/named-model-baseline-audit.json",
+      "sha256": "c7636d92bfbb7e14caa97c368a587922342ae1ca2bceb613005d4c3a65edd19a"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/017-advisor330-level1-discovery.json",
+      "sha256": "dced721c46a4c68acdb0456580bf7b63f8a0e482ff36ad810aef17495753f85c"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/018-advisor330-level2-discovery-advance.json",
+      "sha256": "814365a82d35167d5f9f157761f8ab74f7ee207628bd27398d92e251c559ec21"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/036-advisor352-380-continuation-root.json",
+      "sha256": "f115173b4fb190372add80e4449c1db38339cd9abd652c56020256d7a0438543"
+    }
+  ],
+  "external_package_bindings": [
+    {
+      "id": "advisor330",
+      "filename": "Round17-Coauthor-Harness-3.30.zip",
+      "sha256": "d7cfbf96333bd95ab5c2bd699eb5b48384aabcfb1612f869e89b5ad84614e8a1",
+      "required_for": "full_recompute_of_3_30_root"
+    },
+    {
+      "id": "advisor352",
+      "filename": "Round17-Coauthor-Harness-3.52.zip",
+      "sha256": "2fab3896ca5e387fbe6542e4f7fe712b8fe3fff9fd12da3d7956ca876f07d43e",
+      "required_for": "full_recompute_of_3_52_root"
+    }
+  ],
+  "early_rounds": [
+    {"round": 1, "score": 3.12, "decision": "ADOPT_CANDIDATE", "comparison_sha256": "b8a611b0ecfb6628ea683e22c9d3e9395bbb6f71f0eb2bf3b047dc6cb292657b"},
+    {"round": 2, "score": 3.08, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "01de7e89b9ee4f9a45fd8ebbeaa1df67d9e75d15aab5f92a4e7ee81c7b695773"},
+    {"round": 3, "score": 2.94, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "3629c0081f0bec5e7448812ac9c3e95a84af42bde0cd6203d179e144b1a7f464"},
+    {"round": 4, "score": 3.14, "decision": "ADOPT_CANDIDATE", "comparison_sha256": "fe019143d673fcc1141e6bf94cac75b60ac37451481374c752c0354bebc13c93"},
+    {"round": 5, "score": 3.12, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "c2c02683b25adda9b7d784fd04322c4fad258b4d5871af22b13970d5d4305e74"},
+    {"round": 6, "score": 3.08, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "a2cb2646e14474db04934015c26336db3be00e52d6726352c7d34836ad25fd6d"},
+    {"round": 7, "score": 3.02, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "ce5b136688bd62b5b8beaa4a8d029d13f0defd31a4ac4215eafb6a9a092c9427"},
+    {"round": 8, "score": 3.04, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "6e9896b6d97a203a8f5b1b29a60799595db6bc15cda72f004e5c05abcf88aafd"},
+    {"round": 9, "score": 2.94, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "d03434325a0879c9597ec96eb0ca061c4e0ed20324bbf9d1739c6b0b4bd44273"},
+    {"round": 10, "score": 3.14, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "34ca147b992afb769effe4f78d8098999c294232220c00dad83f7c11b6e0c435"},
+    {"round": 11, "score": 2.92, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "bc210e9c741cf34483682b3bf5416280c784ff0592beb28b1e20ad434bf192e4"},
+    {"round": 12, "score": 2.96, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "2138f101f699bba8f0d1028b08956e1fc3fa74249d7fc90a62e442c1dc4e837a"},
+    {"round": 13, "score": 3.06, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "b612e7b624d07b00935b992e856ee9e7fac9ee3aa2db7ac02bffbf26d1018442"},
+    {"round": 14, "score": 3.10, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "05a305ebb116d4150a9788715baece9866af460efdd91f08ec947818391a53cc"},
+    {"round": 15, "score": 3.08, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "155990653110d479e7dc1fab089af63097bb9ede58cc51f5d680d617cd0d82f0"},
+    {"round": 16, "score": 3.10, "decision": "RETAIN_ADOPTED_PARENT", "comparison_sha256": "fb777a865dfc151329b96be333d6214aaad671b1ffd79498a66f860c5bee9213"},
+    {"round": 17, "score": 3.18, "decision": "ADOPT_CANDIDATE", "comparison_sha256": "ebde16bd9fb506c73d717bc568cdaecaae434a7f4bb2204cf3dedcb37262386a"}
+  ],
+  "exact_mechanism_steps": [
+    {"level": 16, "parent": 3.70, "score": 3.72, "mechanism": "latest_increment_cumulative_bridge", "changed_targets": 1, "points_added": 0.5},
+    {"level": 17, "parent": 3.72, "score": 3.74, "mechanism": "complete_cash_financing_cost_components", "changed_targets": 1, "points_added": 0.5},
+    {"level": 18, "parent": 3.74, "score": 3.78, "mechanism": "same_segment_seasonal_gross_profit_ratio", "changed_targets": 1, "points_added": 1.0},
+    {"level": 19, "parent": 3.78, "score": 3.80, "mechanism": "exact_same_business_period_identity", "changed_targets": 1, "points_added": 0.5}
+  ],
+  "known_non_attribution": [
+    "The exact causal mechanism for early adopted rounds 1, 4 and 17 is not isolated by one-factor ablation.",
+    "The 3.18 to 3.52 transition is an external package import, not an autonomous improvement.",
+    "The integrated 3.70 checkpoint exists, but the 3.52 to 3.70 gain is not decomposed into individually frozen one-factor steps.",
+    "The fixed 25-company panel is development data. A 3.80 score is not an unseen-company generalization claim."
+  ],
+  "known_full_recompute_gaps": [
+    "The four source-workspace artifacts bound by evidence/036 are not present at their recorded relative paths in this checkout.",
+    "The 3.70 frozen prediction parent and the four target-local delta inputs are not packaged as a standalone relative-path kit.",
+    "The 3.52 to 3.70 integration history is not decomposed into individually frozen one-factor checkpoints."
+  ]
+}

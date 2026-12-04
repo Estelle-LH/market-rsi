@@ -664,3 +664,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/066-historical-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/067-paper-three-stage-narrative.json` (`476318b60cf35d680349073c3eef6c662f82d8cc1d6592658d23aa82f3e5b47b`)
 
+## Level 45: Hash-bound 3.00-to-3.80 reproduction ladder and verifier
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The advisor requested a reproducible baseline-to-champion path that records every attempt, KEEP/REJECT outcome and the difference between external imports and system-generated advances.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Research-process and reproducibility work only; no new prediction was evaluated.
+- Decision: `retain_parent`
+
+**Research learning:** The evidence supports a 3.00-to-3.18 early lineage, a separate 3.30-to-3.32 tree/memory pilot and a distinct 3.52-to-3.80 mechanism study. Exact one-change attribution begins at 3.70, while 3.52-to-3.70 remains an integration gap.
+
+**Used next:** Use the ladder as the canonical experiment index, package the missing 3.70 parent and four target-local deltas, and never describe external roots as autonomous gains.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/068-reproduction-ladder-ready.json` (`484b5dcba3d1cc37926220357cd3871441565e494137b167659c91e706fcca36`)
+

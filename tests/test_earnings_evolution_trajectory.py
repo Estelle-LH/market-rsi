@@ -14,9 +14,9 @@ class EvolutionTrajectoryTests(unittest.TestCase):
     def fixture(self):
         return json.loads(TRAJECTORY.read_text())
 
-    def test_checked_in_trajectory_has_forty_four_valid_levels(self):
+    def test_checked_in_trajectory_has_forty_five_valid_levels(self):
         value = validate_trajectory(self.fixture())
-        self.assertEqual(len(value["entries"]), 44)
+        self.assertEqual(len(value["entries"]), 45)
         self.assertEqual(
             value["entries"][14]["changed_component"],
             "Import distinct advisor352 frozen parent",

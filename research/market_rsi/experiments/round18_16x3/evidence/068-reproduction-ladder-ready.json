@@ -1,0 +1,52 @@
+{
+  "schema": "earnings_reproduction_ladder_evidence_v1",
+  "stage": "baseline_to_champion_reproduction_ladder",
+  "scope": "reused_25_company_125_target_development_panel",
+  "primary_score_path": [3.0, 3.12, 3.14, 3.18, 3.52, 3.7, 3.72, 3.74, 3.78, 3.8],
+  "parallel_tree_path": [3.3, 3.32],
+  "verification": {
+    "checked_in_evidence_ok": true,
+    "legacy_rounds_verified": 17,
+    "legacy_rounds_ok": true,
+    "external_packages_verified": 2,
+    "external_packages_ok": true,
+    "focused_tests": 32,
+    "focused_test_failures": 0
+  },
+  "artifacts": {
+    "readable_ladder": {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/REPRODUCTION-LADDER-3.00-TO-3.80.md",
+      "sha256": "9b72ec229524b72cf6fc28f6b41326b4fa180ef77e463bd26a721745cb799638"
+    },
+    "machine_manifest": {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/reproduction-ladder-3.00-to-3.80.json",
+      "sha256": "3d9bc58167338a27e2812c3439943b37ef94f0fd85dc5dd85b8cf1b0ea50bd85"
+    },
+    "verifier": {
+      "path": "tools/earnings_reproduction_ladder.py",
+      "sha256": "81aa5b59a9485f464feaa0fe3631b36a6c93e5cff69f58fcfbdbf2767451a9ac"
+    },
+    "verifier_tests": {
+      "path": "tests/test_earnings_reproduction_ladder.py",
+      "sha256": "7451d4bac531a9e8750473576af4728633562625850c530df048a90480abacc0"
+    }
+  },
+  "historical_asset_bindings": {
+    "advisor330_zip_sha256": "d7cfbf96333bd95ab5c2bd699eb5b48384aabcfb1612f869e89b5ad84614e8a1",
+    "advisor352_zip_sha256": "2fab3896ca5e387fbe6542e4f7fe712b8fe3fff9fd12da3d7956ca876f07d43e"
+  },
+  "claim_boundary": {
+    "continuous_autonomous_trajectory": false,
+    "heldout_opened": false,
+    "confirmation_claim": false,
+    "evidence_replay_ready": true,
+    "declared_historical_assets_bound": true,
+    "full_source_recompute_ready": false,
+    "remaining_gaps": [
+      "The recorded advisor352 source-workspace checkpoint artifacts are absent from this checkout.",
+      "The 3.70 parent and four target-local delta inputs are not yet packaged as a standalone relative-path kit.",
+      "The 3.52 to 3.70 integration history lacks individually frozen one-factor checkpoints."
+    ]
+  },
+  "cost_nano_usd": 0
+}
