@@ -1,0 +1,33 @@
+{
+  "schema": "round18_family_consensus_forecast_bridge_v1",
+  "proposal_id": "round18-level36-family-consensus-forecast-bridge",
+  "status": "FROZEN_BEFORE_DISCOVERY_SCORE",
+  "evaluation_scope": "reused_25_company_125_target_discovery",
+  "source_parent_commit": "ab338f2504b00ddf3026f37e378b443a132c1541",
+  "active_prediction_parent": {
+    "id": "advisor352-full-discovery@3.80",
+    "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "discovery_score": "3.80"
+  },
+  "hypothesis": "A public future-period bridge is useful only when it moves the parent toward the independent frozen-family median without exceeding the family's interquartile width.",
+  "mechanism": {
+    "node_id": "level36-family-consensus-bridge",
+    "candidate_source": "exact public future-period bridge builder",
+    "same_sign_as_parent_required": true,
+    "closer_to_frozen_family_median_required": true,
+    "maximum_median_distance": "family interquartile width",
+    "ambiguous_cash_flow_sign_excluded": true,
+    "eligible_candidates_before_score": 2,
+    "uncovered_targets": "retain exact parent"
+  },
+  "controls": {
+    "reward_available_during_proposal": false,
+    "heldout_opened": false,
+    "provider_calls": 0,
+    "rule_frozen_before_scoring": true,
+    "score_complete_panel_once": true,
+    "no_threshold_tuning_after_score": true
+  },
+  "selection": "Advance only if the complete candidate strictly exceeds 3.80; otherwise retain the parent and archive this exact rule.",
+  "claim_limit": "Discovery only; no unseen-company or heldout generalization claim."
+}
