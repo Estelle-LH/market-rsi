@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-067",
+  "experiment_id": "round18-16x3",
+  "step": "Restructure the paper around three separate evidence stages",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-066", "advisor330-root@3.30", "advisor352-root@3.52"],
+  "observed_problem": "The paper followed artifact discovery order, causing logical jumps from the early 3.18 line to independently supplied 3.30 and 3.52 candidates and making parallel studies look like one autonomous score trajectory.",
+  "proposed_change": "Organize the evidence into baseline and early evolution, a parallel tree and memory pilot, and a separate prediction-mechanism study; introduce both external roots before reporting their results and narrow exact attribution to 3.70 through 3.80.",
+  "expected_benefit": "Let a new reader understand why every experiment exists, which parent it compares against and which score changes belong to the system rather than an external starting point.",
+  "actual_result_or_uncertainty": "The abstract, baseline transition, result table, discussion and conclusion now use the same three-stage structure. The paper explicitly rejects a continuous 3.18 to 3.30 to 3.52 to 3.80 autonomous trajectory and leaves 3.52 to 3.70 without exact mechanism attribution.",
+  "what_persists": "The underlying scores, candidate files, model audit and 3.80 Discovery champion are unchanged. Only the research narrative and claim boundaries were clarified.",
+  "plain_language": {
+    "what": "We rewrote the paper so the reader sees three separate experiments instead of a stream of unexplained scores.",
+    "why": "The two teacher-provided candidates were independent starting materials, not steps produced by the system, and introducing them late made the story misleading.",
+    "observed": "Each section now states its fixed starting point, the question being tested, the action taken and the conclusion it supports. Exact mechanism attribution is limited to 3.70 through 3.80.",
+    "next": "Use the three-stage structure for the advisor review and keep appendices for file hashes, detailed logs and implementation history."
+  },
+  "evaluation_scope": "none",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/067-paper-three-stage-narrative.json",
+      "sha256": "476318b60cf35d680349073c3eef6c662f82d8cc1d6592658d23aa82f3e5b47b"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The paper now introduces both external roots before using them, separates parallel experimental questions and removes the unsupported appearance of a continuous autonomous score trajectory.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/067-paper-three-stage-narrative.json",
+      "sha256": "476318b60cf35d680349073c3eef6c662f82d8cc1d6592658d23aa82f3e5b47b"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-DRAFT-FROM-BASELINE-20261204.md",
+      "sha256": "225ecc1b6fdd523713d5b0ac9d936499066056384ee8c42a920ca14177d51fbc"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Review the three-stage paper structure with the advisor, then move implementation chronology and detailed hashes to appendices."
+}

@@ -2114,3 +2114,35 @@ The paper now contains the named-model baseline table, a machine-readable audit 
 **Next**
 
 Use these named-model scores as the fixed baseline table and keep later mechanism, memory, retrieval and search ablations separate.
+
+## Step 67: Restructure the paper around three separate evidence stages
+
+- Event: `round18-foundation-067`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We rewrote the paper so the reader sees three separate experiments instead of a stream of unexplained scores.
+
+**Why**
+
+The two teacher-provided candidates were independent starting materials, not steps produced by the system, and introducing them late made the story misleading.
+
+**What happened**
+
+Each section now states its fixed starting point, the question being tested, the action taken and the conclusion it supports. Exact mechanism attribution is limited to 3.70 through 3.80.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The underlying scores, candidate files, model audit and 3.80 Discovery champion are unchanged. Only the research narrative and claim boundaries were clarified.
+
+**Next**
+
+Use the three-stage structure for the advisor review and keep appendices for file hashes, detailed logs and implementation history.

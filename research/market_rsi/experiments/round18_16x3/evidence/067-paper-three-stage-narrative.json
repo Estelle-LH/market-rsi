@@ -1,0 +1,20 @@
+{
+  "schema": "round18_paper_three_stage_narrative_receipt_v1",
+  "event_id": "round18-foundation-067",
+  "status": "COMPLETE",
+  "output": {
+    "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-DRAFT-FROM-BASELINE-20261204.md",
+    "sha256": "225ecc1b6fdd523713d5b0ac9d936499066056384ee8c42a920ca14177d51fbc"
+  },
+  "narrative_structure": [
+    "A: named-model baseline and early evolution",
+    "B: parallel tree and memory pilot from an external frozen 3.30 root",
+    "C: prediction-mechanism discovery from a separate external frozen 3.52 root"
+  ],
+  "claim_boundary": {
+    "continuous_3_18_to_3_80_autonomous_trajectory": false,
+    "external_roots_counted_as_system_improvement": false,
+    "exact_mechanism_attribution_starts_at_3_70": true,
+    "heldout_opened": false
+  }
+}

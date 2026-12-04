@@ -596,6 +596,19 @@
       "decision": "retain_parent",
       "next_round_use": "Freeze the named-model table as the paper baseline and keep later mechanism, memory, retrieval and search ablations causally separate.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/066-historical-named-model-baselines.json", "sha256": "13adad7ac3dd8bbbe96d2320cb261da1aea058d9ce2d75b0ab2be289493f312c"}
+    },
+    {
+      "level": 44,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "The advisor-facing review found that artifact-order narration made two independent external starting points look like unexplained steps in one autonomous trajectory.",
+      "changed_component": "Three-stage paper narrative and external-root boundary",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Research narrative and claim-boundary correction only; no new prediction was evaluated."},
+      "research_learning": "The evidence is clearer and more accurate when separated into baseline and early evolution, a parallel tree and memory pilot from 3.30, and a prediction-mechanism study from 3.52. The external roots are starting materials, not system-generated gains, and exact mechanism attribution begins only at 3.70.",
+      "decision": "retain_parent",
+      "next_round_use": "Use the three-stage structure for advisor review and move implementation chronology and detailed hashes to appendices.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/067-paper-three-stage-narrative.json", "sha256": "476318b60cf35d680349073c3eef6c662f82d8cc1d6592658d23aa82f3e5b47b"}
     }
   ]
 }

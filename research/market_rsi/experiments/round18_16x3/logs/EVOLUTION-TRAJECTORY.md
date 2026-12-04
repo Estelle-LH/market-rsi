@@ -649,3 +649,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/065-paper-from-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/066-historical-named-model-baselines.json` (`13adad7ac3dd8bbbe96d2320cb261da1aea058d9ce2d75b0ab2be289493f312c`)
 
+## Level 44: Three-stage paper narrative and external-root boundary
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The advisor-facing review found that artifact-order narration made two independent external starting points look like unexplained steps in one autonomous trajectory.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Research narrative and claim-boundary correction only; no new prediction was evaluated.
+- Decision: `retain_parent`
+
+**Research learning:** The evidence is clearer and more accurate when separated into baseline and early evolution, a parallel tree and memory pilot from 3.30, and a prediction-mechanism study from 3.52. The external roots are starting materials, not system-generated gains, and exact mechanism attribution begins only at 3.70.
+
+**Used next:** Use the three-stage structure for advisor review and move implementation chronology and detailed hashes to appendices.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/067-paper-three-stage-narrative.json` (`476318b60cf35d680349073c3eef6c662f82d8cc1d6592658d23aa82f3e5b47b`)
+
