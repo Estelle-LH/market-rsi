@@ -679,3 +679,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/067-paper-three
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/068-reproduction-ladder-ready.json` (`484b5dcba3d1cc37926220357cd3871441565e494137b167659c91e706fcca36`)
 
+## Level 46: Recovered local advisor352 asset map and complete score-chain replay
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 45 separated evidence replay from full recomputation but its checkout-only asset search did not cover the sibling local artifact root.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Exact replay of already frozen predictions; no candidate was changed.
+- Decision: `retain_parent`
+
+**Research learning:** All final advisor352 assets are intact locally and independently reproduce 3.72, 3.74, 3.78, 3.80 and strict 3.72. The remaining distinction is packaging: local replay is ready, public-clone replay is not, and 3.52-to-3.70 attribution remains incomplete.
+
+**Used next:** Use the local asset manifest for exact replay and create a separate encrypted advisor archive rather than adding private scorer inputs to the public repository.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/069-local-score-chain-replayed.json` (`025c933d2e4855bc83d270a9daa08f7edd6d74d3e8708a33691133b5a5d14218`)
+

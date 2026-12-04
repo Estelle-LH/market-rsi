@@ -8,8 +8,11 @@ parallel advisor330 `3.30→3.32` tree/memory study, and the distinct advisor352
 imports and attribution gaps explicitly:
 
 - [`analysis/REPRODUCTION-LADDER-3.00-TO-3.80.md`](analysis/REPRODUCTION-LADDER-3.00-TO-3.80.md)
+- [`analysis/REPRODUCTION-LADDER-LOCAL-REPLAY-ADDENDUM.md`](analysis/REPRODUCTION-LADDER-LOCAL-REPLAY-ADDENDUM.md)
 - [`analysis/reproduction-ladder-3.00-to-3.80.json`](analysis/reproduction-ladder-3.00-to-3.80.json)
+- [`analysis/reproduction-ladder-local-assets.json`](analysis/reproduction-ladder-local-assets.json)
 - verifier: `tools/earnings_reproduction_ladder.py`
+- local private score replay: `tools/earnings_local_score_replay.py`
 
 This directory records the prospective implementation of a new search policy:
 zero to sixteen evidence-admitted children per level, global retention of at most three qualified nodes,

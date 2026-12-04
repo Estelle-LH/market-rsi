@@ -1,0 +1,36 @@
+{
+  "schema": "earnings_local_score_chain_replay_evidence_v1",
+  "stage": "local_private_score_replay",
+  "correction_to_event": "round18-foundation-068",
+  "correction": "The recorded advisor352 artifacts were absent from the current Git checkout but were present in the sibling local artifact root with exact historical hashes.",
+  "asset_verification": {
+    "source_artifacts_ok": true,
+    "candidate_hashes_ok": true,
+    "private_scorer_bundle_present": true,
+    "advisor_execution_package_present": true,
+    "advisor352_tests": 79,
+    "advisor352_test_failures": 0
+  },
+  "score_replay": [
+    {"id": "step1_latest_increment", "companies": 25, "points": "93.0", "mean": "3.72"},
+    {"id": "step2_financing_components", "companies": 25, "points": "93.5", "mean": "3.74"},
+    {"id": "step3_segment_seasonality", "companies": 25, "points": "94.5", "mean": "3.78"},
+    {"id": "step4_exact_period_identity", "companies": 25, "points": "95.0", "mean": "3.8"},
+    {"id": "strict_final", "companies": 25, "points": "93.0", "mean": "3.72"}
+  ],
+  "artifacts": {
+    "addendum": {"path": "research/market_rsi/experiments/round18_16x3/analysis/REPRODUCTION-LADDER-LOCAL-REPLAY-ADDENDUM.md", "sha256": "1f81a5a43a3db3d83cc89b917ce592785bc50a4bbe5950f76086717cb6bedbe4"},
+    "local_manifest": {"path": "research/market_rsi/experiments/round18_16x3/analysis/reproduction-ladder-local-assets.json", "sha256": "3da1b01ba39a6709614b24c960f0fd3dbc7fd0ac9ea11745b251eb92d86ac778"},
+    "replay_tool": {"path": "tools/earnings_local_score_replay.py", "sha256": "588fb25f97438e0a473a115ab3f2521e4c12d94692ec34c897dce2cb460d1884"},
+    "replay_test": {"path": "tests/test_earnings_local_score_replay.py", "sha256": "a38299c891c38304cc25fe021e1ee83006b1a800922024d4f912786794aeff19"}
+  },
+  "boundaries": {
+    "local_score_replay_ready": true,
+    "public_checkout_self_contained": false,
+    "stepwise_3_52_to_3_70_attributed": false,
+    "additional_panel_opened": false,
+    "confirmation_claim": false,
+    "provider_calls": 0,
+    "cost_nano_usd": 0
+  }
+}

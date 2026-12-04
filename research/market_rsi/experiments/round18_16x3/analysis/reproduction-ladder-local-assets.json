@@ -1,0 +1,61 @@
+{
+  "schema": "earnings_reproduction_local_assets_v1",
+  "status": "LOCAL_SCORE_REPLAY_READY",
+  "artifact_root_role": "sibling_local_artifact_root_not_public_checkout",
+  "source_artifacts": [
+    {"path": "round18-advisor352-two-hour-final-checkpoint-20261202.json", "sha256": "53e144e6ee0a2a0e9fdb4d0bfd846670561f9f1a7ac9a119d335bb0b9af9d5c1"},
+    {"path": "round18-advisor352-two-hour-evolution-trajectory-20261202.json", "sha256": "054438a15c01c8c05630239763c0febdd5695ba57a94782c4a80ceb69dc7fab6"},
+    {"path": "round18-advisor352-mechanism-memory-20261202.json", "sha256": "2a2f24ff6275b32f3f1322fada0ceefb0b5d9c1a8df0b294965d60fee42d5995"},
+    {"path": "round18-advisor352-champion-ablation-20261202.json", "sha256": "44ebb63041bfbe0768244eeb25c640be82a775db2345287ff656405c63e61f7e"},
+    {"path": "round18-advisor352-input-package-integrity-20261202.json", "sha256": "f3ca559b168838e0979f96e04c649e8342c0f241aa34de058466f42921afe8d6"}
+  ],
+  "score_replay": [
+    {
+      "id": "step1_latest_increment",
+      "path": "round18-advisor352-cumulative-increment-20261202/candidates/prediction-plus-increment.json",
+      "sha256": "d8c31daab009d3ff0786b0ce8dc4afb032e3b71602f42e5132f13e23c5b94184",
+      "expected_points": "93.0",
+      "expected_mean": "3.72"
+    },
+    {
+      "id": "step2_financing_components",
+      "path": "round18-advisor352-alico-debt-interest-fee-20261202/candidates/candidate.json",
+      "sha256": "430f02a9b20f12cdf05aee272947c8a12ee0fa7849ba4f7068107185e9deab5e",
+      "expected_points": "93.5",
+      "expected_mean": "3.74"
+    },
+    {
+      "id": "step3_segment_seasonality",
+      "path": "round18-advisor352-mesa-calibration-gp-ratio-20261202/candidates/candidate.json",
+      "sha256": "dae5d991c0dcc9bb206f4ace3adb3c0f8796528ff801482c23c4bcb8c1d2bb9b",
+      "expected_points": "94.5",
+      "expected_mean": "3.78"
+    },
+    {
+      "id": "step4_exact_period_identity",
+      "path": "round18-advisor352-broadwind-nwl-latest-quarter-carry-20261202/candidates/candidate.json",
+      "sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+      "expected_points": "95.0",
+      "expected_mean": "3.8"
+    },
+    {
+      "id": "strict_final",
+      "path": "round18-advisor352-broadwind-nwl-latest-quarter-carry-strict-20261202/candidates/candidate.json",
+      "sha256": "3169403cf115f89962dcc0f5eba1ce4d054ff1fbeb4be5ad17ed3c0762b39649",
+      "expected_points": "93.0",
+      "expected_mean": "3.72"
+    }
+  ],
+  "private_execution_inputs": {
+    "advisor_package": "round18-live-advisor-package-20261202/Round17-Coauthor-Harness-3.30",
+    "scorer_bundle": "round17-advisor-private-reproduction-20261128-v3.1"
+  },
+  "boundaries": {
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "additional_panel_opened": false,
+    "confirmation_claim": false,
+    "public_checkout_self_contained": false,
+    "stepwise_3_52_to_3_70_attributed": false
+  }
+}

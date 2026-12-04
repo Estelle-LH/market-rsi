@@ -1,0 +1,36 @@
+{
+  "event_id": "round18-foundation-069",
+  "experiment_id": "round18-16x3",
+  "step": "Recover and replay the complete local advisor352 score chain",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-068", "advisor352-integrated-parent@3.70"],
+  "observed_problem": "Event 068 correctly found that advisor352 source artifacts were outside the Git checkout but incorrectly treated that checkout-local absence as a local-machine asset gap.",
+  "proposed_change": "Search the sibling artifact root, bind the recovered checkpoint and candidate hashes, run all advisor352 focused tests and independently rescore every cumulative 3.72, 3.74, 3.78 and 3.80 candidate plus the strict final candidate.",
+  "expected_benefit": "Distinguish a public packaging gap from actual loss of research assets and provide one command that reproduces the complete local score chain.",
+  "actual_result_or_uncertainty": "All historical hashes matched, 79 advisor352 tests passed and the original scorer reproduced 3.72, 3.74, 3.78, 3.80 and strict 3.72 exactly. The public checkout remains non-self-contained and 3.52 to 3.70 remains an attribution gap.",
+  "what_persists": "No candidate changed, no provider was called, no heldout was opened and the 3.80 development champion remains unchanged.",
+  "plain_language": {
+    "what": "We found the supposedly missing 3.80 assets in the local artifact directory and actually reran every final score step.",
+    "why": "The files lived next to the Git checkout rather than inside it, so a checkout-only search confused packaging with data loss.",
+    "observed": "The exact score chain 3.72, 3.74, 3.78 and 3.80 reproduced, as did strict 3.72. The assets are intact.",
+    "next": "Build a separate encrypted advisor archive if third-party replay is needed, and keep the unresolved 3.52-to-3.70 attribution gap explicit."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/069-local-score-chain-replayed.json", "sha256": "025c933d2e4855bc83d270a9daa08f7edd6d74d3e8708a33691133b5a5d14218"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "Five candidate score receipts and 79 advisor352 tests now reproduce from one hash-bound local manifest; the final development champion returns 95/125 or 3.80.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/069-local-score-chain-replayed.json", "sha256": "025c933d2e4855bc83d270a9daa08f7edd6d74d3e8708a33691133b5a5d14218"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/REPRODUCTION-LADDER-LOCAL-REPLAY-ADDENDUM.md", "sha256": "1f81a5a43a3db3d83cc89b917ce592785bc50a4bbe5950f76086717cb6bedbe4"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Package the local manifest, frozen candidates and permitted scorer inputs into a separate encrypted advisor archive without credentials or heldout content."
+}

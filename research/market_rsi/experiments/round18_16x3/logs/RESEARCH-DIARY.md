@@ -2178,3 +2178,35 @@ The 3.80 development champion, every failed candidate, the unopened heldout boun
 **Next**
 
 Package the 3.70 frozen parent, four target-local inputs and scorer receipts with relative paths; either reconstruct 3.52 to 3.70 checkpoints or mark that integration gap permanently.
+
+## Step 69: Recover and replay the complete local advisor352 score chain
+
+- Event: `round18-foundation-069`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We found the supposedly missing 3.80 assets in the local artifact directory and actually reran every final score step.
+
+**Why**
+
+The files lived next to the Git checkout rather than inside it, so a checkout-only search confused packaging with data loss.
+
+**What happened**
+
+The exact score chain 3.72, 3.74, 3.78 and 3.80 reproduced, as did strict 3.72. The assets are intact.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+No candidate changed, no provider was called, no heldout was opened and the 3.80 development champion remains unchanged.
+
+**Next**
+
+Build a separate encrypted advisor archive if third-party replay is needed, and keep the unresolved 3.52-to-3.70 attribution gap explicit.
