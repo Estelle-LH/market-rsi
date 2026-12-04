@@ -1890,3 +1890,35 @@ The 3.80 parent remains champion. The exact family-consensus bridge rule is arch
 **Next**
 
 Look for genuine historical walk-forward validation using earlier public periods. Do not hand-fix Broadwind from this reward result.
+
+## Step 60: Build candidates only after two strict public walk-forward wins
+
+- Event: `round18-foundation-060`
+- Status: `PASS`
+- Change layer(s): `research_process, predictor_H`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made each forecasting rule prove itself on two earlier years before allowing it to predict 2025.
+
+**Why**
+
+A plausible formula or agreement among models did not predict accuracy; earlier real outcomes are a stronger test.
+
+**What happened**
+
+The test is very selective: only one target passed, with three different trend methods. No current answer or score was used to choose it.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The same-measure, same-period, unit-normalized all-windows gate and its one-target three-candidate output persist for a frozen comparison.
+
+**Next**
+
+Freeze and score the three methods once. If they fail, treat the company as structurally changed instead of tuning it.

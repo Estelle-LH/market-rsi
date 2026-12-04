@@ -1,0 +1,31 @@
+{
+  "event_id": "round18-foundation-060",
+  "experiment_id": "round18-16x3",
+  "step": "Build candidates only after two strict public walk-forward wins",
+  "status": "PASS",
+  "change_layers": ["research_process", "predictor_H"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-059", "advisor352-full-discovery@3.80"],
+  "observed_problem": "Public bridge plausibility and frozen-family consensus both failed to distinguish an improving candidate from a harmful one.",
+  "proposed_change": "Use only same-definition public histories with four periods, simulate two earlier forecast origins and admit a method only when it strictly beats latest-same-period carry in every window.",
+  "expected_benefit": "Replace correlated model agreement with genuine historical outcome validation while keeping current target reward and heldout sealed.",
+  "actual_result_or_uncertainty": "Four tests pass. Forty-one targets have history and 24 have four periods, but only CIK0000880807/T001 passes two strict windows, yielding three method-distinct candidates. Prediction value is untested.",
+  "what_persists": "The same-measure, same-period, unit-normalized all-windows gate and its one-target three-candidate output persist for a frozen comparison.",
+  "plain_language": {
+    "what": "We made each forecasting rule prove itself on two earlier years before allowing it to predict 2025.",
+    "why": "A plausible formula or agreement among models did not predict accuracy; earlier real outcomes are a stronger test.",
+    "observed": "The test is very selective: only one target passed, with three different trend methods. No current answer or score was used to choose it.",
+    "next": "Freeze and score the three methods once. If they fail, treat the company as structurally changed instead of tuning it."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/060-public-walkforward-candidate-builder.json", "sha256": "27058690889d1a4e5e0961eb2a8cbb103f0ca94f46758bf7c5528c1e18718413"}],
+  "actual_use": true,
+  "measured_benefit": "The public all-windows gate reduced 24 four-period targets to one validated target and three method-distinct candidates without reading current reward.",
+  "improvement_claims": [],
+  "evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/060-public-walkforward-candidate-builder.json", "sha256": "27058690889d1a4e5e0961eb2a8cbb103f0ca94f46758bf7c5528c1e18718413"}],
+  "cost_nano_usd": 0,
+  "next_action": "Freeze three method-isolating children before scoring; no post-score method or threshold changes."
+}

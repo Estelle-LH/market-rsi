@@ -544,3 +544,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/058-public-fore
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/059-family-consensus-bridge-negative-result.json`
 
+## Level 37: Public historical walk-forward candidate construction
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Bridge plausibility and family consensus both failed, requiring a validation signal with real earlier outcomes but no current target reward.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Offline public-history validation only; no candidate prediction was scored.
+- Decision: `retain_parent`
+
+**Research learning:** The two-window all-wins gate is highly selective: only CIK0000880807/T001 among 125 targets supports any method, producing three method-distinct candidates. Historical validation coverage is real but very sparse.
+
+**Used next:** Freeze linear-trend, last-growth and median-growth as three children before scoring. If all fail, record structural nonstationarity rather than tuning this target.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/060-public-walkforward-candidate-builder.json`
+
