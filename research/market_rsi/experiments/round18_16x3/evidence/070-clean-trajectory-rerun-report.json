@@ -1,0 +1,36 @@
+{
+  "schema": "earnings_clean_trajectory_rerun_evidence_v1",
+  "stage": "clean_report_and_isolated_rerun_complete",
+  "replay_ok": true,
+  "observed_path": ["3.00", "3.12", "3.14", "3.18", "3.52", "3.70", "3.72", "3.74", "3.78", "3.80"],
+  "parallel_tree_path": ["3.30", "3.32"],
+  "checks": {
+    "baseline_and_17_rounds": "PASS",
+    "advisor330_fixed_control": "PASS_3.24_TO_3.30",
+    "advisor330_level1": "PASS_BEST_3.30",
+    "advisor330_level2": "PASS_BEST_3.32",
+    "advisor352_root_from_zip": "PASS_3.52",
+    "advisor352_integrated_start": "PASS_3.70",
+    "advisor352_four_step_chain": "PASS_3.72_3.74_3.78_3.80",
+    "strict_final": "PASS_3.72"
+  },
+  "artifacts": {
+    "report": {"path": "research/market_rsi/experiments/round18_16x3/analysis/CLEAN-EXPERIMENT-REPORT-3.00-TO-3.80-20261204.md", "sha256": "a2ec791c9b66a38d2f5185fe42ccecbd9d924bb055b08b98bf7b73c9a098cb70"},
+    "plan": {"path": "research/market_rsi/experiments/round18_16x3/analysis/clean-trajectory-replay-plan.json", "sha256": "6e49941fab6e95c8487ef32b3b6d6c6b1c9c16f18591a3bcba6a1381d7826edf"},
+    "receipt": {"path": "research/market_rsi/experiments/round18_16x3/analysis/clean-trajectory-replay-receipt-20261204.json", "sha256": "9fb97ff324cde27280aa9583b41082a140075e93ab44ce75c77032282f24b439"},
+    "runner": {"path": "tools/earnings_clean_trajectory_replay.py", "sha256": "e3b1ba972bfa5a15363328a1671efc5ba6833a2287d4449a60a5d89bf90be214"},
+    "test": {"path": "tests/test_earnings_clean_trajectory_replay.py", "sha256": "968916d65620566cc3319cdc7b41c846345e2bb31457a3f799d96edd7188ccdd"}
+  },
+  "hypothesis_status": {
+    "bounded_tree_search": "PARTIALLY_SUPPORTED",
+    "memory_causes_better_search": "UNCONFIRMED_CONFOUNDED",
+    "small_auditable_mechanisms_outperform_broad_replacement": "SUPPORTED_ON_DEVELOPMENT_PANEL"
+  },
+  "boundaries": {
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "heldout_opened": false,
+    "confirmation_claim": false,
+    "stepwise_3_52_to_3_70_attributed": false
+  }
+}

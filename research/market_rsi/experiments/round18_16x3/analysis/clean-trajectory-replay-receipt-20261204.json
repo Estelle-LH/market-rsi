@@ -1,0 +1,50 @@
+{
+  "schema": "earnings_clean_trajectory_replay_receipt_v1",
+  "status": "PASS",
+  "replay_ok": true,
+  "baseline": {"companies": 25, "points": "75.0", "mean": "3.0", "class": "HISTORICAL_AGGREGATE_REPLAY"},
+  "early_rounds": {
+    "scores": [3.12, 3.08, 2.94, 3.14, 3.12, 3.08, 3.02, 3.04, 2.94, 3.14, 2.92, 2.96, 3.06, 3.10, 3.08, 3.10, 3.18],
+    "adopted_rounds": [1, 4, 17],
+    "hashes_match": true,
+    "scores_match": true,
+    "class": "HISTORICAL_AGGREGATE_REPLAY"
+  },
+  "advisor330": {
+    "root_regeneration": "PASS_IN_ISOLATED_TEMP_DIRECTORY",
+    "fixed_control": {"baseline_points": "81.0", "baseline_mean": "3.24", "candidate_points": "82.5", "candidate_mean": "3.3", "changed_targets": 20, "higher_companies": 3, "lower_companies": 1, "tied_companies": 21},
+    "level1": {"children": 16, "best_points": "82.5", "best_mean": "3.3", "decision": "retain_root"},
+    "level2": {"children": 16, "best_points": "83.0", "best_mean": "3.32", "changed_targets": 5, "higher_companies": 1, "lower_companies": 0, "tied_companies": 24, "decision": "advance"},
+    "class": "EXTERNAL_ROOT_FIXED_CONTROL_AND_TREE_RECOMPUTE"
+  },
+  "advisor352": {
+    "root": {"companies": 25, "targets": 125, "before_points": "86.0", "points": "88.0", "mean": "3.52", "provider_calls": 0, "class": "EXTERNAL_ROOT_RECOMPUTE"},
+    "chain": [
+      {"stage": "integrated_start", "companies": 25, "points": "92.5", "mean": "3.7", "hash_match": true, "score_match": true},
+      {"stage": "latest_increment_cumulative_bridge", "companies": 25, "points": "93.0", "mean": "3.72", "hash_match": true, "score_match": true},
+      {"stage": "complete_cash_financing_cost_components", "companies": 25, "points": "93.5", "mean": "3.74", "hash_match": true, "score_match": true},
+      {"stage": "segment_gross_profit_seasonal_ratio", "companies": 25, "points": "94.5", "mean": "3.78", "hash_match": true, "score_match": true},
+      {"stage": "same_business_latest_period_cumulative_bridge", "companies": 25, "points": "95.0", "mean": "3.8", "hash_match": true, "score_match": true}
+    ],
+    "strict_final": {"companies": 25, "points": "93.0", "mean": "3.72", "hash_match": true, "score_match": true},
+    "class": "FROZEN_CHAIN_RECOMPUTE"
+  },
+  "checks": {
+    "baseline_ok": true,
+    "early_rounds_ok": true,
+    "advisor330_fixed_control_ok": true,
+    "advisor330_level2_ok": true,
+    "advisor352_root_ok": true,
+    "advisor352_chain_ok": true,
+    "strict_final_ok": true
+  },
+  "boundaries": {
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "heldout_opened": false,
+    "confirmation_claim": false,
+    "external_roots_explicit": true,
+    "stepwise_3_52_to_3_70_attributed": false,
+    "evaluation_scope": "reused_25_company_125_target_development_panel"
+  }
+}

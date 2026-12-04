@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-070",
+  "experiment_id": "round18-16x3",
+  "step": "Write a clean hypothesis-led experiment report and rerun the full observable trajectory",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "evaluation", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-069", "historical-round0@3.00", "advisor330-root@3.30", "advisor352-root@3.52"],
+  "observed_problem": "The project had a verified ladder but still read like an artifact inventory rather than a hypothesis-driven experiment, and the reproducible stages had not been exercised by one isolated end-to-end command.",
+  "proposed_change": "Define three explicit hypotheses, classify every node as replayed, recomputed or imported, rerun the early history, advisor330 tree, advisor352 root and 3.70-to-3.80 chain in isolated temporary directories, and write the results as one clean report.",
+  "expected_benefit": "Make the evolution trajectory understandable to an advisor and directly reproducible without conflating external roots, engineering fixes, model variance and research gains.",
+  "actual_result_or_uncertainty": "The unified runner returned replay_ok true. It reproduced baseline 3.00, all seventeen early aggregate results, advisor330 3.30 and 3.32, advisor352 3.52, the integrated 3.70 start, the four-step 3.72/3.74/3.78/3.80 chain and strict 3.72. Memory-only causality and the 3.52-to-3.70 decomposition remain unresolved.",
+  "what_persists": "The 3.80 champion, every failed child, both external-root labels, the sealed heldout and the Discovery-only claim boundary remain unchanged.",
+  "plain_language": {
+    "what": "We rewrote the project as one clean experiment and reran every stage that can be deterministically replayed.",
+    "why": "The earlier record proved file integrity but did not make the research hypotheses and evidence chain easy to follow.",
+    "observed": "One command now reproduces the main observable trajectory and explicitly reports which parts are historical replay, external imports or score recomputation.",
+    "next": "Use the report for advisor review, then pre-register a matched memory/no-memory and width ablation before any one-time unseen evaluation."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/070-clean-trajectory-rerun-report.json", "sha256": "d74b187bfc67040d8bb264801037bb49d93fb59e65a59f340a1316e229e4d295"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "The unified rerun passed seven stage checks, reproduced the exact 95/125 final score, and converted the evidence into a hypothesis-led report with explicit negative results and claim boundaries.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/070-clean-trajectory-rerun-report.json", "sha256": "d74b187bfc67040d8bb264801037bb49d93fb59e65a59f340a1316e229e4d295"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/CLEAN-EXPERIMENT-REPORT-3.00-TO-3.80-20261204.md", "sha256": "a2ec791c9b66a38d2f5185fe42ccecbd9d924bb055b08b98bf7b73c9a098cb70"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/clean-trajectory-replay-receipt-20261204.json", "sha256": "9fb97ff324cde27280aa9583b41082a140075e93ab44ce75c77032282f24b439"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Review the clean report with the advisor and freeze a matched causal ablation for memory visibility, search width and top-k retention before opening any unseen evaluation."
+}

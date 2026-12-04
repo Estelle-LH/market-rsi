@@ -2210,3 +2210,35 @@ No candidate changed, no provider was called, no heldout was opened and the 3.80
 **Next**
 
 Build a separate encrypted advisor archive if third-party replay is needed, and keep the unresolved 3.52-to-3.70 attribution gap explicit.
+
+## Step 70: Write a clean hypothesis-led experiment report and rerun the full observable trajectory
+
+- Event: `round18-foundation-070`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We rewrote the project as one clean experiment and reran every stage that can be deterministically replayed.
+
+**Why**
+
+The earlier record proved file integrity but did not make the research hypotheses and evidence chain easy to follow.
+
+**What happened**
+
+One command now reproduces the main observable trajectory and explicitly reports which parts are historical replay, external imports or score recomputation.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The 3.80 champion, every failed child, both external-root labels, the sealed heldout and the Discovery-only claim boundary remain unchanged.
+
+**Next**
+
+Use the report for advisor review, then pre-register a matched memory/no-memory and width ablation before any one-time unseen evaluation.

@@ -14,6 +14,12 @@ imports and attribution gaps explicitly:
 - verifier: `tools/earnings_reproduction_ladder.py`
 - local private score replay: `tools/earnings_local_score_replay.py`
 
+Canonical clean report and one-command rerun:
+
+- [`analysis/CLEAN-EXPERIMENT-REPORT-3.00-TO-3.80-20261204.md`](analysis/CLEAN-EXPERIMENT-REPORT-3.00-TO-3.80-20261204.md)
+- [`analysis/clean-trajectory-replay-plan.json`](analysis/clean-trajectory-replay-plan.json)
+- runner: `tools/earnings_clean_trajectory_replay.py`
+
 This directory records the prospective implementation of a new search policy:
 zero to sixteen evidence-admitted children per level, global retention of at most three qualified nodes,
 and explicit compatible multi-parent combinations in later levels.

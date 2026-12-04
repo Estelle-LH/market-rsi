@@ -694,3 +694,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/068-reproductio
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/069-local-score-chain-replayed.json` (`025c933d2e4855bc83d270a9daa08f7edd6d74d3e8708a33691133b5a5d14218`)
 
+## Level 47: Hypothesis-led clean experiment report and isolated one-command trajectory rerun
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The verified ladder still presented the work as a sequence of artifacts rather than a clean test of bounded search, memory and auditable prediction mechanisms.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Recomputed and replayed frozen results only; no prediction was changed.
+- Decision: `retain_parent`
+
+**Research learning:** Bounded tree search is partially supported, memory-only causality remains confounded, and small auditable financial mechanisms outperform broad replacement on the reused development panel. The full observable path now reruns cleanly while preserving both external-root and heldout boundaries.
+
+**Used next:** Use the clean report as the canonical advisor-facing narrative and pre-register matched memory, width and top-k ablations before one unopened evaluation.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/070-clean-trajectory-rerun-report.json` (`d74b187bfc67040d8bb264801037bb49d93fb59e65a59f340a1316e229e4d295`)
+

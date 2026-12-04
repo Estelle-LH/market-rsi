@@ -1,0 +1,30 @@
+{
+  "schema": "earnings_clean_trajectory_replay_plan_v1",
+  "panel": {"companies": 25, "targets": 125, "role": "reused_development_panel"},
+  "legacy_manifest": "research/market_rsi/experiments/round18_16x3/analysis/reproduction-ladder-3.00-to-3.80.json",
+  "baseline_summary": "TRAIN25-BASELINE-COMPLETE.json",
+  "advisor330": {
+    "package": "round18-live-advisor-package-20261202/Round17-Coauthor-Harness-3.30",
+    "bundle": "round17-advisor-private-reproduction-20261128-v3.1",
+    "level1_source_commit": "a8666099458495eb33db19aa86b73efcc5fcf137",
+    "level2_source_commit": "241a173209dc546993248b0a5fabcf8233552ffc"
+  },
+  "advisor352": {
+    "expected_zip_sha256": "2fab3896ca5e387fbe6542e4f7fe712b8fe3fff9fd12da3d7956ca876f07d43e",
+    "extracted_directory": "Round17-Coauthor-Harness-3.52",
+    "candidate_chain": "round18-advisor352-candidate-chain-20261202.json",
+    "strict_final": {
+      "path": "round18-advisor352-broadwind-nwl-latest-quarter-carry-strict-20261202/candidates/candidate.json",
+      "sha256": "3169403cf115f89962dcc0f5eba1ce4d054ff1fbeb4be5ad17ed3c0762b39649",
+      "expected_mean": "3.72"
+    }
+  },
+  "boundaries": {
+    "provider_calls": 0,
+    "heldout_opened": false,
+    "confirmation_claim": false,
+    "early_rounds_are_historical_aggregate_replay": true,
+    "advisor330_and_advisor352_are_external_roots": true,
+    "stepwise_3_52_to_3_70_attributed": false
+  }
+}
