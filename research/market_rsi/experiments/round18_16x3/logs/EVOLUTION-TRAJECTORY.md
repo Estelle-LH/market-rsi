@@ -499,3 +499,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/055-bounded-dir
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/056-bounded-direct-selection-discovery-tie.json` (`087f17ddc50191b8359c8e744b75386e7e8053a27bf20e5118e4c71299349943`)
 
+## Level 34: Exact public future-period bridge construction
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 33 exposed 668 valid public numbers but selected none because direct historical values did not answer future-period questions.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Offline candidate construction only; no provider call or prediction evaluation occurred.
+- Decision: `retain_parent`
+
+**Research learning:** Public value extraction and future forecasting are distinct. Exact management ranges and reproducible seasonal/growth arithmetic provide a narrow forecast bridge for 10 of 125 targets; the other 115 correctly receive no candidate.
+
+**Used next:** Freeze a score-blind five-branch comparison that isolates guidance, seasonal and growth mechanisms before any Discovery score is read.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/057-public-forecast-bridge-builder.json`
+

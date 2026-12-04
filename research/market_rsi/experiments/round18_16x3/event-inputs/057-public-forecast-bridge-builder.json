@@ -1,0 +1,47 @@
+{
+  "event_id": "round18-foundation-057",
+  "experiment_id": "round18-16x3",
+  "step": "Build exact future-period candidates from frozen public filing packets",
+  "status": "PASS",
+  "change_layers": [
+    "research_process",
+    "predictor_H"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-056",
+    "advisor352-full-discovery@3.80"
+  ],
+  "observed_problem": "The complete bounded-direct experiment produced 668 candidates but selected parent for every target because historical and comparative public values did not provide a bridge into the requested future period.",
+  "proposed_change": "Add a deterministic builder that accepts only exact-period management guidance midpoints or reproducible seasonal and growth bridges from the frozen public filing packets, without choosing a prediction or reading reward.",
+  "expected_benefit": "Create a small, semantically valid option set for future forecasts while preserving exact period, duration, unit and arithmetic checks.",
+  "actual_result_or_uncertainty": "Five tests pass. Ten of 125 targets receive 16 forecast-bridge candidates: two management-guidance, eight seasonal and six growth-adjusted. Prediction value remains untested.",
+  "what_persists": "The exact period/unit/arithmetic gates, 10-target coverage and 16 bounded forecast candidates persist as inputs to a frozen multi-branch Discovery comparison.",
+  "plain_language": {
+    "what": "We kept only public numbers that explain how to move from known information into the exact future period being forecast.",
+    "why": "The last experiment found many correct numbers, but they were mostly about the past and therefore could not improve a future prediction.",
+    "observed": "Only ten targets have a real forecast bridge. That is much smaller than the old 94-target direct-number menu, but these candidates have the right temporal meaning.",
+    "next": "Freeze guidance, seasonal and growth branches before reading any score, then evaluate all branches once on the same Discovery panel."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "test_promising_idea",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/057-public-forecast-bridge-builder.json",
+      "sha256": "b7c323dbee563ab3e2e5cb7319543413fb8db2616433c644c98b3221a41f7b3e"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The builder reduced 668 temporally ambiguous direct values to 16 exact future-period candidates across 10 targets with zero provider calls.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/057-public-forecast-bridge-builder.json",
+      "sha256": "b7c323dbee563ab3e2e5cb7319543413fb8db2616433c644c98b3221a41f7b3e"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Freeze a five-branch score-blind Discovery proposal over the 16 candidates; do not change branch definitions after scoring."
+}

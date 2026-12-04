@@ -1,0 +1,53 @@
+{
+  "schema": "round18_public_forecast_bridge_builder_v1",
+  "event_id": "round18-foundation-057",
+  "status": "OFFLINE_PASS",
+  "prediction_parent": {
+    "id": "advisor352-full-discovery@3.80",
+    "score": 3.8
+  },
+  "trigger": "The Level 32 bounded-direct run produced 668 checkable public numbers but selected parent for all 125 targets because historical and comparative values were not future forecasts.",
+  "mechanism": "Construct only exact-future-period candidates that are either a recomputed management guidance midpoint or a reproducible seasonal/growth bridge over frozen public filing-packet operands. Candidate construction does not choose a prediction.",
+  "offline_public_audit": {
+    "source_package": "Round17-Coauthor-Harness-3.30",
+    "targets": 125,
+    "targets_with_forecast_bridge_candidates": 10,
+    "targets_without_forecast_bridge_candidates": 115,
+    "total_candidates": 16,
+    "management_guidance_candidates": 2,
+    "seasonal_bridge_candidates": 8,
+    "growth_adjusted_bridge_candidates": 6,
+    "reward_read": false,
+    "heldout_opened": false,
+    "provider_calls": 0,
+    "cost_nano_usd": 0
+  },
+  "fail_closed_rules": {
+    "exact_target_period_end": true,
+    "exact_target_duration": true,
+    "exact_requested_unit": true,
+    "management_midpoint_recomputed": true,
+    "seasonal_bridge_recomputed": true,
+    "growth_bridge_recomputed": true,
+    "unknown_outlook_kind_rejected": true,
+    "candidate_does_not_equal_prediction_acceptance": true
+  },
+  "source": {
+    "path": "tools/earnings_public_forecast_candidates.py",
+    "sha256": "4943be86c561de3460e53f3103ac2b97aa14ed20a000a85660717b27c3f1d167"
+  },
+  "tests": {
+    "path": "tests/test_earnings_public_forecast_candidates.py",
+    "sha256": "b9d5549e2e407be978ff302df7781e13978ce98f071ff3e5d9bc9b068467b177",
+    "focused_tests": 5,
+    "result": "PASS"
+  },
+  "development_decision": "TEST_PROMISING_IDEA",
+  "prediction_decision": "NOT_EVALUATED",
+  "plain_language": {
+    "what": "The program now separates ordinary public numbers from values that really bridge into the requested future period.",
+    "why": "The prior experiment proved that finding and validating numbers was not enough; the number must also explain how to move from known history to the future target.",
+    "observed": "Ten of 125 targets have a narrow, reproducible future bridge, yielding 16 candidates. Coverage is small but each candidate has an exact period, unit and arithmetic path.",
+    "next": "Freeze a small multi-branch Discovery comparison before seeing scores: guidance only, seasonal only, growth only, and two conservative combinations."
+  }
+}

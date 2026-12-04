@@ -1794,3 +1794,35 @@ The 3.80 parent remains the sole champion. The complete Level 32 candidate, cost
 **Next**
 
 Stop direct-value menus. The next small experiment must freeze an explicit forecast bridge from parent plus public growth or guidance to a future estimate, while keeping heldout sealed and reward unavailable during design.
+
+## Step 57: Build exact future-period candidates from frozen public filing packets
+
+- Event: `round18-foundation-057`
+- Status: `PASS`
+- Change layer(s): `research_process, predictor_H`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We kept only public numbers that explain how to move from known information into the exact future period being forecast.
+
+**Why**
+
+The last experiment found many correct numbers, but they were mostly about the past and therefore could not improve a future prediction.
+
+**What happened**
+
+Only ten targets have a real forecast bridge. That is much smaller than the old 94-target direct-number menu, but these candidates have the right temporal meaning.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The exact period/unit/arithmetic gates, 10-target coverage and 16 bounded forecast candidates persist as inputs to a frozen multi-branch Discovery comparison.
+
+**Next**
+
+Freeze guidance, seasonal and growth branches before reading any score, then evaluate all branches once on the same Discovery panel.
