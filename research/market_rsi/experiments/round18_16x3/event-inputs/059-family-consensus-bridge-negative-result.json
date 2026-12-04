@@ -1,0 +1,41 @@
+{
+  "event_id": "round18-foundation-059",
+  "experiment_id": "round18-16x3",
+  "step": "Evaluate frozen-family consensus support for public forecast bridges",
+  "status": "COMPLETE",
+  "change_layers": ["predictor_H", "evaluation", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-058", "advisor352-full-discovery@3.80"],
+  "observed_problem": "Level 35 showed that guidance and seasonal bridge types were harmful while growth adjustment tied, leaving no independent way to decide which specific bridge should replace the parent.",
+  "proposed_change": "Before scoring, require a bridge to share the parent's sign, move closer to the 15-family median and remain within one family interquartile width; exclude ambiguous cash-flow signs and preserve every other target.",
+  "expected_benefit": "Use independent forecast-family agreement to admit only bridge candidates supported by both public arithmetic and the existing ensemble distribution.",
+  "actual_result_or_uncertainty": "The frozen gate changed two targets and scored 3.78. CIK0000880807 fell from 4.0 to 3.5, no company improved and 24 tied.",
+  "what_persists": "The 3.80 parent remains champion. The exact family-consensus bridge rule is archived and must not be retuned on this observed loss.",
+  "plain_language": {
+    "what": "We kept only two public bridge values that also moved toward the middle of 15 existing model forecasts.",
+    "why": "Agreement from two separate-looking sources seemed safer than trusting a public bridge alone.",
+    "observed": "The rule still lost half a point on Broadwind and improved nothing. Model-family agreement was not truly independent evidence.",
+    "next": "Look for genuine historical walk-forward validation using earlier public periods. Do not hand-fix Broadwind from this reward result."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/059-family-consensus-bridge-negative-result.json",
+      "sha256": "db0bbab225f75088f15d25033c0e8978f32d6ee94bb3a5197b18eaa47fa7b6f3"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The complete-panel score isolated a 0.5-point loss in one company from exactly two score-blind consensus-supported target changes.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/059-family-consensus-bridge-negative-result.json",
+      "sha256": "db0bbab225f75088f15d25033c0e8978f32d6ee94bb3a5197b18eaa47fa7b6f3"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Audit public historical-observation depth and period structure for a possible walk-forward bridge validator before another prediction experiment."
+}

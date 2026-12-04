@@ -1858,3 +1858,35 @@ The 3.80 parent remains sole champion. Guidance, seasonal and combination recipe
 **Next**
 
 Use the existing forecast-family distribution as an independent support check. Do not tune these five branches against the score that was just observed.
+
+## Step 59: Evaluate frozen-family consensus support for public forecast bridges
+
+- Event: `round18-foundation-059`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_H, evaluation, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We kept only two public bridge values that also moved toward the middle of 15 existing model forecasts.
+
+**Why**
+
+Agreement from two separate-looking sources seemed safer than trusting a public bridge alone.
+
+**What happened**
+
+The rule still lost half a point on Broadwind and improved nothing. Model-family agreement was not truly independent evidence.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains champion. The exact family-consensus bridge rule is archived and must not be retuned on this observed loss.
+
+**Next**
+
+Look for genuine historical walk-forward validation using earlier public periods. Do not hand-fix Broadwind from this reward result.

@@ -529,3 +529,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/057-public-fore
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/058-public-forecast-bridge-discovery-result.json`
 
+## Level 36: Frozen-family consensus gate for public forecast bridges
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 35 showed that bridge type alone did not distinguish a useful replacement, motivating an independent agreement check against 15 frozen forecast families.
+- Score: **3.78**
+- Delta mean: **-0.02**
+- Improvement origin: `none` — The gate changed two targets, harmed CIK0000880807 by 0.5 point, improved no company and tied the other 24.
+- Decision: `retain_parent`
+
+**Research learning:** Cross-model family consensus is not independent accuracy evidence when the families share the same information and inductive biases. A plausible bridge can move toward their median and still reduce reward.
+
+**Used next:** Archive this exact rule without target repair. Require genuine public walk-forward validation across earlier periods before another bridge may enter a prediction child.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/059-family-consensus-bridge-negative-result.json`
+
