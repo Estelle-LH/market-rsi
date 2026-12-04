@@ -1,0 +1,3141 @@
+{
+  "evaluation_scope": "reused_25_company_125_target_discovery",
+  "heldout_opened": false,
+  "schema": "round18_target_mechanism_map_v1",
+  "summary": {
+    "accepted_local_mechanisms": 4,
+    "award_classes": {
+      "full": 89,
+      "half": 12,
+      "zero": 24
+    },
+    "companies": 25,
+    "eligibility_reason": "All 36 headroom targets have a completed disposition; reopen only on new public evidence or longer same-definition history.",
+    "headroom_targets": 36,
+    "headroom_with_complete_disposition": 36,
+    "immediately_eligible_for_same_panel_research": 0,
+    "mean": 3.8,
+    "points": 95.0,
+    "research_states": {
+      "accepted_local_mechanism": 4,
+      "full_award_no_headroom": 86,
+      "resolved_prescore_rejection": 13,
+      "resolved_retain_parent": 3,
+      "resolved_scored_no_advance": 19
+    },
+    "targets": 125
+  },
+  "target_answers_included": false,
+  "targets": [
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000003545",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Land Management and Other Operations - Land and Other Leasing revenue for the three months ended December 31, 2025",
+      "unit": "USD in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000003545",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Alico Citrus total operating expenses for the three months ended December 31, 2025",
+      "unit": "USD in thousands"
+    },
+    {
+      "accepted_mechanism": {
+        "marginal_points": "0.5",
+        "mechanism": "complete_cash_financing_cost_components",
+        "tier": "A_public_contract_arithmetic"
+      },
+      "award_class": "half",
+      "cik": "CIK0000003545",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Contractual interest plus unused-commitment fee less supported capitalized interest raised both development and strict branches; no further public component is identified.",
+        "status": "accepted_component_rule_still_half_award"
+      },
+      "kind": "amount",
+      "next_eligibility": "prospective_observation_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "accepted_local_mechanism",
+      "target_id": "T003",
+      "title": "Cash paid for interest, net of amounts capitalized for the three months ended December 31, 2025",
+      "unit": "USD in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000003545",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Net cash used in operating activities for the three months ended December 31, 2025",
+      "unit": "USD in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000003545",
+      "disposition": {
+        "category": "structural_transition",
+        "reason": "Citrus wind-down, Tropicana termination, retained 2025-26 trees, acreage scaling and inventory scaling do not yield one stable value.",
+        "status": "reject_no_unique_candidate"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T005",
+      "title": "Alico Citrus operating revenue for the three months ended December 31, 2025",
+      "unit": "USD in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000004457",
+      "disposition": null,
+      "kind": "count",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Average monthly square footage occupied for owned self-storage locations, nine months ended December 31, 2025",
+      "unit": "thousands of square feet"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000004457",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Depreciation expense - rental equipment, Moving and Storage, nine months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000004457",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Total interest expense for the nine months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000004457",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Other revenue, Moving and Storage segment, nine months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000004457",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Purchases of rental equipment, Moving and Storage, nine months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000017313",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Debt investments at fair value bearing a floating rate as of December 31, 2025",
+      "unit": "dollars in millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000017313",
+      "disposition": {
+        "category": "balance_metric",
+        "reason": "Historical September-to-December weighted-average EBITDA changes alternate sign; current parent already approximates robust carry.",
+        "status": "reject_unstable_delta"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T002",
+      "title": "Weighted average EBITDA of CSWC debt investments as of December 31, 2025",
+      "unit": "dollars in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000017313",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Interest expense for the nine months ended December 31, 2025",
+      "unit": "dollars in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000017313",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Aggregate interest income including PIK interest income and amortization of purchase discounts and fees for the three months ended December 31, 2025",
+      "unit": "dollars in millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000017313",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Latest disclosed unfunded-commitment balance carry reduced 3.80 to 3.78; historical September-to-December increments are unstable.",
+        "status": "tested_loss_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T005",
+      "title": "Total currently unfunded commitments as of December 31, 2025",
+      "unit": "dollars in millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000021076",
+      "disposition": null,
+      "kind": "percentage",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Gross margin for the three months ended December 31, 2025",
+      "unit": "percentage of net sales"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000021076",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Household segment net sales for the six months ended December 31, 2025",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000021076",
+      "disposition": null,
+      "kind": "percentage",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Weighted average effective interest rate on U.S. commercial paper balances as of December 31, 2025",
+      "unit": "weighted average effective interest rate"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000021076",
+      "disposition": null,
+      "kind": "per_share",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Diluted net earnings per share for the three months ended December 31, 2025",
+      "unit": "dollars per diluted share"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000021076",
+      "disposition": {
+        "category": "cash_flow",
+        "reason": "Backtested cumulative OCF bridge at 273.5m tied 3.80.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T005",
+      "title": "Net cash provided by operations for the six months ended December 31, 2025",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000037472",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 1,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Sales order backlog as of the quarter ended December 31, 2025, inclusive of estimated tariff surcharges",
+      "unit": "$ millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000037472",
+      "disposition": null,
+      "kind": "percentage",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 1,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Gross margin as a percent of net sales for the quarter ended December 31, 2025",
+      "unit": "% of net sales"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000037472",
+      "disposition": null,
+      "kind": "per_share",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 1,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Diluted earnings per share for the quarter ended December 31, 2025",
+      "unit": "$ per diluted share"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000037472",
+      "disposition": {
+        "category": "cash_flow",
+        "reason": "Cumulative bridge MAE about 8.21m was slightly worse than carry MAE about 7.78m.",
+        "status": "reject_historical_gate"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 1,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T004",
+      "title": "Net cash provided by operating activities for the six months ended December 31, 2025",
+      "unit": "$ thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000037472",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "operating exit": 1,
+          "outlook": 1,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Selling, general and administrative expenses for the three months ended December 31, 2025",
+      "unit": "$ thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000055242",
+      "disposition": {
+        "category": "segment_profit",
+        "reason": "Same-segment seasonal operating-income ratio tied 3.78 parent.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T001",
+      "title": "Metal Cutting segment operating income for the three months ended December 31, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000055242",
+      "disposition": {
+        "category": "working_capital",
+        "reason": "Same-period inventory cash-flow carry tied 3.78 parent.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T002",
+      "title": "Increase in inventories contributing to operating cash flow changes for the six months ended December 31, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000055242",
+      "disposition": {
+        "category": "margin",
+        "reason": "Historical gross-margin seasonal delta tied 3.78 parent.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "percentage",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T003",
+      "title": "Gross profit margin for the three months ended December 31, 2025",
+      "unit": "percent"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000055242",
+      "disposition": {
+        "category": "capital_spending",
+        "reason": "Cumulative capex increment bridge tied 3.78 parent.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T004",
+      "title": "Capital expenditures for the six months ended December 31, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000055242",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Infrastructure segment sales for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000057515",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 1,
+          "operating exit": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Foodservice national accounts net sales, three months ended December 31, 2025",
+      "unit": "dollars in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000057515",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 1,
+          "operating exit": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Retail frozen breads net sales, three months ended December 31, 2025",
+      "unit": "dollars in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000057515",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 1,
+          "operating exit": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Payments for property additions, six months ended December 31, 2025",
+      "unit": "dollars in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000057515",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 1,
+          "operating exit": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Retail segment operating income, three months ended December 31, 2025",
+      "unit": "dollars in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000057515",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 1,
+          "operating exit": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Foodservice segment operating income, three months ended December 31, 2025",
+      "unit": "dollars in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000063296",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Annual company EBITDA allocation and Q1/Q4 midpoint mechanisms fail against same-quarter carry.",
+        "status": "reject_historical_gate"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T001",
+      "title": "Memorialization segment adjusted EBITDA for the three months ended December 31, 2025",
+      "unit": "thousands of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000063296",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Net contract assets for projects recognized using the over time method at December 31, 2025",
+      "unit": "thousands of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000063296",
+      "disposition": {
+        "category": "capital_spending",
+        "reason": "Annual guidance allocation to fiscal Q1 tied current parent.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T003",
+      "title": "Capital expenditures cash outflow for the three months ended December 31, 2025",
+      "unit": "thousands of dollars; cash outflow shown in parentheses"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000063296",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Three-point interest-expense trend has MAE about 0.773m versus about 0.637m for carry.",
+        "status": "reject_historical_gate"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T004",
+      "title": "Interest expense, including RPA and factoring financing fees, for the three months ended December 31, 2025",
+      "unit": "thousands of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000063296",
+      "disposition": {
+        "category": "segment_revenue",
+        "reason": "Carry, annual growth and current-quarter event bridges did not reproduce a historically supported alternative.",
+        "status": "reject_no_reproducible_rule"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T005",
+      "title": "Industrial Technologies segment sales for the three months ended December 31, 2025",
+      "unit": "thousands of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000069633",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "gross profit on service revenues for the three months ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000069633",
+      "disposition": null,
+      "kind": "percentage",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "gross profit margin from equipment revenue for the three months ended December 31, 2025",
+      "unit": "% of equipment revenue"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000069633",
+      "disposition": {
+        "category": "revenue_growth",
+        "reason": "Door-locking six-month growth bridge has insufficient stable residual history.",
+        "status": "reject_volatile_bridge"
+      },
+      "kind": "percentage",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T003",
+      "title": "year-over-year percentage increase in door locking devices revenue for the six months ended December 31, 2025",
+      "unit": "% increase vs prior-year six-month period"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000069633",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "research and development expenses for the three months ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000069633",
+      "disposition": {
+        "category": "revenue_growth",
+        "reason": "Intrusion/access sequential ratios are regime-volatile and do not pass a robust baseline gate.",
+        "status": "reject_volatile_bridge"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T005",
+      "title": "year-over-year increase in sales of intrusion and access products for the three months ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000080420",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Same-market realized-growth persistence passed its historical gate and improved both branches; retain without neighboring-value search.",
+        "status": "accepted_rule_still_half_award"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_retain_parent",
+      "target_id": "T001",
+      "title": "Electric utility market revenue, first quarter Fiscal 2026",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000080420",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Net cash provided by operating activities, first quarter Fiscal 2026",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000080420",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Gross profit, first quarter Fiscal 2026",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000080420",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Latest disclosed next-twelve-month backlog carry reduced 3.80 to 3.78; historical September-to-December changes are unstable.",
+        "status": "tested_loss_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T004",
+      "title": "Backlog expected to be recognized as revenue within the next twelve months as of December 31, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000080420",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Revenue recognized during first quarter Fiscal 2026 from contract liabilities outstanding at September 30, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000090896",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "U.S. manufacturing and retail average home selling price for the three months ended December 27, 2025",
+      "unit": "thousands of U.S. dollars per home"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000090896",
+      "disposition": {
+        "category": "segment_revenue",
+        "reason": "Latest sequential Canadian volume/ASP bridge has historical MAE about 4.85m versus about 2.83m for prior-Q3 carry, so the component mechanism fails before scoring.",
+        "status": "reject_historical_gate"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T002",
+      "title": "Canadian manufacturing net sales for the three months ended December 27, 2025",
+      "unit": "thousands of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000090896",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "manufacturing backlog, defined as unfilled U.S. and Canadian manufacturing orders, at December 27, 2025",
+      "unit": "millions of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000090896",
+      "disposition": {
+        "category": "segment_profit",
+        "reason": "Recent acquisition-regime U.S. EBITDA ratio candidate 110.488m tied 3.80.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T004",
+      "title": "U.S. Factory-built Housing EBITDA for the three months ended December 27, 2025",
+      "unit": "thousands of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000090896",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "average outstanding floor plan payable for the three months ended December 27, 2025",
+      "unit": "thousands of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000100493",
+      "disposition": null,
+      "kind": "percentage",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Beef segment sales volume change, Q1 fiscal 2026 vs Q1 fiscal 2025",
+      "unit": "percent change in Beef sales volume versus prior-year quarter"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000100493",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Prepared Foods segment sales, Q1 fiscal 2026",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000100493",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Chicken segment sales to external customers, Q1 fiscal 2026",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000100493",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Beef segment retail sales to external customers, Q1 fiscal 2026",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000100493",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Fiscal-2026 guidance midpoint times the two-year median Q1 share produced 225m but reduced 3.80 to 3.78; the two-point allocation history is too short.",
+        "status": "tested_loss_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 1
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T005",
+      "title": "Cash outflow for additions to property, plant and equipment, Q1 fiscal 2026",
+      "unit": "millions of dollars; cash flow statement outflow"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000278166",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Consumer loan originations for the nine months ended December 27, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000278166",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Direct premiums written for the nine months ended December 27, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000278166",
+      "disposition": null,
+      "kind": "count",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Factory-built homes sold to independent retailers, builders, communities and developers for the nine months ended December 27, 2025",
+      "unit": "homes"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000278166",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Net incurred losses during the period for the nine months ended December 27, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000278166",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Factory-built housing segment capital expenditures for the nine months ended December 27, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000310354",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Electronics Group income from operations for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000310354",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Engineering Technologies Group net sales for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000310354",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Expenditures for property, plant, and equipment for the six months ended December 31, 2025",
+      "unit": "USD thousands, cash outflow"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000310354",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Scientific net sales for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000310354",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Engraving Services net sales for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000352991",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "ANV lease segment income for the three months ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000352991",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Professional expenses for the six months ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000352991",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Net cash provided by operating activities for the six months ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000352991",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Current Q1 G&A plus latest same-definition Q2 increment reduced 3.80 to 3.78 despite a recent rolling advantage over a median increment.",
+        "status": "tested_loss_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T004",
+      "title": "General and administrative expenses for the six months ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": {
+        "marginal_points": "0.5",
+        "mechanism": "latest_increment_cumulative_bridge",
+        "tier": "B_short_rolling_history"
+      },
+      "award_class": "full",
+      "cik": "CIK0000352991",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "prospective_observation_only",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "accepted_local_mechanism",
+      "target_id": "T005",
+      "title": "Expenses paid on behalf of the Company by a related party for the six-month period ended December 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000724004",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Clinical Genomics division revenues, three months ended December 31, 2025",
+      "unit": "$ in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000724004",
+      "disposition": {
+        "category": "segment_revenue",
+        "reason": "Both median and latest same-segment sequential ratios tied 3.78.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T002",
+      "title": "Biopharmaceutical Development hardware and software revenues, three months ended December 31, 2025",
+      "unit": "$ in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000724004",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Sterilization and Disinfection Control division gross profit, three months ended December 31, 2025",
+      "unit": "$ in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000724004",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Net cash provided by operating activities, nine months ended December 31, 2025",
+      "unit": "$ in thousands"
+    },
+    {
+      "accepted_mechanism": {
+        "marginal_points": "1.0",
+        "mechanism": "segment_gross_profit_seasonal_ratio",
+        "tier": "B_short_rolling_history"
+      },
+      "award_class": "full",
+      "cik": "CIK0000724004",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "prospective_observation_only",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "accepted_local_mechanism",
+      "target_id": "T005",
+      "title": "Calibration Solutions division gross profit, three months ended December 31, 2025",
+      "unit": "$ in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000831378",
+      "disposition": {
+        "category": "cash_flow",
+        "reason": "Six-month OCF differs between filing table and narrative; historical Q3 increments are unstable.",
+        "status": "reject_inconsistent_source_and_volatile_increment"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T001",
+      "title": "Net cash used in operating activities for the nine months ended October 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000831378",
+      "disposition": {
+        "category": "net_loss",
+        "reason": "Historical Q2-to-Q3 loss improvements imply nearly the current parent.",
+        "status": "reject_parent_already_robust"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T002",
+      "title": "Net loss amount for the three months ended October 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000831378",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Amount due to Mr. Chen Yanghang (Shareholder & director) as of October 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000831378",
+      "disposition": {
+        "category": "half_award",
+        "reason": "July-to-October accrued-liability deltas alternate sharply; a rolling median is worse than direct balance carry.",
+        "status": "reject_historical_gate"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T004",
+      "title": "Accrued liabilities as of October 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000831378",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Negative retained earnings as of October 31, 2025",
+      "unit": "USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000849146",
+      "disposition": {
+        "category": "expense_rate",
+        "reason": "Historical commissions seasonal delta tied 3.78.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "percentage",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T001",
+      "title": "Commissions and incentives expense as a percentage of revenue, three months ended December 31, 2025",
+      "unit": "percent of revenue"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000849146",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Asia/Pacific & Europe total revenue, three months ended December 31, 2025",
+      "unit": "USD in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000849146",
+      "disposition": {
+        "category": "margin",
+        "reason": "Historical gross-margin seasonal delta tied 3.78.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "percentage",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T003",
+      "title": "Gross profit percentage, three months ended December 31, 2025",
+      "unit": "gross profit percentage"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000849146",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Protandim product line revenue, three months ended December 31, 2025",
+      "unit": "USD in thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000849146",
+      "disposition": null,
+      "kind": "count",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Americas active accounts as of December 31, 2025",
+      "unit": "active accounts, rounded to nearest thousand"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000854775",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 1,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Annualized Recurring Revenue (ARR) as of December 31, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000854775",
+      "disposition": null,
+      "kind": "bps",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 1,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "IoT Solutions operating income margin increase for the first quarter of fiscal 2026 versus the first quarter of fiscal 2025",
+      "unit": "basis points"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000854775",
+      "disposition": {
+        "category": "balance_metric",
+        "reason": "Contract-liability seasonal ratio tied current parent.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 1,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T003",
+      "title": "Contract liabilities as of December 31, 2025",
+      "unit": "USD millions"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000854775",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 1,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Adjusted EBITDA for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000854775",
+      "disposition": {
+        "category": "cash_flow",
+        "reason": "OCF-minus-adjusted-EBITDA residual trend candidate 45.2205m tied 3.80.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 1,
+          "outlook": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 3,
+        "historical_periods": 3,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T005",
+      "title": "Net cash provided by operating activities for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000876523",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "debt change": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "U.S. Pawn pawn service charges for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000876523",
+      "disposition": {
+        "category": "segment_profit",
+        "reason": "January 2 Founders acquisition occurred after target quarter and cannot be back-cast into Latin America contribution.",
+        "status": "reject_post_period_event"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "debt change": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_prescore_rejection",
+      "target_id": "T002",
+      "title": "Latin America Pawn segment contribution for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0000876523",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Five-year same-quarter replay favored the latest 37% carry, but that candidate reduced 3.80 to 3.78; retain 37.5% parent without neighboring-value search.",
+        "status": "tested_loss_revert"
+      },
+      "kind": "percentage",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "debt change": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T003",
+      "title": "U.S. Pawn gross margin on merchandise sales for the three months ended December 31, 2025",
+      "unit": "percent"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000876523",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "debt change": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Latin America Pawn merchandise sales gross profit for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000876523",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "debt change": 2,
+          "operating exit": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Loans made in investing activities for the three months ended December 31, 2025",
+      "unit": "USD thousands"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000880807",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Wind business segment revenue for the nine months ended December 31, 2025",
+      "unit": "millions of USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000880807",
+      "disposition": {
+        "category": "cash_flow",
+        "reason": "Nine-month OCF cumulative increment candidate tied 3.78.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T002",
+      "title": "Net cash provided by operating activities for the nine months ended December 31, 2025",
+      "unit": "millions of USD"
+    },
+    {
+      "accepted_mechanism": {
+        "marginal_points": "0.5",
+        "mechanism": "same_business_latest_period_cumulative_bridge",
+        "tier": "A_public_period_identity"
+      },
+      "award_class": "full",
+      "cik": "CIK0000880807",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "prospective_observation_only",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "accepted_local_mechanism",
+      "target_id": "T003",
+      "title": "NWL revenue contributed for the nine months ended December 31, 2025",
+      "unit": "millions of USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000880807",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Outstanding performance obligations expected to be recognized in the next twelve months as of December 31, 2025",
+      "unit": "millions of USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000880807",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Cost of revenues for the nine months ended December 31, 2025",
+      "unit": "millions of USD"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000927653",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Prescription Technology Solutions (RxTS) revenue increase for the nine months ended December 31, 2025 versus the same prior-year period",
+      "unit": "USD millions increase versus prior-year nine-month period"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000927653",
+      "disposition": null,
+      "kind": "count",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Weighted-average diluted common shares outstanding for the three months ended December 31, 2025",
+      "unit": "million diluted weighted-average common shares"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000927653",
+      "disposition": null,
+      "kind": "percentage",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Medical-Surgical Solutions segment operating profit margin for the nine months ended December 31, 2025",
+      "unit": "percent segment operating profit margin"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000927653",
+      "disposition": null,
+      "kind": "percentage",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Prescription Technology Solutions segment operating profit margin for the three months ended December 31, 2025",
+      "unit": "percent segment operating profit margin"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000927653",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "outlook": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "North American Pharmaceutical revenue increase for the nine months ended December 31, 2025 versus the same prior-year period",
+      "unit": "USD billions increase versus prior-year nine-month period"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000936528",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Loan originations for the three months ended December 31, 2025",
+      "unit": "dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000936528",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Unfunded loan commitments balance at December 31, 2025",
+      "unit": "dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000936528",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T003",
+      "title": "Loans less than 90 days delinquent but classified as substandard at December 31, 2025",
+      "unit": "dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000936528",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Time deposits decrease during the three months ended December 31, 2025",
+      "unit": "dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000936528",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Principal repayments and maturities of available-for-sale securities during the three months ended December 31, 2025",
+      "unit": "dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000946581",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Recurrent consumer spending net revenue for the three months ended December 31, 2025",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000946581",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T002",
+      "title": "Console net revenue recognized for the three months ended December 31, 2025",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "zero",
+      "cik": "CIK0000946581",
+      "disposition": {
+        "category": "margin",
+        "reason": "Parent 58.9346% exactly reflects Q3 GAAP revenue midpoint 1595m and cost midpoint 655m; no superior pre-cutoff public signal.",
+        "status": "retain_direct_guidance_despite_zero"
+      },
+      "kind": "percentage",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 1
+      },
+      "research_state": "resolved_retain_parent",
+      "target_id": "T003",
+      "title": "Gross profit as a percentage of net revenue for the three months ended December 31, 2025",
+      "unit": "percent of net revenue"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000946581",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Selling and marketing expenses for the three months ended December 31, 2025",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0000946581",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {},
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 1
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Net Bookings for the three months ended December 31, 2025",
+      "unit": "millions of dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0001002638",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T001",
+      "title": "Enterprise cloud bookings for the three months ended December 31, 2025",
+      "unit": "millions of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0001002638",
+      "disposition": {
+        "category": "half_award",
+        "reason": "Four-year fiscal-Q2/Q1 adjusted-EBITDA median ratio produces 526.13m and ties 3.80.",
+        "status": "tested_tie_revert"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_scored_no_advance",
+      "target_id": "T002",
+      "title": "Adjusted EBITDA for the three months ended December 31, 2025",
+      "unit": "millions of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "half",
+      "cik": "CIK0001002638",
+      "disposition": {
+        "category": "half_award",
+        "reason": "The parent is naturally reconstructed from current Q1 OCF plus the latest Q2 increment; 485m lacks a unique public derivation and remains rejected.",
+        "status": "retain_latest_increment_rule"
+      },
+      "kind": "amount",
+      "next_eligibility": "new_public_component_event_or_longer_same_definition_history_only",
+      "points_awarded": 0.5,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": true,
+        "historical_observations": 2,
+        "historical_periods": 2,
+        "outlook_candidates": 0
+      },
+      "research_state": "resolved_retain_parent",
+      "target_id": "T003",
+      "title": "Operating cash flow for the six months ended December 31, 2025",
+      "unit": "millions of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0001002638",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 0,
+        "historical_periods": 0,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T004",
+      "title": "Research and development expense for the three months ended December 31, 2025",
+      "unit": "thousands of U.S. dollars"
+    },
+    {
+      "accepted_mechanism": null,
+      "award_class": "full",
+      "cik": "CIK0001002638",
+      "disposition": null,
+      "kind": "amount",
+      "next_eligibility": "none_full_award",
+      "points_awarded": 1.0,
+      "public_evidence_shape": {
+        "event_categories": {
+          "business combination": 2,
+          "operating exit": 2,
+          "sale or disposal": 2
+        },
+        "forecast_families": 10,
+        "has_cumulative_bridge": false,
+        "historical_observations": 4,
+        "historical_periods": 4,
+        "outlook_candidates": 0
+      },
+      "research_state": "full_award_no_headroom",
+      "target_id": "T005",
+      "title": "Interest expense related to total outstanding debt for the three months ended December 31, 2025",
+      "unit": "thousands of U.S. dollars"
+    }
+  ]
+}

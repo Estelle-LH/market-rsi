@@ -502,17 +502,17 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/056-bounded-dir
 ## Level 34: Exact public future-period bridge construction
 
 - Prediction parent: `advisor352-full-discovery@3.80`
-- Memory trigger: Level 33 exposed 668 valid public numbers but selected none because direct historical values did not answer future-period questions.
+- Memory trigger: Level 33 showed that valid direct public values usually did not answer the future-period target, so candidate extraction needed an explicit forecast bridge.
 - Score: **3.80**
 - Delta mean: **0.00**
-- Improvement origin: `none` — Offline candidate construction only; no provider call or prediction evaluation occurred.
+- Improvement origin: `none` — Offline candidate construction only; no provider call or candidate prediction was scored.
 - Decision: `retain_parent`
 
-**Research learning:** Public value extraction and future forecasting are distinct. Exact management ranges and reproducible seasonal/growth arithmetic provide a narrow forecast bridge for 10 of 125 targets; the other 115 correctly receive no candidate.
+**Research learning:** Exact management ranges and reproducible seasonal or growth arithmetic produced a narrow future-period bridge for 10 of 125 targets, while the other 115 correctly received no candidate.
 
-**Used next:** Freeze a score-blind five-branch comparison that isolates guidance, seasonal and growth mechanisms before any Discovery score is read.
+**Used next:** Freeze a score-blind comparison that isolates guidance, seasonal and growth mechanisms before reading another Discovery score.
 
-Evidence: `research/market_rsi/experiments/round18_16x3/evidence/057-public-forecast-bridge-builder.json`
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/057-public-forecast-bridge-builder.json` (`b7c323dbee563ab3e2e5cb7319543413fb8db2616433c644c98b3221a41f7b3e`)
 
 ## Level 35: Frozen public forecast-bridge mechanism comparison
 
@@ -523,26 +523,26 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/057-public-fore
 - Improvement origin: `none` — Management guidance scored 3.76, seasonal bridge 3.78, growth-adjusted bridge 3.80, and the two guidance combinations scored 3.74 and 3.76.
 - Decision: `retain_parent`
 
-**Research learning:** Exact public guidance and seasonality are not automatically superior to the 3.80 ensemble parent. Growth-adjusted bridges changed four targets without visible gain or harm, so safety at company-score resolution is not prediction improvement.
+**Research learning:** Exact public guidance and seasonality are not automatically superior to the ensemble parent. A company-score tie is safety evidence, not prediction improvement.
 
-**Used next:** Stop direct guidance, seasonal and combination recipes. Before another score or provider call, require independent agreement between a bridge candidate and the frozen forecast-family distribution.
+**Used next:** Stop direct guidance and combination recipes; require an independent pre-target validation signal before another bridge may replace the parent.
 
-Evidence: `research/market_rsi/experiments/round18_16x3/evidence/058-public-forecast-bridge-discovery-result.json`
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/058-public-forecast-bridge-discovery-result.json` (`c80a50e4b0ddff2b004d024a351d777a9eb5b6b9a61a82d4ddb237fc810aae48`)
 
 ## Level 36: Frozen-family consensus gate for public forecast bridges
 
 - Prediction parent: `advisor352-full-discovery@3.80`
-- Memory trigger: Level 35 showed that bridge type alone did not distinguish a useful replacement, motivating an independent agreement check against 15 frozen forecast families.
+- Memory trigger: Level 35 showed that bridge type alone did not distinguish a useful replacement, motivating an agreement check against the frozen forecast families.
 - Score: **3.78**
 - Delta mean: **-0.02**
-- Improvement origin: `none` — The gate changed two targets, harmed CIK0000880807 by 0.5 point, improved no company and tied the other 24.
+- Improvement origin: `none` — The gate changed two targets, harmed one company by 0.5 point, improved none and tied the other 24.
 - Decision: `retain_parent`
 
-**Research learning:** Cross-model family consensus is not independent accuracy evidence when the families share the same information and inductive biases. A plausible bridge can move toward their median and still reduce reward.
+**Research learning:** Forecast-family consensus is not independent accuracy evidence when the families share information and inductive biases.
 
-**Used next:** Archive this exact rule without target repair. Require genuine public walk-forward validation across earlier periods before another bridge may enter a prediction child.
+**Used next:** Archive this exact consensus rule and require genuine public walk-forward validation before another bridge enters a prediction child.
 
-Evidence: `research/market_rsi/experiments/round18_16x3/evidence/059-family-consensus-bridge-negative-result.json`
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/059-family-consensus-bridge-negative-result.json` (`db0bbab225f75088f15d25033c0e8978f32d6ee94bb3a5197b18eaa47fa7b6f3`)
 
 ## Level 37: Public historical walk-forward candidate construction
 
@@ -553,24 +553,39 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/059-family-cons
 - Improvement origin: `none` — Offline public-history validation only; no candidate prediction was scored.
 - Decision: `retain_parent`
 
-**Research learning:** The two-window all-wins gate is highly selective: only CIK0000880807/T001 among 125 targets supports any method, producing three method-distinct candidates. Historical validation coverage is real but very sparse.
+**Research learning:** The two-window all-wins gate was highly selective: only one of 125 targets supported any tested method, producing three distinct candidates.
 
-**Used next:** Freeze linear-trend, last-growth and median-growth as three children before scoring. If all fail, record structural nonstationarity rather than tuning this target.
+**Used next:** Freeze linear trend, last growth and median growth as three children; if all fail, record structural nonstationarity instead of tuning the target.
 
-Evidence: `research/market_rsi/experiments/round18_16x3/evidence/060-public-walkforward-candidate-builder.json`
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/060-public-walkforward-candidate-builder.json` (`27058690889d1a4e5e0961eb2a8cbb103f0ca94f46758bf7c5528c1e18718413`)
 
 ## Level 38: Three frozen public walk-forward extrapolators
 
 - Prediction parent: `advisor352-full-discovery@3.80`
 - Memory trigger: Level 37 found one target with two strict historical walk-forward wins and three method-distinct next-period candidates.
-- Score: **3.78** best child
-- Delta mean: **-0.02** best child
-- Improvement origin: `none` — Linear trend scored 3.76; last-growth and median-growth each scored 3.78. Every method harmed the same company and improved none.
+- Score: **3.78**
+- Delta mean: **-0.02**
+- Improvement origin: `none` — Linear trend scored 3.76; last-growth and median-growth each scored 3.78; every method harmed the same company and improved none.
 - Decision: `retain_parent`
 
-**Research learning:** Historical validation can still fail under a structural break. Two earlier wins captured a persistent growth regime but did not establish 2025 regime stability.
+**Research learning:** Two historical walk-forward wins did not protect against a 2025 structural break. Historical success is not current regime stability.
 
-**Used next:** Archive all three methods for this target. Any later time-series transfer must have an explicit public structural-break gate and must search beyond this resolved Broadwind trajectory.
+**Used next:** Archive all three methods for this target and require an explicit public regime-stability check before any later trend extrapolator.
 
-Evidence: `research/market_rsi/experiments/round18_16x3/evidence/061-public-walkforward-negative-result.json`
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/061-public-walkforward-negative-result.json` (`f01838e01eed9560410aec229223d2885e8aff134d477f3d5e006b8d14152201`)
+
+## Level 39: Complete 125-target mechanism map and Discovery review freeze
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Levels 20 through 38 disposed every known point of score headroom and later mechanism tests produced ties or losses rather than a new advance.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Research-process consolidation only; no new prediction or score evaluation occurred.
+- Decision: `retain_parent`
+
+**Research learning:** All 36 headroom targets now have explicit dispositions, so another same-panel mutation without new evidence would be reward tuning rather than a new scientific test.
+
+**Used next:** Pause same-panel mutation, jointly review the four accepted mechanisms and freeze a prospective protocol before observing any new outcome.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/062-complete-target-map-review-checkpoint.json` (`e27cbbf7489905a4d08abbb0b53bff0e4c454a2f2a1a7525cdee449ccb0c9731`)
 

@@ -1,0 +1,49 @@
+{
+  "schema": "round18_complete_target_map_review_v1",
+  "event_id": "round18-foundation-062",
+  "status": "REVIEW_CHECKPOINT_COMPLETE",
+  "prediction_parent": {
+    "id": "advisor352-full-discovery@3.80",
+    "score": 3.8,
+    "points": 95.0
+  },
+  "evaluation_scope": "reused_25_company_125_target_discovery",
+  "target_map": {
+    "path": "research/market_rsi/experiments/round18_16x3/analysis/target-mechanism-map.json",
+    "sha256": "5f545e263a54dca2f98a7a251b4fc73f9cf5e9dc42ea7ae9d7755a3608c8745b"
+  },
+  "readable_map": {
+    "path": "research/market_rsi/experiments/round18_16x3/analysis/target-mechanism-map.md",
+    "sha256": "e3565b46521f1a0a36af34c5a6e00f021fa879934e312d81b4554cbde0664c40"
+  },
+  "review_checkpoint": {
+    "path": "research/market_rsi/experiments/round18_16x3/analysis/REVIEW-CHECKPOINT-20261204.md",
+    "sha256": "277bdd11226407824576490fa05b7814e7083c9cf78fbd0a1abcae3714ddc200"
+  },
+  "counts": {
+    "companies": 25,
+    "targets": 125,
+    "full_award": 89,
+    "half_award": 12,
+    "zero_award": 24,
+    "accepted_local_mechanisms": 4,
+    "headroom_targets": 36,
+    "headroom_targets_with_disposition": 36,
+    "immediately_eligible_same_panel_targets": 0
+  },
+  "decision": {
+    "prediction_champion": "advisor352-full-discovery@3.80",
+    "prediction_decision": "RETAIN_PARENT",
+    "same_panel_mutation": "PAUSE_PENDING_JOINT_REVIEW",
+    "recommended_next_phase": "PRE_REGISTERED_PROSPECTIVE_VALIDATION"
+  },
+  "controls": {
+    "heldout_opened": false,
+    "target_answers_in_map": false,
+    "provider_calls": 0,
+    "cost_nano_usd": 0,
+    "prediction_scoring_performed": false
+  },
+  "research_learning": "The Discovery phase has reached a scientifically complete review boundary: all score headroom is explicitly disposed, four accepted gains are mechanism-attributed, and further same-panel mutation requires genuinely new evidence rather than another value recipe.",
+  "next_action": "Review the four mechanisms and freeze a prospective protocol before any new outcome or sealed panel is observed."
+}

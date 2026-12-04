@@ -1634,3 +1634,355 @@ The exact proof schema, five allowed arithmetic operations, public evidence chec
 **Next**
 
 Connect this exact verifier to a new structured model output, test the full abstention path, freeze a new proposal and only then decide whether another paid run is justified.
+
+## Step 52: Freeze the machine-verified public amount-proof profile
+
+- Event: `round18-foundation-052`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We connected the model to a strict checkpoint: it may suggest a new number, but code independently checks the cited public numbers and arithmetic before the number is allowed into the candidate.
+
+**Why**
+
+The previous model-only instruction sounded careful but still lost. The research loop needs to distinguish a plausible sentence from a calculation that can actually be reproduced.
+
+**What happened**
+
+The complete offline path accepts a correct 10 minus 3 proof, rejects an incorrect result and preserves 3.80 whenever a decision is missing, duplicated or malformed.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The exact Level 29 proposal, prompt hash, typed proof profile, deterministic verifier, fail-closed audit fields, 3.80 parent and heldout-sealed controls persist as the only next machine-verified amount experiment.
+
+**Next**
+
+Commit the frozen profile, rerun the full regression suite, then create a zero-call immutable live plan. Only after that preflight passes should the full 25-company candidate be considered.
+
+## Step 53: Complete and score the machine-verified amount-proof experiment
+
+- Event: `round18-foundation-053`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `attributed`
+- Cost: `$3.527510000`
+
+**What we did**
+
+We ran the full formal experiment. The system did not break: every company completed, every call settled and the candidate was scored once.
+
+**Why**
+
+We needed to learn whether a strict, checkable calculation rule could safely improve 3.80 instead of trusting another careful-sounding prompt.
+
+**What happened**
+
+The rule was safe but too conservative. The model retained all 125 parent values, so the score stayed exactly 3.80 and no prediction improvement occurred.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains the sole champion. The complete Level 29 candidate, exact cost, zero-change score and over-conservative abstention finding remain evidence; this exact proof-generation recipe is resolved and stopped.
+
+**Next**
+
+Keep 3.80 and stop this exact recipe. The next small mechanism should build arithmetic candidates deterministically from already opened public spans and then use the same verifier; do not weaken the verifier after seeing this tie.
+
+## Step 54: Build bounded direct candidates from already opened public evidence
+
+- Event: `round18-foundation-054`
+- Status: `PASS`
+- Change layer(s): `research_process, data`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made the program do the mechanical part first: find public numbers that already match the year, metric words and unit, then package them as checkable options.
+
+**Why**
+
+The previous model saw the evidence but had to invent the entire proof format itself, so it chose not to change anything 125 times.
+
+**What happened**
+
+The program found checkable options for 94 targets, and all 707 options passed the existing verifier. This is an extraction capability, not a score improvement.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The bounded extraction rules, same-scale restriction, 8-candidate maximum, 94-target coverage and zero-reward offline audit persist as the sole input to a possible later selection experiment.
+
+**Next**
+
+Freeze a model-selection profile that can choose only parent or one of these options. Keep extraction and verification unchanged during the complete evaluation.
+
+## Step 55: Freeze the parent-or-bounded-candidate selection profile
+
+- Event: `round18-foundation-055`
+- Status: `PASS`
+- Change layer(s): `execution_harness, research_process`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We converted the extracted public numbers into a controlled menu. The model cannot invent a new number; it can only keep 3.80's value or choose one listed option.
+
+**Why**
+
+This directly applies the previous lesson: help the model construct a proof, but do not weaken the final safety check.
+
+**What happened**
+
+Offline tests accept a valid listed value, reject an unknown choice and preserve the parent whenever the selection is malformed.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The exact Level 32 proposal, prompt, 8-candidate limit, parent-or-candidate output space, deterministic proof construction, unchanged verifier and 3.80 parent persist as the next live research question.
+
+**Next**
+
+Commit the frozen profile, pass the complete regression suite, create an immutable zero-call plan and then run the full panel without changing the menu builder or verifier.
+
+## Step 56: Complete and score the bounded direct-candidate selection experiment
+
+- Event: `round18-foundation-056`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, data, evaluation`
+- Attribution: `attributed`
+- Cost: `$3.551967500`
+
+**What we did**
+
+We ran the full controlled-menu experiment. It completed cleanly, but the model rejected every listed public number and kept all parent values.
+
+**Why**
+
+This isolated whether proof formatting was the reason for universal abstention. The model no longer had to invent a number or proof.
+
+**What happened**
+
+Even with 668 checkable options, the score remained 3.80 because current or historical public values were not direct answers to future forecast targets.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains the sole champion. The complete Level 32 candidate, cost, 668-candidate audit and universal parent-selection result persist; direct-value selection is resolved and stopped.
+
+**Next**
+
+Stop direct-value menus. The next small experiment must freeze an explicit forecast bridge from parent plus public growth or guidance to a future estimate, while keeping heldout sealed and reward unavailable during design.
+
+## Step 57: Build exact future-period candidates from frozen public filing packets
+
+- Event: `round18-foundation-057`
+- Status: `PASS`
+- Change layer(s): `research_process, predictor_H`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We kept only public numbers that explain how to move from known information into the exact future period being forecast.
+
+**Why**
+
+The last experiment found many correct numbers, but they were mostly about the past and therefore could not improve a future prediction.
+
+**What happened**
+
+Only ten targets have a real forecast bridge. That is much smaller than the old 94-target direct-number menu, but these candidates have the right temporal meaning.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The exact period/unit/arithmetic gates, 10-target coverage and 16 bounded forecast candidates persist as inputs to a frozen multi-branch Discovery comparison.
+
+**Next**
+
+Freeze guidance, seasonal and growth branches before reading any score, then evaluate all branches once on the same Discovery panel.
+
+## Step 58: Evaluate five frozen public forecast-bridge branches
+
+- Event: `round18-foundation-058`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_H, evaluation, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We compared five fixed ways of using the new public forecast bridges, changing only the small set of targets each rule covered.
+
+**Why**
+
+This isolates whether guidance, seasonality or growth is responsible instead of mixing them into one opaque change.
+
+**What happened**
+
+Guidance and seasonality made the score worse. Growth changed four forecasts safely but did not add points. The parent stays at 3.80.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains sole champion. Guidance, seasonal and combination recipes are stopped. Growth adjustment remains a non-promoted tie and cannot be called an improvement.
+
+**Next**
+
+Use the existing forecast-family distribution as an independent support check. Do not tune these five branches against the score that was just observed.
+
+## Step 59: Evaluate frozen-family consensus support for public forecast bridges
+
+- Event: `round18-foundation-059`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_H, evaluation, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We kept only two public bridge values that also moved toward the middle of 15 existing model forecasts.
+
+**Why**
+
+Agreement from two separate-looking sources seemed safer than trusting a public bridge alone.
+
+**What happened**
+
+The rule still lost half a point on Broadwind and improved nothing. Model-family agreement was not truly independent evidence.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains champion. The exact family-consensus bridge rule is archived and must not be retuned on this observed loss.
+
+**Next**
+
+Look for genuine historical walk-forward validation using earlier public periods. Do not hand-fix Broadwind from this reward result.
+
+## Step 60: Build candidates only after two strict public walk-forward wins
+
+- Event: `round18-foundation-060`
+- Status: `PASS`
+- Change layer(s): `research_process, predictor_H`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made each forecasting rule prove itself on two earlier years before allowing it to predict 2025.
+
+**Why**
+
+A plausible formula or agreement among models did not predict accuracy; earlier real outcomes are a stronger test.
+
+**What happened**
+
+The test is very selective: only one target passed, with three different trend methods. No current answer or score was used to choose it.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `test_promising_idea`.
+
+**What persists**
+
+The same-measure, same-period, unit-normalized all-windows gate and its one-target three-candidate output persist for a frozen comparison.
+
+**Next**
+
+Freeze and score the three methods once. If they fail, treat the company as structurally changed instead of tuning it.
+
+## Step 61: Evaluate three frozen public historical walk-forward methods
+
+- Event: `round18-foundation-061`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_H, evaluation, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tried three trend rules that had each won on two earlier historical simulations.
+
+**Why**
+
+This was the strongest reward-independent evidence available after guidance and model consensus failed.
+
+**What happened**
+
+All three lost on the current Broadwind target. The past growth regime did not continue into 2025.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains champion. All three walk-forward methods are archived for this target, and a future trend method must explicitly test regime stability.
+
+**Next**
+
+Add a public structural-break check before future trend extrapolation and search for a new mechanism on other unresolved targets.
+
+## Step 62: Complete the 125-target mechanism map and freeze a joint review checkpoint
+
+- Event: `round18-foundation-062`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made one complete map of every target, its current points, what was already tried and what evidence would be needed to reopen it.
+
+**Why**
+
+Without this map, another branch could look active while merely repeating a resolved idea or tuning against the same score.
+
+**What happened**
+
+Every one of the 36 targets with score headroom has already been resolved or rejected. There is no honest same-panel child to run immediately.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The 3.80 candidate remains the sole prediction champion. The complete target map, 39-level trajectory and joint review agenda persist as the gate for any next research phase.
+
+**Next**
+
+Review the four accepted mechanisms together and freeze a prospective protocol before looking at any new outcome.

@@ -1,0 +1,41 @@
+{
+  "event_id": "round18-foundation-062",
+  "experiment_id": "round18-16x3",
+  "step": "Complete the 125-target mechanism map and freeze a joint review checkpoint",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-061", "advisor352-full-discovery@3.80"],
+  "observed_problem": "The champion and individual experiments were logged, but there was no single validated map showing whether any of the 125 targets still had scientifically eligible same-panel work.",
+  "proposed_change": "Join the frozen panel, point awards, all half- and zero-award dispositions and the four accepted mechanisms into one answer-free target map, then use it to define the review boundary.",
+  "expected_benefit": "Prevent repeated same-panel value recipes, make every remaining score gap auditable and distinguish a complete Discovery checkpoint from unseen-company confirmation.",
+  "actual_result_or_uncertainty": "The map validated 25 companies and 125 targets: 89 full, 12 half and 24 zero. All 36 headroom targets have explicit dispositions, four local mechanisms remain accepted and zero same-panel targets are immediately eligible without new evidence.",
+  "what_persists": "The 3.80 candidate remains the sole prediction champion. The complete target map, 39-level trajectory and joint review agenda persist as the gate for any next research phase.",
+  "plain_language": {
+    "what": "We made one complete map of every target, its current points, what was already tried and what evidence would be needed to reopen it.",
+    "why": "Without this map, another branch could look active while merely repeating a resolved idea or tuning against the same score.",
+    "observed": "Every one of the 36 targets with score headroom has already been resolved or rejected. There is no honest same-panel child to run immediately.",
+    "next": "Review the four accepted mechanisms together and freeze a prospective protocol before looking at any new outcome."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/062-complete-target-map-review-checkpoint.json",
+      "sha256": "e27cbbf7489905a4d08abbb0b53bff0e4c454a2f2a1a7525cdee449ccb0c9731"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The capability reconciled 125 of 125 targets and 36 of 36 headroom dispositions, identifying zero immediately eligible same-panel targets and stopping redundant score-guided search.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/062-complete-target-map-review-checkpoint.json",
+      "sha256": "e27cbbf7489905a4d08abbb0b53bff0e4c454a2f2a1a7525cdee449ccb0c9731"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Hold the joint review, tier the four mechanisms and pre-register the prospective decision rule without opening the sealed panel."
+}
