@@ -1,0 +1,41 @@
+{
+  "event_id": "round18-foundation-058",
+  "experiment_id": "round18-16x3",
+  "step": "Evaluate five frozen public forecast-bridge branches",
+  "status": "COMPLETE",
+  "change_layers": ["predictor_H", "evaluation", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-057", "advisor352-full-discovery@3.80"],
+  "observed_problem": "The exact future-period builder produced management-guidance, seasonal and growth-adjusted candidates, but their predictive value relative to the 3.80 parent was unknown.",
+  "proposed_change": "Freeze five mechanism-isolating branches before scoring, exclude ambiguous cash-flow signs, preserve uncovered targets exactly, and score the complete Discovery panel once.",
+  "expected_benefit": "Identify whether a specific public forecast bridge adds reusable signal without broad replacement or post-score threshold tuning.",
+  "actual_result_or_uncertainty": "Management guidance scored 3.76, seasonal bridge 3.78, growth-adjusted bridge tied 3.80, and the two combinations scored 3.74 and 3.76. No child strictly improved the 95-point parent.",
+  "what_persists": "The 3.80 parent remains sole champion. Guidance, seasonal and combination recipes are stopped. Growth adjustment remains a non-promoted tie and cannot be called an improvement.",
+  "plain_language": {
+    "what": "We compared five fixed ways of using the new public forecast bridges, changing only the small set of targets each rule covered.",
+    "why": "This isolates whether guidance, seasonality or growth is responsible instead of mixing them into one opaque change.",
+    "observed": "Guidance and seasonality made the score worse. Growth changed four forecasts safely but did not add points. The parent stays at 3.80.",
+    "next": "Use the existing forecast-family distribution as an independent support check. Do not tune these five branches against the score that was just observed."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/058-public-forecast-bridge-discovery-result.json",
+      "sha256": "c80a50e4b0ddff2b004d024a351d777a9eb5b6b9a61a82d4ddb237fc810aae48"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "Five frozen branches were evaluated with exact attribution: two harmful single mechanisms, two harmful combinations and one score-neutral growth bridge.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/058-public-forecast-bridge-discovery-result.json",
+      "sha256": "c80a50e4b0ddff2b004d024a351d777a9eb5b6b9a61a82d4ddb237fc810aae48"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Construct an offline family-consensus support audit over the frozen bridge candidates; score nothing until a new rule is frozen."
+}

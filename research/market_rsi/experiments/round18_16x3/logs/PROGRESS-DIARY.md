@@ -1826,3 +1826,35 @@ The exact period/unit/arithmetic gates, 10-target coverage and 16 bounded foreca
 **Next**
 
 Freeze guidance, seasonal and growth branches before reading any score, then evaluate all branches once on the same Discovery panel.
+
+## Step 58: Evaluate five frozen public forecast-bridge branches
+
+- Event: `round18-foundation-058`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_H, evaluation, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We compared five fixed ways of using the new public forecast bridges, changing only the small set of targets each rule covered.
+
+**Why**
+
+This isolates whether guidance, seasonality or growth is responsible instead of mixing them into one opaque change.
+
+**What happened**
+
+Guidance and seasonality made the score worse. Growth changed four forecasts safely but did not add points. The parent stays at 3.80.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains sole champion. Guidance, seasonal and combination recipes are stopped. Growth adjustment remains a non-promoted tie and cannot be called an improvement.
+
+**Next**
+
+Use the existing forecast-family distribution as an independent support check. Do not tune these five branches against the score that was just observed.

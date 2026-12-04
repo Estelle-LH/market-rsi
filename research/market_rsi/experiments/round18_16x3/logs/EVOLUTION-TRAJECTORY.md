@@ -514,3 +514,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/056-bounded-dir
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/057-public-forecast-bridge-builder.json`
 
+## Level 35: Frozen public forecast-bridge mechanism comparison
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 34 created 16 exact future-period candidates but did not establish which bridge mechanism, if any, should replace the parent.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Management guidance scored 3.76, seasonal bridge 3.78, growth-adjusted bridge 3.80, and the two guidance combinations scored 3.74 and 3.76.
+- Decision: `retain_parent`
+
+**Research learning:** Exact public guidance and seasonality are not automatically superior to the 3.80 ensemble parent. Growth-adjusted bridges changed four targets without visible gain or harm, so safety at company-score resolution is not prediction improvement.
+
+**Used next:** Stop direct guidance, seasonal and combination recipes. Before another score or provider call, require independent agreement between a bridge candidate and the frozen forecast-family distribution.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/058-public-forecast-bridge-discovery-result.json`
+
