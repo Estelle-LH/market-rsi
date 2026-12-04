@@ -2050,3 +2050,35 @@ The 3.80 Discovery champion remains frozen. The report, machine-readable audit, 
 **Next**
 
 Freeze the pilot checkpoint and pre-register matched memory, search-width and top-3 ablations before one final unseen evaluation.
+
+## Step 65: Rewrite the paper narrative from the verified 3.00 baseline
+
+- Event: `round18-foundation-065`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We rewrote the paper from the original 3.00 baseline instead of starting at the later 3.52 teacher candidate.
+
+**Why**
+
+Readers need to see that most early variants stayed around 3.0 and that only a few changes were actually worth keeping.
+
+**What happened**
+
+Across seventeen early candidates, scores ranged from 2.92 to 3.18 and sixteen stayed at or below 3.14. The paper now separates real adopted gains from rejected candidates and run variance.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The full paper draft, baseline trajectory audit and explicit foundation-model claim boundary persist. The 3.80 Discovery champion and sealed evaluation remain unchanged.
+
+**Next**
+
+Audit any historical named-model comparisons before assigning separate scores to foundation-model names, then pre-register the matched ablation matrix.

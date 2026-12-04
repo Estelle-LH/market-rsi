@@ -14,9 +14,9 @@ class EvolutionTrajectoryTests(unittest.TestCase):
     def fixture(self):
         return json.loads(TRAJECTORY.read_text())
 
-    def test_checked_in_trajectory_has_forty_one_valid_levels(self):
+    def test_checked_in_trajectory_has_forty_two_valid_levels(self):
         value = validate_trajectory(self.fixture())
-        self.assertEqual(len(value["entries"]), 41)
+        self.assertEqual(len(value["entries"]), 42)
         self.assertEqual(
             value["entries"][14]["changed_component"],
             "Import distinct advisor352 frozen parent",
@@ -32,6 +32,10 @@ class EvolutionTrajectoryTests(unittest.TestCase):
         self.assertEqual(
             value["entries"][39]["changed_component"],
             "No-prior-memory 16-child Discovery baseline",
+        )
+        self.assertEqual(
+            value["entries"][41]["changed_component"],
+            "Full paper narrative from the verified 3.00 baseline",
         )
 
     def test_positive_delta_requires_origin(self):

@@ -619,3 +619,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-a
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/064-insample-paper-audit.json` (`0e65d0971d124f26c3aaae8a96fe505eb42d749cd5d197ac22b398741c5cb7de`)
 
+## Level 42: Full paper narrative from the verified 3.00 baseline
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The first paper report began at the strong 3.52 advisor candidate and omitted the original 3.00 baseline, the mostly unsuccessful early candidates and the reproduction-variance boundary.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Research synthesis only; no new prediction was evaluated.
+- Decision: `retain_parent`
+
+**Research learning:** The complete plain baseline is 3.00. Seventeen early model/policy candidates ranged from 2.92 to 3.18, with mean 3.06 and median 3.08; 16/17 did not exceed 3.14. Only 3.12, 3.14 and 3.18 were retained. The later 3.24 reproduction is run variance, not an algorithmic gain. The available public receipts do not yet justify assigning these scores to separate named foundation models.
+
+**Used next:** Freeze the baseline-first paper narrative, audit any historical named-model receipts before adding model names, and pre-register the matched memory, RAG, width and frontier ablations.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/065-paper-from-baseline.json` (`041ba1bfe0d6ef0b47c60906d7836e71c58801c2992a4fb5085b82be46ef6e95`)
+

@@ -1,0 +1,32 @@
+{
+  "schema": "round18_paper_from_baseline_receipt_v1",
+  "event_id": "round18-foundation-065",
+  "status": "COMPLETE",
+  "outputs": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-DRAFT-FROM-BASELINE-20261204.md",
+      "sha256": "555d32c67711a6c2c071a6dc48469f6ed84f32148dd446cef5e10e7b1121e1a4"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/baseline-trajectory-audit.json",
+      "sha256": "e373309a7266edceecc8b1d979047f2051035daf50894b4be9393c4f1504e778"
+    }
+  ],
+  "baseline_observed": {
+    "plain_mean": 3.0,
+    "plain_points": 75.0,
+    "candidate_rounds": 17,
+    "candidate_minimum": 2.92,
+    "candidate_maximum": 3.18,
+    "candidate_mean": 3.06,
+    "candidate_median": 3.08,
+    "candidate_scores_at_or_below_3_14": 16,
+    "adopted_advances": [3.12, 3.14, 3.18]
+  },
+  "claim_boundary": {
+    "candidate_variants_not_named_foundation_model_comparison": true,
+    "reproduction_3_24_not_algorithmic_gain": true,
+    "heldout_opened": false,
+    "confirmation_claim": false
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-065",
+  "experiment_id": "round18-16x3",
+  "step": "Rewrite the paper narrative from the verified 3.00 baseline",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-064", "plain-fixed-model@3.00", "advisor352-full-discovery@3.80"],
+  "observed_problem": "The first report began at the strong 3.52 advisor candidate and therefore omitted the original 3.00 baseline, the mostly unsuccessful early candidate variants and the distinction between reproduction variance and algorithmic gain.",
+  "proposed_change": "Audit the complete plain baseline and first seventeen candidate comparisons, then rewrite the paper from task and baseline through architecture, evolution, RAG experiments, ablations and claim boundaries.",
+  "expected_benefit": "Give a new reader the correct denominator for 3.80 and show that useful evolution was sparse rather than a monotonic consequence of generating more candidates.",
+  "actual_result_or_uncertainty": "The verified plain baseline is 3.00. Seventeen early candidate variants range from 2.92 to 3.18 with mean 3.06 and median 3.08; sixteen do not exceed 3.14. The rewritten draft distinguishes these model and policy variants from an unverified named foundation-model comparison.",
+  "what_persists": "The full paper draft, baseline trajectory audit and explicit foundation-model claim boundary persist. The 3.80 Discovery champion and sealed evaluation remain unchanged.",
+  "plain_language": {
+    "what": "We rewrote the paper from the original 3.00 baseline instead of starting at the later 3.52 teacher candidate.",
+    "why": "Readers need to see that most early variants stayed around 3.0 and that only a few changes were actually worth keeping.",
+    "observed": "Across seventeen early candidates, scores ranged from 2.92 to 3.18 and sixteen stayed at or below 3.14. The paper now separates real adopted gains from rejected candidates and run variance.",
+    "next": "Audit any historical named-model comparisons before assigning separate scores to foundation-model names, then pre-register the matched ablation matrix."
+  },
+  "evaluation_scope": "none",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/baseline-trajectory-audit.json",
+      "sha256": "e373309a7266edceecc8b1d979047f2051035daf50894b4be9393c4f1504e778"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The paper now reconciles one complete 3.00 baseline, seventeen early candidate scores, three adopted advances, the 3.18 versus 3.24 variance boundary and the later 3.52 to 3.80 mechanism evidence in one narrative.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/065-paper-from-baseline.json",
+      "sha256": "041ba1bfe0d6ef0b47c60906d7836e71c58801c2992a4fb5085b82be46ef6e95"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-DRAFT-FROM-BASELINE-20261204.md",
+      "sha256": "555d32c67711a6c2c071a6dc48469f6ed84f32148dd446cef5e10e7b1121e1a4"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Verify whether any historical full-panel receipts support a matched named foundation-model comparison; otherwise retain the candidate-variant wording and freeze the ablation matrix."
+}

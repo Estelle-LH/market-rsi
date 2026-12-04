@@ -1,0 +1,57 @@
+{
+  "schema": "earnings_paper_baseline_trajectory_audit_v1",
+  "status": "COMPLETE",
+  "scope": "reused_25_company_125_target_development_panel",
+  "plain_fixed_model_baseline": {
+    "model": "gpt-6.1-sol",
+    "mean": 3.0,
+    "points": 75.0,
+    "companies": 25,
+    "targets": 125,
+    "source": "TRAIN25-BASELINE-COMPLETE.json",
+    "source_sha256": "a9e0e9edaff186272bb0f36e9277ce868da7070cc7023080244a4902e66141c0"
+  },
+  "early_candidate_variants": {
+    "rounds": 17,
+    "scores": [3.12, 3.08, 2.94, 3.14, 3.12, 3.08, 3.02, 3.04, 2.94, 3.14, 2.92, 2.96, 3.06, 3.10, 3.08, 3.10, 3.18],
+    "minimum": 2.92,
+    "maximum": 3.18,
+    "mean": 3.06,
+    "median": 3.08,
+    "scores_at_or_below_3_14": 16,
+    "adopted_advances": [3.12, 3.14, 3.18],
+    "interpretation": "Most model/policy variants fluctuated near the 3.00 baseline; useful advances were sparse rather than monotonic."
+  },
+  "source_bindings": [
+    [1, "b8a611b0ecfb6628ea683e22c9d3e9395bbb6f71f0eb2bf3b047dc6cb292657b"],
+    [2, "01de7e89b9ee4f9a45fd8ebbeaa1df67d9e75d15aab5f92a4e7ee81c7b695773"],
+    [3, "3629c0081f0bec5e7448812ac9c3e95a84af42bde0cd6203d179e144b1a7f464"],
+    [4, "fe019143d673fcc1141e6bf94cac75b60ac37451481374c752c0354bebc13c93"],
+    [5, "c2c02683b25adda9b7d784fd04322c4fad258b4d5871af22b13970d5d4305e74"],
+    [6, "a2cb2646e14474db04934015c26336db3be00e52d6726352c7d34836ad25fd6d"],
+    [7, "ce5b136688bd62b5b8beaa4a8d029d13f0defd31a4ac4215eafb6a9a092c9427"],
+    [8, "6e9896b6d97a203a8f5b1b29a60799595db6bc15cda72f004e5c05abcf88aafd"],
+    [9, "d03434325a0879c9597ec96eb0ca061c4e0ed20324bbf9d1739c6b0b4bd44273"],
+    [10, "34ca147b992afb769effe4f78d8098999c294232220c00dad83f7c11b6e0c435"],
+    [11, "bc210e9c741cf34483682b3bf5416280c784ff0592beb28b1e20ad434bf192e4"],
+    [12, "2138f101f699bba8f0d1028b08956e1fc3fa74249d7fc90a62e442c1dc4e837a"],
+    [13, "b612e7b624d07b00935b992e856ee9e7fac9ee3aa2db7ac02bffbf26d1018442"],
+    [14, "05a305ebb116d4150a9788715baece9866af460efdd91f08ec947818391a53cc"],
+    [15, "155990653110d479e7dc1fab089af63097bb9ede58cc51f5d680d617cd0d82f0"],
+    [16, "fb777a865dfc151329b96be333d6214aaad671b1ffd79498a66f860c5bee9213"],
+    [17, "ebde16bd9fb506c73d717bc568cdaecaae434a7f4bb2204cf3dedcb37262386a"]
+  ],
+  "reproduction_checkpoint": {
+    "historical_mean": 3.18,
+    "fresh_reproduction_mean": 3.24,
+    "interpretation": "Run/provider variance with unchanged candidate and panel; not an algorithmic gain.",
+    "readme_sha256": "840ca9db5e3b210e6973113662d5823fe9f6c0c33bdd64203a5afe413bbd194a",
+    "handover_sha256": "c660151d61775ccbdcfdfe227f8adeb220acd7b6f35e064b55df19efc4d33e5a"
+  },
+  "foundation_model_comparison_boundary": {
+    "matched_named_model_score_table_available": false,
+    "statement": "The verified records support a plain gpt-6.1-sol baseline and many model/policy candidate variants. They do not yet bind a separate full-panel score to each named foundation model, so the paper must not label the variant table as a foundation-model comparison."
+  },
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

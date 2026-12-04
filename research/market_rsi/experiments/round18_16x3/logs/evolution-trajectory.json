@@ -570,6 +570,19 @@
       "decision": "retain_parent",
       "next_round_use": "Freeze 3.80 as the paper pilot checkpoint and pre-register matched memory, width and top-3 ablations before one final unopened evaluation.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/064-insample-paper-audit.json", "sha256": "0e65d0971d124f26c3aaae8a96fe505eb42d749cd5d197ac22b398741c5cb7de"}
+    },
+    {
+      "level": 42,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "The first paper report began at the strong 3.52 advisor candidate and omitted the original 3.00 baseline, the mostly unsuccessful early candidates and the reproduction-variance boundary.",
+      "changed_component": "Full paper narrative from the verified 3.00 baseline",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Research synthesis only; no new prediction was evaluated."},
+      "research_learning": "The complete plain baseline is 3.00. Seventeen early model and policy candidates ranged from 2.92 to 3.18, with mean 3.06 and median 3.08; sixteen did not exceed 3.14. Only 3.12, 3.14 and 3.18 were retained. The later 3.24 reproduction is run variance, not an algorithmic gain. Available public receipts do not yet justify assigning these scores to separate named foundation models.",
+      "decision": "retain_parent",
+      "next_round_use": "Freeze the baseline-first paper narrative, audit any historical named-model receipts before adding model names, and pre-register the matched memory, RAG, width and frontier ablations.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/065-paper-from-baseline.json", "sha256": "041ba1bfe0d6ef0b47c60906d7836e71c58801c2992a4fb5085b82be46ef6e95"}
     }
   ]
 }
