@@ -604,3 +604,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/062-complete-ta
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-ablation-pilot.json` (`57e83a1d934b6f581e8c27ec97590e11feb3c0d8a2c14a58732668ba6f9c5ad2`)
 
+## Level 41: Paper-style experiment report and reproducible in-sample audit
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: The joint review found that the complete receipts still mixed prediction gains, search diagnostics, memory hypotheses, engineering work and negative experiments in separate files.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Research synthesis and aggregate-only audit; no new prediction was evaluated.
+- Decision: `retain_parent`
+
+**Research learning:** Fourteen complete 16-child levels produced 224 child evaluations but only one parent advance. The final 3.70→3.80 segment is exactly explained by four mechanisms; the no-memory comparison is suggestive but confounded, and the later $17.3130025 of model experiments produced no further Discovery advance.
+
+**Used next:** Freeze 3.80 as the paper pilot checkpoint and pre-register matched memory, width and top-3 ablations before one final unopened evaluation.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/064-insample-paper-audit.json` (`0e65d0971d124f26c3aaae8a96fe505eb42d749cd5d197ac22b398741c5cb7de`)
+

@@ -1,0 +1,49 @@
+{
+  "schema": "round18_insample_paper_audit_receipt_v1",
+  "event_id": "round18-foundation-064",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_25_company_125_target_discovery",
+  "outputs": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-EXPERIMENT-REPORT-20261204.md",
+      "sha256": "12510cd659123172ce444664e3dddd10d5e5ebe5b29f5775072de087f85d56b2"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/in-sample-paper-audit.json",
+      "sha256": "09361833d0da7acb915f15460dec0d348b88b59673b2ff8e0c58c038e0b9f11f"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/in-sample-paper-audit.md",
+      "sha256": "dba309e6000677305f4df1208fa38a8cbb777e11ae0cd5723183abca9914a7c4"
+    }
+  ],
+  "audit_tool": {
+    "path": "tools/earnings_insample_paper_audit.py",
+    "sha256": "e3de3371cf026a12e4c098e1f07240ff793bc31a876382e629f949bb03f09ca9"
+  },
+  "focused_test": {
+    "path": "tests/test_earnings_insample_paper_audit.py",
+    "sha256": "b3276ac3e37dd809bbd0602c4a17a04bfb2788e973da1a0c78c08a7c052d127c",
+    "tests_run": 4,
+    "tests_passed": 4
+  },
+  "observed": {
+    "main_search_complete_levels": 14,
+    "main_search_child_evaluations": 224,
+    "levels_advancing_parent": 1,
+    "no_memory_pilot_children": 16,
+    "no_memory_best": 3.3,
+    "memory_guided_redesign_best": 3.32,
+    "memory_only_causal_claim": false,
+    "final_discovery": 3.8,
+    "strict_branch": 3.72,
+    "post_380_model_cost_usd": 17.3130025,
+    "post_380_discovery_advances": 0
+  },
+  "controls": {
+    "heldout_opened": false,
+    "new_prediction_evaluation": false,
+    "current_champion_modified": false,
+    "confirmation_claim": false
+  }
+}

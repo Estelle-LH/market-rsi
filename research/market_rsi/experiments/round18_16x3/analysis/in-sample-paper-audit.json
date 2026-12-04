@@ -1,0 +1,378 @@
+{
+  "schema": "round18_insample_paper_audit_v1",
+  "status": "COMPLETE",
+  "scope": {
+    "panel": "reused_25_company_125_target_discovery",
+    "in_sample": true,
+    "heldout_opened": false,
+    "confirmation_claim": false
+  },
+  "score_summary": {
+    "advisor_reproduced_start": {
+      "points": "88.0",
+      "mean": "3.52"
+    },
+    "final_discovery": {
+      "points": "95.0",
+      "mean": "3.80"
+    },
+    "strict_final": {
+      "points": "93.0",
+      "mean": "3.72"
+    },
+    "total_gain_from_advisor_start": {
+      "points": "7.0",
+      "mean": "0.28"
+    },
+    "exactly_attributed_segment": {
+      "points": "2.5",
+      "mean": "0.10"
+    },
+    "attribution_boundary": "Only the 3.70 to 3.80 segment is exactly attributed to the four accepted mechanisms."
+  },
+  "search_sequence": {
+    "complete_levels": 14,
+    "children_per_level": 16,
+    "children_evaluated": 224,
+    "levels_advancing_parent": 1,
+    "levels_not_advancing_parent": 13,
+    "aggregate_score_distribution": {
+      "3.32": 107,
+      "3.30": 67,
+      "3.28": 25,
+      "3.26": 5,
+      "3.24": 10,
+      "3.22": 4,
+      "3.20": 5,
+      "3.18": 1
+    },
+    "levels": [
+      {
+        "level": 1,
+        "parent_score": "3.30",
+        "best_score": "3.30",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.30": 11,
+          "3.28": 5
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 2,
+        "parent_score": "3.30",
+        "best_score": "3.32",
+        "advanced_parent": true,
+        "score_distribution": {
+          "3.32": 12,
+          "3.30": 4
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 3,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 11,
+          "3.30": 5
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 4,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 12,
+          "3.30": 4
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 5,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 16
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 6,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 6,
+          "3.30": 10
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 7,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 1,
+          "3.30": 8,
+          "3.28": 3,
+          "3.26": 1,
+          "3.22": 2,
+          "3.20": 1
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 8,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 10,
+          "3.30": 1,
+          "3.28": 4,
+          "3.26": 1
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 9,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 12,
+          "3.30": 1,
+          "3.28": 3
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 10,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 3,
+          "3.30": 13
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 11,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 15,
+          "3.30": 1
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 12,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 7,
+          "3.30": 1,
+          "3.28": 4,
+          "3.24": 4
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 13,
+        "parent_score": "3.32",
+        "best_score": "3.28",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.28": 1,
+          "3.26": 2,
+          "3.24": 6,
+          "3.22": 2,
+          "3.20": 4,
+          "3.18": 1
+        },
+        "selected_children": 3
+      },
+      {
+        "level": 14,
+        "parent_score": "3.32",
+        "best_score": "3.32",
+        "advanced_parent": false,
+        "score_distribution": {
+          "3.32": 2,
+          "3.30": 8,
+          "3.28": 5,
+          "3.26": 1
+        },
+        "selected_children": 3
+      }
+    ]
+  },
+  "search_width_diagnostic": {
+    "widths": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "no_prior_memory_prefix_best": {
+      "1": "3.28",
+      "2": "3.30",
+      "4": "3.30",
+      "8": "3.30",
+      "16": "3.30"
+    },
+    "memory_guided_redesign_prefix_best": {
+      "1": "3.32",
+      "2": "3.32",
+      "4": "3.32",
+      "8": "3.32",
+      "16": "3.32"
+    },
+    "interpretation": "The 16-child capacity alone did not create an advance; the winning redesigned mechanism appeared in the first Level-2 child.",
+    "randomized_width_ablation": false
+  },
+  "memory_pilot": {
+    "no_prior_memory_best": "3.30",
+    "memory_guided_redesign_best": "3.32",
+    "observed_difference": "0.02",
+    "causal_memory_claim_allowed": false,
+    "confound": "The memory-guided condition also redesigned the candidate family into conditional gates."
+  },
+  "top3_frontier": {
+    "selected_slots_over_14_levels": 42,
+    "immediate_score_gain_attributable_to_top3": false,
+    "interpretation": "Top-3 preserved mechanism diversity; the observed champion score is still determined by top-1."
+  },
+  "accepted_mechanisms": {
+    "count": 4,
+    "mechanisms": [
+      {
+        "mechanism": "latest_increment_cumulative_bridge",
+        "prediction_marginal_points": "0.5",
+        "strict_marginal_points": "0.5"
+      },
+      {
+        "mechanism": "complete_cash_financing_cost_components",
+        "prediction_marginal_points": "0.5",
+        "strict_marginal_points": "0.5"
+      },
+      {
+        "mechanism": "segment_gross_profit_seasonal_ratio",
+        "prediction_marginal_points": "1.0",
+        "strict_marginal_points": "1.0"
+      },
+      {
+        "mechanism": "same_business_latest_period_cumulative_bridge",
+        "prediction_marginal_points": "0.5",
+        "strict_marginal_points": "0.5"
+      }
+    ],
+    "sum_prediction_marginal_points": "2.5",
+    "sum_strict_marginal_points": "2.5",
+    "exact_additive_attribution": true,
+    "fragility": [
+      {
+        "mechanism": "complete_cash_financing_cost_components",
+        "company_id": "CIK0000003545",
+        "target_id": "T003",
+        "strength": "high_within_public_formula",
+        "diagnostic": "five_of_five_leave_one_out_histories_report_700k",
+        "main_risk": "period_average_debt_and_future_capitalization_may_differ"
+      },
+      {
+        "mechanism": "same_business_latest_period_cumulative_bridge",
+        "company_id": "CIK0000880807",
+        "target_id": "T003",
+        "strength": "high_exact_period_identity",
+        "diagnostic": "34.1m_six_month_plus_16.4m_latest_quarter_equals_50.5m_nine_month",
+        "main_risk": "future_filing_presentation_adjustment"
+      },
+      {
+        "mechanism": "segment_gross_profit_seasonal_ratio",
+        "company_id": "CIK0000724004",
+        "target_id": "T005",
+        "strength": "moderate_short_history",
+        "rolling_wins": 2,
+        "rolling_trials": 2,
+        "ratio_mae_usd_thousands": "1270.827165426440539591658306",
+        "carry_mae_usd_thousands": "1533",
+        "jackknife_min_usd_thousands": "8255.979262672811059907834104",
+        "jackknife_max_usd_thousands": "9271.928203527391915092867176",
+        "leave_two_out_min_usd_thousands": "8034.813296846238615394340124",
+        "leave_two_out_max_usd_thousands": "9666.132062928744501235753980",
+        "leave_two_out_span_usd_thousands": "1631.318766082505885841413856",
+        "main_risk": "wide_four_point_jackknife_range"
+      },
+      {
+        "mechanism": "latest_increment_cumulative_bridge",
+        "company_id": "CIK0000352991",
+        "target_id": "T005",
+        "strength": "weakest_short_history",
+        "rolling_wins": 1,
+        "rolling_trials": 2,
+        "latest_increment_mae_usd_thousands": "3384.5",
+        "trailing_median_mae_usd_thousands": "4424.25",
+        "main_risk": "aggregate_mae_advantage_is_driven_by_the_latest_replay_and_direction_is_not_stable"
+      }
+    ]
+  },
+  "selection_geometry": {
+    "schema": "advisor352_selection_pressure_v1",
+    "stage": "score_geometry_audit_complete",
+    "current": {
+      "full_award_targets": 89,
+      "half_award_targets": 12,
+      "zero_award_targets": 24,
+      "points": "95.0",
+      "mean": "3.80"
+    },
+    "shares": {
+      "full_award": "71.2%",
+      "half_award": "9.6%",
+      "zero_award": "19.2%"
+    },
+    "theoretical_remaining_headroom": {
+      "half_to_full_points": "6.0",
+      "zero_to_full_points": "24.0",
+      "total_points": "30.0",
+      "mean": "1.20"
+    },
+    "observed_constraint": "Most local, semantically valid changes tie because 89 targets already receive full award and the scoring intervals are coarse. Headroom is concentrated in 36 targets, all of which now have an explicit mechanism disposition.",
+    "decision": "Do not perturb full-award targets or search neighboring values around half awards. Reopen a headroom target only when new public component, event, or longer same-definition history changes a predeclared forecast rule.",
+    "confirmation_claim": false,
+    "additional_panel_opened": false,
+    "provider_calls": 0,
+    "cost_nano_usd": 0
+  },
+  "post_380_model_spend": {
+    "first_sequence": 43,
+    "events": 21,
+    "provider_cost_nano_usd": 17313002500,
+    "provider_cost_usd": "17.3130025",
+    "discovery_advances": 0
+  },
+  "scientific_conclusion": {
+    "supported": [
+      "The reused Discovery panel improved from 3.52 to 3.80.",
+      "Four local mechanisms exactly account for the final 3.70 to 3.80 segment.",
+      "After 3.80, tested evidence, proof, bridge, consensus, and walk-forward recipes did not improve the champion."
+    ],
+    "not_supported": [
+      "Memory alone caused the observed improvement.",
+      "Sixteen children are superior to a smaller search width.",
+      "Top-3 frontier retention improves prediction accuracy.",
+      "The 3.80 score generalizes to unseen companies or an unopened panel."
+    ]
+  }
+}

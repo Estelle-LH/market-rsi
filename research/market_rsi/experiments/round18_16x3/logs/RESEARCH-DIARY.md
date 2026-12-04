@@ -2018,3 +2018,35 @@ The current 3.80 champion is unchanged. The no-memory aggregate result and its c
 **Next**
 
 Freeze one common researcher and candidate-generation protocol, then repeat matched runs that differ only in whether prior trajectory memory is visible.
+
+## Step 64: Complete the paper-style experiment report and reproducible in-sample audit
+
+- Event: `round18-foundation-064`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We turned the complete experiment history into one readable report and one machine-checkable in-sample audit.
+
+**Why**
+
+A paper must separate real prediction gains from search capacity, memory hypotheses, engineering fixes and negative experiments.
+
+**What happened**
+
+Only one of 14 main search levels advanced its parent; four mechanisms exactly explain the last 2.5 points; later paid experiments did not improve 3.80. The memory comparison is promising but still confounded.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The 3.80 Discovery champion remains frozen. The report, machine-readable audit, focused tests and explicit supported/unsupported claim list persist as the paper checkpoint.
+
+**Next**
+
+Freeze the pilot checkpoint and pre-register matched memory, search-width and top-3 ablations before one final unseen evaluation.

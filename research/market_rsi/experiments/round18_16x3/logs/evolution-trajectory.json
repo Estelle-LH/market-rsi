@@ -557,6 +557,19 @@
       "decision": "retain_parent",
       "next_round_use": "Use this as a pilot baseline and run repeated matched trials with the same researcher and candidate generator, changing only prior-memory visibility.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-ablation-pilot.json", "sha256": "57e83a1d934b6f581e8c27ec97590e11feb3c0d8a2c14a58732668ba6f9c5ad2"}
+    },
+    {
+      "level": 41,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "The joint review found that the complete receipts still mixed prediction gains, search diagnostics, memory hypotheses, engineering work and negative experiments in separate files.",
+      "changed_component": "Paper-style experiment report and reproducible in-sample audit",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Research synthesis and aggregate-only audit; no new prediction was evaluated."},
+      "research_learning": "Fourteen complete 16-child levels produced 224 child evaluations but only one parent advance. The final 3.70 to 3.80 segment is exactly explained by four mechanisms; the no-memory comparison is suggestive but confounded, and later model experiments produced no further Discovery advance.",
+      "decision": "retain_parent",
+      "next_round_use": "Freeze 3.80 as the paper pilot checkpoint and pre-register matched memory, width and top-3 ablations before one final unopened evaluation.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/064-insample-paper-audit.json", "sha256": "0e65d0971d124f26c3aaae8a96fe505eb42d749cd5d197ac22b398741c5cb7de"}
     }
   ]
 }
