@@ -1,0 +1,16 @@
+{
+  "schema": "round18_public_walkforward_discovery_v1",
+  "proposal_id": "round18-level38-public-walkforward",
+  "status": "FROZEN_BEFORE_DISCOVERY_SCORE",
+  "evaluation_scope": "reused_25_company_125_target_discovery",
+  "source_parent_commit": "62516f4263eca7082238af5749ef76f885233997",
+  "active_prediction_parent": {"id": "advisor352-full-discovery@3.80", "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286", "discovery_score": "3.80"},
+  "children": [
+    {"node_id": "level38-linear-trend", "mechanism": "walkforward_linear_trend"},
+    {"node_id": "level38-last-growth", "mechanism": "walkforward_last_growth"},
+    {"node_id": "level38-median-growth", "mechanism": "walkforward_median_growth"}
+  ],
+  "controls": {"reward_available_during_proposal": false, "heldout_opened": false, "minimum_walkforward_wins": 2, "all_windows_strict": true, "one_target_eligible": true, "provider_calls": 0, "children_frozen_before_scoring": true, "score_complete_panel_once": true, "no_post_score_target_repair": true},
+  "selection": "Advance only a strict score winner; otherwise retain 3.80 and archive all three methods for this target.",
+  "claim_limit": "Discovery only; no unseen-company or heldout generalization claim."
+}
