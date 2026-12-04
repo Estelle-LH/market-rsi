@@ -1,0 +1,52 @@
+{
+  "schema": "round18_public_forecast_bridge_discovery_v1",
+  "proposal_id": "round18-level35-public-forecast-bridge",
+  "status": "FROZEN_BEFORE_DISCOVERY_SCORE",
+  "evaluation_scope": "reused_25_company_125_target_discovery",
+  "source_parent_commit": "65393a653ed14d6b8ae53626d27ef52c8a94e919",
+  "memory_head": {
+    "path": "research/market_rsi/experiments/round18_16x3/logs/events.jsonl",
+    "sha256": "2c60e672759e18597f62bd9e84296febd45e44264cacb8c75e645b26df61a5a1"
+  },
+  "active_prediction_parent": {
+    "id": "advisor352-full-discovery@3.80",
+    "candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286",
+    "discovery_score": "3.80"
+  },
+  "hypothesis": "Exact future-period public guidance or a reproducible seasonal/growth bridge can improve a small subset of forecasts without replacing unrelated parent predictions.",
+  "children": [
+    {
+      "node_id": "level35-child-01",
+      "mechanisms": ["management_guidance"]
+    },
+    {
+      "node_id": "level35-child-02",
+      "mechanisms": ["seasonal_bridge"]
+    },
+    {
+      "node_id": "level35-child-03",
+      "mechanisms": ["growth_adjusted_bridge"]
+    },
+    {
+      "node_id": "level35-child-04",
+      "mechanisms": ["management_guidance", "seasonal_bridge"]
+    },
+    {
+      "node_id": "level35-child-05",
+      "mechanisms": ["management_guidance", "growth_adjusted_bridge"]
+    }
+  ],
+  "controls": {
+    "reward_available_during_proposal": false,
+    "heldout_opened": false,
+    "provider_calls": 0,
+    "exact_period_duration_unit_required": true,
+    "arithmetic_recomputed": true,
+    "ambiguous_cash_flow_sign_excluded": true,
+    "uncovered_targets_retain_exact_parent": true,
+    "branches_frozen_before_scoring": true,
+    "score_complete_panel_once": true
+  },
+  "selection": "Advance only a strict mean-score winner; ties retain the 3.80 parent. Attribute any winner only to its frozen mechanism set.",
+  "claim_limit": "Discovery only; no unseen-company or heldout generalization claim."
+}
