@@ -1,0 +1,17 @@
+{
+  "schema": "round18_public_walkforward_result_v1",
+  "event_id": "round18-foundation-061",
+  "status": "DISCOVERY_COMPLETE",
+  "prediction_parent": {"id": "advisor352-full-discovery@3.80", "score": 3.8, "points": 95.0},
+  "frozen_proposal": {"path": "research/market_rsi/experiments/round18_16x3/proposals/level38-public-walkforward-discovery.json", "sha256": "50fc72f74dec6d9746c42962311872833d67228d3d9fd94068f487c865b87e28"},
+  "external_result": {"artifact": "round18-walkforward-level38-20261204-v1/result.json", "sha256": "e769561fb313e42c4848fd53bc0d879c04cea8b2bfd038c08f9552f03d0009b8"},
+  "outcomes": [
+    {"node_id": "level38-linear-trend", "score": 3.76, "delta_points": -1.0, "changed_targets": 1, "harmed_companies": 1, "improved_companies": 0},
+    {"node_id": "level38-last-growth", "score": 3.78, "delta_points": -0.5, "changed_targets": 1, "harmed_companies": 1, "improved_companies": 0},
+    {"node_id": "level38-median-growth", "score": 3.78, "delta_points": -0.5, "changed_targets": 1, "harmed_companies": 1, "improved_companies": 0}
+  ],
+  "decision": {"prediction_champion": "advisor352-full-discovery@3.80", "prediction_decision": "RETAIN_PARENT", "walkforward_methods": "STOP_AND_ARCHIVE_FOR_THIS_TARGET"},
+  "controls": {"heldout_opened": false, "provider_calls": 0, "cost_nano_usd": 0, "methods_changed_after_score": false, "target_answer_opened": false, "evaluation_scope": "reused_25_company_125_target_discovery"},
+  "research_learning": "Two consecutive historical walk-forward wins do not protect against a 2025 structural break. CIK0000880807/T001 had a strong historical growth sequence, but all three extrapolators reduced current Discovery reward.",
+  "next_action": "Require an explicit public structural-break or regime-stability check before any later trend extrapolator. Search for new mechanisms on targets other than this resolved Broadwind trajectory."
+}

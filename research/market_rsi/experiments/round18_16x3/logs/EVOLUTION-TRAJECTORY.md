@@ -559,3 +559,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/059-family-cons
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/060-public-walkforward-candidate-builder.json`
 
+## Level 38: Three frozen public walk-forward extrapolators
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 37 found one target with two strict historical walk-forward wins and three method-distinct next-period candidates.
+- Score: **3.78** best child
+- Delta mean: **-0.02** best child
+- Improvement origin: `none` — Linear trend scored 3.76; last-growth and median-growth each scored 3.78. Every method harmed the same company and improved none.
+- Decision: `retain_parent`
+
+**Research learning:** Historical validation can still fail under a structural break. Two earlier wins captured a persistent growth regime but did not establish 2025 regime stability.
+
+**Used next:** Archive all three methods for this target. Any later time-series transfer must have an explicit public structural-break gate and must search beyond this resolved Broadwind trajectory.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/061-public-walkforward-negative-result.json`
+

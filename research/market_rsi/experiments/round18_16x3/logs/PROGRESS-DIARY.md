@@ -1922,3 +1922,35 @@ The same-measure, same-period, unit-normalized all-windows gate and its one-targ
 **Next**
 
 Freeze and score the three methods once. If they fail, treat the company as structurally changed instead of tuning it.
+
+## Step 61: Evaluate three frozen public historical walk-forward methods
+
+- Event: `round18-foundation-061`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_H, evaluation, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We tried three trend rules that had each won on two earlier historical simulations.
+
+**Why**
+
+This was the strongest reward-independent evidence available after guidance and model consensus failed.
+
+**What happened**
+
+All three lost on the current Broadwind target. The past growth regime did not continue into 2025.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.80 parent remains champion. All three walk-forward methods are archived for this target, and a future trend method must explicitly test regime stability.
+
+**Next**
+
+Add a public structural-break check before future trend extrapolation and search for a new mechanism on other unresolved targets.

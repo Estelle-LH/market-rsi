@@ -1,0 +1,31 @@
+{
+  "event_id": "round18-foundation-061",
+  "experiment_id": "round18-16x3",
+  "step": "Evaluate three frozen public historical walk-forward methods",
+  "status": "COMPLETE",
+  "change_layers": ["predictor_H", "evaluation", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-060", "advisor352-full-discovery@3.80"],
+  "observed_problem": "One target passed two strict historical walk-forward windows, but the predictive value of its three extrapolation methods for the current period was unknown.",
+  "proposed_change": "Freeze linear trend, last growth and median growth as separate children, change only the validated target and score the complete panel once without post-score repair.",
+  "expected_benefit": "Test whether genuine historical outperformance transfers into the current forecast and isolate the responsible extrapolation method.",
+  "actual_result_or_uncertainty": "Linear trend scored 3.76; last growth and median growth each scored 3.78. All three harmed CIK0000880807, improved no company and left the 3.80 parent unchanged.",
+  "what_persists": "The 3.80 parent remains champion. All three walk-forward methods are archived for this target, and a future trend method must explicitly test regime stability.",
+  "plain_language": {
+    "what": "We tried three trend rules that had each won on two earlier historical simulations.",
+    "why": "This was the strongest reward-independent evidence available after guidance and model consensus failed.",
+    "observed": "All three lost on the current Broadwind target. The past growth regime did not continue into 2025.",
+    "next": "Add a public structural-break check before future trend extrapolation and search for a new mechanism on other unresolved targets."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "attributed",
+  "attribution_evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/061-public-walkforward-negative-result.json", "sha256": "f01838e01eed9560410aec229223d2885e8aff134d477f3d5e006b8d14152201"}],
+  "actual_use": true,
+  "measured_benefit": "Three pre-frozen methods isolated the same structural-break failure: -1.0 point for linear trend and -0.5 for each growth method.",
+  "improvement_claims": [],
+  "evidence": [{"path": "research/market_rsi/experiments/round18_16x3/evidence/061-public-walkforward-negative-result.json", "sha256": "f01838e01eed9560410aec229223d2885e8aff134d477f3d5e006b8d14152201"}],
+  "cost_nano_usd": 0,
+  "next_action": "Stop the resolved Broadwind extrapolation path; design a public regime-stability gate and search other unresolved targets before another score."
+}
