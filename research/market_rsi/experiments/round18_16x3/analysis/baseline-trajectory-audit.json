@@ -48,9 +48,16 @@
     "readme_sha256": "840ca9db5e3b210e6973113662d5823fe9f6c0c33bdd64203a5afe413bbd194a",
     "handover_sha256": "c660151d61775ccbdcfdfe227f8adeb220acd7b6f35e064b55df19efc4d33e5a"
   },
-  "foundation_model_comparison_boundary": {
-    "matched_named_model_score_table_available": false,
-    "statement": "The verified records support a plain gpt-6.1-sol baseline and many model/policy candidate variants. They do not yet bind a separate full-panel score to each named foundation model, so the paper must not label the variant table as a foundation-model comparison."
+  "foundation_model_comparison": {
+    "matched_named_model_score_table_available": true,
+    "audit": "named-model-baseline-audit.json",
+    "same_25_company_scores": {
+      "gpt-5.4": 2.48,
+      "gpt-5.5": 2.66,
+      "gpt-6.1-sol_historical": 2.96,
+      "gpt-6.1-sol_fresh": 3.0
+    },
+    "statement": "A historical standardized batch binds three named models to the exact later 25-company panel. Model choice spans 0.48 mean points, while the strongest plain-model results remain near 3.0. The historical 2.96 versus fresh 3.00 gpt-6.1-sol difference is run variance, not algorithmic gain."
   },
   "heldout_opened": false,
   "confirmation_claim": false

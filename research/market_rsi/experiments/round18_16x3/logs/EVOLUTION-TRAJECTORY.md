@@ -613,7 +613,7 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/063-no-memory-a
 - Improvement origin: `none` — Research synthesis and aggregate-only audit; no new prediction was evaluated.
 - Decision: `retain_parent`
 
-**Research learning:** Fourteen complete 16-child levels produced 224 child evaluations but only one parent advance. The final 3.70→3.80 segment is exactly explained by four mechanisms; the no-memory comparison is suggestive but confounded, and the later $17.3130025 of model experiments produced no further Discovery advance.
+**Research learning:** Fourteen complete 16-child levels produced 224 child evaluations but only one parent advance. The final 3.70 to 3.80 segment is exactly explained by four mechanisms; the no-memory comparison is suggestive but confounded, and later model experiments produced no further Discovery advance.
 
 **Used next:** Freeze 3.80 as the paper pilot checkpoint and pre-register matched memory, width and top-3 ablations before one final unopened evaluation.
 
@@ -628,9 +628,24 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/064-insample-pa
 - Improvement origin: `none` — Research synthesis only; no new prediction was evaluated.
 - Decision: `retain_parent`
 
-**Research learning:** The complete plain baseline is 3.00. Seventeen early model/policy candidates ranged from 2.92 to 3.18, with mean 3.06 and median 3.08; 16/17 did not exceed 3.14. Only 3.12, 3.14 and 3.18 were retained. The later 3.24 reproduction is run variance, not an algorithmic gain. The available public receipts do not yet justify assigning these scores to separate named foundation models.
+**Research learning:** The complete plain baseline is 3.00. Seventeen early model and policy candidates ranged from 2.92 to 3.18, with mean 3.06 and median 3.08; sixteen did not exceed 3.14. Only 3.12, 3.14 and 3.18 were retained. The later 3.24 reproduction is run variance, not an algorithmic gain. Available public receipts do not yet justify assigning these scores to separate named foundation models.
 
 **Used next:** Freeze the baseline-first paper narrative, audit any historical named-model receipts before adding model names, and pre-register the matched memory, RAG, width and frontier ablations.
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/065-paper-from-baseline.json` (`041ba1bfe0d6ef0b47c60906d7836e71c58801c2992a4fb5085b82be46ef6e95`)
+
+## Level 43: Historical named-model baseline recovery and paper correction
+
+- Prediction parent: `advisor352-full-discovery@3.80`
+- Memory trigger: Level 42 identified the absence of a verified named-model table as a paper claim boundary and required an audit of the older standardized benchmark.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Historical evaluation audit and paper correction only; no new prediction was evaluated.
+- Decision: `retain_parent`
+
+**Research learning:** On the exact later 25-company panel, gpt-5.4 scored 2.48, gpt-5.5 scored 2.66 and historical gpt-6.1-sol scored 2.96. A fresh gpt-6.1-sol baseline scored 3.00. Model choice mattered, but the strongest plain baselines remained near 3.0 and therefore do not explain 3.80 by model substitution alone.
+
+**Used next:** Freeze the named-model table as the paper baseline and keep later mechanism, memory, retrieval and search ablations causally separate.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/066-historical-named-model-baselines.json` (`13adad7ac3dd8bbbe96d2320cb261da1aea058d9ce2d75b0ab2be289493f312c`)
 

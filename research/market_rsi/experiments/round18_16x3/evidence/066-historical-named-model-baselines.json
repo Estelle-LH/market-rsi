@@ -1,0 +1,37 @@
+{
+  "schema": "round18_historical_named_model_baselines_receipt_v1",
+  "event_id": "round18-foundation-066",
+  "status": "COMPLETE",
+  "outputs": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-DRAFT-FROM-BASELINE-20261204.md",
+      "sha256": "16899db54a452ff4a4713911baeb792128930d1020a5d200168c21f341672e95"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/baseline-trajectory-audit.json",
+      "sha256": "70c968f347f0bbbee686c4a22b57e933a1ecc90e188d7b20d4d5f468ce6e4d83"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/named-model-baseline-audit.json",
+      "sha256": "c7636d92bfbb7e14caa97c368a587922342ae1ca2bceb613005d4c3a65edd19a"
+    }
+  ],
+  "historical_50_company_results": {
+    "gpt-5.4": 2.15,
+    "gpt-5.5": 2.29,
+    "gpt-6.1-sol": 2.64
+  },
+  "matched_25_company_results": {
+    "gpt-5.4": 2.48,
+    "gpt-5.5": 2.66,
+    "gpt-6.1-sol_historical": 2.96,
+    "gpt-6.1-sol_fresh": 3.0
+  },
+  "claim_boundary": {
+    "historical_batch_is_matched_named_model_baseline": true,
+    "repeated_seed_causal_model_ranking": false,
+    "later_3_80_attributable_to_model_substitution_alone": false,
+    "heldout_opened": false,
+    "confirmation_claim": false
+  }
+}

@@ -1954,3 +1954,163 @@ The 3.80 parent remains champion. All three walk-forward methods are archived fo
 **Next**
 
 Add a public structural-break check before future trend extrapolation and search for a new mechanism on other unresolved targets.
+
+## Step 62: Complete the 125-target mechanism map and freeze a joint review checkpoint
+
+- Event: `round18-foundation-062`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made one complete map of every target, its current points, what was already tried and what evidence would be needed to reopen it.
+
+**Why**
+
+Without this map, another branch could look active while merely repeating a resolved idea or tuning against the same score.
+
+**What happened**
+
+Every one of the 36 targets with score headroom has already been resolved or rejected. There is no honest same-panel child to run immediately.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The 3.80 candidate remains the sole prediction champion. The complete target map, 39-level trajectory and joint review agenda persist as the gate for any next research phase.
+
+**Next**
+
+Review the four accepted mechanisms together and freeze a prospective protocol before looking at any new outcome.
+
+## Step 63: Run a no-prior-memory 16-child Discovery ablation pilot
+
+- Event: `round18-foundation-063`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We reran the first 16-child search without giving it any lessons from an earlier research round.
+
+**Why**
+
+The paper needs to distinguish improvement from memory from improvement that merely comes from trying another search recipe.
+
+**What happened**
+
+Without prior memory, no child beat 3.30. A later memory-guided level reached 3.32, but it also used a redesigned conditional search, so the comparison is suggestive rather than causal.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `retain_followup`.
+
+**What persists**
+
+The current 3.80 champion is unchanged. The no-memory aggregate result and its confound persist as a paper pilot and define the stricter matched ablation that must follow.
+
+**Next**
+
+Freeze one common researcher and candidate-generation protocol, then repeat matched runs that differ only in whether prior trajectory memory is visible.
+
+## Step 64: Complete the paper-style experiment report and reproducible in-sample audit
+
+- Event: `round18-foundation-064`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We turned the complete experiment history into one readable report and one machine-checkable in-sample audit.
+
+**Why**
+
+A paper must separate real prediction gains from search capacity, memory hypotheses, engineering fixes and negative experiments.
+
+**What happened**
+
+Only one of 14 main search levels advanced its parent; four mechanisms exactly explain the last 2.5 points; later paid experiments did not improve 3.80. The memory comparison is promising but still confounded.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The 3.80 Discovery champion remains frozen. The report, machine-readable audit, focused tests and explicit supported/unsupported claim list persist as the paper checkpoint.
+
+**Next**
+
+Freeze the pilot checkpoint and pre-register matched memory, search-width and top-3 ablations before one final unseen evaluation.
+
+## Step 65: Rewrite the paper narrative from the verified 3.00 baseline
+
+- Event: `round18-foundation-065`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We rewrote the paper from the original 3.00 baseline instead of starting at the later 3.52 teacher candidate.
+
+**Why**
+
+Readers need to see that most early variants stayed around 3.0 and that only a few changes were actually worth keeping.
+
+**What happened**
+
+Across seventeen early candidates, scores ranged from 2.92 to 3.18 and sixteen stayed at or below 3.14. The paper now separates real adopted gains from rejected candidates and run variance.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The full paper draft, baseline trajectory audit and explicit foundation-model claim boundary persist. The 3.80 Discovery champion and sealed evaluation remain unchanged.
+
+**Next**
+
+Audit any historical named-model comparisons before assigning separate scores to foundation-model names, then pre-register the matched ablation matrix.
+
+## Step 66: Recover and audit the historical named-model baselines
+
+- Event: `round18-foundation-066`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation, memory`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We found the older three-model experiment and recomputed it on exactly the same 25 companies used by the later evolution work.
+
+**Why**
+
+Without this comparison, the paper could not tell whether improvement came from using a stronger model or from the research system changing its prediction mechanisms.
+
+**What happened**
+
+The three plain models scored 2.48, 2.66 and 2.96. A later repeat of the strongest model scored 3.00, so the remembered result that the baselines were around 3.0 is supported.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The paper now contains the named-model baseline table, a machine-readable audit binds both the 50-company source batch and exact 25-company subset, and the 3.80 Discovery champion remains unchanged.
+
+**Next**
+
+Use these named-model scores as the fixed baseline table and keep later mechanism, memory, retrieval and search ablations separate.

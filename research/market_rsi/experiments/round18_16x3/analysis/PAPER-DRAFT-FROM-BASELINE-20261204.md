@@ -8,7 +8,7 @@
 
 我们构建了一个可审计的自迭代研究系统。系统将公开证据检索、证据到预测的转换、候选生成、树状搜索、评估和持久化记忆分开。每个搜索层最多提出 16 个 child，完整评估后保留一个 prediction champion，并暂时保留最多两个机制不同的 challenger；被剪枝的分支仍保存失败原因。下一轮读取这些结果，而不是从空白提示重新开始。
 
-在一个包含 25 家公司、125 个预测目标的开发面板上，固定 plain model baseline 得分为 3.00/5。随后 17 个早期候选版本的得分范围为 2.92–3.18，均值 3.06；16/17 个版本不超过 3.14，说明简单生成更多候选并不会产生稳定改善。系统逐步保留 3.12、3.14 和 3.18 三次有效推进。历史 3.18 候选在一次相同面板的复现中得到 3.24，但候选和算法未改变，因此该差异被归为运行方差，而不是研究提升。
+在一个包含 25 家公司、125 个预测目标的开发面板上，历史 matched baseline 中 `gpt-5.4`、`gpt-5.5` 和 `gpt-6.1-sol` 分别得到 2.48、2.66 和 2.96/5；后一次 `gpt-6.1-sol` 完整运行得到 3.00。模型升级有可见影响，但最强 plain model 仍停留在约 3.0。随后 17 个早期候选版本的得分范围为 2.92–3.18，均值 3.06；16/17 个版本不超过 3.14，说明简单生成更多候选并不会产生稳定改善。系统逐步保留 3.12、3.14 和 3.18 三次有效推进。历史 3.18 候选在一次相同面板的复现中得到 3.24，但候选和算法未改变，因此该差异被归为运行方差，而不是研究提升。
 
 在后续更强候选上，老师提供的可复现起点为 3.52。进一步机制搜索将开发集得分提高到 3.80，总计增加 7/125 points。最后的 3.70→3.80 可由四个局部机制精确归因，包括公开公式组成项、同期间累计恒等式和两种短历史桥接。与此同时，14 个完整 16-child 搜索层共评估 224 个 child，但只有一层超过自己的 parent。一个无 prior-memory pilot 未超过 3.30，而使用历史失败信息重新设计候选后达到 3.32；由于候选生成同时发生变化，该结果尚不能证明 memory-only causal effect。
 
@@ -31,7 +31,7 @@
 本文的主要贡献是：
 
 - 一个把证据检索、预测机制、搜索和记忆显式分开的自迭代研究架构；
-- 一条从 3.00 plain baseline 出发、包含接受与拒绝候选的完整实验轨迹；
+- 一个在同一固定面板上比较三个命名模型、并从约 3.0 plain baseline 出发的完整实验轨迹；
 - 对最后 3.70→3.80 提升的四机制精确归因；
 - 224 个 child 搜索、no-memory pilot 和 RAG 负实验所揭示的机制边界；
 - 一套把失败、成本和停止理由纳入论文证据的审计方法。
@@ -58,9 +58,19 @@
 
 ### 3.1 Plain model baseline
 
-固定数据、评分器和模型配置的完整 baseline 覆盖 25 家公司、125 个目标，总计 75/125 points，平均 **3.00/5**。该 baseline 使用 `gpt-6.1-sol`，没有研究演化或候选选择。
+三四个月前完成的标准化历史 batch 覆盖 50 家公司、250 个目标，并在相同 harness、scorer 与 `xhigh` effort 下比较了三个命名模型。为了与后续 evolution 使用的开发面板严格对齐，我们重新取出其中同一组 25 家公司、125 个目标，并保持固定 25-company 分母：
 
-我们早期也运行了多个候选版本。现有可核验记录支持的是不同 model/policy variants，而不是每个 foundation model 的严格 matched 对比。17 个早期候选的结果如下：
+| Model | Snapshot / API model | Points | Mean | Completion |
+|---|---|---:|---:|---:|
+| `gpt-5.4` | `gpt-5.4-2026-03-05` | 62/125 | **2.48** | 24/25；1 个失败按 0 计入固定分母 |
+| `gpt-5.5` | `gpt-5.5-2026-04-23` | 66.5/125 | **2.66** | 25/25 |
+| `gpt-6.1-sol` | `gpt-6.1-sol` | 74/125 | **2.96** | 25/25 |
+
+在原始 50-company 全面板上，三个模型分别得到 2.15、2.29 和 2.64。两个口径的排序一致，但论文后续使用 25-company 口径，因为它与 evolution trajectory 的公司集合完全相同。
+
+后来一次新鲜的 `gpt-6.1-sol` 完整 baseline 得到 75/125，即 **3.00/5**。历史 2.96 与新鲜 3.00 之间只有 1/125 point，且模型与算法未发生可归因变化，因此本文把这 +0.04 视为运行/provider 方差。这个模型对比说明两件事：第一，模型选择确实重要，固定面板上从 `gpt-5.4` 到 `gpt-6.1-sol` 相差 0.48 mean points；第二，即使最强 plain model 也只在约 3.0，后续 3.80 不能由换模型单独解释。
+
+在命名模型 baseline 之后，我们还运行了多个 model/policy 候选版本。17 个早期候选的结果如下：
 
 | Round | Candidate | Decision |
 |---:|---:|---|
@@ -130,7 +140,10 @@ RAG 是可演化模块之一，但不是系统记忆本身。一次 RAG 分支�
 
 | 阶段 | Mean | 说明 |
 |---|---:|---|
-| Plain fixed-model baseline | 3.00 | 25 companies / 125 targets |
+| Historical `gpt-5.4` baseline | 2.48 | 同一 25-company 面板；1 个失败按 0 计 |
+| Historical `gpt-5.5` baseline | 2.66 | 同一 25-company 面板 |
+| Historical `gpt-6.1-sol` baseline | 2.96 | 同一 25-company 面板 |
+| Fresh `gpt-6.1-sol` baseline | 3.00 | 2.96→3.00 视为运行方差 |
 | Early accepted candidate | 3.12 | 第一轮有效推进 |
 | Later accepted candidate | 3.14 | 多数中间 child 被拒绝 |
 | Round 17 champion | 3.18 | 历史冻结候选 |
@@ -220,7 +233,8 @@ RAG 的主要发现不是“检索没有用”，而是检索层与预测层必�
 
 - 所有主要分数来自一个重复使用的开发面板；
 - Strict branch 与 Discovery 使用相同公司，不是独立测试集；
-- 早期候选表是 model/policy variants，不是完整的 foundation-model benchmark；
+- 命名模型表来自一次历史 matched batch，模型 snapshot 日期不同，且没有 repeated seeds；它是 baseline 比较，不是 foundation model 的因果排名；
+- `gpt-5.4` 在 25-company 子集有一个失败运行，本文将其按 0 保留在固定分母，而不使用只看完成样本的均值；
 - 3.18→3.24 是运行方差，不能加入算法增益；
 - 两个短历史机制可能依赖特定公司和时期；
 - 当前 no-memory pilot 与 memory-guided run 的候选生成不同；
@@ -244,6 +258,7 @@ RAG 的主要发现不是“检索没有用”，而是检索层与预测层必�
 ## 证据索引
 
 - Baseline audit：[`baseline-trajectory-audit.json`](baseline-trajectory-audit.json)
+- Named-model baseline audit：[`named-model-baseline-audit.json`](named-model-baseline-audit.json)
 - Round 18 in-sample audit：[`in-sample-paper-audit.json`](in-sample-paper-audit.json)
 - 完整实验报告：[`PAPER-EXPERIMENT-REPORT-20261204.md`](PAPER-EXPERIMENT-REPORT-20261204.md)
 - No-memory pilot：[`NO-MEMORY-ABLATION-PILOT-20261204.md`](NO-MEMORY-ABLATION-PILOT-20261204.md)

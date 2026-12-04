@@ -583,6 +583,19 @@
       "decision": "retain_parent",
       "next_round_use": "Freeze the baseline-first paper narrative, audit any historical named-model receipts before adding model names, and pre-register the matched memory, RAG, width and frontier ablations.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/065-paper-from-baseline.json", "sha256": "041ba1bfe0d6ef0b47c60906d7836e71c58801c2992a4fb5085b82be46ef6e95"}
+    },
+    {
+      "level": 43,
+      "prediction_parent": "advisor352-full-discovery@3.80",
+      "memory_trigger": "Level 42 identified the absence of a verified named-model table as a paper claim boundary and required an audit of the older standardized benchmark.",
+      "changed_component": "Historical named-model baseline recovery and paper correction",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Historical evaluation audit and paper correction only; no new prediction was evaluated."},
+      "research_learning": "On the exact later 25-company panel, gpt-5.4 scored 2.48, gpt-5.5 scored 2.66 and historical gpt-6.1-sol scored 2.96. A fresh gpt-6.1-sol baseline scored 3.00. Model choice mattered, but the strongest plain baselines remained near 3.0 and therefore do not explain 3.80 by model substitution alone.",
+      "decision": "retain_parent",
+      "next_round_use": "Freeze the named-model table as the paper baseline and keep later mechanism, memory, retrieval and search ablations causally separate.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/066-historical-named-model-baselines.json", "sha256": "13adad7ac3dd8bbbe96d2320cb261da1aea058d9ce2d75b0ab2be289493f312c"}
     }
   ]
 }

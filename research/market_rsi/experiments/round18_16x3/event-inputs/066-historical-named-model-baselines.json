@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-066",
+  "experiment_id": "round18-16x3",
+  "step": "Recover and audit the historical named-model baselines",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "evaluation", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-065", "historical-standardized-model-batch", "advisor352-full-discovery@3.80"],
+  "observed_problem": "The baseline-first paper conservatively said that no matched named foundation-model comparison was available, although the project history contained an older standardized three-model batch.",
+  "proposed_change": "Bind the historical batch and scorer by hash, intersect its jobs with the exact later 25-company panel, keep failures in the fixed denominator and update the paper with the recovered named-model scores.",
+  "expected_benefit": "Separate the contribution of stronger base models from later policy and mechanism evolution, while giving the paper a verifiable baseline section.",
+  "actual_result_or_uncertainty": "On the exact 25-company panel, gpt-5.4 scored 2.48, gpt-5.5 scored 2.66 and historical gpt-6.1-sol scored 2.96. A fresh gpt-6.1-sol baseline scored 3.00. The 0.04 same-model difference is variance; the 0.48 cross-model range shows model choice mattered, but does not explain the later 3.80 score.",
+  "what_persists": "The paper now contains the named-model baseline table, a machine-readable audit binds both the 50-company source batch and exact 25-company subset, and the 3.80 Discovery champion remains unchanged.",
+  "plain_language": {
+    "what": "We found the older three-model experiment and recomputed it on exactly the same 25 companies used by the later evolution work.",
+    "why": "Without this comparison, the paper could not tell whether improvement came from using a stronger model or from the research system changing its prediction mechanisms.",
+    "observed": "The three plain models scored 2.48, 2.66 and 2.96. A later repeat of the strongest model scored 3.00, so the remembered result that the baselines were around 3.0 is supported.",
+    "next": "Use these named-model scores as the fixed baseline table and keep later mechanism, memory, retrieval and search ablations separate."
+  },
+  "evaluation_scope": "none",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/named-model-baseline-audit.json",
+      "sha256": "c7636d92bfbb7e14caa97c368a587922342ae1ca2bceb613005d4c3a65edd19a"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The paper now binds three named models to one fixed 25-company denominator and quantifies both the 0.48 historical cross-model range and 0.04 same-model run variance.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/066-historical-named-model-baselines.json",
+      "sha256": "13adad7ac3dd8bbbe96d2320cb261da1aea058d9ce2d75b0ab2be289493f312c"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-DRAFT-FROM-BASELINE-20261204.md",
+      "sha256": "16899db54a452ff4a4713911baeb792128930d1020a5d200168c21f341672e95"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Freeze the recovered model table, then pre-register the matched memory, retrieval, width and frontier ablations without reopening the current Discovery reward."
+}

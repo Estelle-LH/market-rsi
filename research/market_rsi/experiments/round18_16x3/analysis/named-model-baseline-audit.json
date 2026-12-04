@@ -1,0 +1,90 @@
+{
+  "schema": "earnings_named_model_baseline_audit_v1",
+  "status": "COMPLETE",
+  "historical_benchmark": {
+    "claim": "STANDARDIZED_HARNESS_HISTORICAL_BASELINE_NOT_EXACT_BACKEND_REPLICATION_OR_RSI",
+    "source_commit": "bf9a6f035d5924a2f878adb6fbe8fa44afc35041",
+    "scorer_sha256": "00283f8dec7565ebf22d3fb232ca4e956d23c76ef2c2e3f40b8f8f65dc23b563",
+    "batch_sha256": "2f785ba3dc1ebf9472391757ae94991088b4517c40385c5eaa4ad0d9e001192d",
+    "final_score_sha256": "0b6c9810d8e9fa2464b84a7357f8773223b5e00383e97503c006d463d2791e9b",
+    "companies": 50,
+    "targets": 250,
+    "results": [
+      {
+        "model_label": "gpt-5.4",
+        "api_model": "gpt-5.4-2026-03-05",
+        "effort": "xhigh",
+        "points": 107.5,
+        "fixed_denominator_mean_out_of_5": 2.15,
+        "completed_companies": 49,
+        "failed_no_retry_companies": 1
+      },
+      {
+        "model_label": "gpt-5.5",
+        "api_model": "gpt-5.5-2026-04-23",
+        "effort": "xhigh",
+        "points": 114.5,
+        "fixed_denominator_mean_out_of_5": 2.29,
+        "completed_companies": 50,
+        "failed_no_retry_companies": 0
+      },
+      {
+        "model_label": "gpt-6.1-sol",
+        "api_model": "gpt-6.1-sol",
+        "effort": "xhigh",
+        "points": 132.0,
+        "fixed_denominator_mean_out_of_5": 2.64,
+        "completed_companies": 50,
+        "failed_no_retry_companies": 0
+      }
+    ]
+  },
+  "matched_train25_subset": {
+    "selection": "Intersection of the historical 50-company batch with the exact 25 CIKs in TRAIN25-BASELINE-COMPLETE.json.",
+    "train25_source_sha256": "a9e0e9edaff186272bb0f36e9277ce868da7070cc7023080244a4902e66141c0",
+    "frozen_split_sha256": "124f5ddf328675399633c34b0a0f81eebf2d592b95dc515591025982060b76c7",
+    "companies": 25,
+    "targets": 125,
+    "results": [
+      {
+        "model_label": "gpt-5.4",
+        "points": 62.0,
+        "fixed_denominator_mean_out_of_5": 2.48,
+        "completed_companies": 24,
+        "failed_no_retry_companies": 1,
+        "failure_treatment": "The failed company contributes zero points and remains in the fixed 25-company denominator."
+      },
+      {
+        "model_label": "gpt-5.5",
+        "points": 66.5,
+        "fixed_denominator_mean_out_of_5": 2.66,
+        "completed_companies": 25,
+        "failed_no_retry_companies": 0
+      },
+      {
+        "model_label": "gpt-6.1-sol",
+        "points": 74.0,
+        "fixed_denominator_mean_out_of_5": 2.96,
+        "completed_companies": 25,
+        "failed_no_retry_companies": 0
+      }
+    ]
+  },
+  "fresh_plain_baseline": {
+    "model_label": "gpt-6.1-sol",
+    "points": 75.0,
+    "fixed_denominator_mean_out_of_5": 3.0,
+    "companies": 25,
+    "targets": 125,
+    "source_sha256": "a9e0e9edaff186272bb0f36e9277ce868da7070cc7023080244a4902e66141c0",
+    "comparison_to_historical_same_model": "The 0.04 difference from the historical 2.96 result is treated as run/provider variance, not an algorithmic improvement."
+  },
+  "interpretation": {
+    "model_choice_observed_range_on_train25": 0.48,
+    "strongest_plain_model_level": "approximately 3.0",
+    "paper_claim": "Model choice mattered on the fixed panel, but the strongest verified plain-model baselines remained near 3.0. The later 3.80 score therefore cannot be attributed to model substitution alone.",
+    "causal_boundary": "This is one historical matched batch across dated model snapshots, not a repeated-seed causal ranking of foundation models."
+  },
+  "heldout_opened": false,
+  "confirmation_claim": false
+}
