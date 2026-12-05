@@ -270,7 +270,8 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
     runtime_path = engine / "benchmarks/edgar_forecast/openai_runtime.json"
     runtime = json.loads(runtime_path.read_text())
     rates = runtime["models"][MODEL]
-    limits = {"max_input_tokens": runtime["max_input_tokens"], "max_output_tokens": 8000}
+    limits = {"max_input_tokens": runtime["max_input_tokens"],
+              "max_output_tokens": runtime["max_output_tokens"]}
     payload = request(packet, rates)
     request_binding = write_json(output / "request.json", payload)
 

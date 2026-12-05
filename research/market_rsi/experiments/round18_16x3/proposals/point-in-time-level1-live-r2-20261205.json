@@ -1,0 +1,42 @@
+{
+  "schema": "earnings_point_in_time_level1_live_successor_proposal_v1",
+  "experiment_id": "round18-point-in-time-level1-live-r2",
+  "predecessor": {
+    "experiment_id": "round18-point-in-time-level1-live-r1",
+    "status": "FAILED_NO_RETRY",
+    "provider_status": "incomplete",
+    "incomplete_reason": "max_output_tokens",
+    "input_tokens": 22324,
+    "output_tokens": 8000,
+    "message_output_produced": false,
+    "charged_nano_usd": 135810000,
+    "request_closed": true
+  },
+  "change_from_predecessor": {
+    "only_change": "use the frozen runtime maximum output allowance",
+    "old_maximum_output_tokens": 8000,
+    "new_maximum_output_tokens": 25000,
+    "same_information_boundary": true,
+    "same_parent": true,
+    "same_model_and_effort": true,
+    "old_request_reused": false
+  },
+  "parent_predictions_sha256": "b03fdb4941ffdd9bccad302a372ba5cd132d39801cb01f420d54247bde242a06",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "max",
+  "children": 16,
+  "reward_visible_to_generator": false,
+  "later_project_memory_visible": false,
+  "heldout_opened": false,
+  "budget": {
+    "sole_existing_ledger": true,
+    "window_minutes": 90,
+    "window_ceiling_nano_usd": 5000000000,
+    "new_request_id_required": true
+  },
+  "claim_boundary": {
+    "generation_is_prediction_gain": false,
+    "allowed_claim": "context-isolated fresh rediscovery"
+  },
+  "status": "FROZEN_BEFORE_PROVIDER_RESPONSE"
+}
