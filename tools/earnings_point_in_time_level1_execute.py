@@ -481,6 +481,8 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                         "tools": tool_module.TOOLS, "tool_choice": "none",
                         "text": {"format": {"type": "json_schema", "name": "earnings_point_in_time_company_execution_v1",
                                              "strict": True, "schema": response_schema(child_ids, targets)}}}
+                    emergency_final_request = deepcopy(final_request)
+                    emergency_final_request["reasoning"] = {"effort": rates["effort"]}
                     if local_turn == MAX_COMPANY_TURNS:
                         response = transport.budgeted_response(client, final_request, rates,
                             transport.turn_config(config, True), budget, company_dir, turn_global)
@@ -493,7 +495,8 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                             "text": {"format": {"type": "json_schema", "name": "earnings_point_in_time_company_execution_v1",
                                                  "strict": True, "schema": response_schema(child_ids, targets)}}}
                         response, final = transport.budgeted_response(client, request, rates, config,
-                            budget, company_dir, turn_global, completion_request=final_request)
+                            budget, company_dir, turn_global,
+                            completion_request=emergency_final_request)
                     items = response["output"]
                     history.extend(items)
                     calls = [item for item in items if item.get("type") == "function_call"]
