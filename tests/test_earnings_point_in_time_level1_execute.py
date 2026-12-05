@@ -5,6 +5,10 @@ import pytest
 import earnings_point_in_time_level1_execute as module
 
 
+def test_company_research_uses_original_eight_turn_ceiling():
+    assert module.MAX_COMPANY_TURNS == 8
+
+
 def companies():
     return [
         {"cik": "CIK0000000001", "company_name": "ALPHA INDUSTRIES INC", "parent_predictions": [

@@ -28,6 +28,7 @@ import time
 
 
 MODEL = "gpt-6.1-sol"
+MAX_COMPANY_TURNS = 8
 FULL_PLAN_SHA256 = "d9d301980815170556cbc5cd24a582d423d4e5764e7fef1012a3be7e29418209"
 ENGINE_COMMIT = "7d9a346fce1208a2b8aef9d77502386241a628ae"
 ENGINE_FILES = (
@@ -398,7 +399,7 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                 company_dir = output / "companies" / cik
                 company_dir.mkdir(parents=True, exist_ok=False)
                 final_value = None
-                for local_turn in range(1, 5):
+                for local_turn in range(1, MAX_COMPANY_TURNS + 1):
                     turn_global += 1
                     closing = {"role": "user", "content": "Research is closed. Return each frozen child independently. Use no new evidence and emit only the declared JSON."}
                     final_request = {"model": MODEL, "input": [*history, closing],
@@ -407,7 +408,7 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                         "tools": tool_module.TOOLS, "tool_choice": "none",
                         "text": {"format": {"type": "json_schema", "name": "earnings_point_in_time_company_execution_v1",
                                              "strict": True, "schema": response_schema(child_ids, targets)}}}
-                    if local_turn == 4:
+                    if local_turn == MAX_COMPANY_TURNS:
                         response = transport.budgeted_response(client, final_request, rates,
                             transport.turn_config(config, True), budget, company_dir, turn_global)
                         final = True
