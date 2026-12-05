@@ -123,6 +123,54 @@ def verify_engine(engine: Path) -> dict:
     return result
 
 
+def prior_level_memory(prior: dict, level: int) -> dict:
+    outcomes = prior["outcomes"]
+    selected = prior["selected_child_ids"]
+    changed = sum(row.get("score", {}).get("changed_targets", 0) > 0 for row in outcomes)
+    positive = sum(Decimal(row["score"]["delta_vs_parent"]) > 0 for row in outcomes)
+    negative = sum(Decimal(row["score"]["delta_vs_parent"]) < 0 for row in outcomes)
+    retained = []
+    for child_id in selected:
+        row = next(item for item in outcomes if item.get("child_id") == child_id)
+        retained.append({"child_id": child_id,
+                         "mechanism_family": row["mechanism_family"],
+                         "changed_targets": row["score"].get("changed_targets", 0),
+                         "decision": "retained_for_next_level"})
+    if positive:
+        lesson = (
+            "At least one frozen mechanism improved the parent after bounded public-evidence execution. "
+            "Preserve the retained mechanism family, explore compatible refinements or combinations, "
+            "and keep distinct challengers. Do not infer hidden target answers or tune numeric neighbors."
+        )
+        hypotheses = [
+            "A retained mechanism may improve further through compatible evidence-bounded refinements.",
+            "Distinct low-burden challengers remain necessary to avoid collapsing the tree prematurely.",
+        ]
+    else:
+        lesson = (
+            "The previous level was mostly too evidence-hungry for bounded execution. "
+            "Prefer mechanisms whose full gate and arithmetic can be verified from one or two "
+            "standard filings, while preserving deterministic abstention. Do not tune numeric "
+            "neighbors or infer hidden answers from the aggregate outcome."
+        )
+        hypotheses = [
+            "Lower evidence burden may convert more frozen mechanisms into auditable prediction changes."
+        ]
+    return {
+        "facts": [{"level": level - 1, "children_scored": 16,
+                   "children_changing_predictions": changed,
+                   "children_improving_parent": positive,
+                   "children_harming_parent": negative,
+                   "children_selected": len(selected),
+                   "aggregate_lesson": lesson}],
+        "hypotheses": hypotheses,
+        "mechanisms": retained,
+        "prior_scores": [{"parent_mean": prior["parent"]["mean"],
+                          "positive_children": positive,
+                          "selected_children": len(selected)}],
+    }
+
+
 def research_packet(reset: Path, full_plan_path: Path, *, level: int = 1,
                     prior_result: Path | None = None,
                     prior_result_sha256: str | None = None) -> dict:
@@ -148,29 +196,7 @@ def research_packet(reset: Path, full_plan_path: Path, *, level: int = 1,
         if (prior.get("status") != "COMPLETE" or not isinstance(outcomes, list)
                 or len(outcomes) != 16 or not isinstance(selected, list)):
             raise ValueError("Complete prior 16-child result required")
-        changed = sum(row.get("score", {}).get("changed_targets", 0) > 0 for row in outcomes)
-        positive = sum(Decimal(row["score"]["delta_vs_parent"]) > 0 for row in outcomes)
-        negative = sum(Decimal(row["score"]["delta_vs_parent"]) < 0 for row in outcomes)
-        memory = {
-            "facts": [{
-                "level": level - 1,
-                "children_scored": 16,
-                "children_changing_predictions": changed,
-                "children_improving_parent": positive,
-                "children_harming_parent": negative,
-                "children_selected": len(selected),
-                "aggregate_lesson": (
-                    "The previous level was mostly too evidence-hungry for bounded execution. "
-                    "Prefer mechanisms whose full gate and arithmetic can be verified from one or two "
-                    "standard filings, while preserving deterministic abstention. Do not tune numeric "
-                    "neighbors or infer hidden answers from the aggregate outcome."
-                ),
-            }],
-            "hypotheses": ["Lower evidence burden may convert more frozen mechanisms into auditable prediction changes."],
-            "mechanisms": [],
-            "prior_scores": [{"parent_mean": prior["parent"]["mean"],
-                              "positive_children": positive, "selected_children": len(selected)}],
-        }
+        memory = prior_level_memory(prior, level)
         champion_binding = prior.get("champion_candidate")
         if isinstance(champion_binding, dict):
             if (set(champion_binding) != {"path", "sha256"}
@@ -268,7 +294,9 @@ def request(packet: dict, rates: dict, *, axis: str, child_ids: tuple[str, ...],
         "auditable research mechanisms within the assigned axis " + axis + ". Each child must state a deterministic target-selection rule, "
         "the public filing evidence it would need, and a forecast update rule that can be executed before "
         "scoring. For levels after the first, use only the supplied aggregate memory: prioritize mechanisms "
-        "whose complete evidence gate can normally be checked in one or two standard filings. Prefer small "
+        "whose complete evidence gate can normally be checked in one or two standard filings. When memory "
+        "contains a retained mechanism, include compatible refinements or combinations while preserving "
+        "distinct challengers. Prefer small "
         "financial mechanisms over broad answer replacement. Do not claim any child "
         "works; these are frozen hypotheses for later execution. Use these child IDs exactly once: "
         + ", ".join(child_ids) + ". Return only the declared JSON.")

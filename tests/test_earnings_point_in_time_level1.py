@@ -7,6 +7,21 @@ import earnings_point_in_time_level1 as level1
 
 
 class PointInTimeLevel1Tests(unittest.TestCase):
+    def test_prior_memory_carries_retained_public_mechanism(self):
+        outcomes = [{"child_id": f"c{i}", "mechanism_family": f"family-{i}",
+                     "score": {"delta_vs_parent": "0.02" if i == 4 else "0",
+                               "changed_targets": 3 if i == 4 else 0}}
+                    for i in range(16)]
+        value = level1.prior_level_memory(
+            {"outcomes": outcomes, "selected_child_ids": ["c4"],
+             "parent": {"mean": "3.0"}}, 4)
+        self.assertEqual(value["facts"][0]["children_improving_parent"], 1)
+        self.assertEqual(value["mechanisms"], [{"child_id": "c4",
+                                                "mechanism_family": "family-4",
+                                                "changed_targets": 3,
+                                                "decision": "retained_for_next_level"}])
+        self.assertIn("compatible", value["facts"][0]["aggregate_lesson"])
+
     def packet(self):
         return {
             "schema": "earnings_point_in_time_level1_input_v1",
