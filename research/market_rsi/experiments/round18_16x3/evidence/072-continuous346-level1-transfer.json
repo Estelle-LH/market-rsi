@@ -1,0 +1,33 @@
+{
+  "schema": "round18_continuous346_level1_evidence_v1",
+  "status": "COMPLETE",
+  "question": "Can 16 previously named single-target financial mechanisms transfer to the frozen continuous 3.46 parent and strictly improve it?",
+  "answer": "No. Thirteen children tied 3.46, three fell to 3.44, and the exact 3.46 parent was retained.",
+  "prediction_parent": {
+    "mean": "3.46",
+    "points": "86.5",
+    "sha256": "04768faf85c07ec34c5eb92f14508879502f6836017159abe3a9f6e0f945a661"
+  },
+  "experiment": {
+    "children": 16,
+    "distinct_mechanism_families": 16,
+    "changes_per_child": 1,
+    "strict_advances": 0,
+    "ties": 13,
+    "losses": 3,
+    "prediction_decision": "RETAIN_PARENT"
+  },
+  "negative_finding": "Previously named local mechanisms are parent-dependent and do not behave as additive improvements on the stronger continuous parent.",
+  "bindings": [
+    {"path": "research/market_rsi/experiments/round18_16x3/proposals/continuous346-level1-transfer.json", "sha256": "88bcc77251ae01a384b7f689f4c58e199b892944b8ce5478f6b3d7067f9734fa"},
+    {"path": "tools/earnings_346_mechanism_transfer_level.py", "sha256": "8cedc98b6839ecd36fb0ac8451ed91c4134e7309c1e4fced9b4e6af84ae1c12e"},
+    {"path": "tests/test_earnings_346_mechanism_transfer_level.py", "sha256": "abe3b78534a282b6128c6916cd59cba5e5933f982e3b0c115231bfdd50a28eb3"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/CONTINUOUS-346-LEVEL1-TRANSFER-20261204.md", "sha256": "c43f1f838aa1fb699d9a4835510ed43fe45735b3f612e11f825d10aaf2135021"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/continuous346-level1-transfer-receipt-20261204.json", "sha256": "a8cb2518752c786acef4ab687c6b8fbc9131ab2281d09c99686626d18a4c0b07"}
+  ],
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "confirmation_claim": false,
+  "next": "Generate new evidence-backed residual mechanisms rather than combining score-neutral legacy transfers, copying the 3.80 portfolio, or reward-tuning numeric neighbors."
+}

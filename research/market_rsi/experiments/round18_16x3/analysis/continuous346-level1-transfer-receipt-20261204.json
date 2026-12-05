@@ -1,0 +1,37 @@
+{
+  "schema": "earnings_continuous346_transfer_receipt_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "discovery",
+  "parent": {
+    "mean": "3.46",
+    "points": "86.5",
+    "sha256": "04768faf85c07ec34c5eb92f14508879502f6836017159abe3a9f6e0f945a661"
+  },
+  "plan_sha256": "88bcc77251ae01a384b7f689f4c58e199b892944b8ce5478f6b3d7067f9734fa",
+  "runner_sha256": "8cedc98b6839ecd36fb0ac8451ed91c4134e7309c1e4fced9b4e6af84ae1c12e",
+  "result_sha256": "01d4ef3b0d7a40e7fd1d04158d0d5ccb65ec6c4a9560460018765d3c9c81bde0",
+  "children_evaluated": 16,
+  "mechanism_families": 16,
+  "targets_changed_per_child": 1,
+  "score_distribution": {
+    "3.44": 3,
+    "3.46": 13
+  },
+  "strict_advances": 0,
+  "prediction_decision": "RETAIN_PARENT",
+  "prediction_champion_sha256": "04768faf85c07ec34c5eb92f14508879502f6836017159abe3a9f6e0f945a661",
+  "lower_children": [
+    {"child_id": "continuous346-child-01", "mechanism_family": "ga_latest_increment", "company_id": "CIK0000352991", "target_id": "T004", "mean": "3.44"},
+    {"child_id": "continuous346-child-09", "mechanism_family": "expense_share", "company_id": "CIK0000946581", "target_id": "T004", "mean": "3.44"},
+    {"child_id": "continuous346-child-15", "mechanism_family": "backlog_current_carry", "company_id": "CIK0000080420", "target_id": "T004", "mean": "3.44"}
+  ],
+  "selected_temporary_challengers": [
+    "continuous346-child-00",
+    "continuous346-child-02",
+    "continuous346-child-03"
+  ],
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

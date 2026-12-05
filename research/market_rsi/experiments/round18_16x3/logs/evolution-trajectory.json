@@ -661,6 +661,19 @@
       "decision": "advance",
       "next_round_use": "Freeze 3.46 as the continuous Discovery checkpoint and analyze residual mechanism families without copying the 3.80 checkpoint or opening heldout.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/071-continuous-composition-replay.json", "sha256": "f541e81289abf4c3adcd5b9e7e1b55b974356cdcd7f03b775a0a57733798ceb4"}
+    },
+    {
+      "level": 49,
+      "prediction_parent": "continuous-composition@3.46",
+      "memory_trigger": "Level 48 showed that frozen mechanisms compose only to 3.46 and left a 105-target portfolio gap to the separate 3.80 checkpoint.",
+      "changed_component": "Sixteen predeclared single-target legacy-mechanism transfers",
+      "prediction_score": "3.46",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "No child strictly beat the parent: thirteen tied and three lost 0.5 prediction point."},
+      "research_learning": "Named financial mechanisms are parent-dependent rather than additive. Score-neutral transfers do not justify promotion, while G&A latest-increment, expense-share and backlog-current carry each crossed one scoring tier in the wrong direction.",
+      "decision": "stop_recipe",
+      "next_round_use": "Retain 3.46 and generate new public-evidence mechanisms for unresolved targets with formulas and values frozen before scoring; do not combine neutral legacy edits or tune numeric neighbors against reward.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/072-continuous346-level1-transfer.json", "sha256": "7bcac9b0cb7610f30197557aaaac095b85808e8b4ac9db0312a332ace2909274"}
     }
   ]
 }

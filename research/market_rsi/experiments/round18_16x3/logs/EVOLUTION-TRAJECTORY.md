@@ -724,3 +724,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/070-clean-traje
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/071-continuous-composition-replay.json` (`f541e81289abf4c3adcd5b9e7e1b55b974356cdcd7f03b775a0a57733798ceb4`)
 
+## Level 49: Sixteen predeclared single-target legacy-mechanism transfers
+
+- Prediction parent: `continuous-composition@3.46`
+- Memory trigger: Level 48 showed that frozen mechanisms compose only to 3.46 and left a 105-target portfolio gap to the separate 3.80 checkpoint.
+- Score: **3.46**
+- Delta mean: **0.00**
+- Improvement origin: `none` — No child strictly beat the parent: thirteen tied and three lost 0.5 prediction point.
+- Decision: `stop_recipe`
+
+**Research learning:** Named financial mechanisms are parent-dependent rather than additive. Score-neutral transfers do not justify promotion, while G&A latest-increment, expense-share and backlog-current carry each crossed one scoring tier in the wrong direction.
+
+**Used next:** Retain 3.46 and generate new public-evidence mechanisms for unresolved targets with formulas and values frozen before scoring; do not combine neutral legacy edits or tune numeric neighbors against reward.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/072-continuous346-level1-transfer.json` (`7bcac9b0cb7610f30197557aaaac095b85808e8b4ac9db0312a332ace2909274`)
+

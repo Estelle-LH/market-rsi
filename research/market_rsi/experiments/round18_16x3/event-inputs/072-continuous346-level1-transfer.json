@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-072",
+  "experiment_id": "round18-16x3",
+  "step": "Test sixteen frozen single-target mechanisms on the continuous 3.46 parent",
+  "status": "COMPLETE",
+  "change_layers": ["predictor_R", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-071", "continuous-composition@3.46"],
+  "observed_problem": "The continuous path stopped at 3.46 with 105 predictions still different from the separate 3.80 checkpoint, and it was unknown whether other named financial mechanisms could transfer additively to the stronger parent.",
+  "proposed_change": "Freeze the exact 3.46 parent, predeclare sixteen distinct mechanism families from exact frozen source candidates, change exactly one target per child, and score all children under one strict-advance rule.",
+  "expected_benefit": "Determine whether legacy local mechanisms provide a defensible next bridge without copying the 3.80 portfolio or tuning neighboring values against reward.",
+  "actual_result_or_uncertainty": "Thirteen children tied the 3.46 parent and three scored 3.44. No child strictly advanced, so the exact parent remained champion. The result is a negative Discovery finding and does not test unseen-company generalization.",
+  "what_persists": "The continuous 3.46 parent, all sixteen child outcomes, the three explicit losses, every frozen source binding and the unopened heldout evaluation persist unchanged.",
+  "plain_language": {
+    "what": "We took sixteen financial rules that had looked useful or plausible elsewhere and applied each one to exactly one forecast in the same strong 3.46 parent.",
+    "why": "Before inventing another broad model prompt, we needed to learn whether the remaining gap could be closed by safely reusing known mechanisms.",
+    "observed": "None improved the score. Thirteen made no scoring difference and three made one company worse, so old local fixes are not simple building blocks that can always be stacked.",
+    "next": "Keep 3.46 and generate new evidence-backed mechanisms for unresolved targets. Do not combine neutral edits, copy the 3.80 answers, or search numeric neighbors using reward."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/072-continuous346-level1-transfer.json", "sha256": "7bcac9b0cb7610f30197557aaaac095b85808e8b4ac9db0312a332ace2909274"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "The level ruled out additive transfer for sixteen named mechanisms at zero provider cost: 13 ties, 3 losses and 0 advances.",
+  "improvement_claims": [],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/072-continuous346-level1-transfer.json", "sha256": "7bcac9b0cb7610f30197557aaaac095b85808e8b4ac9db0312a332ace2909274"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/CONTINUOUS-346-LEVEL1-TRANSFER-20261204.md", "sha256": "c43f1f838aa1fb699d9a4835510ed43fe45735b3f612e11f825d10aaf2135021"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/continuous346-level1-transfer-receipt-20261204.json", "sha256": "a8cb2518752c786acef4ab687c6b8fbc9131ab2281d09c99686626d18a4c0b07"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Design one new sixteen-child level from unresolved public-evidence mechanism families, fixing every formula and value before scoring and preserving the 3.46 parent unless a child strictly wins."
+}

@@ -293,7 +293,8 @@ def _terminal_checkpoint_import(*, parent: dict[str, Any], chain_path: Path,
 def run(*, baseline_source: Path, round17_source: Path, package: Path,
         bundle: Path, mechanism_chain: Path | None = None,
         artifact_root: Path | None = None,
-        advisor352_published: Path | None = None) -> dict[str, Any]:
+        advisor352_published: Path | None = None,
+        continuous_output: Path | None = None) -> dict[str, Any]:
     if not (package / "coauthor.py").is_file():
         raise ValueError("Advisor package is incomplete")
     if not bundle.is_dir():
@@ -344,6 +345,10 @@ def run(*, baseline_source: Path, round17_source: Path, package: Path,
                 parent=final_composition, chain_path=mechanism_chain,
                 artifact_root=artifact_root, package=package, bundle=bundle,
                 workspace=workspace)
+        if continuous_output is not None:
+            continuous_output.parent.mkdir(parents=True, exist_ok=True)
+            with continuous_output.open("xb") as handle:
+                handle.write(_canonical(final_composition))
 
     return {
         "schema": "earnings_300_to_330_bridge_receipt_v1",
@@ -357,6 +362,7 @@ def run(*, baseline_source: Path, round17_source: Path, package: Path,
         "integration_block_transfer": integration_result,
         "audited_mechanism_transplants": mechanism_results,
         "final_composition_sha256": _sha(final_composition),
+        "continuous_candidate_saved": continuous_output is not None,
         "terminal_checkpoint_import": terminal_import,
         "provider_calls": 0,
         "cost_nano_usd": 0,
@@ -377,6 +383,7 @@ def main() -> int:
     parser.add_argument("--mechanism-chain", type=Path)
     parser.add_argument("--artifact-root", type=Path)
     parser.add_argument("--advisor352-published", type=Path)
+    parser.add_argument("--continuous-output", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     result = run(
@@ -388,6 +395,8 @@ def main() -> int:
         artifact_root=args.artifact_root.resolve() if args.artifact_root else None,
         advisor352_published=(args.advisor352_published.resolve()
                               if args.advisor352_published else None),
+        continuous_output=(args.continuous_output.resolve()
+                           if args.continuous_output else None),
     )
     rendered = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.output:
