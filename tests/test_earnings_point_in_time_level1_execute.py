@@ -7,10 +7,10 @@ import earnings_point_in_time_level1_execute as module
 
 def companies():
     return [
-        {"cik": "CIK0000000001", "parent_predictions": [
+        {"cik": "CIK0000000001", "company_name": "ALPHA INDUSTRIES INC", "parent_predictions": [
             {"target_id": "T001", "predicted_value": "10"},
             {"target_id": "T002", "predicted_value": "20"}]},
-        {"cik": "CIK0000000002", "parent_predictions": [
+        {"cik": "CIK0000000002", "company_name": "BETA HOLDING CO", "parent_predictions": [
             {"target_id": "T001", "predicted_value": "30"}]},
     ]
 
@@ -34,6 +34,16 @@ def test_child_company_map_requires_explicit_issuers():
         module.child_company_map(broken, companies())
 
 
+def test_child_company_map_supports_unique_frozen_company_names():
+    named = [{"child_id": "c0", "mechanism_family": "constraint",
+              "target_selection_rule": "Only Alpha/T001 and Beta/T001 are eligible."}]
+    mapped = module.child_company_map(named, companies())
+    assert sorted(mapped) == ["CIK0000000001", "CIK0000000002"]
+    aliases = module.company_aliases(companies())
+    assert module.allowed_targets(named[0], "CIK0000000001", aliases["CIK0000000001"]) == {"T001"}
+    assert module.allowed_targets(named[0], "CIK0000000002", aliases["CIK0000000002"]) == {"T001"}
+
+
 def test_parse_execution_rejects_updates_on_abstention():
     response = {"status": "completed", "output": [{"type": "message", "content": [
         {"type": "output_text", "text": '{"schema":"earnings_point_in_time_company_execution_v1","results":[{"child_id":"c0","applied":false,"updates":[{"target_id":"T001","predicted_value":"11"}],"evidence_files":[],"explanation":"no"}]}' }
@@ -47,6 +57,12 @@ def test_allowed_targets_are_scoped_to_each_company():
              "CIK0000000001/T001 and T002; CIK0000000002 T003"}
     assert module.allowed_targets(child, "CIK0000000001") == {"T001", "T002"}
     assert module.allowed_targets(child, "CIK0000000002") == {"T003"}
+
+
+def test_direct_selected_target_excludes_later_input_target():
+    child = {"child_id": "c", "target_selection_rule":
+             "Select only CIK0000000001/T005, using parent T002 as a fixed input."}
+    assert module.allowed_targets(child, "CIK0000000001") == {"T005"}
 
 
 def test_merge_keeps_siblings_independent():

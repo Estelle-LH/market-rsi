@@ -46,6 +46,8 @@ ENGINE_FILES = (
 )
 CIK = re.compile(r"CIK[0-9]{10}")
 TARGET = re.compile(r"T[0-9]{3}")
+LEGAL_SUFFIXES = {"co", "corp", "corporation", "inc", "industries", "international",
+                  "group", "holding", "holdings", "ltd", "de", "nv"}
 
 
 def canonical(value: object) -> bytes:
@@ -106,12 +108,47 @@ def current_history(ledger: Path) -> dict:
             "rows_sha256": digest(json.dumps(rows, separators=(",", ":")).encode())}
 
 
+def normalized_words(value: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", value.lower())
+
+
+def company_aliases(companies: list[dict]) -> dict[str, tuple[str, ...]]:
+    candidates = {}
+    counts = {}
+    for company in companies:
+        words = normalized_words(company.get("company_name", ""))
+        while words and words[-1] in LEGAL_SUFFIXES:
+            words.pop()
+        values = set()
+        minimum = 1 if len(words) == 1 else 2
+        for size in range(minimum, min(3, len(words)) + 1):
+            alias = " ".join(words[:size])
+            if len(alias) >= 4:
+                values.add(alias)
+        if words:
+            values.add(" ".join(words))
+        candidates[company["cik"]] = values
+        for alias in values:
+            counts[alias] = counts.get(alias, 0) + 1
+    return {cik: tuple(sorted((alias for alias in values if counts[alias] == 1),
+                              key=lambda value: (-len(value), value)))
+            for cik, values in candidates.items()}
+
+
+def contains_alias(text: str, alias: str) -> bool:
+    return f" {alias} " in f" {' '.join(normalized_words(text))} "
+
+
 def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, list[dict]]:
     known = {row["cik"] for row in companies}
+    aliases = company_aliases(companies)
     result = {cik: [] for cik in known}
     for child in children:
         text = canonical(child).decode()
         ciks = sorted(set(CIK.findall(text)))
+        if not ciks:
+            ciks = sorted(cik for cik, names in aliases.items()
+                          if any(contains_alias(text, alias) for alias in names))
         if not ciks or any(cik not in known for cik in ciks):
             raise ValueError(f"Every child needs explicit known issuer identities: {child.get('child_id')}")
         for cik in ciks:
@@ -141,7 +178,7 @@ def response_schema(child_ids: list[str], target_ids: list[str]) -> dict:
         "required": ["schema", "results"], "additionalProperties": False}
 
 
-def allowed_targets(child: dict, cik: str) -> set[str]:
+def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = ()) -> set[str]:
     text = child.get("target_selection_rule", "")
     occurrences = list(CIK.finditer(text))
     selected = set()
@@ -149,7 +186,14 @@ def allowed_targets(child: dict, cik: str) -> set[str]:
         if match.group() != cik:
             continue
         end = occurrences[index + 1].start() if index + 1 < len(occurrences) else len(text)
-        selected.update(TARGET.findall(text[match.end():end]))
+        segment = text[match.end():end]
+        segment = re.split(r"\b(?:using|with)\b", segment, maxsplit=1,
+                           flags=re.IGNORECASE)[0]
+        selected.update(TARGET.findall(segment))
+    if not selected and aliases:
+        for segment in re.split(r",|;|\band\b", text, flags=re.IGNORECASE):
+            if any(contains_alias(segment, alias) for alias in aliases):
+                selected.update(TARGET.findall(segment))
     if not selected:
         selected.update(TARGET.findall(text))
     if not selected:
@@ -257,6 +301,7 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
         raise ValueError("One exact point-in-time level required")
     level = levels.pop()
     mapping = child_company_map(children, companies)
+    aliases = company_aliases(companies)
     plan_by_cik = {row["cik"]: row for row in full_plan["companies"]}
     if any(cik not in plan_by_cik for cik in mapping):
         raise ValueError("Mapped issuer missing from public plan")
@@ -309,7 +354,7 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                 targets = TARGET.findall(tools.files["questions.md"])
                 targets = list(dict.fromkeys(targets))
                 child_ids = [child["child_id"] for child in relevant]
-                allowed_by_child = {child["child_id"]: allowed_targets(child, cik)
+                allowed_by_child = {child["child_id"]: allowed_targets(child, cik, aliases[cik])
                                     for child in relevant}
                 context = {"schema": "earnings_point_in_time_company_task_v1",
                            "company": {"cik": cik, "questions_md": tools.files["questions.md"],
