@@ -29,6 +29,7 @@ import time
 
 MODEL = "gpt-6.1-sol"
 MAX_COMPANY_TURNS = 8
+FINAL_REASONING_EFFORT = "low"
 FULL_PLAN_SHA256 = "d9d301980815170556cbc5cd24a582d423d4e5764e7fef1012a3be7e29418209"
 ENGINE_COMMIT = "7d9a346fce1208a2b8aef9d77502386241a628ae"
 ENGINE_FILES = (
@@ -471,10 +472,12 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                 final_value = None
                 for local_turn in range(1, MAX_COMPANY_TURNS + 1):
                     turn_global += 1
-                    closing = {"role": "user", "content": "Research is closed. Return each frozen child independently. Use no new evidence and emit only the declared JSON."}
+                    closing = {"role": "user", "content": (
+                        "Research is closed. Return each frozen child independently. Use no new evidence "
+                        "and emit only the declared JSON. Keep each explanation concise (at most 80 words).")}
                     final_request = {"model": MODEL, "input": [*history, closing],
                         "instructions": "Use only the public filing sandbox and frozen mechanisms. Never use or infer rewards or hidden answers.",
-                        "reasoning": {"effort": rates["effort"]}, "parallel_tool_calls": False,
+                        "reasoning": {"effort": FINAL_REASONING_EFFORT}, "parallel_tool_calls": False,
                         "tools": tool_module.TOOLS, "tool_choice": "none",
                         "text": {"format": {"type": "json_schema", "name": "earnings_point_in_time_company_execution_v1",
                                              "strict": True, "schema": response_schema(child_ids, targets)}}}
