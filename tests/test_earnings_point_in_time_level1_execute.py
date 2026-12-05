@@ -1,0 +1,72 @@
+from decimal import Decimal
+
+import pytest
+
+import earnings_point_in_time_level1_execute as module
+
+
+def companies():
+    return [
+        {"cik": "CIK0000000001", "parent_predictions": [
+            {"target_id": "T001", "predicted_value": "10"},
+            {"target_id": "T002", "predicted_value": "20"}]},
+        {"cik": "CIK0000000002", "parent_predictions": [
+            {"target_id": "T001", "predicted_value": "30"}]},
+    ]
+
+
+def children():
+    return [
+        {"child_id": "c0", "mechanism_family": "calendar / x",
+         "target_selection_rule": "CIK0000000001/T001"},
+        {"child_id": "c1", "mechanism_family": "bridge: y",
+         "target_selection_rule": "CIK0000000001 T002 and CIK0000000002 T001"},
+    ]
+
+
+def test_child_company_map_requires_explicit_issuers():
+    mapped = module.child_company_map(children(), companies())
+    assert [row["child_id"] for row in mapped["CIK0000000001"]] == ["c0", "c1"]
+    assert [row["child_id"] for row in mapped["CIK0000000002"]] == ["c1"]
+    broken = [{"child_id": f"c{i}", "mechanism_family": str(i),
+               "target_selection_rule": "unknown"} for i in range(16)]
+    with pytest.raises(ValueError, match="explicit known issuer"):
+        module.child_company_map(broken, companies())
+
+
+def test_parse_execution_rejects_updates_on_abstention():
+    response = {"status": "completed", "output": [{"type": "message", "content": [
+        {"type": "output_text", "text": '{"schema":"earnings_point_in_time_company_execution_v1","results":[{"child_id":"c0","applied":false,"updates":[{"target_id":"T001","predicted_value":"11"}],"evidence_files":[],"explanation":"no"}]}' }
+    ]}]}
+    with pytest.raises(ValueError, match="Applied status"):
+        module.parse_execution(response, ["c0"], ["T001"])
+
+
+def test_allowed_targets_are_scoped_to_each_company():
+    child = {"child_id": "c", "target_selection_rule":
+             "CIK0000000001/T001 and T002; CIK0000000002 T003"}
+    assert module.allowed_targets(child, "CIK0000000001") == {"T001", "T002"}
+    assert module.allowed_targets(child, "CIK0000000002") == {"T003"}
+
+
+def test_merge_keeps_siblings_independent():
+    execution = {"CIK0000000001": {"results": [
+        {"child_id": "c0", "updates": [{"target_id": "T001", "predicted_value": "11"}]},
+        {"child_id": "c1", "updates": [{"target_id": "T002", "predicted_value": "22"}]},
+    ]}, "CIK0000000002": {"results": [
+        {"child_id": "c1", "updates": [{"target_id": "T001", "predicted_value": "33"}]},
+    ]}}
+    merged = module.merge_candidates(companies(), execution, children())
+    assert [row["predicted_value"] for row in merged["c0"]["CIK0000000001"]["predictions"]] == ["11", "20"]
+    assert [row["predicted_value"] for row in merged["c1"]["CIK0000000001"]["predictions"]] == ["10", "22"]
+    assert merged["c1"]["CIK0000000002"]["predictions"][0]["predicted_value"] == "33"
+
+
+def test_select_requires_positive_gain_and_family_diversity():
+    rows = [
+        {"child_id": "c0", "mechanism_family": "calendar / a", "score": {"mean": "3.2", "delta_vs_parent": "0.2"}},
+        {"child_id": "c1", "mechanism_family": "calendar / b", "score": {"mean": "3.3", "delta_vs_parent": "0.3"}},
+        {"child_id": "c2", "mechanism_family": "bridge: c", "score": {"mean": "3.1", "delta_vs_parent": "0.1"}},
+        {"child_id": "c3", "mechanism_family": "guidance", "score": {"mean": "3.0", "delta_vs_parent": "0"}},
+    ]
+    assert [row["child_id"] for row in module.select(rows)] == ["c1", "c2"]

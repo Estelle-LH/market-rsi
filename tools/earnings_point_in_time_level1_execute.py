@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+"""Execute a frozen point-in-time 16-child level, then score once.
+
+The model sees public, cutoff-bounded issuer filings and the frozen mechanisms,
+but never a reward.  Each issuer is researched once and produces independent
+per-child updates.  All sixteen full candidates are written before the reused
+development scorer is imported.
+"""
+
+from __future__ import annotations
+
+import argparse
+from contextlib import closing
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+import fcntl
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import sys
+import time
+
+
+MODEL = "gpt-6.1-sol"
+LEVEL1_CHILDREN_SHA256 = "04cb02abfb401b8c25ba028c3957b6e1c7a47d3d719c234f4719b8d1ce22668d"
+LEVEL1_INPUT_SHA256 = "aa24fe0be37ce0693f99584b76c9cad11440cb6731ff0ceb2d5e61170574cfea"
+FULL_PLAN_SHA256 = "d9d301980815170556cbc5cd24a582d423d4e5764e7fef1012a3be7e29418209"
+ENGINE_COMMIT = "7d9a346fce1208a2b8aef9d77502386241a628ae"
+ENGINE_FILES = (
+    "tools/edgar_forecast_openai.py",
+    "tools/edgar_forecast_tools.py",
+    "tools/edgar_forecast_budget.py",
+    "tools/edgar_forecast_model_pilot.py",
+    "tools/earnings_http.py",
+    "tools/earnings_night_budget.py",
+    "tools/earnings_population_budget.py",
+    "tools/earnings_population_model_budget.py",
+    "tools/earnings_population_additional_budget.py",
+    "tools/earnings_population_additional500_budget.py",
+    "tools/earnings_population_source_history.py",
+    "benchmarks/edgar_forecast/openai_runtime.json",
+)
+CIK = re.compile(r"CIK[0-9]{10}")
+TARGET = re.compile(r"T[0-9]{3}")
+
+
+def canonical(value: object) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode()
+
+
+def digest(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def pin(path: Path) -> dict:
+    return {"path": str(path.resolve()), "sha256": digest(path.read_bytes())}
+
+
+def read_bound(path: Path, expected: str) -> dict:
+    raw = path.read_bytes()
+    if path.is_symlink() or digest(raw) != expected:
+        raise ValueError(f"Bound input differs: {path.name}")
+    value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise ValueError("Bound JSON object required")
+    return value
+
+
+def write_json(path: Path, value: object) -> dict:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False,
+                     allow_nan=False).encode() + b"\n"
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            fd = None
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+    finally:
+        if fd is not None:
+            os.close(fd)
+    return {"path": str(path.resolve()), "sha256": digest(raw)}
+
+
+def current_history(ledger: Path) -> dict:
+    with closing(sqlite3.connect(ledger.as_uri() + "?mode=ro", uri=True)) as db:
+        rows = db.execute(
+            "SELECT rowid,id,model,reserved,charged,status FROM requests ORDER BY rowid"
+        ).fetchall()
+        if db.execute("SELECT blocked FROM config WHERE id=1").fetchone() != (0,):
+            raise ValueError("Shared ledger is blocked")
+        pending = db.execute(
+            "SELECT COUNT(*) FROM requests WHERE status NOT IN ('settled','settled_upper_bound')"
+        ).fetchone()[0]
+        if pending:
+            raise ValueError("Shared ledger has pending requests")
+    return {"max_rowid": rows[-1][0] if rows else 0,
+            "request_count": len(rows),
+            "charged_nano_usd": sum(row[4] for row in rows),
+            "rows_sha256": digest(json.dumps(rows, separators=(",", ":")).encode())}
+
+
+def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, list[dict]]:
+    known = {row["cik"] for row in companies}
+    result = {cik: [] for cik in known}
+    for child in children:
+        text = canonical(child).decode()
+        ciks = sorted(set(CIK.findall(text)))
+        if not ciks or any(cik not in known for cik in ciks):
+            raise ValueError(f"Every child needs explicit known issuer identities: {child.get('child_id')}")
+        for cik in ciks:
+            result[cik].append(child)
+    if len({child["child_id"] for rows in result.values() for child in rows}) != len(children):
+        raise ValueError("Every child must map to at least one issuer")
+    return {cik: rows for cik, rows in sorted(result.items()) if rows}
+
+
+def response_schema(child_ids: list[str], target_ids: list[str]) -> dict:
+    update = {"type": "object", "properties": {
+        "target_id": {"type": "string", "enum": target_ids},
+        "predicted_value": {"type": "string"}},
+        "required": ["target_id", "predicted_value"], "additionalProperties": False}
+    result = {"type": "object", "properties": {
+        "child_id": {"type": "string", "enum": child_ids},
+        "applied": {"type": "boolean"},
+        "updates": {"type": "array", "items": update, "maxItems": len(target_ids)},
+        "evidence_files": {"type": "array", "items": {"type": "string"}, "maxItems": 24},
+        "explanation": {"type": "string"}},
+        "required": ["child_id", "applied", "updates", "evidence_files", "explanation"],
+        "additionalProperties": False}
+    return {"type": "object", "properties": {
+        "schema": {"type": "string", "enum": ["earnings_point_in_time_company_execution_v1"]},
+        "results": {"type": "array", "items": result,
+                    "minItems": len(child_ids), "maxItems": len(child_ids)}},
+        "required": ["schema", "results"], "additionalProperties": False}
+
+
+def allowed_targets(child: dict, cik: str) -> set[str]:
+    text = child.get("target_selection_rule", "")
+    occurrences = list(CIK.finditer(text))
+    selected = set()
+    for index, match in enumerate(occurrences):
+        if match.group() != cik:
+            continue
+        end = occurrences[index + 1].start() if index + 1 < len(occurrences) else len(text)
+        selected.update(TARGET.findall(text[match.end():end]))
+    if not selected:
+        selected.update(TARGET.findall(text))
+    if not selected:
+        raise ValueError(f"Child has no declared target for {cik}: {child.get('child_id')}")
+    return selected
+
+
+def parse_execution(response: dict, child_ids: list[str], target_ids: list[str],
+                    allowed_by_child: dict[str, set[str]] | None = None) -> dict:
+    if response.get("status") != "completed":
+        raise ValueError("Company execution did not complete")
+    text = "".join(part.get("text", "") for item in response.get("output", [])
+                   if item.get("type") == "message" for part in item.get("content", [])
+                   if part.get("type") == "output_text")
+    value = json.loads(text)
+    rows = value.get("results") if isinstance(value, dict) else None
+    if (value.get("schema") != "earnings_point_in_time_company_execution_v1"
+            or not isinstance(rows, list)
+            or sorted(row.get("child_id") for row in rows) != sorted(child_ids)):
+        raise ValueError("Exact per-child execution response required")
+    allowed = set(target_ids)
+    for row in rows:
+        updates = row.get("updates")
+        if (not isinstance(updates, list)
+                or (row.get("applied") is False and updates)
+                or (row.get("applied") is True and not updates)):
+            raise ValueError("Applied status and updates disagree")
+        ids = [update.get("target_id") for update in updates]
+        if len(ids) != len(set(ids)) or any(target not in allowed for target in ids):
+            raise ValueError("Invalid or duplicate target update")
+        if allowed_by_child is not None and any(
+                target not in allowed_by_child[row["child_id"]] for target in ids):
+            raise ValueError("Child updated an undeclared target")
+        for update in updates:
+            number = Decimal(update["predicted_value"])
+            if not number.is_finite():
+                raise ValueError("Finite prediction required")
+    return value
+
+
+def merge_candidates(companies: list[dict], executions: dict[str, dict],
+                     children: list[dict]) -> dict[str, dict]:
+    parent = {row["cik"]: {"predictions": deepcopy(row["parent_predictions"])}
+              for row in companies}
+    result = {child["child_id"]: deepcopy(parent) for child in children}
+    for cik, execution in executions.items():
+        for row in execution["results"]:
+            candidate = result[row["child_id"]][cik]["predictions"]
+            by_target = {item["target_id"]: item for item in candidate}
+            for update in row["updates"]:
+                by_target[update["target_id"]]["predicted_value"] = update["predicted_value"]
+    return result
+
+
+def select(outcomes: list[dict]) -> list[dict]:
+    chosen, families = [], set()
+    for row in sorted(outcomes, key=lambda item: (-Decimal(item["score"]["mean"]), item["child_id"])):
+        if Decimal(row["score"]["delta_vs_parent"]) <= 0:
+            continue
+        family = row["mechanism_family"].split(" / ")[0].split(":")[0]
+        if family in families:
+            continue
+        chosen.append(row)
+        families.add(family)
+        if len(chosen) == 3:
+            break
+    return chosen
+
+
+def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
+            bundle: Path, output: Path, repository: Path, source_commit: str) -> dict:
+    output = output.resolve()
+    if output.exists():
+        raise ValueError("Output must be new")
+    own = Path(__file__).resolve()
+    engine_head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=engine,
+                                 check=True, capture_output=True, text=True).stdout.strip()
+    if engine_head != ENGINE_COMMIT:
+        raise ValueError("Transport checkout commit differs")
+    for relative in ENGINE_FILES:
+        path = engine / relative
+        committed_engine = subprocess.run(
+            ["git", "show", f"{ENGINE_COMMIT}:{relative}"], cwd=engine,
+            check=True, capture_output=True).stdout
+        if path.is_symlink() or path.read_bytes() != committed_engine:
+            raise ValueError(f"Transport dependency differs: {relative}")
+    committed = subprocess.run(["git", "show", f"{source_commit}:tools/{own.name}"],
+                               cwd=repository, check=True, capture_output=True).stdout
+    if own.read_bytes() != committed:
+        raise ValueError("Live executor must equal committed Source")
+    children_doc = read_bound(level1 / "children.json", LEVEL1_CHILDREN_SHA256)
+    packet = read_bound(level1 / "input.json", LEVEL1_INPUT_SHA256)
+    full_plan = read_bound(full_plan_path, FULL_PLAN_SHA256)
+    children = children_doc.get("children")
+    companies = packet.get("companies")
+    if not isinstance(children, list) or len(children) != 16 or not isinstance(companies, list) or len(companies) != 25:
+        raise ValueError("Exact frozen level and panel required")
+    mapping = child_company_map(children, companies)
+    plan_by_cik = {row["cik"]: row for row in full_plan["companies"]}
+    if any(cik not in plan_by_cik for cik in mapping):
+        raise ValueError("Mapped issuer missing from public plan")
+
+    engine_tools = str((engine / "tools").resolve())
+    sys.path.insert(0, engine_tools)
+    transport = importlib.import_module("edgar_forecast_openai")
+    tool_module = importlib.import_module("edgar_forecast_tools")
+    budget_module = importlib.import_module("earnings_population_additional500_budget")
+    old_budget = importlib.import_module("earnings_population_budget")
+    model_budget = importlib.import_module("earnings_population_model_budget")
+    runtime = json.loads((engine / "benchmarks/edgar_forecast/openai_runtime.json").read_text())
+    rates = runtime["models"][MODEL]
+    config = {"max_input_tokens": runtime["max_input_tokens"],
+              "max_output_tokens": runtime["max_output_tokens"],
+              "final_max_output_tokens": 6000}
+    ledger = old_budget.LEDGER
+    baseline = current_history(ledger)
+    deadline = datetime.now(timezone.utc) + timedelta(minutes=90)
+    deadline_utc = deadline.strftime("%Y-%m-%dT%H:%M:%SZ")
+    captured = time.monotonic() + max(0.0, deadline.timestamp() - time.time())
+    output.mkdir(parents=True, mode=0o700)
+    plan = {"schema": "earnings_point_in_time_level1_execution_plan_v1",
+            "source_commit": source_commit, "level1": pin(level1 / "children.json"),
+            "input": pin(level1 / "input.json"), "companies_researched": list(mapping),
+            "children": 16, "score_visible_during_execution": False,
+            "heldout_opened": False, "model": MODEL, "deadline_utc": deadline_utc,
+            "window_cap_nano_usd": 5_000_000_000, "ledger_baseline": baseline}
+    plan_binding = write_json(output / "plan.json", plan)
+    lock_path = ledger.parent / ".capacity-runtime.lock"
+    executions, execution_bindings = {}, {}
+    budget = None
+    started = time.time()
+    try:
+        with lock_path.open("rb") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if current_history(ledger) != baseline:
+                raise ValueError("Ledger advanced after execution plan freeze")
+            budget = budget_module.Additional500Budget(
+                ledger, additional_amendment_binding=budget_module.binding(),
+                amendment_binding=old_budget.amendment_binding(),
+                model_amendment_binding=model_budget.binding(), baseline=baseline,
+                deadline_utc=deadline_utc, captured_deadline=captured,
+                additional_cap_nano_usd=5_000_000_000)
+            client = transport.OpenAIHTTP(transport.credential(), timeout=600)
+            turn_global = 0
+            for cik, relevant in mapping.items():
+                company = plan_by_cik[cik]
+                tools = tool_module.FilingTools(company)
+                targets = TARGET.findall(tools.files["questions.md"])
+                targets = list(dict.fromkeys(targets))
+                child_ids = [child["child_id"] for child in relevant]
+                allowed_by_child = {child["child_id"]: allowed_targets(child, cik)
+                                    for child in relevant}
+                context = {"schema": "earnings_point_in_time_company_task_v1",
+                           "company": {"cik": cik, "questions_md": tools.files["questions.md"],
+                                       "parent_predictions": next(row["parent_predictions"] for row in companies if row["cik"] == cik)},
+                           "frozen_children": relevant, "reward_visible": False,
+                           "instruction": "Execute every child independently. Follow its gates and update rule exactly. Abstain when evidence is insufficient. Do not blend children."}
+                history = [{"role": "user", "content": json.dumps(context, sort_keys=True, ensure_ascii=False)}]
+                company_dir = output / "companies" / cik
+                final_value = None
+                for local_turn in range(1, 5):
+                    turn_global += 1
+                    closing = {"role": "user", "content": "Research is closed. Return each frozen child independently. Use no new evidence and emit only the declared JSON."}
+                    final_request = {"model": MODEL, "input": [*history, closing],
+                        "instructions": "Use only the public filing sandbox and frozen mechanisms. Never use or infer rewards or hidden answers.",
+                        "reasoning": {"effort": rates["effort"]}, "parallel_tool_calls": False,
+                        "tools": tool_module.TOOLS, "tool_choice": "none",
+                        "text": {"format": {"type": "json_schema", "name": "earnings_point_in_time_company_execution_v1",
+                                             "strict": True, "schema": response_schema(child_ids, targets)}}}
+                    if local_turn == 4:
+                        response = transport.budgeted_response(client, final_request, rates,
+                            transport.turn_config(config, True), budget, company_dir, turn_global)
+                        final = True
+                    else:
+                        request = {"model": MODEL, "input": history,
+                            "instructions": "Research the supplied frozen mechanisms independently using only the public filing tools. Gather exact cited values and arithmetic. Do not use rewards or hidden answers.",
+                            "reasoning": {"effort": rates["effort"]}, "parallel_tool_calls": False,
+                            "tools": tool_module.TOOLS, "tool_choice": "auto",
+                            "text": {"format": {"type": "json_schema", "name": "earnings_point_in_time_company_execution_v1",
+                                                 "strict": True, "schema": response_schema(child_ids, targets)}}}
+                        response, final = transport.budgeted_response(client, request, rates, config,
+                            budget, company_dir, turn_global, completion_request=final_request)
+                    items = response["output"]
+                    history.extend(items)
+                    calls = [item for item in items if item.get("type") == "function_call"]
+                    if final or not calls:
+                        final_value = parse_execution(response, child_ids, targets, allowed_by_child)
+                        break
+                    for call in calls:
+                        try:
+                            observed = tools.dispatch(call["name"], json.loads(call["arguments"]))
+                        except (ValueError, TypeError, KeyError, SyntaxError, ArithmeticError):
+                            observed = {"error": "Rejected bounded public filing tool request."}
+                        item = {"type": "function_call_output", "call_id": call["call_id"],
+                                "output": json.dumps(observed)}
+                        history.append(item)
+                        write_json(company_dir / f"{turn_global:02d}-tool-{digest(call['call_id'].encode())[:12]}.json", item)
+                if final_value is None:
+                    raise RuntimeError("Company turn ceiling exhausted")
+                executions[cik] = final_value
+                execution_bindings[cik] = write_json(company_dir / "execution.json", final_value)
+            summary = budget.summary()
+    except BaseException as error:
+        write_json(output / "failure.json", {"schema": "earnings_point_in_time_level1_execution_failure_v1",
+            "status": "FAILED_NO_RETRY", "error_type": type(error).__name__,
+            "plan": plan_binding, "completed_companies": list(executions),
+            "elapsed_seconds": time.time() - started})
+        raise
+    finally:
+        if budget is not None:
+            budget.close()
+
+    candidates = merge_candidates(companies, executions, children)
+    candidate_bindings = {child_id: write_json(output / "candidates" / f"{child_id}.json", value)
+                          for child_id, value in candidates.items()}
+    freeze = write_json(output / "candidate-freeze.json", {
+        "schema": "earnings_point_in_time_candidate_freeze_v1", "children": candidate_bindings,
+        "executions": execution_bindings, "score_visible_before_freeze": False,
+        "heldout_opened": False})
+
+    # Reward is opened only after all sixteen candidates have been durably frozen.
+    sys.path.insert(0, str(package))
+    try:
+        sys.modules.pop("coauthor", None)
+        coauthor = importlib.import_module("coauthor")
+        parent = {row["cik"]: {"predictions": deepcopy(row["parent_predictions"])} for row in companies}
+        parent_scores = coauthor.scores(bundle, parent)
+        parent_points = sum(parent_scores.values())
+        if parent_points != Decimal("75"):
+            raise ValueError("Expected frozen point-in-time parent to score exactly 3.00")
+        outcomes = []
+        child_by_id = {child["child_id"]: child for child in children}
+        for child_id, candidate in candidates.items():
+            scores = coauthor.scores(bundle, candidate)
+            points = sum(scores.values())
+            changed = sum(1 for cik in parent for left, right in zip(parent[cik]["predictions"], candidate[cik]["predictions"])
+                          if left["predicted_value"] != right["predicted_value"])
+            outcomes.append({"child_id": child_id,
+                "mechanism_family": child_by_id[child_id]["mechanism_family"],
+                "score": {"points": str(points), "mean": str(points / Decimal(25)),
+                          "delta_vs_parent": str((points - parent_points) / Decimal(25)),
+                          "changed_targets": changed},
+                "candidate": candidate_bindings[child_id]})
+    finally:
+        sys.path.pop(0)
+        sys.modules.pop("coauthor", None)
+    selected = select(outcomes)
+    result = {"schema": "earnings_point_in_time_level1_result_v1", "status": "COMPLETE",
+        "evaluation_scope": "reused_25_company_125_target_development_panel",
+        "parent": {"points": str(parent_points), "mean": str(parent_points / Decimal(25))},
+        "outcomes": sorted(outcomes, key=lambda row: row["child_id"]),
+        "selected_child_ids": [row["child_id"] for row in selected],
+        "prediction_champion_id": (selected[0]["child_id"] if selected else "point-in-time-parent"),
+        "candidate_freeze": freeze, "provider_budget": summary,
+        "heldout_opened": False, "true_historical_point_in_time": False}
+    result_binding = write_json(output / "result.json", result)
+    receipt = {"schema": "earnings_point_in_time_level1_execution_receipt_v1",
+        "status": "COMPLETE", "plan": plan_binding, "result": result_binding,
+        "companies_researched": len(mapping), "children_scored": 16,
+        "heldout_opened": False, "provider_budget": summary}
+    write_json(output / "receipt.json", receipt)
+    return receipt
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--level1", type=Path, required=True)
+    parser.add_argument("--full-plan", type=Path, required=True)
+    parser.add_argument("--engine", type=Path, required=True)
+    parser.add_argument("--package", type=Path, required=True)
+    parser.add_argument("--bundle", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--source-repository", type=Path, required=True)
+    parser.add_argument("--source-commit", required=True)
+    args = parser.parse_args()
+    result = execute(level1=args.level1, full_plan_path=args.full_plan, engine=args.engine,
+        package=args.package, bundle=args.bundle, output=args.output,
+        repository=args.source_repository, source_commit=args.source_commit)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
