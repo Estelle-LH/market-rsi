@@ -291,11 +291,19 @@ def parse_response(response: dict, expected: tuple[str, ...], level: int = 1) ->
                    if part.get("type") == "output_text")
     value = json.loads(text)
     children = value.get("children") if isinstance(value, dict) else None
-    if (value.get("schema") != f"earnings_point_in_time_level{level}_children_v1"
-            or not isinstance(children, list) or len(children) != len(expected)
-            or sorted(child.get("child_id") for child in children) != sorted(expected)
-            or len({child.get("mechanism_family") for child in children}) != len(expected)):
-        raise ValueError("Exact distinct assigned child response required")
+    if not isinstance(value, dict) or value.get("schema") != f"earnings_point_in_time_level{level}_children_v1":
+        raise ValueError("Assigned child response schema differs")
+    if not isinstance(children, list) or len(children) != len(expected):
+        raise ValueError("Assigned child response count differs")
+    actual_ids = [child.get("child_id") for child in children if isinstance(child, dict)]
+    if len(actual_ids) != len(children) or sorted(actual_ids) != sorted(expected):
+        raise ValueError("Assigned child identities differ")
+    families = [child.get("mechanism_family") for child in children]
+    if any(not isinstance(family, str) or not family.strip() for family in families):
+        raise ValueError("Assigned child family missing")
+    # The axis prefix is shared by design; the complete family labels must be distinct.
+    if len(set(families)) != len(expected):
+        raise ValueError("Assigned child families are not distinct")
     return value
 
 
