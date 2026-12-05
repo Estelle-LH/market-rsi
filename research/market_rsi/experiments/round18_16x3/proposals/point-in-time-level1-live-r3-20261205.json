@@ -1,0 +1,38 @@
+{
+  "schema": "earnings_point_in_time_level1_batched_successor_proposal_v1",
+  "experiment_id": "round18-point-in-time-level1-live-r3",
+  "closed_predecessors": [
+    {"id": "r1", "reason": "max_output_tokens", "input_tokens": 22324, "output_tokens": 8000, "charged_nano_usd": 135810000},
+    {"id": "r2", "reason": "max_output_tokens", "input_tokens": 22324, "output_tokens": 25000, "reasoning_tokens": 21809, "valid_json": false, "charged_nano_usd": 252239600}
+  ],
+  "change": {
+    "description": "split one sixteen-child response into four independent four-child batches",
+    "batches": [
+      "time_series_and_calendar",
+      "statement_reconciliation",
+      "guidance_and_disclosure",
+      "cross_line_consistency_and_uncertainty"
+    ],
+    "score_or_feedback_between_batches": false,
+    "same_reward_free_parent": true,
+    "same_empty_memory": true,
+    "same_model_and_effort": true,
+    "same_25000_output_ceiling_per_batch": true
+  },
+  "parent_predictions_sha256": "b03fdb4941ffdd9bccad302a372ba5cd132d39801cb01f420d54247bde242a06",
+  "children_total": 16,
+  "retain_after_future_execution": 3,
+  "provider_calls": 4,
+  "budget": {
+    "sole_existing_ledger": true,
+    "window_minutes": 90,
+    "window_ceiling_nano_usd": 5000000000,
+    "new_request_ids_required": true
+  },
+  "claim_boundary": {
+    "generation_is_prediction_gain": false,
+    "heldout_opened": false,
+    "allowed_claim": "context-isolated fresh rediscovery"
+  },
+  "status": "FROZEN_BEFORE_PROVIDER_RESPONSES"
+}

@@ -20,7 +20,7 @@ class PointInTimeLevel1Tests(unittest.TestCase):
                            "parent_predictions": [{"target_id": "T001", "predicted_value": "1"}]}],
         }
 
-    def children(self):
+    def children(self, start=0, count=4):
         return {
             "schema": "earnings_point_in_time_level1_children_v1",
             "children": [{"child_id": f"pit-l1-child-{i:02d}",
@@ -30,14 +30,15 @@ class PointInTimeLevel1Tests(unittest.TestCase):
                           "evidence_needed": "public filing history",
                           "forecast_update_rule": "deterministic update",
                           "expected_failure_mode": "no stable history"}
-                         for i in range(16)]}
+                         for i in range(start, start + count)]}
 
     def response(self, value):
         return {"status": "completed", "output": [{"type": "message", "content": [
             {"type": "output_text", "text": json.dumps(value)}]}]}
 
     def test_request_contains_no_score_or_later_trajectory(self):
-        request = level1.request(self.packet(), {"api_model": level1.MODEL, "effort": "max"})
+        request = level1.request(self.packet(), {"api_model": level1.MODEL, "effort": "max"},
+                                 axis="test_axis", child_ids=level1.BATCHES[0][1])
         encoded = json.dumps(request)
         self.assertNotIn("target_scores", encoded)
         self.assertNotIn("points_awarded", encoded)
@@ -45,18 +46,19 @@ class PointInTimeLevel1Tests(unittest.TestCase):
         self.assertEqual(request["tool_choice"], "none")
 
     def test_exact_sixteen_distinct_children_required(self):
-        value = level1.parse_response(self.response(self.children()))
-        self.assertEqual(len(value["children"]), 16)
+        value = level1.parse_response(self.response(self.children()), level1.BATCHES[0][1])
+        self.assertEqual(len(value["children"]), 4)
         bad = self.children()
         bad["children"][1]["mechanism_family"] = bad["children"][0]["mechanism_family"]
         with self.assertRaises(ValueError):
-            level1.parse_response(self.response(bad))
+            level1.parse_response(self.response(bad), level1.BATCHES[0][1])
 
     def test_missing_or_extra_child_is_rejected(self):
         for value in (self.children()["children"][:-1], self.children()["children"] + [self.children()["children"][0]]):
             with self.subTest(count=len(value)), self.assertRaises(ValueError):
                 level1.parse_response(self.response({
-                    "schema": "earnings_point_in_time_level1_children_v1", "children": value}))
+                    "schema": "earnings_point_in_time_level1_children_v1", "children": value}),
+                    level1.BATCHES[0][1])
 
     def test_current_history_excludes_reserved_amount_for_settled_rows(self):
         with tempfile.TemporaryDirectory() as temporary:
