@@ -739,3 +739,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/071-continuous-
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/072-continuous346-level1-transfer.json` (`7bcac9b0cb7610f30197557aaaac095b85808e8b4ac9db0312a332ace2909274`)
 
+## Level 50: Machine-verified advisor-to-local trajectory linkage
+
+- Prediction parent: `advisor-supplied-incumbent@3.34`
+- Memory trigger: The advisor's 3.52 checkpoint and the later 3.80 chain were documented separately, obscuring their exact parent-child continuity and contribution boundary.
+- Score: **3.80**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Historical candidates and scores were linked and verified without changing or rescoring a prediction.
+- Decision: `retain_parent`
+
+**Research learning:** The advisor archive forms a continuous 3.34-to-3.52 chain and the later local work continues exactly from 3.52 to 3.80. The 3.52-to-3.70 transition is an eight-target batch, the four later transitions are exact one-target mechanisms, and the origin of the supplied 3.34 incumbent remains unresolved.
+
+**Used next:** Use 3.34-to-3.80 as the canonical linked Discovery trajectory, but keep the separate 3.00-to-3.18 lineage and 3.18-to-3.46 composition experiment outside it unless new provenance proves a connection.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/073-linked-advisor-local-trajectory.json` (`8a8b7a691ab48f98b51e34bc8fc07f964322cab60e3230298e6b557248c6839e`)
+

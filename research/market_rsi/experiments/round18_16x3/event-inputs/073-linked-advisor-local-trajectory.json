@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-073",
+  "experiment_id": "round18-16x3",
+  "step": "Link the advisor's nested 3.34-to-3.52 archive to the local 3.52-to-3.80 candidate chain",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-072", "advisor-supplied-incumbent@3.34", "advisor352-full-discovery@3.80"],
+  "observed_problem": "The reports described the advisor's 3.52 checkpoint and the later 3.80 work separately, making it unclear whether they were exact parent-child stages and where the advisor contribution began.",
+  "proposed_change": "Verify the nested advisor score receipts, bind the frozen 3.52 portfolio to the eight-target 3.70 candidate, verify all four later one-target links, and state the unresolved origin boundary at the supplied 3.34 incumbent.",
+  "expected_benefit": "Produce one reproducible trajectory that assigns each score transition to its actual package and mechanism without falsely attaching the separate 3.00-to-3.18 lineage.",
+  "actual_result_or_uncertainty": "The linker verified a continuous 3.34, 3.36, 3.40, 3.42, 3.44, 3.52, 3.70, 3.72, 3.74, 3.78 and 3.80 chain. The 3.52-to-3.70 handoff changes eight targets and each later link changes one. The source of the supplied 3.34 incumbent remains unresolved.",
+  "what_persists": "Every historical candidate, score receipt and attribution boundary remains unchanged; the new verifier and report add linkage only and do not relabel Discovery as confirmation.",
+  "plain_language": {
+    "what": "We connected the advisor's folders and our later candidates into one checked chain, then verified how many predictions changed at every handoff.",
+    "why": "A list of scores was easy to misread as either all advisor work or all our work. The actual parent-child links are needed for honest attribution.",
+    "observed": "The advisor archive carries a supplied 3.34 portfolio through 3.52, and our later frozen chain continues exactly from 3.52 to 3.80. The archive does not say where 3.34 originally came from.",
+    "next": "Use the linked 3.34-to-3.80 chain as the canonical Discovery trajectory while keeping the independent 3.00-to-3.18 and continuous 3.18-to-3.46 experiments separate."
+  },
+  "evaluation_scope": "none",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/073-linked-advisor-local-trajectory.json", "sha256": "8a8b7a691ab48f98b51e34bc8fc07f964322cab60e3230298e6b557248c6839e"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "One command verified ten consecutive transitions, the eight-target batch handoff, four exact one-target links and the unresolved 3.34 origin boundary with zero provider calls.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/073-linked-advisor-local-trajectory.json", "sha256": "8a8b7a691ab48f98b51e34bc8fc07f964322cab60e3230298e6b557248c6839e"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/LINKED-TRAJECTORY-3.34-TO-3.80-20261204.md", "sha256": "14744c9a57be982ff8e8ec108e510c52f5b4bb8fb9dab7858b6b0fe091647540"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/linked-trajectory-3.34-to-3.80-receipt-20261204.json", "sha256": "b8c8b2d688ce51cbe220b15c7c77d6b40c11b3671f50c72c24a411c122749e4b"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Use the verified linked chain in the experiment report and treat the supplied 3.34 origin as an explicit missing-provenance item rather than inferring a connection to 3.18."
+}

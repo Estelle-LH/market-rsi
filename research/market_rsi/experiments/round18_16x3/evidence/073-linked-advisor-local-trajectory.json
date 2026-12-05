@@ -1,0 +1,26 @@
+{
+  "schema": "round18_linked_advisor_local_trajectory_evidence_v1",
+  "status": "VERIFIED",
+  "linked_scores": ["3.34", "3.36", "3.40", "3.42", "3.44", "3.52", "3.70", "3.72", "3.74", "3.78", "3.80"],
+  "advisor_supplied_root": "3.34",
+  "advisor_named_checkpoint": "3.52",
+  "local_terminal_checkpoint": "3.80",
+  "origin_boundary": "The advisor archive calls 3.34 a supplied incumbent; no evidence in the package links it to the separate 3.00-to-3.18 lineage.",
+  "attribution_boundary": {
+    "3.34_to_3.40": "documented_archived_model_stages",
+    "3.40_to_3.52": "frozen_company_specific_score_receipts",
+    "3.52_to_3.70": "exact_eight_target_handoff_batch_attribution",
+    "3.70_to_3.80": "four_exact_one_target_links"
+  },
+  "bindings": [
+    {"path": "tools/earnings_linked_334_to_380.py", "sha256": "2676138dfb9b9b78c3285418dbf871867ee3e4e9787b41dad5e593e7e3c9ef7d"},
+    {"path": "tests/test_earnings_linked_334_to_380.py", "sha256": "fcf4d5bb583c397cba16ecac86c3b94114c16a6dbafde799cd5e1c459a7ec7d0"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/LINKED-TRAJECTORY-3.34-TO-3.80-20261204.md", "sha256": "14744c9a57be982ff8e8ec108e510c52f5b4bb8fb9dab7858b6b0fe091647540"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/linked-trajectory-3.34-to-3.80-receipt-20261204.json", "sha256": "b8c8b2d688ce51cbe220b15c7c77d6b40c11b3671f50c72c24a411c122749e4b"}
+  ],
+  "prediction_changed": false,
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

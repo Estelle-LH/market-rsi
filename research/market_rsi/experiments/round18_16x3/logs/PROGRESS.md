@@ -2306,3 +2306,35 @@ The continuous 3.46 parent, all sixteen child outcomes, the three explicit losse
 **Next**
 
 Keep 3.46 and generate new evidence-backed mechanisms for unresolved targets. Do not combine neutral edits, copy the 3.80 answers, or search numeric neighbors using reward.
+
+## Step 73: Link the advisor's nested 3.34-to-3.52 archive to the local 3.52-to-3.80 candidate chain
+
+- Event: `round18-foundation-073`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We connected the advisor's folders and our later candidates into one checked chain, then verified how many predictions changed at every handoff.
+
+**Why**
+
+A list of scores was easy to misread as either all advisor work or all our work. The actual parent-child links are needed for honest attribution.
+
+**What happened**
+
+The advisor archive carries a supplied 3.34 portfolio through 3.52, and our later frozen chain continues exactly from 3.52 to 3.80. The archive does not say where 3.34 originally came from.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+Every historical candidate, score receipt and attribution boundary remains unchanged; the new verifier and report add linkage only and do not relabel Discovery as confirmation.
+
+**Next**
+
+Use the linked 3.34-to-3.80 chain as the canonical Discovery trajectory while keeping the independent 3.00-to-3.18 and continuous 3.18-to-3.46 experiments separate.

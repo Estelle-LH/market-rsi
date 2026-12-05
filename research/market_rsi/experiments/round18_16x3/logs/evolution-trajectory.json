@@ -674,6 +674,19 @@
       "decision": "stop_recipe",
       "next_round_use": "Retain 3.46 and generate new public-evidence mechanisms for unresolved targets with formulas and values frozen before scoring; do not combine neutral legacy edits or tune numeric neighbors against reward.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/072-continuous346-level1-transfer.json", "sha256": "7bcac9b0cb7610f30197557aaaac095b85808e8b4ac9db0312a332ace2909274"}
+    },
+    {
+      "level": 50,
+      "prediction_parent": "advisor-supplied-incumbent@3.34",
+      "memory_trigger": "The advisor's 3.52 checkpoint and the later 3.80 chain were documented separately, obscuring their exact parent-child continuity and contribution boundary.",
+      "changed_component": "Machine-verified advisor-to-local trajectory linkage",
+      "prediction_score": "3.80",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Historical candidates and scores were linked and verified without changing or rescoring a prediction."},
+      "research_learning": "The advisor archive forms a continuous 3.34-to-3.52 chain and the later local work continues exactly from 3.52 to 3.80. The 3.52-to-3.70 transition is an eight-target batch, the four later transitions are exact one-target mechanisms, and the origin of the supplied 3.34 incumbent remains unresolved.",
+      "decision": "retain_parent",
+      "next_round_use": "Use 3.34-to-3.80 as the canonical linked Discovery trajectory, but keep the separate 3.00-to-3.18 lineage and 3.18-to-3.46 composition experiment outside it unless new provenance proves a connection.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/073-linked-advisor-local-trajectory.json", "sha256": "8a8b7a691ab48f98b51e34bc8fc07f964322cab60e3230298e6b557248c6839e"}
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "bindings": {
+    "advisor_342_result_sha256": "5b20834b6892cf93d73bfd3b1a78f67ecffae0fa217cc333fdd34e434127895a",
+    "advisor_344_result_sha256": "3f0a677ffec4cc34b3cd8fb1e4c49bd865f3c228272f4f07c92697d23f9213dd",
+    "advisor_352_candidate_sha256": "cc8bf8485ea12dae46ddb99b6d05926c83306e9f8619ed69aa213b02e5c1e5ff",
+    "advisor_352_result_sha256": "ecd8a8907e484bb6758057c5b1902eb3cf532db8f03d6555ea3c2b1843b2d77a",
+    "candidate_chain_sha256": "1c595dee83f16e928898d7dfd267d2c28c67b60347539279130fab4389358c2d",
+    "earlier_readme_sha256": "9c6739e0b4199f595ce9a59c3882abe47767b9f2ddf011104bf2f538ff2878e0",
+    "final_380_candidate_sha256": "b6dbb70ac59b4eeac36935de0b990ed0b3e69f2c49036ae22e28f257e3309286"
+  },
+  "confirmation_claim": false,
+  "cost_nano_usd": 0,
+  "evaluation_scope": "reused_discovery_panel",
+  "heldout_opened": false,
+  "origin_boundary": {
+    "linked_to_3_00_lineage": false,
+    "score": "3.34",
+    "status": "SUPPLIED_INCUMBENT_ORIGIN_UNRESOLVED"
+  },
+  "provider_calls": 0,
+  "schema": "earnings_linked_334_to_380_receipt_v1",
+  "stages": [
+    {"attribution": "documented", "child": "3.36", "mechanism": "archived_current_opinion", "parent": "3.34"},
+    {"attribution": "documented", "child": "3.40", "mechanism": "remaining_quarter_division_forecast", "parent": "3.36"},
+    {"attribution": "score_receipt_verified", "child": "3.42", "mechanism": "ezcorp_loan_inventory_direct_estimate", "parent": "3.40"},
+    {"attribution": "score_receipt_verified", "child": "3.44", "mechanism": "lvpai_expense_accrual_reconciliation", "parent": "3.42"},
+    {"attribution": "score_receipt_verified", "child": "3.52", "mechanism": "advanced_oxygen_equal_installment", "parent": "3.44"},
+    {"attribution": "batch_only", "changed_targets": 8, "child": "3.70", "mechanism": "eight_target_integration_block", "parent": "3.52"},
+    {"attribution": "exact", "changed_targets": 1, "child": "3.72", "mechanism": "latest_increment_cumulative_bridge", "parent": "3.70"},
+    {"attribution": "exact", "changed_targets": 1, "child": "3.74", "mechanism": "complete_cash_financing_cost_components", "parent": "3.72"},
+    {"attribution": "exact", "changed_targets": 1, "child": "3.78", "mechanism": "segment_gross_profit_seasonal_ratio", "parent": "3.74"},
+    {"attribution": "exact", "changed_targets": 1, "child": "3.80", "mechanism": "same_business_latest_period_cumulative_bridge", "parent": "3.78"}
+  ],
+  "status": "VERIFIED"
+}
