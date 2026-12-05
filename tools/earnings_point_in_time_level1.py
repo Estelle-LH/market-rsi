@@ -337,6 +337,21 @@ def parse_response(response: dict, expected: tuple[str, ...], level: int = 1) ->
     return value
 
 
+def reusable_batch(sources: list[Path], turn: int, expected: tuple[str, ...],
+                   level: int) -> tuple[Path | None, dict | None]:
+    for source in sources:
+        response_path = source / f"{turn:02d}-response.json"
+        request_path = source / f"batch-{turn:02d}-request.json"
+        if not response_path.is_file() or not request_path.is_file():
+            continue
+        try:
+            value = parse_response(json.loads(response_path.read_text()), expected, level)
+        except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+            continue
+        return source, value
+    return None, None
+
+
 def validate_level_children(children: list[dict], level: int) -> None:
     expected_ids = [f"pit-l{level}-child-{index:02d}" for index in range(16)]
     if sorted(child.get("child_id") for child in children) != expected_ids:
@@ -457,14 +472,10 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
             reused_calls = 0
             new_calls = 0
             for turn, (axis, child_ids) in enumerate(batches, 1):
-                prior_source = next((source for source in resume_sources
-                                     if (source / f"{turn:02d}-response.json").is_file()
-                                     and (source / f"batch-{turn:02d}-request.json").is_file()), None)
+                prior_source, value = reusable_batch(resume_sources, turn, child_ids, level)
                 prior_response = None if prior_source is None else prior_source / f"{turn:02d}-response.json"
                 prior_request = None if prior_source is None else prior_source / f"batch-{turn:02d}-request.json"
                 if prior_response is not None:
-                    response = json.loads(prior_response.read_text())
-                    value = parse_response(response, child_ids, level)
                     generated.extend(value["children"])
                     batch_bindings.append({"axis": axis, "request": pin(prior_request),
                                            "response": pin(prior_response), "reused": True})

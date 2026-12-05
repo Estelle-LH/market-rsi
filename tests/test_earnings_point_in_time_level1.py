@@ -118,6 +118,22 @@ class PointInTimeLevel1Tests(unittest.TestCase):
                     "schema": "earnings_point_in_time_level1_children_v1", "children": value}),
                     level1.BATCHES[0][1])
 
+    def test_resume_ignores_incomplete_batch_and_uses_completed_batch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            incomplete = root / "incomplete"
+            complete = root / "complete"
+            incomplete.mkdir()
+            complete.mkdir()
+            for source in (incomplete, complete):
+                (source / "batch-01-request.json").write_text("{}")
+            (incomplete / "01-response.json").write_text(json.dumps({"status": "incomplete"}))
+            (complete / "01-response.json").write_text(json.dumps(self.response(self.children())))
+            source, value = level1.reusable_batch(
+                [incomplete, complete], 1, level1.BATCHES[0][1], 1)
+            self.assertEqual(source, complete)
+            self.assertEqual(len(value["children"]), 4)
+
     def test_current_history_excludes_reserved_amount_for_settled_rows(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "ledger.sqlite3"
