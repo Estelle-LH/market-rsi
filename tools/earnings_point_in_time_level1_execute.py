@@ -254,6 +254,12 @@ def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = (),
         explicit = set(TARGET.findall(update_only.group(1)))
         if explicit:
             return explicit
+    select_only = re.search(r"\bselect\s+only\s+([^.;]+)", text, flags=re.IGNORECASE)
+    if (select_only is not None and aliases
+            and any(contains_alias(select_only.group(1), alias) for alias in aliases)):
+        explicit = set(TARGET.findall(select_only.group(1)))
+        if explicit:
+            return explicit
     occurrences = list(CIK.finditer(text))
     selected = set()
     for index, match in enumerate(occurrences):

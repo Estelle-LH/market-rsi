@@ -121,6 +121,13 @@ def test_named_update_only_clause_keeps_multiple_outputs_but_not_fixed_input():
     assert module.allowed_targets(child, "CIK0000000001", aliases["CIK0000000001"]) == {"T001", "T002"}
 
 
+def test_named_select_only_clause_excludes_later_fixed_input():
+    child = {"child_id": "c", "target_selection_rule":
+             "Select only Alpha T002. Treat parent T001 as a fixed input; do not update it."}
+    aliases = module.company_aliases(companies())
+    assert module.allowed_targets(child, "CIK0000000001", aliases["CIK0000000001"]) == {"T002"}
+
+
 def test_explicit_universal_sales_scope_uses_structured_question_headers():
     child = {"child_id": "c", "target_selection_rule":
              "For each issuer, consider targets requesting a three-month sales or revenue level."}
