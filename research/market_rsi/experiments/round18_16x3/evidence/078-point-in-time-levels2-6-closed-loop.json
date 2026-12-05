@@ -1,0 +1,78 @@
+{
+  "schema": "point_in_time_closed_loop_evidence_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_25_company_125_target_development_panel",
+  "heldout_opened": false,
+  "starting_score": "3.00",
+  "final_score": "3.04",
+  "final_points": "76.0",
+  "final_champion_sha256": "dd771d9da749dc20150c297d710a0b55e78aa05e36761f0da0e47d2a231b7a70",
+  "provider_cost_usd": "18.9940567",
+  "levels": [
+    {
+      "level": 1,
+      "parent_mean": "3.00",
+      "champion_mean": "3.00",
+      "decision": "retain_parent",
+      "cost_usd": "2.2930076",
+      "result_sha256": "85aacc344c61de208ce3997591ce5fd5d76336b6793769e997b20f0517e350c8"
+    },
+    {
+      "level": 2,
+      "parent_mean": "3.00",
+      "champion_mean": "3.00",
+      "decision": "retain_parent",
+      "cost_usd": "2.2144940",
+      "result_sha256": "38ae1d349190f2d67256f0dcb407526a1f1e29ed00ec3cba0f319bbfd9381495"
+    },
+    {
+      "level": 3,
+      "parent_mean": "3.00",
+      "champion_mean": "3.02",
+      "decision": "advance",
+      "selected_child_ids": ["pit-l3-child-04"],
+      "cost_usd": "4.3562572",
+      "result_sha256": "4ebcb18e1c2eceedbed6ed2c3d0b9553810729b6cf42931087d19c36135487e2"
+    },
+    {
+      "level": 4,
+      "parent_mean": "3.02",
+      "champion_mean": "3.04",
+      "decision": "advance",
+      "selected_child_ids": ["pit-l4-child-06"],
+      "cost_usd": "3.9187811",
+      "result_sha256": "8fcf4c7426a5388380f3a3b7716c1e6dd8bf3ef73e3690dbe79eddc7d46c969a"
+    },
+    {
+      "level": 5,
+      "parent_mean": "3.04",
+      "champion_mean": "3.04",
+      "decision": "retain_parent",
+      "cost_usd": "3.5947099",
+      "result_sha256": "73599a3945c29c301360a539bc6f43d8e2a85a4c58d1ab3e8e30c893b6c12892"
+    },
+    {
+      "level": 6,
+      "parent_mean": "3.04",
+      "champion_mean": "3.04",
+      "decision": "retain_parent_and_stop_exact_recipe",
+      "cost_usd": "2.6168069",
+      "result_sha256": "17d7faaa9afeb9d1b96032285e18fe3f7561e0774ff2f6f96b5a1623a8c19c4b"
+    }
+  ],
+  "prediction_improvements": [
+    {
+      "level": 3,
+      "origin": "pit-l3-child-04 bounded seasonal revenue carry",
+      "delta_mean": "0.02",
+      "delta_points": "0.5"
+    },
+    {
+      "level": 4,
+      "origin": "pit-l4-child-06 additive seasonal margin shift composed on the Level 3 champion",
+      "delta_mean": "0.02",
+      "delta_points": "0.5"
+    }
+  ],
+  "stopping_evidence": "Levels 5 and 6 evaluated 32 fresh children after the last improvement. None beat 3.04; four children lost 0.5 point and all others tied. This supports stopping the exact recipe at a local plateau, not a global-optimum claim."
+}

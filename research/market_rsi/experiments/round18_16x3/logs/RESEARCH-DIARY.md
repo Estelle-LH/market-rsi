@@ -2274,3 +2274,227 @@ The historical 3.00-to-3.18 KEEP decisions, all external checkpoints, every fail
 **Next**
 
 Freeze 3.46 as the continuous composition checkpoint and study the residual portfolio with predeclared mechanism families rather than copying the 3.80 answers.
+
+## Step 72: Test sixteen frozen single-target mechanisms on the continuous 3.46 parent
+
+- Event: `round18-foundation-072`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_R, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We took sixteen financial rules that had looked useful or plausible elsewhere and applied each one to exactly one forecast in the same strong 3.46 parent.
+
+**Why**
+
+Before inventing another broad model prompt, we needed to learn whether the remaining gap could be closed by safely reusing known mechanisms.
+
+**What happened**
+
+None improved the score. Thirteen made no scoring difference and three made one company worse, so old local fixes are not simple building blocks that can always be stacked.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The continuous 3.46 parent, all sixteen child outcomes, the three explicit losses, every frozen source binding and the unopened heldout evaluation persist unchanged.
+
+**Next**
+
+Keep 3.46 and generate new evidence-backed mechanisms for unresolved targets. Do not combine neutral edits, copy the 3.80 answers, or search numeric neighbors using reward.
+
+## Step 73: Link the advisor's nested 3.34-to-3.52 archive to the local 3.52-to-3.80 candidate chain
+
+- Event: `round18-foundation-073`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We connected the advisor's folders and our later candidates into one checked chain, then verified how many predictions changed at every handoff.
+
+**Why**
+
+A list of scores was easy to misread as either all advisor work or all our work. The actual parent-child links are needed for honest attribution.
+
+**What happened**
+
+The advisor archive carries a supplied 3.34 portfolio through 3.52, and our later frozen chain continues exactly from 3.52 to 3.80. The archive does not say where 3.34 originally came from.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+Every historical candidate, score receipt and attribution boundary remains unchanged; the new verifier and report add linkage only and do not relabel Discovery as confirmation.
+
+**Next**
+
+Use the linked 3.34-to-3.80 chain as the canonical Discovery trajectory while keeping the independent 3.00-to-3.18 and continuous 3.18-to-3.46 experiments separate.
+
+## Step 74: Recompute the complete archived mechanism trajectory on the exact early 3.18 parent
+
+- Event: `round18-foundation-074`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_R, evaluation, research_process`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We restarted from the real early 3.18 forecasts and ran every archived advisor stage plus every later audited mechanism in order on the same evolving portfolio.
+
+**Why**
+
+The previous reconstruction skipped some nested advisor stages, while simply attaching the advisor's 3.34 portfolio would not demonstrate evolution from our baseline.
+
+**What happened**
+
+The complete transferable sequence reaches 3.56. It improves the earlier continuous result by 0.10, but it still does not reproduce 3.80; another sixteen old mechanisms added nothing.
+
+**Decision**
+
+Prediction: `discovery_advance`. Development: `advance_prediction_branch`.
+
+**What persists**
+
+The frozen 3.56 candidate, complete stage receipts, every neutral and losing child, historical 3.80 checkpoint, separate supplied-3.34 lineage, private scorer boundary and unopened heldout evaluation remain unchanged.
+
+**Next**
+
+Freeze 3.56 as the continuous Discovery checkpoint and investigate the remaining six prediction points using new public-evidence mechanisms, not portfolio import or neighboring-value reward search.
+
+## Step 75: Run a preregistered fresh execution replication of the complete 3.00-to-3.56 trajectory
+
+- Event: `round18-foundation-075`
+- Status: `COMPLETE`
+- Change layer(s): `execution_harness, research_process, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We started with an empty output location and a new temporary workspace, then rebuilt the whole trajectory without feeding the previous final candidate back into the program.
+
+**Why**
+
+A trajectory is more credible if a second clean execution produces the same intermediate scores and the same final bytes.
+
+**What happened**
+
+The second execution matched exactly and ended at 3.56 again. This proves the pipeline is reproducible, but not that a new model draw or unseen company would obtain the same score.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The preregistered plan, isolated run receipt, exact candidate match, archived-response limitation, 3.56 continuous checkpoint, historical 3.80 portfolio and sealed heldout evaluation all persist.
+
+**Next**
+
+Treat deterministic replay as resolved. The next distinct test should preregister either a genuinely fresh model draw on the same panel or a new panel, with no reuse of this replication as prediction evidence.
+
+## Step 76: Materialize a pre-evolution context reset from the exact 3.00 baseline bindings
+
+- Event: `round18-foundation-076`
+- Status: `COMPLETE`
+- Change layer(s): `execution_harness, research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made a separate clean room containing only the old code, the original forecasts with their grades removed, and an empty notebook.
+
+**Why**
+
+A new model run should not be handed the answers, mechanisms or score history it is supposed to rediscover.
+
+**What happened**
+
+The clean room is reproducible, but the old 25-company dataset itself was not historically untouched and the exact old model version is unknown.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+All prior candidates, scores and logs remain immutable outside the new workspace; the reset does not delete history or modify the 3.56 and 3.80 checkpoints.
+
+**Next**
+
+Use this package for a rediscovery run, or build a new untouched panel with a pinned model snapshot before making a true prospective claim.
+
+## Step 77: Generate and execute a fresh reward-blind sixteen-child level from the 3.00 reset
+
+- Event: `round18-foundation-077`
+- Status: `COMPLETE`
+- Change layer(s): `execution_harness, research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$2.293007600`
+
+**What we did**
+
+We started with the old 3.00 forecasts and an empty notebook, asked the model for sixteen new ideas, checked the public filings needed by each idea, froze sixteen complete answer sets, and graded them together.
+
+**Why**
+
+This tests the actual closed loop instead of replaying mechanisms we already knew worked.
+
+**What happened**
+
+The machinery completed, but the fresh ideas were mostly too demanding to verify. The one idea that changed a forecast made the score slightly worse, so the system correctly kept the 3.00 parent.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The 3.00 parent remains champion; all sixteen candidates, every abstention, the losing guidance update, two generation failures, one local execution failure, all fees, the context-reset boundary, prior 3.56/3.80 history and unopened heldout evaluation remain recorded.
+
+**Next**
+
+Use the aggregate failure memory to propose a second level of lower-burden mechanisms that can be verified from one or two standard filings; do not tune against the hidden value or open heldout.
+
+## Step 78: Complete levels 2 through 6 of the fresh reward-blind sixteen-child trajectory
+
+- Event: `round18-foundation-078`
+- Status: `COMPLETE`
+- Change layer(s): `execution_harness, research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$16.701049100`
+
+**What we did**
+
+We repeatedly proposed sixteen new ideas, researched only the public filings each idea required, froze all answer sets, scored them together, kept only real improvements, and fed the observed lesson into the next level.
+
+**Why**
+
+A closed loop is only meaningful if later rounds use earlier evidence, successful mechanisms can combine, losing ideas are not promoted, and the process knows when the current recipe has plateaued.
+
+**What happened**
+
+The clean run improved from 3.00 to 3.02 and then 3.04. Two later full levels found no further gain, so 3.04 is the current reproducible local optimum for this search policy on the reused development panel.
+
+**Decision**
+
+Prediction: `discovery_advance`. Development: `adopt_capability`.
+
+**What persists**
+
+The frozen 3.04 champion, all 96 children, every tie and loss, all failed and resumed calls, $18.9940567 total provider cost, harness fixes, aggregate memory transitions, historical 3.56/3.80 artifacts and the unopened heldout evaluation remain recorded.
+
+**Next**
+
+Freeze this trajectory for review. A materially new next experiment should change the hypothesis family or use a preregistered independent panel; repeating the same recipe is not justified, and heldout remains sealed.

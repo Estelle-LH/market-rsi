@@ -739,6 +739,71 @@
       "decision": "retain_parent",
       "next_round_use": "Generate a second fresh level from the 3.00 parent using only aggregate memory that evidence burden was too high. Prefer mechanisms verifiable from one or two standard filings; do not use the hidden value, target-level reward tuning or heldout.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/077-point-in-time-level1-rediscovery.json", "sha256": "6f85cd2e64bc5693699e1a0fd82215f7b672ddbfc24e8d6b89ca9776c7db5969"}
+    },
+    {
+      "level": 55,
+      "prediction_parent": "point-in-time-level1-parent@3.00",
+      "memory_trigger": "Level 54 showed that mechanisms requiring many issuer-specific facts mostly abstained, so the next level reduced evidence burden without using target reward.",
+      "changed_component": "Fresh sixteen-child generation with one- or two-filing evidence requirements",
+      "prediction_score": "3.00",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "One child changed a prediction but tied the parent; the other children were no-ops or abstentions."},
+      "research_learning": "Lowering evidence burden improved executability but did not improve score. The parent remained the only justified selection.",
+      "decision": "retain_parent",
+      "next_round_use": "Retain the 3.00 parent and use the executable but neutral mechanisms only as evidence about where bounded public-data rules can operate.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json", "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"}
+    },
+    {
+      "level": 56,
+      "prediction_parent": "point-in-time-level2-parent@3.00",
+      "memory_trigger": "Two complete levels showed that broad evidence-heavy rules and merely easier rules were insufficient, motivating a narrow seasonal accounting bridge.",
+      "changed_component": "Bounded seasonal revenue carry for three preregistered targets",
+      "prediction_score": "3.02",
+      "delta_mean": "0.02",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "Child 04 changed three target forecasts with a fixed seasonal revenue carry and gained 0.5 company point."},
+      "research_learning": "A small seasonal revenue rule can improve the reused development panel when it is applied narrowly and selected against fifteen contemporaneous alternatives.",
+      "decision": "advance",
+      "next_round_use": "Promote child 04 as the sole parent and test only compatible mechanisms that leave the accepted revenue edits intact.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json", "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"}
+    },
+    {
+      "level": 57,
+      "prediction_parent": "point-in-time-level3-child04@3.02",
+      "memory_trigger": "Level 56 established a revenue mechanism, leaving margin as a compatible but distinct accounting component for the next bounded search.",
+      "changed_component": "Additive seasonal margin shift composed with the accepted revenue carry",
+      "prediction_score": "3.04",
+      "delta_mean": "0.02",
+      "prediction_improvement_origin": {"kind": "predictor_rule", "description": "Child 06 preserved the Level 3 revenue edits, changed two margin targets and gained another 0.5 company point."},
+      "research_learning": "The revenue and margin mechanisms compose on one parent: the second gain is not a replacement checkpoint or an incompatible branch.",
+      "decision": "advance",
+      "next_round_use": "Promote child 06 and search from the combined 3.04 parent without reopening either accepted mechanism.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json", "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"}
+    },
+    {
+      "level": 58,
+      "prediction_parent": "point-in-time-level4-child06@3.04",
+      "memory_trigger": "After two successive gains, the next level tested whether a third independent public-data mechanism could add value to the combined parent.",
+      "changed_component": "Sixteen fresh compatible mechanisms from the combined 3.04 parent",
+      "prediction_score": "3.04",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "No child beat the parent; two children fell to 3.02 and the remaining children tied 3.04."},
+      "research_learning": "The first post-gain search found no additional benefit and identified two mechanism families that should not be repeated on this parent.",
+      "decision": "retain_parent",
+      "next_round_use": "Keep the 3.04 parent, exclude the two harmful recipes and require one independent final level before declaring a plateau.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json", "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"}
+    },
+    {
+      "level": 59,
+      "prediction_parent": "point-in-time-level5-parent@3.04",
+      "memory_trigger": "Level 58 was one complete no-gain level, so a second independently generated sixteen-child level tested whether the plateau was repeatable.",
+      "changed_component": "Second independent sixteen-child plateau check",
+      "prediction_score": "3.04",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Fourteen children tied 3.04 and children 01 and 09 fell to 3.02; none improved the parent."},
+      "research_learning": "Two consecutive complete levels, 32 children in total, produced no gain after the last advance. This is a reproducible local plateau for the fixed search recipe, not proof of a global optimum or heldout generalization.",
+      "decision": "stop_recipe",
+      "next_round_use": "Freeze the 3.04 candidate and stop this exact recipe. A new experiment needs a genuinely different hypothesis or a preregistered evaluation; heldout remains unopened.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json", "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"}
     }
   ]
 }

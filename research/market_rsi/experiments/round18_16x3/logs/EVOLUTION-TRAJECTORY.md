@@ -814,3 +814,78 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/076-point-in-ti
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/077-point-in-time-level1-rediscovery.json` (`6f85cd2e64bc5693699e1a0fd82215f7b672ddbfc24e8d6b89ca9776c7db5969`)
 
+## Level 55: Fresh sixteen-child generation with one- or two-filing evidence requirements
+
+- Prediction parent: `point-in-time-level1-parent@3.00`
+- Memory trigger: Level 54 showed that mechanisms requiring many issuer-specific facts mostly abstained, so the next level reduced evidence burden without using target reward.
+- Score: **3.00**
+- Delta mean: **0.00**
+- Improvement origin: `none` — One child changed a prediction but tied the parent; the other children were no-ops or abstentions.
+- Decision: `retain_parent`
+
+**Research learning:** Lowering evidence burden improved executability but did not improve score. The parent remained the only justified selection.
+
+**Used next:** Retain the 3.00 parent and use the executable but neutral mechanisms only as evidence about where bounded public-data rules can operate.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json` (`7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4`)
+
+## Level 56: Bounded seasonal revenue carry for three preregistered targets
+
+- Prediction parent: `point-in-time-level2-parent@3.00`
+- Memory trigger: Two complete levels showed that broad evidence-heavy rules and merely easier rules were insufficient, motivating a narrow seasonal accounting bridge.
+- Score: **3.02**
+- Delta mean: **0.02**
+- Improvement origin: `predictor_rule` — Child 04 changed three target forecasts with a fixed seasonal revenue carry and gained 0.5 company point.
+- Decision: `advance`
+
+**Research learning:** A small seasonal revenue rule can improve the reused development panel when it is applied narrowly and selected against fifteen contemporaneous alternatives.
+
+**Used next:** Promote child 04 as the sole parent and test only compatible mechanisms that leave the accepted revenue edits intact.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json` (`7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4`)
+
+## Level 57: Additive seasonal margin shift composed with the accepted revenue carry
+
+- Prediction parent: `point-in-time-level3-child04@3.02`
+- Memory trigger: Level 56 established a revenue mechanism, leaving margin as a compatible but distinct accounting component for the next bounded search.
+- Score: **3.04**
+- Delta mean: **0.02**
+- Improvement origin: `predictor_rule` — Child 06 preserved the Level 3 revenue edits, changed two margin targets and gained another 0.5 company point.
+- Decision: `advance`
+
+**Research learning:** The revenue and margin mechanisms compose on one parent: the second gain is not a replacement checkpoint or an incompatible branch.
+
+**Used next:** Promote child 06 and search from the combined 3.04 parent without reopening either accepted mechanism.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json` (`7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4`)
+
+## Level 58: Sixteen fresh compatible mechanisms from the combined 3.04 parent
+
+- Prediction parent: `point-in-time-level4-child06@3.04`
+- Memory trigger: After two successive gains, the next level tested whether a third independent public-data mechanism could add value to the combined parent.
+- Score: **3.04**
+- Delta mean: **0.00**
+- Improvement origin: `none` — No child beat the parent; two children fell to 3.02 and the remaining children tied 3.04.
+- Decision: `retain_parent`
+
+**Research learning:** The first post-gain search found no additional benefit and identified two mechanism families that should not be repeated on this parent.
+
+**Used next:** Keep the 3.04 parent, exclude the two harmful recipes and require one independent final level before declaring a plateau.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json` (`7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4`)
+
+## Level 59: Second independent sixteen-child plateau check
+
+- Prediction parent: `point-in-time-level5-parent@3.04`
+- Memory trigger: Level 58 was one complete no-gain level, so a second independently generated sixteen-child level tested whether the plateau was repeatable.
+- Score: **3.04**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Fourteen children tied 3.04 and children 01 and 09 fell to 3.02; none improved the parent.
+- Decision: `stop_recipe`
+
+**Research learning:** Two consecutive complete levels, 32 children in total, produced no gain after the last advance. This is a reproducible local plateau for the fixed search recipe, not proof of a global optimum or heldout generalization.
+
+**Used next:** Freeze the 3.04 candidate and stop this exact recipe. A new experiment needs a genuinely different hypothesis or a preregistered evaluation; heldout remains unopened.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json` (`7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4`)
+

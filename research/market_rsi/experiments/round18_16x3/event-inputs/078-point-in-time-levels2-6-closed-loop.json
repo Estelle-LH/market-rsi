@@ -1,0 +1,58 @@
+{
+  "event_id": "round18-foundation-078",
+  "experiment_id": "round18-16x3",
+  "step": "Complete levels 2 through 6 of the fresh reward-blind sixteen-child trajectory",
+  "status": "COMPLETE",
+  "change_layers": [
+    "execution_harness",
+    "research_process",
+    "predictor_H",
+    "memory",
+    "evaluation"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-077",
+    "point-in-time-level1-parent@3.00"
+  ],
+  "observed_problem": "Level 1 completed a full loop but found no gain because most fresh mechanisms were too evidence-hungry. The experiment still lacked a multi-level memory update, compatible composition, and evidence-backed stopping point.",
+  "proposed_change": "Run five additional reward-blind sixteen-child levels. Carry only aggregate outcomes and retained mechanism families, execute every frozen child before scoring, allow compatible positive children to compose, and stop the exact recipe only after consecutive complete plateau levels.",
+  "expected_benefit": "Demonstrate a real multi-level closed loop that can learn from negative evidence, produce attributable prediction gains, retain the best parent, and terminate without opening heldout or tuning against hidden values.",
+  "actual_result_or_uncertainty": "Levels 2 through 6 completed. Level 3 advanced 3.00 to 3.02 through a bounded seasonal revenue carry; Level 4 composed a seasonal margin shift and advanced to 3.04. Levels 5 and 6 tested 32 more children with no positive delta, so the 3.04 parent was retained. This is a reused-panel Discovery local optimum, not a global or heldout result.",
+  "what_persists": "The frozen 3.04 champion, all 96 children, every tie and loss, all failed and resumed calls, $18.9940567 total provider cost, harness fixes, aggregate memory transitions, historical 3.56/3.80 artifacts and the unopened heldout evaluation remain recorded.",
+  "plain_language": {
+    "what": "We repeatedly proposed sixteen new ideas, researched only the public filings each idea required, froze all answer sets, scored them together, kept only real improvements, and fed the observed lesson into the next level.",
+    "why": "A closed loop is only meaningful if later rounds use earlier evidence, successful mechanisms can combine, losing ideas are not promoted, and the process knows when the current recipe has plateaued.",
+    "observed": "The clean run improved from 3.00 to 3.02 and then 3.04. Two later full levels found no further gain, so 3.04 is the current reproducible local optimum for this search policy on the reused development panel.",
+    "next": "Freeze this trajectory for review. A materially new next experiment should change the hypothesis family or use a preregistered independent panel; repeating the same recipe is not justified, and heldout remains sealed."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "discovery_advance",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json",
+      "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The multi-level loop completed 80 additional children after Level 1, produced two attributable 0.5-point gains, composed both gains in one champion, safely resumed completed paid work, and stopped after two consecutive non-improving levels.",
+  "improvement_claims": [
+    "prediction_discovery_improvement",
+    "execution_harness_improvement",
+    "research_process_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json",
+      "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/POINT-IN-TIME-CLOSED-LOOP-LEVELS1-6-20261205.md",
+      "sha256": "79b5e386fe41947c9bff4f454e20fe067219e09def743a233a0f2bb7326d3a44"
+    }
+  ],
+  "cost_nano_usd": 16701049100,
+  "next_action": "Freeze the 3.04 champion and review the trajectory. Do not repeat the exact search recipe; a next claim needs a new discriminating mechanism family or a separately preregistered independent evaluation while heldout stays sealed."
+}
