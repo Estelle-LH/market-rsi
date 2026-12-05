@@ -240,7 +240,7 @@ def current_history(ledger: Path) -> dict:
         "max_rowid": rows[-1][0] if rows else 0,
         "request_count": len(rows),
         "charged_nano_usd": sum(row[4] for row in rows),
-        "rows_sha256": digest(canonical([row[1:] for row in rows])),
+        "rows_sha256": digest(json.dumps(rows, separators=(",", ":")).encode()),
     }
 
 
