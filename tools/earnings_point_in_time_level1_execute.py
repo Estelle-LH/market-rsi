@@ -145,13 +145,19 @@ def contains_alias(text: str, alias: str) -> bool:
 
 def universal_sales_revenue_scope(child: dict) -> bool:
     words = " ".join(normalized_words(child.get("target_selection_rule", "")))
-    return ("for each issuer" in words and "three month" in words
-            and "sales" in words and "revenue" in words)
+    issuer_scope = any(marker in words for marker in
+                       ("for each issuer", "within each issuer", "per issuer"))
+    period_scope = ("three month" in words
+                    or ("three" in words and "six" in words and "nine month" in words))
+    return issuer_scope and period_scope and ("sales" in words or "revenue" in words)
 
 
 def universal_sales_revenue_targets(child: dict, questions_md: str) -> set[str]:
     if not universal_sales_revenue_scope(child):
         return set()
+    rule_words = " ".join(normalized_words(child.get("target_selection_rule", "")))
+    periods = ("three months", "six months", "nine months") if (
+        "six" in rule_words and "nine month" in rule_words) else ("three months",)
     excluded = ("bookings", "annualized recurring revenue", "arr", "contract liability",
                 "increase", "change", "growth", "margin", "gross profit", "percentage",
                 "per unit", "average")
@@ -159,7 +165,7 @@ def universal_sales_revenue_targets(child: dict, questions_md: str) -> set[str]:
     for match in TARGET_HEADER.finditer(questions_md):
         target_id, title, kind, _unit = match.groups()
         words = " ".join(normalized_words(title))
-        if (kind.strip() == "amount" and "three months" in words
+        if (kind.strip() == "amount" and any(period in words for period in periods)
                 and ("sales" in words or "revenue" in words)
                 and not any(term in words for term in excluded)):
             selected.add(target_id)

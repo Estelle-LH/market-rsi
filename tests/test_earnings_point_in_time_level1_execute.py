@@ -84,6 +84,12 @@ Question
 Question
 """
     assert module.universal_sales_revenue_targets(child, questions) == {"T001", "T005"}
+    broad = {"child_id": "c2", "target_selection_rule":
+             "For each issuer consider revenue amounts over three, six or nine months."}
+    assert module.universal_sales_revenue_targets(broad, questions) == {"T001", "T004", "T005"}
+    within = {"child_id": "c3", "target_selection_rule":
+              "Within each issuer consider standalone three-month net-sales targets."}
+    assert module.universal_sales_revenue_targets(within, questions) == {"T001", "T005"}
 
 
 def test_merge_keeps_siblings_independent():
