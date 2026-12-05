@@ -46,6 +46,9 @@ ENGINE_FILES = (
 )
 CIK = re.compile(r"CIK[0-9]{10}")
 TARGET = re.compile(r"T[0-9]{3}")
+TARGET_HEADER = re.compile(
+    r"^###\s+(T[0-9]{3})\s+\|\s+(.*?)\s+\|\s+kind=([^|]+)\s+\|\s+unit=(.*)$",
+    re.MULTILINE)
 LEGAL_SUFFIXES = {"co", "corp", "corporation", "inc", "industries", "international",
                   "group", "holding", "holdings", "ltd", "de", "nv"}
 
@@ -139,6 +142,29 @@ def contains_alias(text: str, alias: str) -> bool:
     return f" {alias} " in f" {' '.join(normalized_words(text))} "
 
 
+def universal_sales_revenue_scope(child: dict) -> bool:
+    words = " ".join(normalized_words(child.get("target_selection_rule", "")))
+    return ("for each issuer" in words and "three month" in words
+            and "sales" in words and "revenue" in words)
+
+
+def universal_sales_revenue_targets(child: dict, questions_md: str) -> set[str]:
+    if not universal_sales_revenue_scope(child):
+        return set()
+    excluded = ("bookings", "annualized recurring revenue", "arr", "contract liability",
+                "increase", "change", "growth", "margin", "gross profit", "percentage",
+                "per unit", "average")
+    selected = set()
+    for match in TARGET_HEADER.finditer(questions_md):
+        target_id, title, kind, _unit = match.groups()
+        words = " ".join(normalized_words(title))
+        if (kind.strip() == "amount" and "three months" in words
+                and ("sales" in words or "revenue" in words)
+                and not any(term in words for term in excluded)):
+            selected.add(target_id)
+    return selected
+
+
 def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, list[dict]]:
     known = {row["cik"] for row in companies}
     aliases = company_aliases(companies)
@@ -149,6 +175,9 @@ def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, 
         if not ciks:
             ciks = sorted(cik for cik, names in aliases.items()
                           if any(contains_alias(text, alias) for alias in names))
+        if not ciks and universal_sales_revenue_scope(child):
+            ciks = sorted(company["cik"] for company in companies
+                          if universal_sales_revenue_targets(child, company.get("questions_md", "")))
         if not ciks or any(cik not in known for cik in ciks):
             raise ValueError(f"Every child needs explicit known issuer identities: {child.get('child_id')}")
         for cik in ciks:
@@ -178,7 +207,8 @@ def response_schema(child_ids: list[str], target_ids: list[str]) -> dict:
         "required": ["schema", "results"], "additionalProperties": False}
 
 
-def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = ()) -> set[str]:
+def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = (),
+                    questions_md: str = "") -> set[str]:
     text = child.get("target_selection_rule", "")
     occurrences = list(CIK.finditer(text))
     selected = set()
@@ -194,6 +224,8 @@ def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = ()) -> set
         for segment in re.split(r",|;|\band\b", text, flags=re.IGNORECASE):
             if any(contains_alias(segment, alias) for alias in aliases):
                 selected.update(TARGET.findall(segment))
+    if not selected:
+        selected.update(universal_sales_revenue_targets(child, questions_md))
     if not selected:
         selected.update(TARGET.findall(text))
     if not selected:
@@ -354,7 +386,8 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                 targets = TARGET.findall(tools.files["questions.md"])
                 targets = list(dict.fromkeys(targets))
                 child_ids = [child["child_id"] for child in relevant]
-                allowed_by_child = {child["child_id"]: allowed_targets(child, cik, aliases[cik])
+                allowed_by_child = {child["child_id"]: allowed_targets(
+                    child, cik, aliases[cik], tools.files["questions.md"])
                                     for child in relevant}
                 context = {"schema": "earnings_point_in_time_company_task_v1",
                            "company": {"cik": cik, "questions_md": tools.files["questions.md"],

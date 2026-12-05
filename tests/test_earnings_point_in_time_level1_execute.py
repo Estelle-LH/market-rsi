@@ -65,6 +65,23 @@ def test_direct_selected_target_excludes_later_input_target():
     assert module.allowed_targets(child, "CIK0000000001") == {"T005"}
 
 
+def test_explicit_universal_sales_scope_uses_structured_question_headers():
+    child = {"child_id": "c", "target_selection_rule":
+             "For each issuer, consider targets requesting a three-month sales or revenue level."}
+    questions = """### T001 | Segment sales for the three months ended X | kind=amount | unit=USD
+Question
+### T002 | year-over-year increase in sales for the three months ended X | kind=amount | unit=USD
+Question
+### T003 | expense as a percentage of revenue, three months ended X | kind=percentage | unit=percent
+Question
+### T004 | Product revenue for the six months ended X | kind=amount | unit=USD
+Question
+### T005 | Channel revenue for the three months ended X | kind=amount | unit=USD
+Question
+"""
+    assert module.universal_sales_revenue_targets(child, questions) == {"T001", "T005"}
+
+
 def test_merge_keeps_siblings_independent():
     execution = {"CIK0000000001": {"results": [
         {"child_id": "c0", "updates": [{"target_id": "T001", "predicted_value": "11"}]},
