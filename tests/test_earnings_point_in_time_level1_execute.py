@@ -84,6 +84,17 @@ def test_validate_execution_drops_unchanged_context_but_rejects_changed_undeclar
                                   {"c0": {"T002"}}, {"T001": "10", "T002": "20"})
 
 
+def test_validate_execution_normalizes_applied_all_noop_to_abstention():
+    value = {"schema": "earnings_point_in_time_company_execution_v1", "results": [
+        {"child_id": "c0", "applied": True,
+         "updates": [{"target_id": "T001", "predicted_value": "10"}],
+         "evidence_files": ["filing.txt"], "explanation": "same effective prediction"}]}
+    normalized = module.validate_execution(value, ["c0"], ["T001"], {"c0": {"T001"}},
+                                           {"T001": "10"})
+    assert normalized["results"][0]["applied"] is False
+    assert normalized["results"][0]["updates"] == []
+
+
 def test_response_turn_orders_numeric_global_turns():
     paths = [Path("99-response.json"), Path("104-response.json"), Path("7-response.json")]
     assert [path.name for path in sorted(paths, key=module.response_turn, reverse=True)] == [

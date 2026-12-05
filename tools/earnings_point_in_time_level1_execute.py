@@ -303,9 +303,12 @@ def validate_execution(value: dict, child_ids: list[str], target_ids: list[str],
     for row in rows:
         updates = row.get("updates")
         if isinstance(updates, list) and parent_values is not None:
+            submitted_updates = bool(updates)
             updates = [update for update in updates if str(update.get("predicted_value"))
                        != parent_values.get(update.get("target_id"))]
             row["updates"] = updates
+            if submitted_updates and row.get("applied") is True and not updates:
+                row["applied"] = False
         if (not isinstance(updates, list)
                 or (row.get("applied") is False and updates)
                 or (row.get("applied") is True and not updates)):
