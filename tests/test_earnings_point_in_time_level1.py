@@ -62,6 +62,23 @@ class PointInTimeLevel1Tests(unittest.TestCase):
         parsed = level1.parse_response(self.response(value), level1.BATCHES[0][1])
         self.assertEqual(len(parsed["children"]), 4)
 
+    def test_complete_level_allows_shared_family_labels_but_not_duplicate_recipes(self):
+        children = []
+        for index in range(16):
+            children.append({
+                "child_id": f"pit-l2-child-{index:02d}",
+                "mechanism_family": f"axis-{index // 4}",
+                "target_selection_rule": f"fixed rule {index}",
+                "evidence_needed": f"public filing history {index}",
+                "forecast_update_rule": f"deterministic update {index}",
+            })
+        level1.validate_level_children(children, 2)
+        children[-1]["target_selection_rule"] = children[0]["target_selection_rule"]
+        children[-1]["evidence_needed"] = children[0]["evidence_needed"]
+        children[-1]["forecast_update_rule"] = children[0]["forecast_update_rule"]
+        with self.assertRaises(ValueError):
+            level1.validate_level_children(children, 2)
+
     def test_later_level_schema_and_ids_are_distinct(self):
         ids = tuple(f"pit-l2-child-{i:02d}" for i in range(4))
         packet = self.packet()

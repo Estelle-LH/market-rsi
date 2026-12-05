@@ -59,6 +59,7 @@ BATCHES_LATER_AXES = (
     "lightweight_cross_line_consistency",
 )
 SHA256 = re.compile(r"[0-9a-f]{64}")
+RECIPE_FIELDS = ("target_selection_rule", "evidence_needed", "forecast_update_rule")
 
 
 def canonical(value: object) -> bytes:
@@ -301,11 +302,20 @@ def parse_response(response: dict, expected: tuple[str, ...], level: int = 1) ->
     families = [child.get("mechanism_family") for child in children]
     if any(not isinstance(family, str) or not family.strip() for family in families):
         raise ValueError("Assigned child family missing")
-    recipe_fields = ("target_selection_rule", "evidence_needed", "forecast_update_rule")
-    recipes = [digest(canonical({key: child.get(key) for key in recipe_fields})) for child in children]
+    recipes = [digest(canonical({key: child.get(key) for key in RECIPE_FIELDS})) for child in children]
     if len(set(recipes)) != len(expected):
         raise ValueError("Assigned child recipes are not distinct")
     return value
+
+
+def validate_level_children(children: list[dict], level: int) -> None:
+    expected_ids = [f"pit-l{level}-child-{index:02d}" for index in range(16)]
+    if sorted(child.get("child_id") for child in children) != expected_ids:
+        raise ValueError("Four batches did not form one complete 16-child level")
+    recipes = [digest(canonical({key: child.get(key) for key in RECIPE_FIELDS}))
+               for child in children]
+    if len(set(recipes)) != 16:
+        raise ValueError("Four batches did not form one distinct 16-child level")
 
 
 def current_history(ledger: Path) -> dict:
@@ -327,7 +337,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         source_repository: Path, source_commit: str, level: int = 1,
         prior_result: Path | None = None,
         prior_result_sha256: str | None = None,
-        resume_from: Path | None = None) -> dict:
+        resume_from: Path | list[Path] | tuple[Path, ...] | None = None) -> dict:
     output = output.resolve()
     if output.exists():
         raise ValueError("Output must be new")
@@ -366,15 +376,20 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
     deadline = now + timedelta(minutes=90)
     deadline_utc = deadline.strftime("%Y-%m-%dT%H:%M:%SZ")
     captured = time.monotonic() + max(0.0, deadline.timestamp() - time.time())
-    resume_binding = None
-    if resume_from is not None:
-        resume_from = resume_from.resolve()
-        if not resume_from.is_dir() or (resume_from / "input.json").is_symlink():
-            raise ValueError("Regular resume directory required")
-        prior_packet = json.loads((resume_from / "input.json").read_text())
+    resume_sources = []
+    resume_bindings = []
+    resume_inputs = (() if resume_from is None else
+                     (resume_from,) if isinstance(resume_from, Path) else resume_from)
+    for source in resume_inputs:
+        source = source.resolve()
+        if (not source.is_dir() or (source / "input.json").is_symlink()
+                or not (source / "failure.json").is_file()):
+            raise ValueError("Regular closed resume directory required")
+        prior_packet = json.loads((source / "input.json").read_text())
         if canonical(prior_packet) != canonical(packet):
             raise ValueError("Resume packet differs from this level")
-        resume_binding = pin(resume_from / "failure.json")
+        resume_sources.append(source)
+        resume_bindings.append(pin(source / "failure.json"))
     plan = {
         "schema": f"earnings_point_in_time_level{level}_live_plan_v1",
         "level": level,
@@ -388,7 +403,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         "generation_batches": [{"axis": axis, "child_ids": list(ids)} for axis, ids in batches],
         "score_visible_before_generation": False,
         "heldout_opened": False,
-        "resume_from_closed_failure": resume_binding,
+        "resume_from_closed_failures": resume_bindings,
     }
     plan_binding = write_json(output / "plan.json", plan)
     lock_path = ledger.parent / ".capacity-runtime.lock"
@@ -413,9 +428,12 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
             reused_calls = 0
             new_calls = 0
             for turn, (axis, child_ids) in enumerate(batches, 1):
-                prior_response = None if resume_from is None else resume_from / f"{turn:02d}-response.json"
-                prior_request = None if resume_from is None else resume_from / f"batch-{turn:02d}-request.json"
-                if prior_response is not None and prior_response.is_file() and prior_request.is_file():
+                prior_source = next((source for source in resume_sources
+                                     if (source / f"{turn:02d}-response.json").is_file()
+                                     and (source / f"batch-{turn:02d}-request.json").is_file()), None)
+                prior_response = None if prior_source is None else prior_source / f"{turn:02d}-response.json"
+                prior_request = None if prior_source is None else prior_source / f"batch-{turn:02d}-request.json"
+                if prior_response is not None:
                     response = json.loads(prior_response.read_text())
                     value = parse_response(response, child_ids, level)
                     generated.extend(value["children"])
@@ -432,10 +450,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
                 batch_bindings.append({"axis": axis, "request": request_binding,
                                        "response": pin(output / f"{turn:02d}-response.json"), "reused": False})
                 new_calls += 1
-            expected_ids = [f"pit-l{level}-child-{index:02d}" for index in range(16)]
-            if (sorted(child["child_id"] for child in generated) != expected_ids
-                    or len({child["mechanism_family"] for child in generated}) != 16):
-                raise ValueError("Four batches did not form one distinct 16-child level")
+            validate_level_children(generated, level)
             children = {"schema": f"earnings_point_in_time_level{level}_children_v1",
                         "children": sorted(generated, key=lambda row: row["child_id"]),
                         "batches": batch_bindings}
@@ -483,7 +498,7 @@ def main() -> int:
     parser.add_argument("--level", type=int, default=1)
     parser.add_argument("--prior-result", type=Path)
     parser.add_argument("--prior-result-sha256")
-    parser.add_argument("--resume-from", type=Path)
+    parser.add_argument("--resume-from", type=Path, action="append")
     args = parser.parse_args()
     result = run(reset=args.reset, full_plan=args.full_plan,
                  engine=args.engine, output=args.output,
