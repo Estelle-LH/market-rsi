@@ -172,6 +172,31 @@ def universal_sales_revenue_targets(child: dict, questions_md: str) -> set[str]:
     return selected
 
 
+def universal_margin_scope(child: dict) -> bool:
+    words = " ".join(normalized_words(child.get("target_selection_rule", "")))
+    return ("percentage targets" in words and "gross profit margin" in words
+            and "three month" in words)
+
+
+def universal_margin_targets(child: dict, questions_md: str) -> set[str]:
+    if not universal_margin_scope(child):
+        return set()
+    selected = set()
+    margin_phrases = ("gross margin", "gross profit margin", "gross profit percentage",
+                      "gross profit as a percentage", "operating profit margin")
+    excluded = ("increase", "change", "growth", "interest rate", "basis point",
+                "expense as a percentage", "expense ratio")
+    for match in TARGET_HEADER.finditer(questions_md):
+        target_id, title, kind, _unit = match.groups()
+        words = " ".join(normalized_words(title))
+        if (kind.strip() == "percentage"
+                and ("three months" in words or "quarter ended" in words)
+                and any(phrase in words for phrase in margin_phrases)
+                and not any(term in words for term in excluded)):
+            selected.add(target_id)
+    return selected
+
+
 def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, list[dict]]:
     known = {row["cik"] for row in companies}
     aliases = company_aliases(companies)
@@ -185,6 +210,9 @@ def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, 
         if not ciks and universal_sales_revenue_scope(child):
             ciks = sorted(company["cik"] for company in companies
                           if universal_sales_revenue_targets(child, company.get("questions_md", "")))
+        if not ciks and universal_margin_scope(child):
+            ciks = sorted(company["cik"] for company in companies
+                          if universal_margin_targets(child, company.get("questions_md", "")))
         if not ciks or any(cik not in known for cik in ciks):
             raise ValueError(f"Every child needs explicit known issuer identities: {child.get('child_id')}")
         for cik in ciks:
@@ -233,6 +261,8 @@ def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = (),
                 selected.update(TARGET.findall(segment))
     if not selected:
         selected.update(universal_sales_revenue_targets(child, questions_md))
+    if not selected:
+        selected.update(universal_margin_targets(child, questions_md))
     if not selected:
         selected.update(TARGET.findall(text))
     if not selected:

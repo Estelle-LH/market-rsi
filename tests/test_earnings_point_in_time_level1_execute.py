@@ -92,6 +92,18 @@ Question
     assert module.universal_sales_revenue_targets(within, questions) == {"T001", "T005"}
 
 
+def test_explicit_universal_margin_scope_uses_percentage_headers():
+    child = {"child_id": "c", "target_selection_rule":
+             "Select only percentage targets explicitly measuring gross profit margin for a single three-month period."}
+    questions = """### T001 | Gross margin for the three months ended X | kind=percentage | unit=percent
+### T002 | Gross margin as a percent of net sales for the quarter ended X | kind=percentage | unit=percent
+### T003 | Gross profit as a percentage of revenue for the nine months ended X | kind=percentage | unit=percent
+### T004 | Interest rate for the three months ended X | kind=percentage | unit=percent
+### T005 | Gross profit percentage, three months ended X | kind=percentage | unit=percent
+"""
+    assert module.universal_margin_targets(child, questions) == {"T001", "T002", "T005"}
+
+
 def test_merge_keeps_siblings_independent():
     execution = {"CIK0000000001": {"results": [
         {"child_id": "c0", "updates": [{"target_id": "T001", "predicted_value": "11"}]},
