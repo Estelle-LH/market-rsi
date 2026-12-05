@@ -278,6 +278,11 @@ def parse_execution(response: dict, child_ids: list[str], target_ids: list[str],
                    if item.get("type") == "message" for part in item.get("content", [])
                    if part.get("type") == "output_text")
     value = json.loads(text)
+    return validate_execution(value, child_ids, target_ids, allowed_by_child)
+
+
+def validate_execution(value: dict, child_ids: list[str], target_ids: list[str],
+                       allowed_by_child: dict[str, set[str]] | None = None) -> dict:
     rows = value.get("results") if isinstance(value, dict) else None
     if (value.get("schema") != "earnings_point_in_time_company_execution_v1"
             or not isinstance(rows, list)
@@ -335,7 +340,8 @@ def select(outcomes: list[dict]) -> list[dict]:
 def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                   full_plan_path: Path, engine: Path, package: Path,
                   bundle: Path, output: Path, repository: Path,
-                  source_commit: str) -> dict:
+                  source_commit: str,
+                  resume_from: Path | list[Path] | tuple[Path, ...] | None = None) -> dict:
     if not re.fullmatch(r"[0-9a-f]{64}", children_sha256) or not re.fullmatch(r"[0-9a-f]{64}", input_sha256):
         raise ValueError("Exact level input hashes required")
     output = output.resolve()
@@ -392,13 +398,32 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
     deadline = datetime.now(timezone.utc) + timedelta(minutes=90)
     deadline_utc = deadline.strftime("%Y-%m-%dT%H:%M:%SZ")
     captured = time.monotonic() + max(0.0, deadline.timestamp() - time.time())
+    resume_inputs = (() if resume_from is None else
+                     (resume_from,) if isinstance(resume_from, Path) else resume_from)
+    resume_sources, resume_bindings = [], []
+    for source in resume_inputs:
+        source = source.resolve()
+        if (not source.is_dir() or not (source / "failure.json").is_file()
+                or not (source / "plan.json").is_file()):
+            raise ValueError("Regular closed execution resume directory required")
+        prior_failure = json.loads((source / "failure.json").read_text())
+        prior_plan = json.loads((source / "plan.json").read_text())
+        if (prior_failure.get("status") != "FAILED_NO_RETRY"
+                or prior_plan.get("level") != level
+                or prior_plan.get("level1", {}).get("sha256") != children_sha256
+                or prior_plan.get("input", {}).get("sha256") != input_sha256
+                or prior_plan.get("companies_researched") != list(mapping)):
+            raise ValueError("Closed execution resume binding differs")
+        resume_sources.append(source)
+        resume_bindings.append(pin(source / "failure.json"))
     output.mkdir(parents=True, mode=0o700)
     plan = {"schema": "earnings_point_in_time_level_execution_plan_v1", "level": level,
             "source_commit": source_commit, "level1": pin(level1 / "children.json"),
             "input": pin(level1 / "input.json"), "companies_researched": list(mapping),
             "children": 16, "score_visible_during_execution": False,
             "heldout_opened": False, "model": MODEL, "deadline_utc": deadline_utc,
-            "window_cap_nano_usd": 5_000_000_000, "ledger_baseline": baseline}
+            "window_cap_nano_usd": 5_000_000_000, "ledger_baseline": baseline,
+            "resume_from_closed_failures": resume_bindings}
     plan_binding = write_json(output / "plan.json", plan)
     lock_path = ledger.parent / ".capacity-runtime.lock"
     executions, execution_bindings = {}, {}
@@ -426,6 +451,15 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                 allowed_by_child = {child["child_id"]: allowed_targets(
                     child, cik, aliases[cik], tools.files["questions.md"])
                                     for child in relevant}
+                prior_execution = next((source / "companies" / cik / "execution.json"
+                                        for source in resume_sources
+                                        if (source / "companies" / cik / "execution.json").is_file()), None)
+                if prior_execution is not None:
+                    value = validate_execution(json.loads(prior_execution.read_text()), child_ids,
+                                               targets, allowed_by_child)
+                    executions[cik] = value
+                    execution_bindings[cik] = pin(prior_execution)
+                    continue
                 context = {"schema": "earnings_point_in_time_company_task_v1",
                            "company": {"cik": cik, "questions_md": tools.files["questions.md"],
                                        "parent_predictions": next(row["parent_predictions"] for row in companies if row["cik"] == cik)},
@@ -538,6 +572,8 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
     receipt = {"schema": "earnings_point_in_time_level_execution_receipt_v1", "level": level,
         "status": "COMPLETE", "plan": plan_binding, "result": result_binding,
         "companies_researched": len(mapping), "children_scored": 16,
+        "companies_reused": sum(binding["path"].startswith(tuple(str(source) for source in resume_sources))
+                                for binding in execution_bindings.values()) if resume_sources else 0,
         "heldout_opened": False, "provider_budget": summary}
     write_json(output / "receipt.json", receipt)
     return receipt
@@ -555,11 +591,13 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-repository", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--resume-from", type=Path, action="append")
     args = parser.parse_args()
     result = execute_bound(level1=args.level1, children_sha256=args.children_sha256,
         input_sha256=args.input_sha256, full_plan_path=args.full_plan, engine=args.engine,
         package=args.package, bundle=args.bundle, output=args.output,
-        repository=args.source_repository, source_commit=args.source_commit)
+        repository=args.source_repository, source_commit=args.source_commit,
+        resume_from=args.resume_from)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 

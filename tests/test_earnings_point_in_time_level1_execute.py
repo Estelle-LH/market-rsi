@@ -56,6 +56,16 @@ def test_parse_execution_rejects_updates_on_abstention():
         module.parse_execution(response, ["c0"], ["T001"])
 
 
+def test_validate_execution_accepts_reusable_completed_value():
+    value = {"schema": "earnings_point_in_time_company_execution_v1", "results": [
+        {"child_id": "c0", "applied": True,
+         "updates": [{"target_id": "T001", "predicted_value": "11"}],
+         "evidence_files": ["filing.txt"], "explanation": "complete"}]}
+    assert module.validate_execution(value, ["c0"], ["T001"], {"c0": {"T001"}}) == value
+    with pytest.raises(ValueError, match="undeclared target"):
+        module.validate_execution(value, ["c0"], ["T001"], {"c0": {"T002"}})
+
+
 def test_allowed_targets_are_scoped_to_each_company():
     child = {"child_id": "c", "target_selection_rule":
              "CIK0000000001/T001 and T002; CIK0000000002 T003"}
