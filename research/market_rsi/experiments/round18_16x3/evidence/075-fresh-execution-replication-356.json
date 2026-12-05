@@ -1,0 +1,34 @@
+{
+  "schema": "round18_fresh_execution_replication_evidence_v1",
+  "status": "PASS_EXACT_REPRODUCTION",
+  "classification": "reproducibility_not_prediction_improvement",
+  "path": ["3.00", "3.12", "3.14", "3.18", "3.24", "3.28", "3.30", "3.32", "3.40", "3.48", "3.50", "3.50", "3.54", "3.56"],
+  "candidate": {
+    "mean": "3.56",
+    "points": "89.0",
+    "sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca",
+    "matches_first_run": true
+  },
+  "complete_receipt_sha256": "af354932ea0916b9522c7d7f7cb420dd5743635c773066ae77bf4e4c5787242e",
+  "receipt_matches_first_run": true,
+  "freshness": {
+    "predeclared_plan": true,
+    "new_output_directory": true,
+    "isolated_temporary_workspace": true,
+    "previous_candidate_used_as_input": false,
+    "archived_model_responses_reused": true,
+    "new_model_draw": false,
+    "new_panel": false
+  },
+  "bindings": [
+    {"path": "research/market_rsi/experiments/round18_16x3/proposals/fresh-replication-300-to-356-20261204.json", "sha256": "ee2e9bd64bb4c88125d7823b6d4dce98793c6edc96d5d1fe765fc598601cdef3"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/FRESH-REPLICATION-3.00-TO-3.56-R1-20261204.md", "sha256": "250605bf7d129174c52221dc113e5625ef9777954033e3caec6d8276ce36fea1"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/fresh-replication-3.00-to-3.56-r1-receipt-20261204.json", "sha256": "d53ec177501e337826303dd3933d47c0fb9134490cda7dc1ddcd87a170757d00"}
+  ],
+  "prediction_improvement_claim": false,
+  "reproducibility_claim": true,
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

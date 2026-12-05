@@ -1,0 +1,33 @@
+{
+  "schema": "earnings_fresh_continuous_replication_summary_v1",
+  "experiment_id": "round18-fresh-replication-300-to-356-r1",
+  "status": "PASS_EXACT_REPRODUCTION",
+  "classification": "deterministic_execution_replication_not_new_prediction_evidence",
+  "plan_sha256": "ee2e9bd64bb4c88125d7823b6d4dce98793c6edc96d5d1fe765fc598601cdef3",
+  "expected": {
+    "mean": "3.56",
+    "points": "89.0",
+    "candidate_sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca",
+    "receipt_sha256": "af354932ea0916b9522c7d7f7cb420dd5743635c773066ae77bf4e4c5787242e"
+  },
+  "observed": {
+    "mean": "3.56",
+    "points": "89.0",
+    "candidate_sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca",
+    "receipt_sha256": "af354932ea0916b9522c7d7f7cb420dd5743635c773066ae77bf4e4c5787242e"
+  },
+  "exact_candidate_match": true,
+  "exact_receipt_match": true,
+  "new_output_directory": true,
+  "isolated_temporary_workspace": true,
+  "previous_candidate_used_as_input": false,
+  "archived_model_responses_reused": true,
+  "new_model_draw": false,
+  "new_panel": false,
+  "prediction_improvement_claim": false,
+  "reproducibility_claim": true,
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

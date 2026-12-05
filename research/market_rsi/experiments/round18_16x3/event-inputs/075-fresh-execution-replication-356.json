@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-075",
+  "experiment_id": "round18-16x3",
+  "step": "Run a preregistered fresh execution replication of the complete 3.00-to-3.56 trajectory",
+  "status": "COMPLETE",
+  "change_layers": ["execution_harness", "research_process", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-074", "continuous-composition@3.56"],
+  "observed_problem": "The newly reconstructed 3.56 trajectory had completed once, but one successful execution did not show that a clean workspace could reproduce every stage and the exact final artifact.",
+  "proposed_change": "Freeze all input and runner hashes before execution, require a new output directory and isolated temporary workspace, forbid the earlier candidate as an input, and rerun the complete fixed sequence once without provider access or post-run changes.",
+  "expected_benefit": "Distinguish deterministic trajectory reproducibility from a one-off harness outcome while keeping the result separate from fresh-draw or unseen-panel evidence.",
+  "actual_result_or_uncertainty": "The fresh execution reproduced every intermediate score, the exact 3.56 candidate hash and the exact complete receipt hash. It reused archived model responses and the same Discovery panel, so it is not independent prediction evidence.",
+  "what_persists": "The preregistered plan, isolated run receipt, exact candidate match, archived-response limitation, 3.56 continuous checkpoint, historical 3.80 portfolio and sealed heldout evaluation all persist.",
+  "plain_language": {
+    "what": "We started with an empty output location and a new temporary workspace, then rebuilt the whole trajectory without feeding the previous final candidate back into the program.",
+    "why": "A trajectory is more credible if a second clean execution produces the same intermediate scores and the same final bytes.",
+    "observed": "The second execution matched exactly and ended at 3.56 again. This proves the pipeline is reproducible, but not that a new model draw or unseen company would obtain the same score.",
+    "next": "Treat deterministic replay as resolved. The next distinct test should preregister either a genuinely fresh model draw on the same panel or a new panel, with no reuse of this replication as prediction evidence."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/075-fresh-execution-replication-356.json", "sha256": "46eecfacdb2a592e7ae4cd23518940337f93f68c0a8d933e0f5d14a8c373d5a3"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "The isolated rerun reproduced all stage scores plus byte-identical candidate and receipt hashes, demonstrating deterministic execution reproducibility.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/075-fresh-execution-replication-356.json", "sha256": "46eecfacdb2a592e7ae4cd23518940337f93f68c0a8d933e0f5d14a8c373d5a3"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/FRESH-REPLICATION-3.00-TO-3.56-R1-20261204.md", "sha256": "250605bf7d129174c52221dc113e5625ef9777954033e3caec6d8276ce36fea1"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/fresh-replication-3.00-to-3.56-r1-receipt-20261204.json", "sha256": "d53ec177501e337826303dd3933d47c0fb9134490cda7dc1ddcd87a170757d00"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Prepare a separately frozen fresh-model-draw experiment if new-draw robustness is the next claim; do not count this exact replication as another prediction improvement."
+}

@@ -700,6 +700,19 @@
       "decision": "advance",
       "next_round_use": "Freeze 3.56 as the continuous Discovery parent and search only genuinely new public-evidence mechanisms for the remaining six points; do not import the 3.80 portfolio or repeat the resolved legacy-transfer level.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/074-full-continuous-300-to-356.json", "sha256": "d0b7edaced3be281b81eadf150f83d8f51335d81cfe6eece7b559b88d98d5456"}
+    },
+    {
+      "level": 52,
+      "prediction_parent": "continuous-composition@3.56",
+      "memory_trigger": "Level 51 produced the first complete single-parent 3.56 trajectory, but only one execution existed.",
+      "changed_component": "Preregistered isolated fresh execution replication",
+      "prediction_score": "3.56",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Exact deterministic reproduction only; no candidate or score changed."},
+      "research_learning": "A clean output directory and isolated temporary workspace reproduce every intermediate score plus byte-identical candidate and receipt hashes. Because archived model responses and the same Discovery panel are reused, this establishes execution reproducibility rather than new-draw or unseen-panel robustness.",
+      "decision": "retain_parent",
+      "next_round_use": "Treat deterministic replay as resolved; a distinct next test requires a preregistered fresh model draw or genuinely new panel and must not count this replay as another prediction gain.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/075-fresh-execution-replication-356.json", "sha256": "46eecfacdb2a592e7ae4cd23518940337f93f68c0a8d933e0f5d14a8c373d5a3"}
     }
   ]
 }

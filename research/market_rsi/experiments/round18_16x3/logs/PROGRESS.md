@@ -2370,3 +2370,35 @@ The frozen 3.56 candidate, complete stage receipts, every neutral and losing chi
 **Next**
 
 Freeze 3.56 as the continuous Discovery checkpoint and investigate the remaining six prediction points using new public-evidence mechanisms, not portfolio import or neighboring-value reward search.
+
+## Step 75: Run a preregistered fresh execution replication of the complete 3.00-to-3.56 trajectory
+
+- Event: `round18-foundation-075`
+- Status: `COMPLETE`
+- Change layer(s): `execution_harness, research_process, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We started with an empty output location and a new temporary workspace, then rebuilt the whole trajectory without feeding the previous final candidate back into the program.
+
+**Why**
+
+A trajectory is more credible if a second clean execution produces the same intermediate scores and the same final bytes.
+
+**What happened**
+
+The second execution matched exactly and ended at 3.56 again. This proves the pipeline is reproducible, but not that a new model draw or unseen company would obtain the same score.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+The preregistered plan, isolated run receipt, exact candidate match, archived-response limitation, 3.56 continuous checkpoint, historical 3.80 portfolio and sealed heldout evaluation all persist.
+
+**Next**
+
+Treat deterministic replay as resolved. The next distinct test should preregister either a genuinely fresh model draw on the same panel or a new panel, with no reuse of this replication as prediction evidence.

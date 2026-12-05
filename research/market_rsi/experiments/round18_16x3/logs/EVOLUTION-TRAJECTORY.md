@@ -769,3 +769,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/073-linked-advi
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/074-full-continuous-300-to-356.json` (`d0b7edaced3be281b81eadf150f83d8f51335d81cfe6eece7b559b88d98d5456`)
 
+## Level 52: Preregistered isolated fresh execution replication
+
+- Prediction parent: `continuous-composition@3.56`
+- Memory trigger: Level 51 produced the first complete single-parent 3.56 trajectory, but only one execution existed.
+- Score: **3.56**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Exact deterministic reproduction only; no candidate or score changed.
+- Decision: `retain_parent`
+
+**Research learning:** A clean output directory and isolated temporary workspace reproduce every intermediate score plus byte-identical candidate and receipt hashes. Because archived model responses and the same Discovery panel are reused, this establishes execution reproducibility rather than new-draw or unseen-panel robustness.
+
+**Used next:** Treat deterministic replay as resolved; a distinct next test requires a preregistered fresh model draw or genuinely new panel and must not count this replay as another prediction gain.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/075-fresh-execution-replication-356.json` (`46eecfacdb2a592e7ae4cd23518940337f93f68c0a8d933e0f5d14a8c373d5a3`)
+

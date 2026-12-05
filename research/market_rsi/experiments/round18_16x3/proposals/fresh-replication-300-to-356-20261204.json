@@ -1,0 +1,48 @@
+{
+  "schema": "earnings_fresh_continuous_replication_plan_v1",
+  "experiment_id": "round18-fresh-replication-300-to-356-r1",
+  "classification": "deterministic_execution_replication_not_new_prediction_evidence",
+  "source_commit": "0edf37458ee4aab7bb793e0b9bfee0f81b4864d9",
+  "inputs": {
+    "baseline_sha256": "a9e0e9edaff186272bb0f36e9277ce868da7070cc7023080244a4902e66141c0",
+    "round17_checkpoint_sha256": "ebde16bd9fb506c73d717bc568cdaecaae434a7f4bb2204cf3dedcb37262386a",
+    "historical_audit_sha256": "70c968f347f0bbbee686c4a22b57e933a1ecc90e188d7b20d4d5f468ce6e4d83",
+    "later_chain_sha256": "1c595dee83f16e928898d7dfd267d2c28c67b60347539279130fab4389358c2d",
+    "runner_sha256": "5a9ea33fc81f90bcd580631a7ce3d488618c3827de106997972471d43d9aaa6c"
+  },
+  "fixed_sequence": [
+    "historical_3.00_to_3.18_adopted_path",
+    "archived_current_opinion",
+    "remaining_quarter_division_forecast",
+    "ezcorp_loan_inventory_direct_estimate",
+    "lvpai_expense_accrual_reconciliation",
+    "advanced_oxygen_equal_installment",
+    "eight_target_integration_block",
+    "latest_increment_cumulative_bridge",
+    "complete_cash_financing_cost_components",
+    "segment_gross_profit_seasonal_ratio",
+    "same_business_latest_period_cumulative_bridge"
+  ],
+  "pass_conditions": {
+    "exact_recomputed_path": ["3.18", "3.24", "3.28", "3.30", "3.32", "3.40", "3.48", "3.50", "3.50", "3.54", "3.56"],
+    "final_points": "89.0",
+    "final_mean": "3.56",
+    "candidate_sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca"
+  },
+  "freshness": {
+    "new_output_directory_required": true,
+    "existing_candidate_input_forbidden": true,
+    "provider_calls": 0,
+    "archived_model_responses_reused": true,
+    "new_model_draw": false,
+    "new_companies": false,
+    "new_questions": false
+  },
+  "claim_boundary": {
+    "evaluation_scope": "reused_discovery_panel",
+    "prediction_improvement_claim": false,
+    "reproducibility_claim_only": true,
+    "heldout_opened": false,
+    "confirmation_claim": false
+  }
+}
