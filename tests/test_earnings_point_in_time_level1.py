@@ -26,9 +26,9 @@ class PointInTimeLevel1Tests(unittest.TestCase):
             "children": [{"child_id": f"pit-l1-child-{i:02d}",
                           "hypothesis": f"hypothesis {i}",
                           "mechanism_family": f"family-{i}",
-                          "target_selection_rule": "fixed rule",
-                          "evidence_needed": "public filing history",
-                          "forecast_update_rule": "deterministic update",
+                          "target_selection_rule": f"fixed rule {i}",
+                          "evidence_needed": f"public filing history {i}",
+                          "forecast_update_rule": f"deterministic update {i}",
                           "expected_failure_mode": "no stable history"}
                          for i in range(start, start + count)]}
 
@@ -49,9 +49,18 @@ class PointInTimeLevel1Tests(unittest.TestCase):
         value = level1.parse_response(self.response(self.children()), level1.BATCHES[0][1])
         self.assertEqual(len(value["children"]), 4)
         bad = self.children()
-        bad["children"][1]["mechanism_family"] = bad["children"][0]["mechanism_family"]
+        bad["children"][1]["target_selection_rule"] = bad["children"][0]["target_selection_rule"]
+        bad["children"][1]["evidence_needed"] = bad["children"][0]["evidence_needed"]
+        bad["children"][1]["forecast_update_rule"] = bad["children"][0]["forecast_update_rule"]
         with self.assertRaises(ValueError):
             level1.parse_response(self.response(bad), level1.BATCHES[0][1])
+
+    def test_family_label_may_repeat_when_recipes_are_distinct(self):
+        value = self.children()
+        for row in value["children"]:
+            row["mechanism_family"] = "shared-axis"
+        parsed = level1.parse_response(self.response(value), level1.BATCHES[0][1])
+        self.assertEqual(len(parsed["children"]), 4)
 
     def test_later_level_schema_and_ids_are_distinct(self):
         ids = tuple(f"pit-l2-child-{i:02d}" for i in range(4))
