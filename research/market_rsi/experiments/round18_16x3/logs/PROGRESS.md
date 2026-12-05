@@ -2338,3 +2338,35 @@ Every historical candidate, score receipt and attribution boundary remains uncha
 **Next**
 
 Use the linked 3.34-to-3.80 chain as the canonical Discovery trajectory while keeping the independent 3.00-to-3.18 and continuous 3.18-to-3.46 experiments separate.
+
+## Step 74: Recompute the complete archived mechanism trajectory on the exact early 3.18 parent
+
+- Event: `round18-foundation-074`
+- Status: `COMPLETE`
+- Change layer(s): `predictor_R, evaluation, research_process`
+- Attribution: `mixed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We restarted from the real early 3.18 forecasts and ran every archived advisor stage plus every later audited mechanism in order on the same evolving portfolio.
+
+**Why**
+
+The previous reconstruction skipped some nested advisor stages, while simply attaching the advisor's 3.34 portfolio would not demonstrate evolution from our baseline.
+
+**What happened**
+
+The complete transferable sequence reaches 3.56. It improves the earlier continuous result by 0.10, but it still does not reproduce 3.80; another sixteen old mechanisms added nothing.
+
+**Decision**
+
+Prediction: `discovery_advance`. Development: `advance_prediction_branch`.
+
+**What persists**
+
+The frozen 3.56 candidate, complete stage receipts, every neutral and losing child, historical 3.80 checkpoint, separate supplied-3.34 lineage, private scorer boundary and unopened heldout evaluation remain unchanged.
+
+**Next**
+
+Freeze 3.56 as the continuous Discovery checkpoint and investigate the remaining six prediction points using new public-evidence mechanisms, not portfolio import or neighboring-value reward search.

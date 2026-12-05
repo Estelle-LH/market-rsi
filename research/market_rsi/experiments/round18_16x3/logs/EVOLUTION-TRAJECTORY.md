@@ -754,3 +754,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/072-continuous3
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/073-linked-advisor-local-trajectory.json` (`8a8b7a691ab48f98b51e34bc8fc07f964322cab60e3230298e6b557248c6839e`)
 
+## Level 51: Complete advisor-archive and later-mechanism composition on one early parent
+
+- Prediction parent: `historical-round17@3.18`
+- Memory trigger: The linked 3.34-to-3.80 history showed complete advisor stages that the first 3.18-to-3.46 composition had not executed on the exact early parent.
+- Score: **3.56**
+- Delta mean: **0.10**
+- Improvement origin: `predictor_rule` — Executing all nested advisor stages before the later integration block and audited mechanisms added 2.5 points over the prior continuous 3.46 checkpoint.
+- Decision: `advance`
+
+**Research learning:** The missing nested current-opinion, division, EZCORP, LVPAI and Advanced Oxygen stages were materially transferable. Their full composition reaches 3.56, but a parent-bound sixteen-child follow-up produces only thirteen ties and three losses, leaving six points to the separate historical 3.80 portfolio.
+
+**Used next:** Freeze 3.56 as the continuous Discovery parent and search only genuinely new public-evidence mechanisms for the remaining six points; do not import the 3.80 portfolio or repeat the resolved legacy-transfer level.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/074-full-continuous-300-to-356.json` (`d0b7edaced3be281b81eadf150f83d8f51335d81cfe6eece7b559b88d98d5456`)
+

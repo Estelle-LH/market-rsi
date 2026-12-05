@@ -12,6 +12,13 @@ class Continuous346TransferTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Distinct mechanism"):
             validate_plan(plan)
 
+    def test_accepts_parent_generic_v2_plan(self):
+        children = [{"child_id": f"c{i}", "mechanism_family": f"m{i}"}
+                    for i in range(16)]
+        plan = {"schema": "earnings_continuous_transfer_plan_v2",
+                "children": children}
+        self.assertIs(validate_plan(plan), plan)
+
     def test_transfers_exactly_one_target(self):
         parent = {"C": {"predictions": [{"target_id": "T", "predicted_value": "10"}]}}
         anchor = {"C": {"predictions": [{"target_id": "T", "predicted_value": "20"}]}}

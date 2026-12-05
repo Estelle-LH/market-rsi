@@ -1,0 +1,36 @@
+{
+  "schema": "round18_full_continuous_trajectory_summary_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_discovery_panel",
+  "historical_replayed_path": ["3.00", "3.12", "3.14", "3.18"],
+  "recomputed_single_parent_path": ["3.18", "3.24", "3.28", "3.30", "3.32", "3.40", "3.48", "3.50", "3.50", "3.54", "3.56"],
+  "previous_continuous_checkpoint": {"mean": "3.46", "points": "86.5"},
+  "new_continuous_checkpoint": {
+    "mean": "3.56",
+    "points": "89.0",
+    "candidate_sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca"
+  },
+  "continuous_improvement": {"mean": "0.10", "points": "2.5"},
+  "gap_to_historical_380": {"mean": "0.24", "points": "6.0"},
+  "followup_level": {
+    "children": 16,
+    "distribution": {"3.54": 3, "3.56": 13},
+    "strict_advances": 0,
+    "decision": "RETAIN_3.56"
+  },
+  "local_artifact_bindings": {
+    "continuous_receipt_sha256": "af354932ea0916b9522c7d7f7cb420dd5743635c773066ae77bf4e4c5787242e",
+    "level1_result_sha256": "46fd4a76313bcc09f6c88fd2d79347c323ce79511a5c7ac025d96c2bc765311d"
+  },
+  "implementation_bindings": {
+    "runner_sha256": "5a9ea33fc81f90bcd580631a7ce3d488618c3827de106997972471d43d9aaa6c",
+    "runner_test_sha256": "df0b7d524beef16dcb9547be9bb1a2f5d137035545309594279bf8f98d7603a7",
+    "transfer_runner_sha256": "a08e18bbc27803a873a81dbb829f5ab1ce7c7fe25de30035762f466105b9611c",
+    "transfer_test_sha256": "03024b8bb5c4d466ca6c30ff1aeaa6d2c75f44f3e25cd4e2a9460d030d629050",
+    "level1_plan_sha256": "a4b99e1e914a4cad55dba493f301f54134b58ce380325538de4c285425daf002"
+  },
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

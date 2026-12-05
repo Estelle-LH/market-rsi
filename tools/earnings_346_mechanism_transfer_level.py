@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate sixteen frozen one-target mechanisms on the continuous 3.46 parent."""
+"""Evaluate sixteen frozen one-target mechanisms on an exact continuous parent."""
 
 from __future__ import annotations
 
@@ -34,7 +34,9 @@ def anchors(artifact_root: Path, chain_path: Path, published_path: Path):
 
 
 def validate_plan(plan):
-    if plan.get("schema") != "earnings_continuous346_transfer_plan_v1":
+    if plan.get("schema") not in {
+            "earnings_continuous346_transfer_plan_v1",
+            "earnings_continuous_transfer_plan_v2"}:
         raise ValueError("Unknown plan schema")
     children = plan.get("children")
     if not isinstance(children, list) or len(children) != 16:
@@ -75,7 +77,7 @@ def run(*, plan_path: Path, parent_path: Path, artifact_root: Path,
     source_anchors = anchors(artifact_root, chain_path, published_path)
     outcomes = []
     candidates = {}
-    with tempfile.TemporaryDirectory(prefix="earnings-346-level1-") as raw:
+    with tempfile.TemporaryDirectory(prefix="earnings-continuous-transfer-") as raw:
         workspace = Path(raw)
         for row in plan["children"]:
             source_path = artifact_root / row["source_candidate_path"]
@@ -109,7 +111,9 @@ def run(*, plan_path: Path, parent_path: Path, artifact_root: Path,
     for row in outcomes:
         distribution[row["mean"]] = distribution.get(row["mean"], 0) + 1
     return {
-        "schema": "earnings_continuous346_transfer_result_v1",
+        "schema": ("earnings_continuous346_transfer_result_v1"
+                   if plan["schema"] == "earnings_continuous346_transfer_plan_v1"
+                   else "earnings_continuous_transfer_result_v2"),
         "status": "COMPLETE",
         "parent": plan["parent"],
         "children_evaluated": 16,

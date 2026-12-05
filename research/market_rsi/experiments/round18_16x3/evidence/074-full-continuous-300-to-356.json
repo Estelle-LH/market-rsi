@@ -1,0 +1,41 @@
+{
+  "schema": "round18_full_continuous_300_to_356_evidence_v1",
+  "status": "COMPLETE",
+  "question": "Can the complete advisor archive and later audited mechanisms be recomputed on the exact early 3.18 parent to form one continuous trajectory from the historical 3.00 baseline?",
+  "answer": "Yes through 3.56, but not through 3.80.",
+  "historical_replayed_path": ["3.00", "3.12", "3.14", "3.18"],
+  "recomputed_path": ["3.18", "3.24", "3.28", "3.30", "3.32", "3.40", "3.48", "3.50", "3.50", "3.54", "3.56"],
+  "prediction_result": {
+    "previous_continuous_mean": "3.46",
+    "new_continuous_mean": "3.56",
+    "new_points": "89.0",
+    "delta_mean": "0.10",
+    "delta_points": "2.5",
+    "candidate_sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca"
+  },
+  "followup_16_child_result": {
+    "ties": 13,
+    "losses": 3,
+    "advances": 0,
+    "decision": "RETAIN_3.56"
+  },
+  "unresolved_gap": {
+    "historical_checkpoint": "3.80",
+    "mean": "0.24",
+    "points": "6.0",
+    "interpretation": "The remaining gap cannot be filled by importing the separate historical portfolio or by the sixteen tested legacy transfers."
+  },
+  "bindings": [
+    {"path": "tools/earnings_full_continuous_trajectory.py", "sha256": "5a9ea33fc81f90bcd580631a7ce3d488618c3827de106997972471d43d9aaa6c"},
+    {"path": "tests/test_earnings_full_continuous_trajectory.py", "sha256": "df0b7d524beef16dcb9547be9bb1a2f5d137035545309594279bf8f98d7603a7"},
+    {"path": "tools/earnings_346_mechanism_transfer_level.py", "sha256": "a08e18bbc27803a873a81dbb829f5ab1ce7c7fe25de30035762f466105b9611c"},
+    {"path": "tests/test_earnings_346_mechanism_transfer_level.py", "sha256": "03024b8bb5c4d466ca6c30ff1aeaa6d2c75f44f3e25cd4e2a9460d030d629050"},
+    {"path": "research/market_rsi/experiments/round18_16x3/proposals/continuous356-level1-transfer.json", "sha256": "a4b99e1e914a4cad55dba493f301f54134b58ce380325538de4c285425daf002"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/FULL-CONTINUOUS-TRAJECTORY-3.00-TO-3.56-20261204.md", "sha256": "0ec008fcb3544f6a8aa23778567e40392673c7d499033bda2c7b10d7b88304ee"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/full-continuous-trajectory-3.00-to-3.56-receipt-20261204.json", "sha256": "d45be181ee38fa030fcdacdf50df3b8c1850ec03a87ed9c63dec53f1e7042b17"}
+  ],
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

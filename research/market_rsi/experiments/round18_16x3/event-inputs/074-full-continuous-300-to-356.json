@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-074",
+  "experiment_id": "round18-16x3",
+  "step": "Recompute the complete archived mechanism trajectory on the exact early 3.18 parent",
+  "status": "COMPLETE",
+  "change_layers": ["predictor_R", "evaluation", "research_process"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-073", "historical-round17@3.18", "continuous-composition@3.46"],
+  "observed_problem": "The 3.34-to-3.80 historical chain was continuous but began from an externally supplied portfolio, while the first continuous reconstruction from the original 3.18 lineage stopped at 3.46 because it did not execute every nested advisor stage.",
+  "proposed_change": "Run the complete archived current-opinion, division, EZCORP, LVPAI and Advanced Oxygen stages on the exact 3.18 candidate, then compose the later integration block and four audited mechanisms and test sixteen parent-bound legacy transfers once on the result.",
+  "expected_benefit": "Measure the strongest honest single-parent trajectory from the original lineage and isolate the remaining gap to 3.80 without importing checkpoint answers.",
+  "actual_result_or_uncertainty": "The recomputed path advanced from 3.18 through 3.24, 3.28, 3.30, 3.32, 3.40, 3.48, 3.50, 3.50 and 3.54 to 3.56. This exceeds the previous continuous 3.46 checkpoint by 2.5 points. Sixteen additional children produced thirteen ties and three losses, leaving a 0.24 mean gap to the separate historical 3.80 checkpoint.",
+  "what_persists": "The frozen 3.56 candidate, complete stage receipts, every neutral and losing child, historical 3.80 checkpoint, separate supplied-3.34 lineage, private scorer boundary and unopened heldout evaluation remain unchanged.",
+  "plain_language": {
+    "what": "We restarted from the real early 3.18 forecasts and ran every archived advisor stage plus every later audited mechanism in order on the same evolving portfolio.",
+    "why": "The previous reconstruction skipped some nested advisor stages, while simply attaching the advisor's 3.34 portfolio would not demonstrate evolution from our baseline.",
+    "observed": "The complete transferable sequence reaches 3.56. It improves the earlier continuous result by 0.10, but it still does not reproduce 3.80; another sixteen old mechanisms added nothing.",
+    "next": "Freeze 3.56 as the continuous Discovery checkpoint and investigate the remaining six prediction points using new public-evidence mechanisms, not portfolio import or neighboring-value reward search."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "discovery_advance",
+  "development_decision": "advance_prediction_branch",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/074-full-continuous-300-to-356.json", "sha256": "d0b7edaced3be281b81eadf150f83d8f51335d81cfe6eece7b559b88d98d5456"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "The full single-parent composition added 2.5 prediction points over the previous continuous checkpoint, moving 3.46 to 3.56 with zero provider calls and a frozen reproducible candidate.",
+  "improvement_claims": ["prediction_discovery_improvement"],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/074-full-continuous-300-to-356.json", "sha256": "d0b7edaced3be281b81eadf150f83d8f51335d81cfe6eece7b559b88d98d5456"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/FULL-CONTINUOUS-TRAJECTORY-3.00-TO-3.56-20261204.md", "sha256": "0ec008fcb3544f6a8aa23778567e40392673c7d499033bda2c7b10d7b88304ee"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/full-continuous-trajectory-3.00-to-3.56-receipt-20261204.json", "sha256": "d45be181ee38fa030fcdacdf50df3b8c1850ec03a87ed9c63dec53f1e7042b17"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Use 3.56 as the sole continuous parent and predeclare new evidence-backed mechanism families for the remaining six Discovery points; do not reuse the resolved sixteen-transfer recipe."
+}
