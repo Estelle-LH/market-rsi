@@ -246,6 +246,14 @@ def response_schema(child_ids: list[str], target_ids: list[str]) -> dict:
 def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = (),
                     questions_md: str = "") -> set[str]:
     text = child.get("target_selection_rule", "")
+    update_only = re.search(
+        r"\bupdate\s+only\s+(.+?)(?:,\s*(?:explicitly\s+)?(?:holding|using|while)\b|[.;]|$)",
+        text, flags=re.IGNORECASE)
+    if (update_only is not None and aliases
+            and any(contains_alias(text, alias) for alias in aliases)):
+        explicit = set(TARGET.findall(update_only.group(1)))
+        if explicit:
+            return explicit
     occurrences = list(CIK.finditer(text))
     selected = set()
     for index, match in enumerate(occurrences):
@@ -427,7 +435,7 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
             "resume_from_closed_failures": resume_bindings}
     plan_binding = write_json(output / "plan.json", plan)
     lock_path = ledger.parent / ".capacity-runtime.lock"
-    executions, execution_bindings = {}, {}
+    executions, execution_bindings, reused_companies = {}, {}, set()
     budget = None
     started = time.time()
     try:
@@ -460,6 +468,30 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                                                targets, allowed_by_child)
                     executions[cik] = value
                     execution_bindings[cik] = pin(prior_execution)
+                    reused_companies.add(cik)
+                    continue
+                recovered = None
+                for source in reversed(resume_sources):
+                    responses = sorted((source / "companies" / cik).glob("*-response.json"),
+                                       reverse=True)
+                    for response_path in responses:
+                        response = json.loads(response_path.read_text())
+                        if response.get("status") != "completed":
+                            continue
+                        try:
+                            recovered = parse_execution(response, child_ids, targets,
+                                                        allowed_by_child)
+                        except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+                            continue
+                        break
+                    if recovered is not None:
+                        break
+                if recovered is not None:
+                    company_dir = output / "companies" / cik
+                    company_dir.mkdir(parents=True, exist_ok=False)
+                    executions[cik] = recovered
+                    execution_bindings[cik] = write_json(company_dir / "execution.json", recovered)
+                    reused_companies.add(cik)
                     continue
                 context = {"schema": "earnings_point_in_time_company_task_v1",
                            "company": {"cik": cik, "questions_md": tools.files["questions.md"],
@@ -578,8 +610,7 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
     receipt = {"schema": "earnings_point_in_time_level_execution_receipt_v1", "level": level,
         "status": "COMPLETE", "plan": plan_binding, "result": result_binding,
         "companies_researched": len(mapping), "children_scored": 16,
-        "companies_reused": sum(binding["path"].startswith(tuple(str(source) for source in resume_sources))
-                                for binding in execution_bindings.values()) if resume_sources else 0,
+        "companies_reused": len(reused_companies),
         "heldout_opened": False, "provider_budget": summary}
     write_json(output / "receipt.json", receipt)
     return receipt
