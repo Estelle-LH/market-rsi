@@ -904,3 +904,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-ti
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/079-point-in-time-closed-loop-analysis.json` (`b4d4d2d4f1f3524e1d540a0f802455531c5fe84c3266271e872ee111eaf0ddef`)
 
+## Level 61: NeurIPS-aligned claim, evaluation matrix and reproducibility plan
+
+- Prediction parent: `point-in-time-level6-parent@3.04`
+- Memory trigger: The closed-loop analysis identified an honest pilot result but had not yet been calibrated against current venue requirements and recent accepted-paper evaluation practice.
+- Score: **3.04**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Research design and paper alignment only; no prediction was changed or rescored.
+- Decision: `retain_parent`
+
+**Research learning:** The auditable loop is the strongest prospective contribution, while the present score is insufficient as a main-conference result without repeated runs, strong baselines, isolated memory and retrieval ablations, multiple development slices and paired uncertainty.
+
+**Used next:** Freeze the pilot and execute a preregistered mechanism-transfer test before any new same-panel search; keep heldout sealed until the full matrix is fixed.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/080-neurips-2026-readiness.json` (`26cc55b16e6fa44d0626fc14e854eed41ac88191e6ea48f22f279d7263a9aa7d`)
+

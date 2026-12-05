@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-080",
+  "experiment_id": "round18-16x3",
+  "step": "Align the analysis and next experiments with NeurIPS standards",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-079", "point-in-time-level6-parent@3.04"],
+  "observed_problem": "The paper-style analysis was honest about the pilot boundary but did not yet map the evidence to current NeurIPS review criteria, checklist requirements or the experimental scale of recent accepted self-improvement and forecasting papers.",
+  "proposed_change": "Review the official NeurIPS 2026 call, current reviewer criteria and checklist, compare recent accepted self-improvement, multi-agent forecasting and retrieval forecasting papers, and convert the gaps into a preregisterable experiment matrix.",
+  "expected_benefit": "Focus work on the evidence most likely to determine paper quality: repeated runs, strong baselines, component ablations, independent panels, uncertainty, reproducibility and explicit claim boundaries.",
+  "actual_result_or_uncertainty": "The current result is classified as a strong pilot rather than accept-ready evidence. The principal gaps are independent repetitions, matched memory and retrieval ablations, equal-budget width and retention comparisons, separate development slices, paired uncertainty, complete compute disclosure and one final heldout evaluation.",
+  "what_persists": "The NeurIPS-aligned analysis plan, machine-readable readiness assessment, frozen 3.04 pilot, all earlier evidence and sealed heldout state persist.",
+  "plain_language": {
+    "what": "We compared our current paper evidence with the official NeurIPS rubric and recent accepted papers, then rewrote the next work as a concrete experiment matrix.",
+    "why": "A complete demo is not enough for a top conference; reviewers need repeated evidence, fair baselines, isolated ablations, uncertainty and reproducibility.",
+    "observed": "Our strongest contribution is the auditable improvement loop, not the small 3.04 score by itself. The current run is a strong pilot, while the main missing evidence is evaluation breadth and causal isolation.",
+    "next": "Freeze the pilot, create separate development slices, run mechanism transfer and matched ablations, report uncertainty and costs, and open heldout only after every decision is fixed."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/080-neurips-2026-readiness.json",
+      "sha256": "26cc55b16e6fa44d0626fc14e854eed41ac88191e6ea48f22f279d7263a9aa7d"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The paper now has a venue-specific primary claim, reviewer-dimension gap assessment, six research questions, statistical protocol, nine-page structure, checklist gap list and ordered acceptance criteria for the next experiment phase.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/080-neurips-2026-readiness.json",
+      "sha256": "26cc55b16e6fa44d0626fc14e854eed41ac88191e6ea48f22f279d7263a9aa7d"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/NEURIPS-2026-ALIGNED-ANALYSIS-PLAN-20261205.md",
+      "sha256": "2b158773f643b0f98b195f2006ed788c1ca7af0ca0c9fe8d259a99c7813dd87b"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Pre-register and execute the mechanism-transfer experiment on a separate development slice before any new same-panel search."
+}

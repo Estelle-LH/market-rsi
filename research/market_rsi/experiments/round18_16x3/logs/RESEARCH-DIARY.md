@@ -2530,3 +2530,35 @@ The analysis, machine-readable summary, six-level source evidence, frozen 3.04 c
 **Next**
 
 Do not repeat the same recipe. Test the two mechanisms on a separate development slice, run a matched memory ablation, and compare search width and retention at equal budget before opening heldout.
+
+## Step 80: Align the analysis and next experiments with NeurIPS standards
+
+- Event: `round18-foundation-080`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We compared our current paper evidence with the official NeurIPS rubric and recent accepted papers, then rewrote the next work as a concrete experiment matrix.
+
+**Why**
+
+A complete demo is not enough for a top conference; reviewers need repeated evidence, fair baselines, isolated ablations, uncertainty and reproducibility.
+
+**What happened**
+
+Our strongest contribution is the auditable improvement loop, not the small 3.04 score by itself. The current run is a strong pilot, while the main missing evidence is evaluation breadth and causal isolation.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The NeurIPS-aligned analysis plan, machine-readable readiness assessment, frozen 3.04 pilot, all earlier evidence and sealed heldout state persist.
+
+**Next**
+
+Freeze the pilot, create separate development slices, run mechanism transfer and matched ablations, report uncertainty and costs, and open heldout only after every decision is fixed.

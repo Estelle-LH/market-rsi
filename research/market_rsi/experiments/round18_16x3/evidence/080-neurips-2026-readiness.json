@@ -1,0 +1,61 @@
+{
+  "schema": "neurips_readiness_assessment_v1",
+  "status": "COMPLETE",
+  "assessment_date": "2026-12-05",
+  "target_venue": "NeurIPS 2026 main track",
+  "latest_published_comparison_year": 2025,
+  "official_sources": [
+    "https://neurips.cc/Conferences/2026/CallForPapers",
+    "https://neurips.cc/Conferences/2025/ReviewerGuidelines",
+    "https://neurips.cc/public/guides/PaperChecklist"
+  ],
+  "related_accepted_papers": [
+    {
+      "name": "Self-Challenging Agents",
+      "relevant_standard": "four independent trials, strong baseline, filtering ablation, full prompts"
+    },
+    {
+      "name": "Many Minds, One Goal",
+      "relevant_standard": "eleven benchmarks and component-wise multi-agent ablations"
+    },
+    {
+      "name": "TS-RAG",
+      "relevant_standard": "seven public datasets and retrieval-component ablations"
+    },
+    {
+      "name": "UI-Genie",
+      "relevant_standard": "multi-generation self-improvement with explicit outcome verification"
+    }
+  ],
+  "current_classification": "strong_pilot_not_accept_ready",
+  "current_strengths": [
+    "complete_auditable_closed_loop",
+    "freeze_before_score",
+    "strict_parent_relative_selection",
+    "complete_lineage_and_costs",
+    "explicit_local_stopping_evidence",
+    "sealed_heldout"
+  ],
+  "blocking_evidence_gaps": [
+    "independent_repeated_runs",
+    "matched_memory_ablation",
+    "retrieval_ablation",
+    "equal_budget_width_ablation",
+    "top1_vs_top3_ablation",
+    "separate_development_slices",
+    "paired_uncertainty_or_significance",
+    "final_single_use_heldout",
+    "complete_compute_and_llm_disclosure",
+    "anonymous_reproduction_package"
+  ],
+  "recommended_primary_claim": "Auditable closed-loop improvement for evidence-grounded forecasting agents with explicit separation of proposal, retrieval, freezing, selection, memory, and stopping.",
+  "prohibited_current_claims": [
+    "global_optimum",
+    "causal_memory_benefit",
+    "width16_superiority",
+    "top3_superiority",
+    "unseen_company_generalization",
+    "autonomous_rediscovery_of_3_80"
+  ],
+  "heldout_opened": false
+}
