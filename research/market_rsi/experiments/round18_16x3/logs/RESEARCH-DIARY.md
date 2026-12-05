@@ -2498,3 +2498,35 @@ The frozen 3.04 champion, all 96 children, every tie and loss, all failed and re
 **Next**
 
 Freeze this trajectory for review. A materially new next experiment should change the hypothesis family or use a preregistered independent panel; repeating the same recipe is not justified, and heldout remains sealed.
+
+## Step 79: Analyze the six-level point-in-time closed loop
+
+- Event: `round18-foundation-079`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, evaluation, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We examined every child, not just the winner, and separated what improved predictions from what merely made the system run reliably.
+
+**Why**
+
+A paper needs to explain why the score changed, how often search produced useful edits, what memory actually demonstrated and where the evidence stops.
+
+**What happened**
+
+The search was sparse: 76 children changed nothing, 12 changed forecasts without changing score, 6 hurt and 2 improved. Narrow seasonal revenue and margin bundles worked together; two later full levels found no further gain.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `adopt_capability`.
+
+**What persists**
+
+The analysis, machine-readable summary, six-level source evidence, frozen 3.04 champion, historical 3.56/3.80 boundaries and sealed heldout state remain recorded.
+
+**Next**
+
+Do not repeat the same recipe. Test the two mechanisms on a separate development slice, run a matched memory ablation, and compare search width and retention at equal budget before opening heldout.

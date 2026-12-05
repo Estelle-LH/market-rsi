@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-079",
+  "experiment_id": "round18-16x3",
+  "step": "Analyze the six-level point-in-time closed loop",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "evaluation", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-078", "point-in-time-level6-parent@3.04"],
+  "observed_problem": "The completed trajectory established a 3.00-to-3.04 local advance, but the result report did not yet quantify search sparsity, separate memory use from causal memory benefit, explain the plateau, or define paper-safe claims and discriminating follow-ups.",
+  "proposed_change": "Audit all 96 child outcomes, applied edits, costs and parent transitions; distinguish harness, research-policy and prediction effects; then write a paper-style analysis with explicit validity threats and next experiments.",
+  "expected_benefit": "Turn a completed run into a defensible scientific result without overstating local Discovery gains as global optimality, causal memory improvement or unseen-company generalization.",
+  "actual_result_or_uncertainty": "The audit found 2 improving, 88 tying and 6 harmful children. Only 20 of 96 children changed any forecast; among those, 2 improved, 12 tied and 6 harmed. The two accepted bundles compose to 3.04, while memory causality, width superiority, top-three value and generalization remain unmeasured.",
+  "what_persists": "The analysis, machine-readable summary, six-level source evidence, frozen 3.04 champion, historical 3.56/3.80 boundaries and sealed heldout state remain recorded.",
+  "plain_language": {
+    "what": "We examined every child, not just the winner, and separated what improved predictions from what merely made the system run reliably.",
+    "why": "A paper needs to explain why the score changed, how often search produced useful edits, what memory actually demonstrated and where the evidence stops.",
+    "observed": "The search was sparse: 76 children changed nothing, 12 changed forecasts without changing score, 6 hurt and 2 improved. Narrow seasonal revenue and margin bundles worked together; two later full levels found no further gain.",
+    "next": "Do not repeat the same recipe. Test the two mechanisms on a separate development slice, run a matched memory ablation, and compare search width and retention at equal budget before opening heldout."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/079-point-in-time-closed-loop-analysis.json",
+      "sha256": "b4d4d2d4f1f3524e1d540a0f802455531c5fe84c3266271e872ee111eaf0ddef"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The analysis reconciles 96 children, 20 applied children, 29 changed target values, two accepted transitions, six harmful children, exact phase costs and the local-plateau boundary in one auditable record.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/079-point-in-time-closed-loop-analysis.json",
+      "sha256": "b4d4d2d4f1f3524e1d540a0f802455531c5fe84c3266271e872ee111eaf0ddef"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/POINT-IN-TIME-CLOSED-LOOP-ANALYSIS-20261205.md",
+      "sha256": "faab92a8cf193131cdd7ed19776d9991fc802eb22e0b75dc1c54091a717c5f37"
+    }
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Pre-register a separate-development-slice mechanism transfer, a matched memory ablation, and an equal-budget width and retention ablation while keeping heldout sealed."
+}

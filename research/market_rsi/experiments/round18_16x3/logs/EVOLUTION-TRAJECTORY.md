@@ -889,3 +889,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-ti
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json` (`7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4`)
 
+## Level 60: Paper-style closed-loop outcome, cost and validity analysis
+
+- Prediction parent: `point-in-time-level6-parent@3.04`
+- Memory trigger: The six-level run reached a local plateau, but its raw result did not quantify search sparsity or separate observed memory use from causal memory benefit.
+- Score: **3.04**
+- Delta mean: **0.00**
+- Improvement origin: `none` — Analysis only; no prediction was changed or rescored.
+- Decision: `retain_parent`
+
+**Research learning:** Only 20 of 96 children changed a forecast, and only two improved. The run supports closed-loop feasibility and two composable Discovery gains, while memory causality, width superiority, top-three value and generalization remain unmeasured.
+
+**Used next:** Freeze 3.04, stop the exact recipe, and preregister mechanism transfer, matched memory and equal-budget search ablations before opening heldout.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/079-point-in-time-closed-loop-analysis.json` (`b4d4d2d4f1f3524e1d540a0f802455531c5fe84c3266271e872ee111eaf0ddef`)
+

@@ -1,0 +1,64 @@
+{
+  "schema": "point_in_time_closed_loop_analysis_v1",
+  "status": "COMPLETE",
+  "evaluation_scope": "reused_25_company_125_target_development_panel",
+  "heldout_opened": false,
+  "trajectory": {
+    "levels": 6,
+    "children": 96,
+    "start_mean": "3.00",
+    "final_mean": "3.04",
+    "start_points": "75.0",
+    "final_points": "76.0",
+    "accepted_transitions": 2
+  },
+  "child_outcomes": {
+    "improved": 2,
+    "tied": 88,
+    "harmed": 6,
+    "changed_any_forecast": 20,
+    "no_forecast_change": 76,
+    "changed_target_values_across_children": 29
+  },
+  "applied_child_outcomes": {
+    "total": 20,
+    "improved": 2,
+    "tied": 12,
+    "harmed": 6
+  },
+  "final_champion": {
+    "sha256": "dd771d9da749dc20150c297d710a0b55e78aa05e36761f0da0e47d2a231b7a70",
+    "changed_targets_vs_3_00_parent": 5,
+    "mechanism_bundles": [
+      "bounded_seasonal_revenue_carry",
+      "additive_seasonal_margin_shift"
+    ]
+  },
+  "cost_usd": {
+    "levels_1_2_before_first_gain": "4.5075016",
+    "level_3_first_gain": "4.3562572",
+    "level_4_second_gain": "3.9187811",
+    "levels_5_6_plateau_confirmation": "6.2115168",
+    "through_champion": "12.7825399",
+    "total": "18.9940567"
+  },
+  "memory_conclusion": "Memory use and behavioral adaptation are observed, but causal forecast benefit is not identified without a matched no-memory trajectory.",
+  "tree_conclusion": "The run validates sixteen-child generation and strict selection, but not superiority of width sixteen or top-three retention; only one positive child appeared at each advancing level.",
+  "stopping_conclusion": "Two consecutive complete levels evaluated 32 fresh children after the last gain and found no improvement, supporting a local stop for the exact recipe only.",
+  "claim_boundary": {
+    "supported": [
+      "complete_multi_level_closed_loop",
+      "strict_parent_retention",
+      "two_composable_discovery_gains",
+      "local_plateau_for_exact_recipe"
+    ],
+    "not_supported": [
+      "global_optimum",
+      "historical_3_80_rediscovery",
+      "causal_memory_benefit",
+      "width_or_top3_superiority",
+      "unseen_company_generalization",
+      "target_level_causal_attribution"
+    ]
+  }
+}

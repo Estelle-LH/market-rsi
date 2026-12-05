@@ -804,6 +804,19 @@
       "decision": "stop_recipe",
       "next_round_use": "Freeze the 3.04 candidate and stop this exact recipe. A new experiment needs a genuinely different hypothesis or a preregistered evaluation; heldout remains unopened.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/078-point-in-time-levels2-6-closed-loop.json", "sha256": "7f31dcb0e951c1c1aee7718d8fa147a3e262b3b5254dd75e4c3d6cdab0b3f7a4"}
+    },
+    {
+      "level": 60,
+      "prediction_parent": "point-in-time-level6-parent@3.04",
+      "memory_trigger": "The six-level run reached a local plateau, but its raw result did not quantify search sparsity or separate observed memory use from causal memory benefit.",
+      "changed_component": "Paper-style closed-loop outcome, cost and validity analysis",
+      "prediction_score": "3.04",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "Analysis only; no prediction was changed or rescored."},
+      "research_learning": "Only 20 of 96 children changed a forecast, and only two improved. The run supports closed-loop feasibility and two composable Discovery gains, while memory causality, width superiority, top-three value and generalization remain unmeasured.",
+      "decision": "retain_parent",
+      "next_round_use": "Freeze 3.04, stop the exact recipe, and preregister mechanism transfer, matched memory and equal-budget search ablations before opening heldout.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/079-point-in-time-closed-loop-analysis.json", "sha256": "b4d4d2d4f1f3524e1d540a0f802455531c5fe84c3266271e872ee111eaf0ddef"}
     }
   ]
 }
