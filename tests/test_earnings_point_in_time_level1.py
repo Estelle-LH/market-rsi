@@ -59,6 +59,7 @@ class PointInTimeLevel1Tests(unittest.TestCase):
         self.assertNotIn("points_awarded", encoded)
         self.assertNotIn("advisor352", encoded)
         self.assertEqual(request["tool_choice"], "none")
+        self.assertEqual(request["reasoning"], {"effort": "high"})
 
     def test_exact_sixteen_distinct_children_required(self):
         value = level1.parse_response(self.response(self.children()), level1.BATCHES[0][1])

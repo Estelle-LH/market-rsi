@@ -27,6 +27,7 @@ import time
 
 
 MODEL = "gpt-6.1-sol"
+GENERATION_REASONING_EFFORT = "high"
 RESET_RECEIPT_SHA256 = "679852c3f4ed1fe0b7318e1eb160be45c4814279d71ad8af07fa5824339fcd69"
 RESET_BOUNDARY_SHA256 = "2b5e0a58bb6e1efa7d399ef5d5c3abc489106616978ffca5efd0d1816ef955e4"
 RESET_PARENT_SHA256 = "b03fdb4941ffdd9bccad302a372ba5cd132d39801cb01f420d54247bde242a06"
@@ -302,7 +303,7 @@ def request(packet: dict, rates: dict, *, axis: str, child_ids: tuple[str, ...],
         + ", ".join(child_ids) + ". Return only the declared JSON.")
     return {
         "model": rates["api_model"],
-        "reasoning": {"effort": rates["effort"]},
+        "reasoning": {"effort": GENERATION_REASONING_EFFORT},
         "tools": [], "tool_choice": "none", "parallel_tool_calls": False,
         "text": {"format": {"type": "json_schema", "name": f"earnings_point_in_time_level{level}_children_v1",
                              "strict": True, "schema": response_schema(child_ids, level)}},
