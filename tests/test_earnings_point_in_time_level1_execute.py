@@ -1,4 +1,5 @@
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -65,6 +66,28 @@ def test_validate_execution_accepts_reusable_completed_value():
     assert module.validate_execution(value, ["c0"], ["T001"], {"c0": {"T001"}}) == value
     with pytest.raises(ValueError, match="undeclared target"):
         module.validate_execution(value, ["c0"], ["T001"], {"c0": {"T002"}})
+
+
+def test_validate_execution_drops_unchanged_context_but_rejects_changed_undeclared_target():
+    value = {"schema": "earnings_point_in_time_company_execution_v1", "results": [
+        {"child_id": "c0", "applied": True, "updates": [
+            {"target_id": "T001", "predicted_value": "10"},
+            {"target_id": "T002", "predicted_value": "21"}],
+         "evidence_files": ["filing.txt"], "explanation": "complete"}]}
+    normalized = module.validate_execution(value, ["c0"], ["T001", "T002"],
+                                           {"c0": {"T002"}}, {"T001": "10", "T002": "20"})
+    assert normalized["results"][0]["updates"] == [
+        {"target_id": "T002", "predicted_value": "21"}]
+    value["results"][0]["updates"] = [{"target_id": "T001", "predicted_value": "11"}]
+    with pytest.raises(ValueError, match="undeclared target"):
+        module.validate_execution(value, ["c0"], ["T001", "T002"],
+                                  {"c0": {"T002"}}, {"T001": "10", "T002": "20"})
+
+
+def test_response_turn_orders_numeric_global_turns():
+    paths = [Path("99-response.json"), Path("104-response.json"), Path("7-response.json")]
+    assert [path.name for path in sorted(paths, key=module.response_turn, reverse=True)] == [
+        "104-response.json", "99-response.json", "7-response.json"]
 
 
 def test_allowed_targets_are_scoped_to_each_company():

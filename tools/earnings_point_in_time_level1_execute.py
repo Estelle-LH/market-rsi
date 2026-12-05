@@ -280,18 +280,20 @@ def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = (),
 
 
 def parse_execution(response: dict, child_ids: list[str], target_ids: list[str],
-                    allowed_by_child: dict[str, set[str]] | None = None) -> dict:
+                    allowed_by_child: dict[str, set[str]] | None = None,
+                    parent_values: dict[str, str] | None = None) -> dict:
     if response.get("status") != "completed":
         raise ValueError("Company execution did not complete")
     text = "".join(part.get("text", "") for item in response.get("output", [])
                    if item.get("type") == "message" for part in item.get("content", [])
                    if part.get("type") == "output_text")
     value = json.loads(text)
-    return validate_execution(value, child_ids, target_ids, allowed_by_child)
+    return validate_execution(value, child_ids, target_ids, allowed_by_child, parent_values)
 
 
 def validate_execution(value: dict, child_ids: list[str], target_ids: list[str],
-                       allowed_by_child: dict[str, set[str]] | None = None) -> dict:
+                       allowed_by_child: dict[str, set[str]] | None = None,
+                       parent_values: dict[str, str] | None = None) -> dict:
     rows = value.get("results") if isinstance(value, dict) else None
     if (value.get("schema") != "earnings_point_in_time_company_execution_v1"
             or not isinstance(rows, list)
@@ -300,6 +302,10 @@ def validate_execution(value: dict, child_ids: list[str], target_ids: list[str],
     allowed = set(target_ids)
     for row in rows:
         updates = row.get("updates")
+        if isinstance(updates, list) and parent_values is not None:
+            updates = [update for update in updates if str(update.get("predicted_value"))
+                       != parent_values.get(update.get("target_id"))]
+            row["updates"] = updates
         if (not isinstance(updates, list)
                 or (row.get("applied") is False and updates)
                 or (row.get("applied") is True and not updates)):
@@ -315,6 +321,10 @@ def validate_execution(value: dict, child_ids: list[str], target_ids: list[str],
             if not number.is_finite():
                 raise ValueError("Finite prediction required")
     return value
+
+
+def response_turn(path: Path) -> int:
+    return int(path.name.split("-", 1)[0])
 
 
 def merge_candidates(companies: list[dict], executions: dict[str, dict],
@@ -460,12 +470,15 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                 allowed_by_child = {child["child_id"]: allowed_targets(
                     child, cik, aliases[cik], tools.files["questions.md"])
                                     for child in relevant}
+                parent_values = {row["target_id"]: str(row["predicted_value"])
+                                 for row in next(company["parent_predictions"] for company in companies
+                                                 if company["cik"] == cik)}
                 prior_execution = next((source / "companies" / cik / "execution.json"
                                         for source in resume_sources
                                         if (source / "companies" / cik / "execution.json").is_file()), None)
                 if prior_execution is not None:
                     value = validate_execution(json.loads(prior_execution.read_text()), child_ids,
-                                               targets, allowed_by_child)
+                                               targets, allowed_by_child, parent_values)
                     executions[cik] = value
                     execution_bindings[cik] = pin(prior_execution)
                     reused_companies.add(cik)
@@ -473,14 +486,14 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                 recovered = None
                 for source in reversed(resume_sources):
                     responses = sorted((source / "companies" / cik).glob("*-response.json"),
-                                       reverse=True)
+                                       key=response_turn, reverse=True)
                     for response_path in responses:
                         response = json.loads(response_path.read_text())
                         if response.get("status") != "completed":
                             continue
                         try:
                             recovered = parse_execution(response, child_ids, targets,
-                                                        allowed_by_child)
+                                                        allowed_by_child, parent_values)
                         except (ValueError, TypeError, KeyError, json.JSONDecodeError):
                             continue
                         break
@@ -533,7 +546,8 @@ def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
                     history.extend(items)
                     calls = [item for item in items if item.get("type") == "function_call"]
                     if final or not calls:
-                        final_value = parse_execution(response, child_ids, targets, allowed_by_child)
+                        final_value = parse_execution(response, child_ids, targets, allowed_by_child,
+                                                      parent_values)
                         break
                     for call in calls:
                         try:
