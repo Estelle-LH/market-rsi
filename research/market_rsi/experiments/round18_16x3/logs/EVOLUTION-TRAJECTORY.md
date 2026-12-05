@@ -799,3 +799,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/075-fresh-execu
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/076-point-in-time-reset.json` (`b4bc19dd4f182df3a65bd2d7d988d3310f43dce6d050bb03ec41479ec0ac35a1`)
 
+## Level 54: Fresh reward-blind sixteen-child generation and issuer-scoped public-filing execution
+
+- Prediction parent: `point-in-time-reset-parent@3.00`
+- Memory trigger: Level 53 created a reward-free context but had not tested whether a fresh model could complete one propose-execute-score-select loop without later research knowledge.
+- Score: **3.00**
+- Delta mean: **0.00**
+- Improvement origin: `none` — No child beat the parent. Fifteen children were complete no-ops after gated abstention; the only changed child scored 2.98.
+- Decision: `retain_parent`
+
+**Research learning:** The first fresh mechanisms were too evidence-hungry for bounded execution: 27 of 28 issuer-child decisions abstained. Exact-quarter guidance was executable, but its one clamp lost half a point. The tree correctly retained the 3.00 parent and selected no challenger.
+
+**Used next:** Generate a second fresh level from the 3.00 parent using only aggregate memory that evidence burden was too high. Prefer mechanisms verifiable from one or two standard filings; do not use the hidden value, target-level reward tuning or heldout.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/077-point-in-time-level1-rediscovery.json` (`6f85cd2e64bc5693699e1a0fd82215f7b672ddbfc24e8d6b89ca9776c7db5969`)
+

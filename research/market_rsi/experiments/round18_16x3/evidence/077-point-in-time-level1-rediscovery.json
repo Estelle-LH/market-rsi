@@ -1,0 +1,71 @@
+{
+  "schema": "round18_point_in_time_level1_rediscovery_evidence_v1",
+  "experiment_id": "round18-point-in-time-level1-rediscovery-20261205",
+  "status": "COMPLETE",
+  "classification": "historical_context_isolated_counterfactual",
+  "parent_points": "75.0",
+  "parent_mean": "3.0",
+  "children_generated": 16,
+  "children_scored": 16,
+  "affected_companies_researched": 13,
+  "issuer_child_decisions": 28,
+  "applied_issuer_child_decisions": 1,
+  "selected_child_ids": [],
+  "prediction_champion_id": "point-in-time-parent",
+  "best_child_mean": "3.0",
+  "only_changed_child": {
+    "child_id": "pit-l1-child-08",
+    "changed_targets": 1,
+    "points": "74.5",
+    "mean": "2.98",
+    "delta_vs_parent": "-0.02"
+  },
+  "costs_nano_usd": {
+    "generation_r1_incomplete": 135810000,
+    "generation_r2_truncated": 252239600,
+    "generation_r3_complete": 984317500,
+    "execution_r1_local_failure": 0,
+    "execution_r2_complete": 920640500,
+    "total": 2293007600
+  },
+  "reward_visible_during_generation": false,
+  "reward_visible_during_execution": false,
+  "all_candidates_frozen_before_scoring": true,
+  "heldout_opened": false,
+  "prediction_gain": false,
+  "learning": "The fresh mechanisms were mostly too evidence-hungry to execute within the bounded research phase. The single executable guidance clamp reduced development score, so the parent was correctly retained.",
+  "materialized_artifacts": [
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-live-r1-20261205/failure.json",
+      "sha256": "5e296ecaba6f1a4939f14e598936de6948adb51e67d033ecb4ee73b6e3171645"
+    },
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-live-r2-20261205/failure.json",
+      "sha256": "6f827453ea0d162c397c1b08bcf892211bacf8b93b64092d727d59b8e71d6c14"
+    },
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-live-r3-20261205/receipt.json",
+      "sha256": "577fe47a7cdda3544faffde5e17104bdb8e89500074100639a38c6cca77e07c4"
+    },
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-live-r3-20261205/children.json",
+      "sha256": "04cb02abfb401b8c25ba028c3957b6e1c7a47d3d719c234f4719b8d1ce22668d"
+    },
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-execution-r1-20261205/failure.json",
+      "sha256": "b9b67fa09d2d8e711a9a1988fb21cb41d23c38f4e140564ce12d3d7cf76b0f69"
+    },
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-execution-r2-20261205/receipt.json",
+      "sha256": "6963c9e205c22c6ace5ec82a1655e6473ca0a4e93232d65e4e9e7bee89bb38ca"
+    },
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-execution-r2-20261205/result.json",
+      "sha256": "85aacc344c61de208ce3997591ce5fd5d76336b6793769e997b20f0517e350c8"
+    },
+    {
+      "path": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-level1-execution-r2-20261205/candidate-freeze.json",
+      "sha256": "d4b106e49a1797aa3ad7689651aaf83dd431140ecae84869c01e99be21597fc3"
+    }
+  ]
+}

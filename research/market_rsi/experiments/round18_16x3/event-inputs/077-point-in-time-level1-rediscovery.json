@@ -1,0 +1,56 @@
+{
+  "event_id": "round18-foundation-077",
+  "experiment_id": "round18-16x3",
+  "step": "Generate and execute a fresh reward-blind sixteen-child level from the 3.00 reset",
+  "status": "COMPLETE",
+  "change_layers": [
+    "execution_harness",
+    "research_process",
+    "predictor_H",
+    "memory",
+    "evaluation"
+  ],
+  "author": "root-supervisor",
+  "actual_parents": [
+    "round18-foundation-076",
+    "historical-plain-baseline@3.00"
+  ],
+  "observed_problem": "The clean reset had not yet shown whether a fresh model could propose, execute and score a complete 16-child level without later mechanisms or rewards.",
+  "proposed_change": "Generate sixteen mechanisms in four score-blind batches, research each affected issuer once while keeping sibling updates independent, freeze all sixteen 125-target candidates, and only then open the reused development scorer.",
+  "expected_benefit": "Produce an honest first rediscovery level and test whether the 16-child tree can complete without a local failure or one abstention aborting the entire level.",
+  "actual_result_or_uncertainty": "The level completed: sixteen children were generated and scored after 13 issuers and 28 issuer-child decisions were researched. Twenty-seven decisions abstained, one guidance update changed a target and reduced the mean to 2.98, no child beat 3.00, and the parent was retained. This is negative prediction evidence on a reused development panel.",
+  "what_persists": "The 3.00 parent remains champion; all sixteen candidates, every abstention, the losing guidance update, two generation failures, one local execution failure, all fees, the context-reset boundary, prior 3.56/3.80 history and unopened heldout evaluation remain recorded.",
+  "plain_language": {
+    "what": "We started with the old 3.00 forecasts and an empty notebook, asked the model for sixteen new ideas, checked the public filings needed by each idea, froze sixteen complete answer sets, and graded them together.",
+    "why": "This tests the actual closed loop instead of replaying mechanisms we already knew worked.",
+    "observed": "The machinery completed, but the fresh ideas were mostly too demanding to verify. The one idea that changed a forecast made the score slightly worse, so the system correctly kept the 3.00 parent.",
+    "next": "Use the aggregate failure memory to propose a second level of lower-burden mechanisms that can be verified from one or two standard filings; do not tune against the hidden value or open heldout."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/077-point-in-time-level1-rediscovery.json",
+      "sha256": "6f85cd2e64bc5693699e1a0fd82215f7b672ddbfc24e8d6b89ca9776c7db5969"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The new batching and issuer-scoped execution completed 16/16 frozen children and 28/28 issuer-child decisions without sibling score leakage; it found no prediction gain.",
+  "improvement_claims": [
+    "execution_harness_improvement"
+  ],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/077-point-in-time-level1-rediscovery.json",
+      "sha256": "6f85cd2e64bc5693699e1a0fd82215f7b672ddbfc24e8d6b89ca9776c7db5969"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/POINT-IN-TIME-LEVEL1-REDISCOVERY-20261205.md",
+      "sha256": "bd9bcb3246dc444e917cceca657eb6641e51a743ef61db4dcf0b2f0766374e4d"
+    }
+  ],
+  "cost_nano_usd": 2293007600,
+  "next_action": "Generate a second reward-blind level from the retained 3.00 parent using only aggregate memory that the first level was too evidence-hungry; require lower evidence burden and preserve the no-heldout boundary."
+}
