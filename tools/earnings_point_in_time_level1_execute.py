@@ -311,6 +311,7 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
                            "instruction": "Execute every child independently. Follow its gates and update rule exactly. Abstain when evidence is insufficient. Do not blend children."}
                 history = [{"role": "user", "content": json.dumps(context, sort_keys=True, ensure_ascii=False)}]
                 company_dir = output / "companies" / cik
+                company_dir.mkdir(parents=True, exist_ok=False)
                 final_value = None
                 for local_turn in range(1, 5):
                     turn_global += 1
