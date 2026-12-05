@@ -1,0 +1,43 @@
+{
+  "schema": "earnings_point_in_time_reset_plan_v1",
+  "experiment_id": "round18-point-in-time-reset-r1",
+  "question": "Can project-level knowledge learned after the 3.00 baseline be excluded from a new research context without deleting the historical record?",
+  "as_of_utc": "2026-10-19T15:52:12.037489+00:00",
+  "frozen_source_commit": "8918aad4dc4d2e1bcbeb63d13b9196082c356b6b",
+  "starting_parent": {
+    "companies": 25,
+    "targets": 125,
+    "historical_score": "3.00",
+    "researcher_receives_score": false,
+    "researcher_receives_target_rewards": false
+  },
+  "memory": "empty",
+  "tree_policy": {
+    "children_per_level": 16,
+    "retain_global": 3,
+    "compatible_combinations": true,
+    "sibling_memory_isolated": true
+  },
+  "excluded": [
+    "all 3.12-to-3.80 candidates",
+    "advisor packages",
+    "later mechanism code",
+    "research logs and trajectory",
+    "target rewards and QA",
+    "heldout companies and contents"
+  ],
+  "claim_boundary": {
+    "project_context_can_be_reset": true,
+    "model_weights_can_be_unlearned": false,
+    "historical_isolation_certified": false,
+    "model_serving_snapshot_known": false,
+    "true_historical_point_in_time_claim": false,
+    "allowed_claim": "context-isolated counterfactual replay"
+  },
+  "execution": {
+    "phase_1": "materialize and verify the sealed context",
+    "phase_2": "fresh model generation only after a clean prospective panel and pinned serving snapshot exist",
+    "provider_calls_in_phase_1": 0,
+    "heldout_opened": false
+  }
+}

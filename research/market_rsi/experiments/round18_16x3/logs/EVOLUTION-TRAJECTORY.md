@@ -784,3 +784,18 @@ Evidence: `research/market_rsi/experiments/round18_16x3/evidence/074-full-contin
 
 Evidence: `research/market_rsi/experiments/round18_16x3/evidence/075-fresh-execution-replication-356.json` (`46eecfacdb2a592e7ae4cd23518940337f93f68c0a8d933e0f5d14a8c373d5a3`)
 
+## Level 53: Point-in-time context reset with reward-free parent and empty memory
+
+- Prediction parent: `historical-plain-baseline@3.00`
+- Memory trigger: Level 52 showed deterministic replay but still reused archived responses and later mechanisms, so it did not test rediscovery from an information-clean context.
+- Score: **3.00**
+- Delta mean: **0.00**
+- Improvement origin: `none` — No model or scorer ran; this level changes experiment isolation, not predictions.
+- Decision: `retain_parent`
+
+**Research learning:** The project-level trajectory can be excluded reproducibly, but the old dataset cannot support a pristine historical point-in-time claim because its isolation was uncertified, at least three training companies had adaptive exposure and the model serving snapshot is unknown.
+
+**Used next:** Use the reset only for context-isolated rediscovery, or create an untouched panel plus pinned serving snapshot before making a true prospective claim.
+
+Evidence: `research/market_rsi/experiments/round18_16x3/evidence/076-point-in-time-reset.json` (`b4bc19dd4f182df3a65bd2d7d988d3310f43dce6d050bb03ec41479ec0ac35a1`)
+

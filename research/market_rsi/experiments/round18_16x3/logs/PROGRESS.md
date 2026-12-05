@@ -2402,3 +2402,35 @@ The preregistered plan, isolated run receipt, exact candidate match, archived-re
 **Next**
 
 Treat deterministic replay as resolved. The next distinct test should preregister either a genuinely fresh model draw on the same panel or a new panel, with no reuse of this replication as prediction evidence.
+
+## Step 76: Materialize a pre-evolution context reset from the exact 3.00 baseline bindings
+
+- Event: `round18-foundation-076`
+- Status: `COMPLETE`
+- Change layer(s): `execution_harness, research_process, memory`
+- Attribution: `attributed`
+- Cost: `$0.000000000`
+
+**What we did**
+
+We made a separate clean room containing only the old code, the original forecasts with their grades removed, and an empty notebook.
+
+**Why**
+
+A new model run should not be handed the answers, mechanisms or score history it is supposed to rediscover.
+
+**What happened**
+
+The clean room is reproducible, but the old 25-company dataset itself was not historically untouched and the exact old model version is unknown.
+
+**Decision**
+
+Prediction: `not_evaluated`. Development: `adopt_capability`.
+
+**What persists**
+
+All prior candidates, scores and logs remain immutable outside the new workspace; the reset does not delete history or modify the 3.56 and 3.80 checkpoints.
+
+**Next**
+
+Use this package for a rediscovery run, or build a new untouched panel with a pinned model snapshot before making a true prospective claim.

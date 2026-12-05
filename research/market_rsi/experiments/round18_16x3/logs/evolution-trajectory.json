@@ -713,6 +713,19 @@
       "decision": "retain_parent",
       "next_round_use": "Treat deterministic replay as resolved; a distinct next test requires a preregistered fresh model draw or genuinely new panel and must not count this replay as another prediction gain.",
       "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/075-fresh-execution-replication-356.json", "sha256": "46eecfacdb2a592e7ae4cd23518940337f93f68c0a8d933e0f5d14a8c373d5a3"}
+    },
+    {
+      "level": 53,
+      "prediction_parent": "historical-plain-baseline@3.00",
+      "memory_trigger": "Level 52 showed deterministic replay but still reused archived responses and later mechanisms, so it did not test rediscovery from an information-clean context.",
+      "changed_component": "Point-in-time context reset with reward-free parent and empty memory",
+      "prediction_score": "3.00",
+      "delta_mean": "0.00",
+      "prediction_improvement_origin": {"kind": "none", "description": "No model or scorer ran; this level changes experiment isolation, not predictions."},
+      "research_learning": "The project-level trajectory can be excluded reproducibly, but the old dataset cannot support a pristine historical point-in-time claim because its isolation was uncertified, at least three training companies had adaptive exposure and the model serving snapshot is unknown.",
+      "decision": "retain_parent",
+      "next_round_use": "Use the reset only for context-isolated rediscovery, or create an untouched panel plus pinned serving snapshot before making a true prospective claim.",
+      "evidence": {"path": "research/market_rsi/experiments/round18_16x3/evidence/076-point-in-time-reset.json", "sha256": "b4bc19dd4f182df3a65bd2d7d988d3310f43dce6d050bb03ec41479ec0ac35a1"}
     }
   ]
 }

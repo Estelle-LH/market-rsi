@@ -1,0 +1,37 @@
+{
+  "event_id": "round18-foundation-076",
+  "experiment_id": "round18-16x3",
+  "step": "Materialize a pre-evolution context reset from the exact 3.00 baseline bindings",
+  "status": "COMPLETE",
+  "change_layers": ["execution_harness", "research_process", "memory"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-075", "historical-plain-baseline@3.00"],
+  "observed_problem": "The fresh trajectory replication reused archived model responses and later mechanisms, so it reproduced execution but did not test whether the system could rediscover improvements without later project knowledge.",
+  "proposed_change": "Materialize only the exact 2026-10-19 Source bindings, baseline parent predictions without rewards, empty memory and the fixed 16-child tree policy; explicitly exclude every later candidate, advisor package, mechanism, research log, QA and heldout input.",
+  "expected_benefit": "Create an auditable starting context for a knowledge-isolated rediscovery experiment while exposing, rather than hiding, the limits of the historical dataset and model snapshot.",
+  "actual_result_or_uncertainty": "The reset package contains 15 verified historical Source files, 125 reward-free parent predictions and empty memory. No later research artifact or heldout content was loaded. The existing split is not historically pristine and the serving snapshot is unknown, so a true historical point-in-time claim remains disallowed.",
+  "what_persists": "All prior candidates, scores and logs remain immutable outside the new workspace; the reset does not delete history or modify the 3.56 and 3.80 checkpoints.",
+  "plain_language": {
+    "what": "We made a separate clean room containing only the old code, the original forecasts with their grades removed, and an empty notebook.",
+    "why": "A new model run should not be handed the answers, mechanisms or score history it is supposed to rediscover.",
+    "observed": "The clean room is reproducible, but the old 25-company dataset itself was not historically untouched and the exact old model version is unknown.",
+    "next": "Use this package for a rediscovery run, or build a new untouched panel with a pinned model snapshot before making a true prospective claim."
+  },
+  "evaluation_scope": "engineering",
+  "prediction_decision": "not_evaluated",
+  "development_decision": "adopt_capability",
+  "attribution_status": "attributed",
+  "attribution_evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/076-point-in-time-reset.json", "sha256": "b4bc19dd4f182df3a65bd2d7d988d3310f43dce6d050bb03ec41479ec0ac35a1"}
+  ],
+  "actual_use": true,
+  "measured_benefit": "The materialized package verified all 15 historical Source bindings and removed all reward fields and later project artifacts from the research context.",
+  "improvement_claims": ["execution_harness_improvement"],
+  "evidence": [
+    {"path": "research/market_rsi/experiments/round18_16x3/evidence/076-point-in-time-reset.json", "sha256": "b4bc19dd4f182df3a65bd2d7d988d3310f43dce6d050bb03ec41479ec0ac35a1"},
+    {"path": "research/market_rsi/experiments/round18_16x3/analysis/POINT-IN-TIME-RESET-R1-20261205.md", "sha256": "55ce7ee7146b8283015fdd629011b29115d8db7c432644b60eb99093795dfe90"},
+    {"path": "research/market_rsi/experiments/round18_16x3/proposals/point-in-time-reset-r1-20261205.json", "sha256": "39dde250ee2be7c1facdec176e24068ece699e76ccae58ce15ba79248fc6831d"}
+  ],
+  "cost_nano_usd": 0,
+  "next_action": "Do not label a rerun on the reused panel as pristine; either run a context-isolated rediscovery experiment or create a genuinely untouched prospective panel with a pinned serving snapshot."
+}

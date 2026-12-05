@@ -1,0 +1,44 @@
+{
+  "schema": "round18_point_in_time_reset_evidence_v1",
+  "experiment_id": "round18-point-in-time-reset-r1",
+  "status": "CONTEXT_RESET_COMPLETE",
+  "classification": "historical_context_isolated_counterfactual",
+  "materialized_output": "/Users/estelle/.codex/worktrees/3c5e/self-evolving-v18-local/artifacts/round18-point-in-time-reset-r1-20261205",
+  "materialized_receipt_sha256": "679852c3f4ed1fe0b7318e1eb160be45c4814279d71ad8af07fa5824339fcd69",
+  "parent_without_rewards_sha256": "b03fdb4941ffdd9bccad302a372ba5cd132d39801cb01f420d54247bde242a06",
+  "boundary_sha256": "2b5e0a58bb6e1efa7d399ef5d5c3abc489106616978ffca5efd0d1816ef955e4",
+  "source_commit": "8918aad4dc4d2e1bcbeb63d13b9196082c356b6b",
+  "source_files_verified": 15,
+  "companies": 25,
+  "targets": 125,
+  "later_research_artifacts_loaded": false,
+  "provider_calls": 0,
+  "cost_nano_usd": 0,
+  "heldout_opened": false,
+  "prediction_gain": false,
+  "true_historical_point_in_time": false,
+  "limiting_facts": [
+    "historical isolation for the existing split is explicitly uncertified",
+    "at least three training companies had prior adaptive exposure",
+    "the original model serving snapshot is unknown",
+    "model weights cannot be selectively untrained"
+  ],
+  "artifacts": [
+    {
+      "path": "tools/earnings_point_in_time_reset.py",
+      "sha256": "9f509b58183da19fd829cfb479439dbe8031edf1a0706e0930a4ac1b63f20c0d"
+    },
+    {
+      "path": "tests/test_earnings_point_in_time_reset.py",
+      "sha256": "8ee55a10c87d1b1b7959f42db21d1071927500d3f66f294ca5a6acbab19ba2fc"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/proposals/point-in-time-reset-r1-20261205.json",
+      "sha256": "39dde250ee2be7c1facdec176e24068ece699e76ccae58ce15ba79248fc6831d"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/POINT-IN-TIME-RESET-R1-20261205.md",
+      "sha256": "55ce7ee7146b8283015fdd629011b29115d8db7c432644b60eb99093795dfe90"
+    }
+  ]
+}
