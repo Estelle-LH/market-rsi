@@ -28,8 +28,6 @@ import time
 
 
 MODEL = "gpt-6.1-sol"
-LEVEL1_CHILDREN_SHA256 = "04cb02abfb401b8c25ba028c3957b6e1c7a47d3d719c234f4719b8d1ce22668d"
-LEVEL1_INPUT_SHA256 = "aa24fe0be37ce0693f99584b76c9cad11440cb6731ff0ceb2d5e61170574cfea"
 FULL_PLAN_SHA256 = "d9d301980815170556cbc5cd24a582d423d4e5764e7fef1012a3be7e29418209"
 ENGINE_COMMIT = "7d9a346fce1208a2b8aef9d77502386241a628ae"
 ENGINE_FILES = (
@@ -221,8 +219,12 @@ def select(outcomes: list[dict]) -> list[dict]:
     return chosen
 
 
-def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
-            bundle: Path, output: Path, repository: Path, source_commit: str) -> dict:
+def execute_bound(*, level1: Path, children_sha256: str, input_sha256: str,
+                  full_plan_path: Path, engine: Path, package: Path,
+                  bundle: Path, output: Path, repository: Path,
+                  source_commit: str) -> dict:
+    if not re.fullmatch(r"[0-9a-f]{64}", children_sha256) or not re.fullmatch(r"[0-9a-f]{64}", input_sha256):
+        raise ValueError("Exact level input hashes required")
     output = output.resolve()
     if output.exists():
         raise ValueError("Output must be new")
@@ -242,13 +244,18 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
                                cwd=repository, check=True, capture_output=True).stdout
     if own.read_bytes() != committed:
         raise ValueError("Live executor must equal committed Source")
-    children_doc = read_bound(level1 / "children.json", LEVEL1_CHILDREN_SHA256)
-    packet = read_bound(level1 / "input.json", LEVEL1_INPUT_SHA256)
+    children_doc = read_bound(level1 / "children.json", children_sha256)
+    packet = read_bound(level1 / "input.json", input_sha256)
     full_plan = read_bound(full_plan_path, FULL_PLAN_SHA256)
     children = children_doc.get("children")
     companies = packet.get("companies")
     if not isinstance(children, list) or len(children) != 16 or not isinstance(companies, list) or len(companies) != 25:
         raise ValueError("Exact frozen level and panel required")
+    levels = {int(match.group(1)) for child in children
+              if (match := re.fullmatch(r"pit-l([0-9]+)-child-[0-9]{2}", child.get("child_id", "")))}
+    if len(levels) != 1:
+        raise ValueError("One exact point-in-time level required")
+    level = levels.pop()
     mapping = child_company_map(children, companies)
     plan_by_cik = {row["cik"]: row for row in full_plan["companies"]}
     if any(cik not in plan_by_cik for cik in mapping):
@@ -272,7 +279,7 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
     deadline_utc = deadline.strftime("%Y-%m-%dT%H:%M:%SZ")
     captured = time.monotonic() + max(0.0, deadline.timestamp() - time.time())
     output.mkdir(parents=True, mode=0o700)
-    plan = {"schema": "earnings_point_in_time_level1_execution_plan_v1",
+    plan = {"schema": "earnings_point_in_time_level_execution_plan_v1", "level": level,
             "source_commit": source_commit, "level1": pin(level1 / "children.json"),
             "input": pin(level1 / "input.json"), "companies_researched": list(mapping),
             "children": 16, "score_visible_during_execution": False,
@@ -356,7 +363,7 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
                 execution_bindings[cik] = write_json(company_dir / "execution.json", final_value)
             summary = budget.summary()
     except BaseException as error:
-        write_json(output / "failure.json", {"schema": "earnings_point_in_time_level1_execution_failure_v1",
+        write_json(output / "failure.json", {"schema": "earnings_point_in_time_level_execution_failure_v1",
             "status": "FAILED_NO_RETRY", "error_type": type(error).__name__,
             "plan": plan_binding, "completed_companies": list(executions),
             "elapsed_seconds": time.time() - started})
@@ -366,6 +373,8 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
             budget.close()
 
     candidates = merge_candidates(companies, executions, children)
+    parent_candidate = {row["cik"]: {"predictions": deepcopy(row["parent_predictions"])} for row in companies}
+    parent_binding = write_json(output / "candidates" / "input-parent.json", parent_candidate)
     candidate_bindings = {child_id: write_json(output / "candidates" / f"{child_id}.json", value)
                           for child_id, value in candidates.items()}
     freeze = write_json(output / "candidate-freeze.json", {
@@ -378,10 +387,10 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
     try:
         sys.modules.pop("coauthor", None)
         coauthor = importlib.import_module("coauthor")
-        parent = {row["cik"]: {"predictions": deepcopy(row["parent_predictions"])} for row in companies}
+        parent = parent_candidate
         parent_scores = coauthor.scores(bundle, parent)
         parent_points = sum(parent_scores.values())
-        if parent_points != Decimal("75"):
+        if level == 1 and parent_points != Decimal("75"):
             raise ValueError("Expected frozen point-in-time parent to score exactly 3.00")
         outcomes = []
         child_by_id = {child["child_id"]: child for child in children}
@@ -400,16 +409,18 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
         sys.path.pop(0)
         sys.modules.pop("coauthor", None)
     selected = select(outcomes)
-    result = {"schema": "earnings_point_in_time_level1_result_v1", "status": "COMPLETE",
+    champion_binding = selected[0]["candidate"] if selected else parent_binding
+    result = {"schema": "earnings_point_in_time_level_result_v1", "status": "COMPLETE", "level": level,
         "evaluation_scope": "reused_25_company_125_target_development_panel",
         "parent": {"points": str(parent_points), "mean": str(parent_points / Decimal(25))},
         "outcomes": sorted(outcomes, key=lambda row: row["child_id"]),
         "selected_child_ids": [row["child_id"] for row in selected],
-        "prediction_champion_id": (selected[0]["child_id"] if selected else "point-in-time-parent"),
+        "prediction_champion_id": (selected[0]["child_id"] if selected else "input-parent"),
+        "champion_candidate": champion_binding,
         "candidate_freeze": freeze, "provider_budget": summary,
         "heldout_opened": False, "true_historical_point_in_time": False}
     result_binding = write_json(output / "result.json", result)
-    receipt = {"schema": "earnings_point_in_time_level1_execution_receipt_v1",
+    receipt = {"schema": "earnings_point_in_time_level_execution_receipt_v1", "level": level,
         "status": "COMPLETE", "plan": plan_binding, "result": result_binding,
         "companies_researched": len(mapping), "children_scored": 16,
         "heldout_opened": False, "provider_budget": summary}
@@ -420,6 +431,8 @@ def execute(*, level1: Path, full_plan_path: Path, engine: Path, package: Path,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--level1", type=Path, required=True)
+    parser.add_argument("--children-sha256", required=True)
+    parser.add_argument("--input-sha256", required=True)
     parser.add_argument("--full-plan", type=Path, required=True)
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--package", type=Path, required=True)
@@ -428,7 +441,8 @@ def main() -> int:
     parser.add_argument("--source-repository", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
     args = parser.parse_args()
-    result = execute(level1=args.level1, full_plan_path=args.full_plan, engine=args.engine,
+    result = execute_bound(level1=args.level1, children_sha256=args.children_sha256,
+        input_sha256=args.input_sha256, full_plan_path=args.full_plan, engine=args.engine,
         package=args.package, bundle=args.bundle, output=args.output,
         repository=args.source_repository, source_commit=args.source_commit)
     print(json.dumps(result, indent=2, sort_keys=True))

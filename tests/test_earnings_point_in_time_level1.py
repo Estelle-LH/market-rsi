@@ -53,6 +53,22 @@ class PointInTimeLevel1Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             level1.parse_response(self.response(bad), level1.BATCHES[0][1])
 
+    def test_later_level_schema_and_ids_are_distinct(self):
+        ids = tuple(f"pit-l2-child-{i:02d}" for i in range(4))
+        packet = self.packet()
+        packet["schema"] = "earnings_point_in_time_level2_input_v1"
+        packet["memory"]["facts"] = [{"aggregate_lesson": "lower evidence burden"}]
+        request = level1.request(packet, {"api_model": level1.MODEL, "effort": "max"},
+                                 axis="one_or_two_filing_rollforwards",
+                                 child_ids=ids, level=2)
+        self.assertEqual(request["text"]["format"]["name"],
+                         "earnings_point_in_time_level2_children_v1")
+        value = {"schema": "earnings_point_in_time_level2_children_v1",
+                 "children": [{**row, "child_id": ids[index]}
+                              for index, row in enumerate(self.children()["children"])]}
+        parsed = level1.parse_response(self.response(value), ids, level=2)
+        self.assertEqual([row["child_id"] for row in parsed["children"]], list(ids))
+
     def test_missing_or_extra_child_is_rejected(self):
         for value in (self.children()["children"][:-1], self.children()["children"] + [self.children()["children"][0]]):
             with self.subTest(count=len(value)), self.assertRaises(ValueError):
