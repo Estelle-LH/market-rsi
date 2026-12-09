@@ -50,6 +50,21 @@ def test_child_company_map_supports_unique_frozen_company_names():
     assert module.allowed_targets(named[0], "CIK0000000002", aliases["CIK0000000002"]) == {"T001"}
 
 
+def test_company_aliases_accept_distinctive_single_token_brand_but_not_generic_prefix():
+    panel = [
+        {"cik": "CIK0000000001", "company_name": "NAPCO SECURITY TECHNOLOGIES INC",
+         "parent_predictions": [{"target_id": "T002", "predicted_value": "10"}]},
+        {"cik": "CIK0000000002", "company_name": "CAPITAL SOUTHWEST CORP",
+         "parent_predictions": [{"target_id": "T003", "predicted_value": "20"}]},
+    ]
+    aliases = module.company_aliases(panel)
+    assert "napco" in aliases["CIK0000000001"]
+    assert "capital" not in aliases["CIK0000000002"]
+    child = [{"child_id": "c0", "mechanism_family": "margin",
+              "target_selection_rule": "Evaluate only NAPCO T002."}]
+    assert list(module.child_company_map(child, panel)) == ["CIK0000000001"]
+
+
 def test_parse_execution_rejects_updates_on_abstention():
     response = {"status": "completed", "output": [{"type": "message", "content": [
         {"type": "output_text", "text": '{"schema":"earnings_point_in_time_company_execution_v1","results":[{"child_id":"c0","applied":false,"updates":[{"target_id":"T001","predicted_value":"11"}],"evidence_files":[],"explanation":"no"}]}' }
@@ -161,6 +176,18 @@ def test_explicit_universal_margin_scope_uses_percentage_headers():
 ### T005 | Gross profit percentage, three months ended X | kind=percentage | unit=percent
 """
     assert module.universal_margin_targets(child, questions) == {"T001", "T002", "T005"}
+
+
+def test_explicit_universal_operating_cash_flow_scope_excludes_components():
+    child = {"child_id": "c", "target_selection_rule":
+             "Consider all and only packet targets explicitly requesting total net cash provided by or used in operating activities, including equivalent operating-cash-flow wording."}
+    questions = """### T001 | Net cash provided by operating activities for the three months ended X | kind=amount | unit=USD
+### T002 | Change in inventory included in operating cash flow | kind=amount | unit=USD
+### T003 | Net cash used in operating activities for the quarter ended X | kind=amount | unit=USD
+### T004 | Operating cash flow margin | kind=percentage | unit=percent
+### T005 | Contract asset change in operating activities | kind=amount | unit=USD
+"""
+    assert module.universal_operating_cash_flow_targets(child, questions) == {"T001", "T003"}
 
 
 def test_merge_keeps_siblings_independent():

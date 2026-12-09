@@ -120,6 +120,10 @@ def normalized_words(value: str) -> list[str]:
 def company_aliases(companies: list[dict]) -> dict[str, tuple[str, ...]]:
     candidates = {}
     counts = {}
+    generic_single_tokens = {
+        "advanced", "american", "capital", "champion", "group", "holding",
+        "holdings", "industries", "international", "open", "technologies",
+    }
     for company in companies:
         words = normalized_words(company.get("company_name", ""))
         while words and words[-1] in LEGAL_SUFFIXES:
@@ -130,6 +134,9 @@ def company_aliases(companies: list[dict]) -> dict[str, tuple[str, ...]]:
             alias = " ".join(words[:size])
             if len(alias) >= 4:
                 values.add(alias)
+        if (len(words) > 1 and len(words[0]) >= 5
+                and words[0] not in generic_single_tokens):
+            values.add(words[0])
         if words:
             values.add(" ".join(words))
         candidates[company["cik"]] = values
@@ -198,6 +205,34 @@ def universal_margin_targets(child: dict, questions_md: str) -> set[str]:
     return selected
 
 
+def universal_operating_cash_flow_scope(child: dict) -> bool:
+    words = " ".join(normalized_words(child.get("target_selection_rule", "")))
+    issuer_scope = any(marker in words for marker in
+                       ("all and only packet targets", "for each issuer", "within each issuer"))
+    return issuer_scope and ("operating cash flow" in words
+                             or "cash provided by or used in operating activities" in words)
+
+
+def universal_operating_cash_flow_targets(child: dict, questions_md: str) -> set[str]:
+    if not universal_operating_cash_flow_scope(child):
+        return set()
+    phrases = ("net cash provided by operating activities",
+               "net cash used in operating activities",
+               "cash provided by operating activities",
+               "cash used in operating activities",
+               "operating cash flow", "cash from operating activities")
+    excluded = ("inventory", "contract asset", "noncash", "non cash",
+                "component", "change in")
+    selected = set()
+    for match in TARGET_HEADER.finditer(questions_md):
+        target_id, title, kind, _unit = match.groups()
+        words = " ".join(normalized_words(title))
+        if (kind.strip() == "amount" and any(phrase in words for phrase in phrases)
+                and not any(term in words for term in excluded)):
+            selected.add(target_id)
+    return selected
+
+
 def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, list[dict]]:
     known = {row["cik"] for row in companies}
     aliases = company_aliases(companies)
@@ -214,6 +249,10 @@ def child_company_map(children: list[dict], companies: list[dict]) -> dict[str, 
         if not ciks and universal_margin_scope(child):
             ciks = sorted(company["cik"] for company in companies
                           if universal_margin_targets(child, company.get("questions_md", "")))
+        if not ciks and universal_operating_cash_flow_scope(child):
+            ciks = sorted(company["cik"] for company in companies
+                          if universal_operating_cash_flow_targets(
+                              child, company.get("questions_md", "")))
         if not ciks or any(cik not in known for cik in ciks):
             raise ValueError(f"Every child needs explicit known issuer identities: {child.get('child_id')}")
         for cik in ciks:
@@ -278,6 +317,8 @@ def allowed_targets(child: dict, cik: str, aliases: tuple[str, ...] = (),
         selected.update(universal_sales_revenue_targets(child, questions_md))
     if not selected:
         selected.update(universal_margin_targets(child, questions_md))
+    if not selected:
+        selected.update(universal_operating_cash_flow_targets(child, questions_md))
     if not selected:
         selected.update(TARGET.findall(text))
     if not selected:
