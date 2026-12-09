@@ -21,6 +21,19 @@ class PointInTimeLevel1Tests(unittest.TestCase):
                                                 "changed_targets": 3,
                                                 "decision": "retained_for_next_level"}])
         self.assertIn("compatible", value["facts"][0]["aggregate_lesson"])
+        self.assertEqual(value["prior_scores"][0]["parent_score"], "redacted")
+        self.assertNotIn("3.0", json.dumps(value, sort_keys=True))
+
+    def test_prior_memory_distinguishes_applied_neutral_plateau(self):
+        outcomes = [{"child_id": f"c{i}", "mechanism_family": f"family-{i}",
+                     "score": {"delta_vs_parent": "0",
+                               "changed_targets": 1 if i < 4 else 0}}
+                    for i in range(16)]
+        value = level1.prior_level_memory(
+            {"outcomes": outcomes, "selected_child_ids": [],
+             "parent": {"mean": "3.56"}}, 8)
+        self.assertIn("stronger", value["facts"][0]["aggregate_lesson"])
+        self.assertNotIn("3.56", json.dumps(value, sort_keys=True))
 
     def test_bridge_memory_carries_only_aggregate_no_gain_lessons(self):
         parent_sha = "a" * 64

@@ -1,0 +1,45 @@
+{
+  "event_id": "round18-foundation-081",
+  "experiment_id": "round18-16x3",
+  "step": "Generate and execute a preregistered sixteen-child bridge level from the exact continuous 3.56 parent",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-074", "continuous-parent@3.56", "continuous356-legacy-transfer-negative-level"],
+  "observed_problem": "The strongest exact same-parent trajectory stopped at 3.56, six points below the separate historical 3.80 checkpoint. Sixteen exact legacy transfers had already produced thirteen ties and three losses, so importing the historical portfolio or repeating those recipes would not be an honest bridge.",
+  "proposed_change": "Bind the exact 3.56 candidate as the sole parent, expose only reward-free predictions, public cutoff-bounded questions and aggregate no-gain memory, generate sixteen new mechanisms, research their named issuers, freeze all candidates and score only after the freeze.",
+  "expected_benefit": "Find at least one new attributable Discovery gain while preserving parent consistency, or produce a complete negative level that identifies the next search bottleneck without touching heldout.",
+  "actual_result_or_uncertainty": "All sixteen children completed. Four changed one forecast each, twelve made no effective change, all sixteen tied the 3.56 parent, and none harmed it. The exact parent was retained. This is negative Discovery evidence, not progress to 3.80.",
+  "what_persists": "The frozen 3.56 parent, all sixteen child definitions, ten company research traces, eighteen issuer-child decisions, sixteen candidate files, every tie, all fees, the historical 3.80 boundary and unopened heldout evaluation remain recorded.",
+  "plain_language": {
+    "what": "We started from the one honest 3.56 parent, asked for sixteen new ideas without showing the score or answers, checked public filings for ten companies, froze all sixteen answer sets and graded them together.",
+    "why": "The paper needs a real child of 3.56, not a copied 3.80 answer set from a different branch.",
+    "observed": "Four ideas really changed forecasts but none changed the score; the other twelve abstained or preserved the parent. The search became safer but not more accurate.",
+    "next": "Keep the evidence gates, hide the parent score from memory, and test a fresh level whose mechanisms have stronger predeclared economic implications instead of conservative micro-adjustments."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "adopt_capability",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/081-continuous356-bridge-level7-result.json",
+      "sha256": "832c28ecf9949b0ece166665062bad9ff9c56ecf496fe455b34c056116f556e1"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The bridge runner completed 16/16 children and 18/18 issuer-child decisions with the score hidden until candidate freeze; it converted three-loss legacy transfer behavior into a no-loss level, although it produced no prediction gain.",
+  "improvement_claims": ["research_process_improvement"],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/081-continuous356-bridge-level7-result.json",
+      "sha256": "832c28ecf9949b0ece166665062bad9ff9c56ecf496fe455b34c056116f556e1"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/CONTINUOUS-BRIDGE-LEVEL7-RESULT-20261209.md",
+      "sha256": "def4a872ba86272f5d28fc0d83184d765bb96ae531a6d2174fd5f67d9e72fae8"
+    }
+  ],
+  "cost_nano_usd": 1557989800,
+  "next_action": "Run one fresh score-blind Level 8 from the retained parent using only aggregate Level 7 memory, stronger predeclared economic implications and the same strict freeze-before-score rule."
+}

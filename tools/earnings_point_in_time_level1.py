@@ -147,6 +147,17 @@ def prior_level_memory(prior: dict, level: int) -> dict:
             "A retained mechanism may improve further through compatible evidence-bounded refinements.",
             "Distinct low-burden challengers remain necessary to avoid collapsing the tree prematurely.",
         ]
+    elif changed:
+        lesson = (
+            "Some frozen mechanisms changed predictions, but none improved the parent. "
+            "Preserve explicit public-evidence gates while proposing mechanisms with a stronger "
+            "predeclared economic implication. Do not tune numeric neighbors or infer hidden "
+            "answers from the aggregate outcome."
+        )
+        hypotheses = [
+            "A stronger evidence-grounded economic implication may cross a scoring threshold "
+            "without weakening deterministic abstention."
+        ]
     else:
         lesson = (
             "The previous level was mostly too evidence-hungry for bounded execution. "
@@ -166,7 +177,7 @@ def prior_level_memory(prior: dict, level: int) -> dict:
                    "aggregate_lesson": lesson}],
         "hypotheses": hypotheses,
         "mechanisms": retained,
-        "prior_scores": [{"parent_mean": prior["parent"]["mean"],
+        "prior_scores": [{"parent_score": "redacted",
                           "positive_children": positive,
                           "selected_children": len(selected)}],
     }

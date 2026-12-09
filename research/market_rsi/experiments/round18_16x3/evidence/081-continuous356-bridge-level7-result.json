@@ -1,0 +1,40 @@
+{
+  "schema": "continuous356_bridge_level_result_v1",
+  "status": "COMPLETE",
+  "experiment_id": "round18-continuous356-bridge-level7-20261209",
+  "evaluation_scope": "reused_25_company_125_target_discovery_panel",
+  "parent": {
+    "mean": "3.56",
+    "points": "89.0",
+    "candidate_sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca"
+  },
+  "search": {
+    "children_generated": 16,
+    "companies_researched": 10,
+    "issuer_child_decisions": 18,
+    "children_changing_predictions": 4,
+    "children_improving_parent": 0,
+    "children_tying_parent": 16,
+    "children_harming_parent": 0
+  },
+  "decision": {
+    "prediction": "RETAIN_PARENT",
+    "champion_mean": "3.56",
+    "selected_child_ids": [],
+    "interpretation": "The new mechanisms were safer and more executable than the legacy-transfer level, but the four applied changes did not cross a scoring threshold. A next level should seek discriminating evidence rather than repeat conservative micro-adjustments."
+  },
+  "provider": {
+    "generation_calls": 4,
+    "execution_calls": 80,
+    "generation_cost_usd": "0.4922825",
+    "execution_cost_usd": "1.0657073",
+    "total_cost_usd": "1.5579898"
+  },
+  "bindings": {
+    "generation_receipt_sha256": "03f8c1e5fe1550821e690968b88b3adc4b3a32c8ecf207567d330e96c9eaf298",
+    "execution_result_sha256": "6f6138a1573d9f8a756e2752c2a54a5513849d4af08c2368ee24e487750bdf43",
+    "execution_receipt_sha256": "488e7ee293c89f193adf6d51eaf461c895b3d521757b1381af75b8cbbdc1a4a0"
+  },
+  "heldout_opened": false,
+  "confirmation_claim": false
+}
