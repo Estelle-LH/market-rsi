@@ -2594,3 +2594,35 @@ The frozen 3.56 parent, all sixteen child definitions, ten company research trac
 **Next**
 
 Keep the evidence gates, hide the parent score from memory, and test a fresh level whose mechanisms have stronger predeclared economic implications instead of conservative micro-adjustments.
+
+## Step 82: Complete the second continuous bridge level, stop the plateaued recipe and write the 3.00-to-3.80 paper evidence map
+
+- Event: `round18-foundation-082`
+- Status: `COMPLETE`
+- Change layer(s): `research_process, predictor_H, memory, evaluation`
+- Attribution: `mixed`
+- Cost: `$1.535749100`
+
+**What we did**
+
+We ran a second full batch of sixteen new ideas from the same 3.56 parent, then wrote the paper around the complete evidence rather than pretending the two historical branches were one chain.
+
+**Why**
+
+One failed level could be bad luck; two complete levels with 32 children are enough to stop this exact search recipe and change the next hypothesis.
+
+**What happened**
+
+Three more ideas changed forecasts, but again none changed the score. The honest continuous chain remains 3.56, while the separate advisor branch still explains how 3.80 was reached.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+Both bridge levels, 32 frozen children, 160 execution calls, every neutral edit and abstention, $3.0937389 total bridge cost, the 3.56 champion, the historical 3.80 champion, the paper evidence map and unopened heldout evaluation remain recorded.
+
+**Next**
+
+Do not run the same axes again. Pre-register target-family-specific search and matched memory, width and retention ablations on separate development slices before the one final heldout evaluation.

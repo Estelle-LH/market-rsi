@@ -1,0 +1,49 @@
+{
+  "event_id": "round18-foundation-082",
+  "experiment_id": "round18-16x3",
+  "step": "Complete the second continuous bridge level, stop the plateaued recipe and write the 3.00-to-3.80 paper evidence map",
+  "status": "COMPLETE",
+  "change_layers": ["research_process", "predictor_H", "memory", "evaluation"],
+  "author": "root-supervisor",
+  "actual_parents": ["round18-foundation-081", "continuous-parent@3.56"],
+  "observed_problem": "Level 7 safely changed four forecasts but produced no score gain. The project still needed a second complete level to distinguish a one-level miss from a local plateau, and the paper needed to separate the exact 3.00-to-3.56 lineage from the independent advisor 3.34-to-3.80 lineage.",
+  "proposed_change": "Hide the parent's numeric score from aggregate memory, run sixteen fresh mechanisms with stronger predeclared economic implications, freeze and score them under the same controls, then stop the exact recipe after a second complete non-improving level and synthesize the full evidence map for the paper.",
+  "expected_benefit": "Either extend the exact parent-consistent trajectory beyond 3.56 or establish a defensible local plateau while producing a paper narrative that does not splice unrelated lineages.",
+  "actual_result_or_uncertainty": "Level 8 completed with three children changing forecasts, thirteen no-ops, sixteen ties, no gain and no loss. Across Levels 7 and 8, 32 children produced seven applied neutral edits and zero improvements. The exact recipe is stopped at 3.56. The paper draft now distinguishes the exact 3.00-to-3.56 chain, the separate 3.34-to-3.80 advisor chain and the failed bridge.",
+  "what_persists": "Both bridge levels, 32 frozen children, 160 execution calls, every neutral edit and abstention, $3.0937389 total bridge cost, the 3.56 champion, the historical 3.80 champion, the paper evidence map and unopened heldout evaluation remain recorded.",
+  "plain_language": {
+    "what": "We ran a second full batch of sixteen new ideas from the same 3.56 parent, then wrote the paper around the complete evidence rather than pretending the two historical branches were one chain.",
+    "why": "One failed level could be bad luck; two complete levels with 32 children are enough to stop this exact search recipe and change the next hypothesis.",
+    "observed": "Three more ideas changed forecasts, but again none changed the score. The honest continuous chain remains 3.56, while the separate advisor branch still explains how 3.80 was reached.",
+    "next": "Do not run the same axes again. Pre-register target-family-specific search and matched memory, width and retention ablations on separate development slices before the one final heldout evaluation."
+  },
+  "evaluation_scope": "discovery",
+  "prediction_decision": "retain_parent",
+  "development_decision": "stop_recipe",
+  "attribution_status": "mixed",
+  "attribution_evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/082-continuous356-bridge-level8-result.json",
+      "sha256": "e112f30e779657a987fe2b3e0dd05432cb6a7c9e1f301b953eeae312a72b5a74"
+    }
+  ],
+  "actual_use": true,
+  "measured_benefit": "The second bridge level completed 16/16 children and established a two-level 32-child local plateau; the paper now contains a single auditable evidence map with explicit lineage and claim boundaries.",
+  "improvement_claims": [],
+  "evidence": [
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/evidence/082-continuous356-bridge-level8-result.json",
+      "sha256": "e112f30e779657a987fe2b3e0dd05432cb6a7c9e1f301b953eeae312a72b5a74"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/CONTINUOUS-BRIDGE-LEVEL8-RESULT-20261209.md",
+      "sha256": "7d44fcea016bd776b7a870d955fd3ec9433f19c5166603d574be8ff35171f79d"
+    },
+    {
+      "path": "research/market_rsi/experiments/round18_16x3/analysis/PAPER-DRAFT-EVIDENCE-MAP-3.00-TO-3.80-20261209.md",
+      "sha256": "45915a2d74c94f96541d38ec484c8a1931a05adcf5ee835ed0d924ab25d68282"
+    }
+  ],
+  "cost_nano_usd": 1535749100,
+  "next_action": "Review the paper evidence map and preregister a materially different target-family-specific bridge experiment plus matched memory, width and retention ablations."
+}

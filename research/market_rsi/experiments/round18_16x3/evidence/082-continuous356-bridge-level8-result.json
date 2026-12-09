@@ -1,0 +1,40 @@
+{
+  "schema": "continuous356_bridge_level_result_v1",
+  "status": "COMPLETE",
+  "experiment_id": "round18-continuous356-bridge-level8-20261209",
+  "evaluation_scope": "reused_25_company_125_target_discovery_panel",
+  "parent": {
+    "mean": "3.56",
+    "points": "89.0",
+    "candidate_sha256": "15fe788a34e0c718b263f345bb431bb49e75436400ae59419ca7602312069492"
+  },
+  "search": {
+    "children_generated": 16,
+    "companies_researched": 10,
+    "issuer_child_decisions": 20,
+    "children_changing_predictions": 3,
+    "children_improving_parent": 0,
+    "children_tying_parent": 16,
+    "children_harming_parent": 0
+  },
+  "decision": {
+    "prediction": "RETAIN_PARENT_AND_STOP_EXACT_RECIPE",
+    "champion_mean": "3.56",
+    "selected_child_ids": [],
+    "interpretation": "Two consecutive complete bridge levels evaluated 32 fresh children after the frozen 3.56 parent. Seven children changed forecasts, none improved, none harmed, and 25 made no effective change. This supports stopping the exact search recipe at a local plateau."
+  },
+  "provider": {
+    "generation_calls": 4,
+    "execution_calls": 80,
+    "generation_cost_usd": "0.4475225",
+    "execution_cost_usd": "1.0882266",
+    "total_cost_usd": "1.5357491"
+  },
+  "bindings": {
+    "generation_receipt_sha256": "b1d7d8e4744038bbb3a84a19e2eef5cdc656ccd262eaf43ac896cd115ae56a20",
+    "execution_result_sha256": "51c66bd7cf6196c3cc9284b06a33b8278db03ee92d3fa636958075761f682cb8",
+    "execution_receipt_sha256": "7c69bb01e914df876c56ba221f064598ad6eaf4233fce884d857abfea07c9831"
+  },
+  "heldout_opened": false,
+  "confirmation_claim": false
+}
