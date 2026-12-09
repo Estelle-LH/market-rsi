@@ -59,6 +59,15 @@ BATCHES_LATER_AXES = (
     "single_disclosure_constraints",
     "lightweight_cross_line_consistency",
 )
+BATCH_PROFILES = {
+    "generic": BATCHES_LATER_AXES,
+    "target_family": (
+        "target_family_amounts: revenue, expense, balance and operating-metric levels; require a complete period or component reconciliation",
+        "target_family_percentages: margins, rates and mix shares; require comparable numerator, denominator, entity and period definitions",
+        "target_family_per_share: share counts, EPS and per-share targets; require an explicit denominator or capital-structure bridge",
+        "target_family_cash_flow_and_financing: cash flow, capex, debt and interest targets; require a complete rollforward or contractual schedule",
+    ),
+}
 SHA256 = re.compile(r"[0-9a-f]{64}")
 RECIPE_FIELDS = ("target_selection_rule", "evidence_needed", "forecast_update_rule")
 
@@ -471,6 +480,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         bridge_parent_sha256: str | None = None,
         bridge_result: Path | None = None,
         bridge_result_sha256: str | None = None,
+        axis_profile: str = "generic",
         resume_from: Path | list[Path] | tuple[Path, ...] | None = None) -> dict:
     output = output.resolve()
     if output.exists():
@@ -484,6 +494,10 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
     engine_bindings = verify_engine(engine)
     if type(level) is not int or not 1 <= level <= 99:
         raise ValueError("Bounded positive level required")
+    if axis_profile not in BATCH_PROFILES:
+        raise ValueError("Known frozen axis profile required")
+    if level == 1 and axis_profile != "generic":
+        raise ValueError("Level 1 requires its original frozen axes")
     packet = research_packet(reset, full_plan, level=level, prior_result=prior_result,
                              prior_result_sha256=prior_result_sha256,
                              bridge_parent=bridge_parent,
@@ -492,7 +506,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
                              bridge_result_sha256=bridge_result_sha256)
     batches = (BATCHES_LEVEL1 if level == 1 else tuple(
         (axis, tuple(f"pit-l{level}-child-{index:02d}" for index in range(start, start + 4)))
-        for axis, start in zip(BATCHES_LATER_AXES, range(0, 16, 4))))
+        for axis, start in zip(BATCH_PROFILES[axis_profile], range(0, 16, 4))))
     output.mkdir(parents=True, mode=0o700)
     packet_binding = write_json(output / "input.json", packet)
 
@@ -538,6 +552,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         "ledger": str(ledger), "baseline": baseline,
         "deadline_utc": deadline_utc, "window_cap_nano_usd": 5_000_000_000,
         "model": MODEL, "children": 16,
+        "axis_profile": axis_profile,
         "generation_batches": [{"axis": axis, "child_ids": list(ids)} for axis, ids in batches],
         "score_visible_before_generation": False,
         "heldout_opened": False,
@@ -639,6 +654,7 @@ def main() -> int:
     parser.add_argument("--bridge-parent-sha256")
     parser.add_argument("--bridge-result", type=Path)
     parser.add_argument("--bridge-result-sha256")
+    parser.add_argument("--axis-profile", choices=tuple(BATCH_PROFILES), default="generic")
     parser.add_argument("--resume-from", type=Path, action="append")
     args = parser.parse_args()
     result = run(reset=args.reset, full_plan=args.full_plan,
@@ -651,6 +667,7 @@ def main() -> int:
                  bridge_parent_sha256=args.bridge_parent_sha256,
                  bridge_result=args.bridge_result,
                  bridge_result_sha256=args.bridge_result_sha256,
+                 axis_profile=args.axis_profile,
                  resume_from=args.resume_from)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0

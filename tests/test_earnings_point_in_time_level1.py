@@ -158,6 +158,15 @@ class PointInTimeLevel1Tests(unittest.TestCase):
         parsed = level1.parse_response(self.response(value), ids, level=2)
         self.assertEqual([row["child_id"] for row in parsed["children"]], list(ids))
 
+    def test_target_family_profile_is_complete_and_distinct(self):
+        axes = level1.BATCH_PROFILES["target_family"]
+        self.assertEqual(len(axes), 4)
+        self.assertEqual(len(set(axes)), 4)
+        self.assertTrue(any("amounts" in axis for axis in axes))
+        self.assertTrue(any("percentages" in axis for axis in axes))
+        self.assertTrue(any("per_share" in axis for axis in axes))
+        self.assertTrue(any("cash_flow" in axis for axis in axes))
+
     def test_missing_or_extra_child_is_rejected(self):
         for value in (self.children()["children"][:-1], self.children()["children"] + [self.children()["children"][0]]):
             with self.subTest(count=len(value)), self.assertRaises(ValueError):

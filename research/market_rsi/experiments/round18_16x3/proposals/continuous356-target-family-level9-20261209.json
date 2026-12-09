@@ -1,0 +1,52 @@
+{
+  "schema": "earnings_target_family_bridge_proposal_v1",
+  "experiment_id": "round18-continuous356-target-family-level9-20261209",
+  "objective": "Test whether target-family-specific proposal generation produces more discriminating evidence-bounded updates than the plateaued generic four-axis recipe.",
+  "parent": {
+    "mean_for_audit_only": "3.56",
+    "points_for_audit_only": "89.0",
+    "result_sha256": "51c66bd7cf6196c3cc9284b06a33b8278db03ee92d3fa636958075761f682cb8",
+    "score_visible_to_generator": false
+  },
+  "change_under_test": {
+    "component": "proposal_axis_profile",
+    "old": "generic rollforward, same-metric, disclosure and cross-line axes",
+    "new": "amount, percentage, per-share and cash-flow/financing target-family axes",
+    "unchanged": [
+      "exact parent predictions",
+      "aggregate reward-free memory",
+      "sixteen children",
+      "four batches",
+      "public cutoff-bounded evidence",
+      "freeze before score",
+      "strict positive promotion",
+      "one champion and at most two temporary challengers",
+      "reused Discovery panel",
+      "sealed heldout"
+    ]
+  },
+  "search": {
+    "level": 9,
+    "children": 16,
+    "axis_profile": "target_family",
+    "axes": [
+      "amounts",
+      "percentages",
+      "per_share",
+      "cash_flow_and_financing"
+    ]
+  },
+  "decision": {
+    "advance": "at least one child strictly exceeds the exact parent after all sixteen candidates are frozen",
+    "retain": "no child strictly exceeds the parent",
+    "stop": "if this materially different profile also produces no gain, retain 3.56 and move the remaining bridge question to a separately designed experiment rather than another immediate level"
+  },
+  "budget": {
+    "existing_sole_ledger_only": true,
+    "new_funds_registered": false,
+    "window_minutes": 90,
+    "window_cap_nano_usd": 5000000000
+  },
+  "heldout_opened": false,
+  "status": "FROZEN_BEFORE_PROVIDER_RESPONSES"
+}
