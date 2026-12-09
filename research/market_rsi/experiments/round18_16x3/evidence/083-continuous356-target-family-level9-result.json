@@ -1,0 +1,40 @@
+{
+  "schema": "continuous356_target_family_level_result_v1",
+  "status": "COMPLETE",
+  "experiment_id": "round18-continuous356-target-family-level9-20261209",
+  "evaluation_scope": "reused_25_company_125_target_discovery_panel",
+  "parent": {
+    "mean": "3.56",
+    "points": "89.0",
+    "candidate_sha256": "15fe788a34e0c718b263f345bb431bb49e75436400ae59419ca7602312069492"
+  },
+  "search": {
+    "children_generated": 16,
+    "companies_researched": 23,
+    "issuer_child_decisions": 43,
+    "children_changing_predictions": 1,
+    "children_improving_parent": 0,
+    "children_tying_parent": 16,
+    "children_harming_parent": 0
+  },
+  "decision": {
+    "prediction": "RETAIN_PARENT_AND_STOP_TARGET_FAMILY_ONLY_RECIPE",
+    "champion_mean": "3.56",
+    "selected_child_ids": [],
+    "interpretation": "Target-family proposal axes changed one forecast and left fifteen children unable to complete an evidence gate. The changed forecast was score-neutral. The next experiment changes evidence availability metadata rather than another prompt axis."
+  },
+  "provider": {
+    "generation_calls": 4,
+    "execution_calls": 184,
+    "generation_cost_usd": "0.4572375",
+    "execution_cost_usd": "2.6583510",
+    "total_cost_usd": "3.1155885"
+  },
+  "bindings": {
+    "generation_receipt_sha256": "aaddfa21671499b457f3622cf4f51c283a58395eee1e494b177dba37d9c05de5",
+    "execution_result_sha256": "029977e036f4adb4449dee778aeb50dc6e74f9bbc55772e97b5f5036822c4abd",
+    "execution_receipt_sha256": "698e5551a0a8c6cc711ebc976f431e3df3f63a2cdb670b674c9043f82d1c6efc"
+  },
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

@@ -245,13 +245,56 @@ def bridge_level_memory(result: dict, parent_sha256: str, level: int) -> dict:
     }
 
 
+FINANCIAL_REPORT_FORMS = frozenset({
+    "8-K", "8-K-A", "10-K", "10-K-A", "10-Q", "10-Q-A",
+    "6-K", "6-K-A", "20-F", "20-F-A", "40-F", "40-F-A",
+})
+FILING_NAME = re.compile(
+    r"^filings/(?P<form>[A-Z0-9-]+)_(?P<date>\d{4}-\d{2}-\d{2})_[A-Za-z0-9-]+\.md$")
+
+
+def public_filing_inventory(allowed_files: list[dict], *, limit: int = 24) -> dict:
+    """Summarize public filing availability without reading filing contents."""
+    if type(limit) is not int or not 1 <= limit <= 64 or not isinstance(allowed_files, list):
+        raise ValueError("Bounded public filing inventory required")
+    counts: dict[str, int] = {}
+    reports = []
+    for binding in allowed_files:
+        if not isinstance(binding, dict):
+            raise ValueError("Invalid public-file binding")
+        path = binding.get("path")
+        if path in {"questions.md", "filing_index.tsv"}:
+            continue
+        match = FILING_NAME.fullmatch(str(path))
+        if match is None:
+            raise ValueError("Unexpected public-file path")
+        raw_form = match.group("form")
+        form = raw_form[:-2] + "/A" if raw_form.endswith("-A") else raw_form
+        counts[form] = counts.get(form, 0) + 1
+        if raw_form in FINANCIAL_REPORT_FORMS:
+            size = binding.get("bytes")
+            if type(size) is not int or size <= 0:
+                raise ValueError("Invalid public-file size")
+            reports.append({"form": form, "filing_date": match.group("date"),
+                            "path": path, "bytes": size})
+    reports.sort(key=lambda row: (row["filing_date"], row["form"], row["path"]), reverse=True)
+    return {
+        "form_counts": [{"form": form, "count": count}
+                        for form, count in sorted(counts.items())],
+        "recent_financial_reports": reports[:limit],
+        "recent_financial_report_limit": limit,
+        "contents_included": False,
+    }
+
+
 def research_packet(reset: Path, full_plan_path: Path, *, level: int = 1,
                     prior_result: Path | None = None,
                     prior_result_sha256: str | None = None,
                     bridge_parent: Path | None = None,
                     bridge_parent_sha256: str | None = None,
                     bridge_result: Path | None = None,
-                    bridge_result_sha256: str | None = None) -> dict:
+                    bridge_result_sha256: str | None = None,
+                    evidence_inventory: bool = False) -> dict:
     reset = reset.resolve()
     receipt = read_bound(reset / "receipt.json", RESET_RECEIPT_SHA256)
     boundary = read_bound(reset / "POINT-IN-TIME-BOUNDARY.json", RESET_BOUNDARY_SHA256)
@@ -330,13 +373,16 @@ def research_packet(reset: Path, full_plan_path: Path, *, level: int = 1,
         if digest(raw) != questions.get("sha256") or len(raw) != questions.get("bytes"):
             raise ValueError("Public question document differs")
         text = raw.decode("utf-8")
-        rows.append({
+        packet_row = {
             "cik": cik,
             "company_name": plan.get("company_name"),
             "cutoff": plan.get("cutoff"),
             "questions_md": text,
             "parent_predictions": company.get("predictions"),
-        })
+        }
+        if evidence_inventory:
+            packet_row["public_filing_inventory"] = public_filing_inventory(allowed)
+        rows.append(packet_row)
     packet = {
         "schema": f"earnings_point_in_time_level{level}_input_v1",
         "starting_point": ("reward-free plain-model parent historically scored 3.00"
@@ -481,6 +527,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         bridge_result: Path | None = None,
         bridge_result_sha256: str | None = None,
         axis_profile: str = "generic",
+        evidence_inventory: bool = False,
         resume_from: Path | list[Path] | tuple[Path, ...] | None = None) -> dict:
     output = output.resolve()
     if output.exists():
@@ -503,7 +550,8 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
                              bridge_parent=bridge_parent,
                              bridge_parent_sha256=bridge_parent_sha256,
                              bridge_result=bridge_result,
-                             bridge_result_sha256=bridge_result_sha256)
+                             bridge_result_sha256=bridge_result_sha256,
+                             evidence_inventory=evidence_inventory)
     batches = (BATCHES_LEVEL1 if level == 1 else tuple(
         (axis, tuple(f"pit-l{level}-child-{index:02d}" for index in range(start, start + 4)))
         for axis, start in zip(BATCH_PROFILES[axis_profile], range(0, 16, 4))))
@@ -553,6 +601,7 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         "deadline_utc": deadline_utc, "window_cap_nano_usd": 5_000_000_000,
         "model": MODEL, "children": 16,
         "axis_profile": axis_profile,
+        "evidence_inventory": evidence_inventory,
         "generation_batches": [{"axis": axis, "child_ids": list(ids)} for axis, ids in batches],
         "score_visible_before_generation": False,
         "heldout_opened": False,
@@ -655,6 +704,7 @@ def main() -> int:
     parser.add_argument("--bridge-result", type=Path)
     parser.add_argument("--bridge-result-sha256")
     parser.add_argument("--axis-profile", choices=tuple(BATCH_PROFILES), default="generic")
+    parser.add_argument("--evidence-inventory", action="store_true")
     parser.add_argument("--resume-from", type=Path, action="append")
     args = parser.parse_args()
     result = run(reset=args.reset, full_plan=args.full_plan,
@@ -668,6 +718,7 @@ def main() -> int:
                  bridge_result=args.bridge_result,
                  bridge_result_sha256=args.bridge_result_sha256,
                  axis_profile=args.axis_profile,
+                 evidence_inventory=args.evidence_inventory,
                  resume_from=args.resume_from)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0

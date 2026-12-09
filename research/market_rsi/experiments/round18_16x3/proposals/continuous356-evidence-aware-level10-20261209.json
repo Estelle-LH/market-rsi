@@ -1,0 +1,40 @@
+{
+  "schema": "earnings_evidence_aware_bridge_proposal_v1",
+  "experiment_id": "round18-continuous356-evidence-aware-level10-20261209",
+  "objective": "Test whether exposing bounded public filing availability before proposal generation turns target-family ideas into executable evidence-backed forecast updates.",
+  "parent": {
+    "mean_for_audit_only": "3.56",
+    "points_for_audit_only": "89.0",
+    "result_sha256": "029977e036f4adb4449dee778aeb50dc6e74f9bbc55772e97b5f5036822c4abd",
+    "score_visible_to_generator": false
+  },
+  "change_under_test": {
+    "component": "proposal_evidence_availability",
+    "old": "public questions and parent forecasts without a filing inventory",
+    "new": "public form counts and at most 24 recent cutoff-eligible 10-K, 10-Q, 8-K, 6-K, 20-F or 40-F filenames and sizes per issuer; no filing contents",
+    "unchanged": [
+      "exact parent predictions",
+      "aggregate reward-free memory",
+      "target-family axes",
+      "sixteen children",
+      "public cutoff boundary",
+      "freeze before score",
+      "strict positive promotion",
+      "reused Discovery panel",
+      "sealed heldout"
+    ]
+  },
+  "decision": {
+    "advance": "at least one frozen child strictly exceeds the exact parent",
+    "retain": "no child strictly exceeds the parent",
+    "stop": "if no child improves, stop the immediate evidence-aware bridge and retain 3.56"
+  },
+  "budget": {
+    "existing_sole_ledger_only": true,
+    "new_funds_registered": false,
+    "window_minutes": 90,
+    "window_cap_nano_usd": 5000000000
+  },
+  "heldout_opened": false,
+  "status": "FROZEN_BEFORE_PROVIDER_RESPONSES"
+}

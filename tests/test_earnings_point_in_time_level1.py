@@ -167,6 +167,30 @@ class PointInTimeLevel1Tests(unittest.TestCase):
         self.assertTrue(any("per_share" in axis for axis in axes))
         self.assertTrue(any("cash_flow" in axis for axis in axes))
 
+    def test_public_filing_inventory_is_bounded_metadata_only(self):
+        allowed = [
+            {"path": "questions.md", "bytes": 99},
+            {"path": "filings/10-Q_2025-11-05_0000000001-25-000001.md", "bytes": 1000},
+            {"path": "filings/8-K_2025-12-10_0000000001-25-000002.md", "bytes": 2000},
+            {"path": "filings/4_2025-12-11_0000000001-25-000003.md", "bytes": 3000},
+        ]
+        value = level1.public_filing_inventory(allowed, limit=1)
+        self.assertEqual(value["recent_financial_reports"], [{
+            "form": "8-K", "filing_date": "2025-12-10",
+            "path": "filings/8-K_2025-12-10_0000000001-25-000002.md", "bytes": 2000,
+        }])
+        self.assertEqual(value["form_counts"], [
+            {"form": "10-Q", "count": 1}, {"form": "4", "count": 1},
+            {"form": "8-K", "count": 1},
+        ])
+        self.assertFalse(value["contents_included"])
+
+    def test_public_filing_inventory_rejects_non_filing_paths(self):
+        with self.assertRaisesRegex(ValueError, "Unexpected public-file path"):
+            level1.public_filing_inventory([
+                {"path": "private/heldout.json", "bytes": 10},
+            ])
+
     def test_missing_or_extra_child_is_rejected(self):
         for value in (self.children()["children"][:-1], self.children()["children"] + [self.children()["children"][0]]):
             with self.subTest(count=len(value)), self.assertRaises(ValueError):
