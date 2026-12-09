@@ -13,7 +13,8 @@ lineage reaches 3.80 through staged filing research and four final one-target
 mechanisms. The two lineages do not share a verified parent–child handoff, so we
 do not present them as one autonomous 3.00→3.80 run. Two new preregistered
 sixteen-child bridge levels from 3.56 evaluate 32 candidates but find no strict
-gain, establishing a local plateau for the tested recipe. The evidence supports
+gain. A target-family level and a filing-inventory-aware level also fail to
+advance, establishing a broader four-level local plateau. The evidence supports
 a narrower claim: bounded, mechanism-level updates can produce reproducible
 Discovery gains, while autonomous rediscovery of the full 3.80 trajectory,
 causal memory benefit and unseen-company generalization remain open.
@@ -103,9 +104,9 @@ The origin of the supplied 3.34 parent is not linked to our 3.18 candidate.
 Consequently, this is a complete 3.34→3.80 Discovery lineage, not the missing
 continuation of the 3.00 lineage.
 
-### 3.3 New bridge attempt from 3.56
+### 3.3 New bridge attempts from 3.56
 
-We preregistered two fresh levels from the exact 3.56 parent. Proposal models
+We preregistered four fresh levels from the exact 3.56 parent. Proposal models
 saw the parent predictions, public question documents and aggregate memory, but
 not the parent score, per-target rewards, historical 3.80 values or heldout.
 
@@ -113,12 +114,19 @@ not the parent score, per-target rewards, historical 3.80 values or heldout.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 7 | 16 | 4 | 0 | 16 | 0 | $1.5579898 |
 | 8 | 16 | 3 | 0 | 16 | 0 | $1.5357491 |
-| **Total** | **32** | **7** | **0** | **32** | **0** | **$3.0937389** |
+| 9, target-family axes | 16 | 1 | 0 | 16 | 0 | $3.1155885 |
+| 10, public filing inventory | 16 | 0 | 0 | 16 | 0 | $3.2079132 |
+| **Total** | **64** | **8** | **0** | **64** | **0** | **$9.4172406** |
 
 The first level learned to avoid three previously harmful legacy transfers. The
 second level attempted stronger contractual, financing, margin and accounting
-bridges. Neither crossed a scoring threshold. This is a reproducible local
-plateau for the tested recipe, not evidence that 3.56 is globally optimal.
+bridges. Level 9 then organized proposals by target family, but only one child
+completed its evidence gate and its edit was neutral. Level 10 exposed bounded
+public filing metadata before proposal generation. All sixteen children mapped
+to real issuer-target scopes, but all 44 issuer-child decisions abstained after
+reading the actual public evidence. None of the four levels crossed a scoring
+threshold. This is a reproducible local plateau for these search recipes, not
+evidence that 3.56 is globally optimal.
 
 ## 4. What worked
 
@@ -169,7 +177,9 @@ generator, budget and randomization is still required.
 Supported claims are: the harness completes a multilevel sixteen-child loop;
 strict parent retention prevents regression; mechanism-level filing research
 can produce reproducible Discovery gains; negative results alter subsequent
-search; and the tested 3.56 bridge recipe reaches a two-level local plateau.
+search; and the tested 3.56 bridge recipes reach a four-level, 64-child local
+plateau. Proposal-time filing metadata improves scope mapping but does not by
+itself improve evidence sufficiency or prediction accuracy.
 
 Unsupported claims are: one autonomous 3.00→3.80 discovery run; causal
 superiority of memory, RAG, width sixteen or top-three retention; global
@@ -177,21 +187,23 @@ optimality; and unseen-company generalization.
 
 ## 8. Next experiments
 
-The next phase should not repeat Level 7/8. It should freeze a materially new
-search hypothesis and run matched comparisons: target-family-specific proposal
-generation versus generic axes; memory versus no memory; width 1/3/16 at equal
-provider cost; and one-champion versus top-three retention. Each condition needs
-multiple independent runs, paired target-level differences, confidence
-intervals, complete cost disclosure and a separate development slice. Only
-after methods and thresholds are frozen should the heldout panel be opened once.
+The next phase should not repeat Levels 7–10. Target-family proposal generation
+and proposal-time filing inventories are now measured negative results. The
+remaining paper-critical experiments are matched comparisons: memory versus no
+memory; width 1/3/16 at equal provider cost; and one-champion versus top-three
+retention. Each condition needs multiple independent runs, paired target-level
+differences, confidence intervals, complete cost disclosure and a separate
+development slice. Only after methods and thresholds are frozen should the
+heldout panel be opened once.
 
 ## 9. Conclusion
 
 The project has a complete auditable **evidence map** from a 3.00 baseline to a
 historical 3.80 Discovery champion, but not yet one autonomous parent-consistent
 chain across the entire interval. The exact chain now reaches 3.56. The separate
-advisor lineage reaches 3.80. Two honest bridge levels did not close the gap.
-This negative result sharpens the paper: the contribution is an auditable
+advisor lineage reaches 3.80. Four honest bridge levels and 64 fresh children
+did not close the gap. This negative result sharpens the paper: the contribution
+is an auditable
 self-evolution protocol and a mechanism-level account of when forecast updates
 work, not a claim that repeated reward access inevitably rediscovers the best
 development score.

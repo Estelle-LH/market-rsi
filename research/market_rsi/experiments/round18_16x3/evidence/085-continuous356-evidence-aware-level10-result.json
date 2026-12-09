@@ -1,0 +1,44 @@
+{
+  "schema": "continuous356_evidence_aware_level_result_v1",
+  "status": "COMPLETE",
+  "experiment_id": "round18-continuous356-evidence-aware-level10-20261209",
+  "evaluation_scope": "reused_25_company_125_target_discovery_panel",
+  "parent": {
+    "mean": "3.56",
+    "points": "89.0",
+    "candidate_sha256": "15fe788a34e0c718b263f345bb431bb49e75436400ae59419ca7602312069492"
+  },
+  "search": {
+    "children_generated": 16,
+    "children_with_valid_preexecution_scope": 16,
+    "companies_researched": 22,
+    "issuer_child_decisions": 44,
+    "issuer_child_applications": 0,
+    "issuer_child_abstentions": 44,
+    "children_changing_predictions": 0,
+    "children_improving_parent": 0,
+    "children_tying_parent": 16,
+    "children_harming_parent": 0
+  },
+  "decision": {
+    "prediction": "RETAIN_PARENT_AND_STOP_EVIDENCE_INVENTORY_RECIPE",
+    "champion_mean": "3.56",
+    "selected_child_ids": [],
+    "interpretation": "Public filing metadata eliminated invalid issuer-target mappings but did not make any frozen evidence gate substantively satisfiable. All 44 issuer-child decisions abstained, all sixteen candidates matched the parent and the immediate bridge stops."
+  },
+  "provider": {
+    "generation_calls": 4,
+    "execution_calls": 176,
+    "generation_cost_usd": "0.8837675",
+    "execution_cost_usd": "2.3241457",
+    "total_cost_usd": "3.2079132"
+  },
+  "bindings": {
+    "source_commit": "65b972d01bf30b51e71f0737be6cfebd80017ea6",
+    "generation_receipt_sha256": "62b64923d93c93397b9925cba0ffbf61cf1e7784319508c37656f7b0b585d269",
+    "execution_result_sha256": "da6c21d91afab35da5ae8b778af4050c3dd38d044537fbda02276602a27f963d",
+    "execution_receipt_sha256": "35528c053372bd3fdfd21c68b7967d608a2ee80d26cc49a18e6c3b8c51b544bd"
+  },
+  "heldout_opened": false,
+  "confirmation_claim": false
+}

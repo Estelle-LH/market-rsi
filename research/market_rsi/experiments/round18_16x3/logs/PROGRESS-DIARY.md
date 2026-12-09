@@ -2690,3 +2690,35 @@ Event 083 remains byte-for-byte unchanged, including its placeholder timestamp, 
 **Next**
 
 Continue with the preregistered evidence-aware Level 10 experiment.
+
+## Step 85: Test proposal-time public filing availability on the frozen 3.56 parent
+
+- Event: `round18-foundation-085`
+- Status: `COMPLETE`
+- Change layer(s): `data, predictor_H, execution_harness, evaluation`
+- Attribution: `attributed`
+- Cost: `$3.207913200`
+
+**What we did**
+
+We told the idea generator which public filings existed for each company, without showing filing contents or scores, then researched and scored all sixteen frozen ideas.
+
+**Why**
+
+The previous level often assumed evidence that was not present, so we needed to separate bad routing from bad forecasting ideas.
+
+**What happened**
+
+Routing became clean: every idea had a real company and target. But after reading the filings, every strict evidence check still abstained, so nothing changed and the score stayed 3.56.
+
+**Decision**
+
+Prediction: `retain_parent`. Development: `stop_recipe`.
+
+**What persists**
+
+The 3.56 parent, sixteen frozen children, 44 abstentions, all 180 calls and charges, four-level 64-child plateau, historical 3.80 checkpoint and sealed heldout evaluation remain recorded.
+
+**Next**
+
+Stop adding prompt and filing-list variants on this panel. Preserve 3.56 and move to a different preregistered scientific comparison such as memory versus no memory.
