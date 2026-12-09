@@ -22,6 +22,40 @@ class PointInTimeLevel1Tests(unittest.TestCase):
                                                 "decision": "retained_for_next_level"}])
         self.assertIn("compatible", value["facts"][0]["aggregate_lesson"])
 
+    def test_bridge_memory_carries_only_aggregate_no_gain_lessons(self):
+        parent_sha = "a" * 64
+        outcomes = [{"child_id": f"legacy-{i:02d}",
+                     "mechanism_family": f"legacy-family-{i:02d}",
+                     "delta_mean": "-0.02" if i < 3 else "0.0",
+                     "target_id": f"T{i:03d}",
+                     "candidate_value": str(100 + i)}
+                    for i in range(16)]
+        result = {"schema": "earnings_continuous_transfer_result_v2",
+                  "status": "COMPLETE", "children_evaluated": 16,
+                  "parent": {"sha256": parent_sha, "mean": "3.56"},
+                  "prediction_decision": "RETAIN_PARENT", "outcomes": outcomes}
+        value = level1.bridge_level_memory(result, parent_sha, 7)
+        self.assertEqual(value["facts"][0]["children_harming_parent"], 3)
+        self.assertEqual(value["facts"][0]["children_tying_parent"], 13)
+        self.assertEqual(value["prior_scores"], [])
+        encoded = json.dumps(value, sort_keys=True)
+        self.assertNotIn("3.56", encoded)
+        self.assertNotIn("candidate_value", encoded)
+        self.assertNotIn("target_id", encoded)
+
+    def test_bridge_memory_rejects_any_positive_predecessor(self):
+        parent_sha = "b" * 64
+        outcomes = [{"child_id": f"legacy-{i:02d}",
+                     "mechanism_family": f"family-{i:02d}",
+                     "delta_mean": "0.02" if i == 0 else "0"}
+                    for i in range(16)]
+        result = {"schema": "earnings_continuous_transfer_result_v2",
+                  "status": "COMPLETE", "children_evaluated": 16,
+                  "parent": {"sha256": parent_sha},
+                  "prediction_decision": "RETAIN_PARENT", "outcomes": outcomes}
+        with self.assertRaisesRegex(ValueError, "no-gain predecessor"):
+            level1.bridge_level_memory(result, parent_sha, 7)
+
     def packet(self):
         return {
             "schema": "earnings_point_in_time_level1_input_v1",

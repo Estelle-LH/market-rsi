@@ -1,0 +1,55 @@
+{
+  "schema": "earnings_continuous_bridge_proposal_v1",
+  "experiment_id": "round18-continuous356-bridge-level7-20261209",
+  "objective": "Continue one exact parent-consistent trajectory from the frozen 3.56 candidate without importing the separate historical 3.80 portfolio or target answers.",
+  "parent": {
+    "mean_for_audit_only": "3.56",
+    "points_for_audit_only": "89.0",
+    "candidate_sha256": "1ead8774e3a997beef3789fb13e3bac541759444789946b79bd3645bf7ac1aca",
+    "score_visible_to_generator": false
+  },
+  "predecessor_level": {
+    "result_sha256": "46fd4a76313bcc09f6c88fd2d79347c323ce79511a5c7ac025d96c2bc765311d",
+    "children": 16,
+    "strict_advances": 0,
+    "aggregate_memory_only": true,
+    "per_target_rewards_visible_to_generator": false
+  },
+  "search": {
+    "level": 7,
+    "children": 16,
+    "batches": 4,
+    "children_per_batch": 4,
+    "axes": [
+      "one_or_two_filing_rollforwards",
+      "same_metric_sequential_or_year_over_year",
+      "single_disclosure_constraints",
+      "lightweight_cross_line_consistency"
+    ],
+    "freeze_all_candidates_before_scoring": true,
+    "retain_only_strict_positive_children": true,
+    "maximum_retained_children": 3,
+    "compatible_combinations_allowed": true
+  },
+  "evaluation": {
+    "scope": "reused_25_company_125_target_discovery_panel",
+    "heldout_opened": false,
+    "historical_3_80_target_values_visible_during_generation": false,
+    "success": "at least one frozen child strictly exceeds the exact 3.56 parent",
+    "failure": "no child strictly exceeds the exact parent; retain 3.56 and record the negative level"
+  },
+  "budget": {
+    "existing_sole_ledger_only": true,
+    "new_funds_registered": false,
+    "window_minutes": 90,
+    "window_cap_nano_usd": 5000000000
+  },
+  "claim_boundary": {
+    "a_generated_mechanism_is_not_a_gain": true,
+    "harness_completion_is_not_a_prediction_gain": true,
+    "same_panel_gain_is_discovery_only": true,
+    "historical_3_80_is_not_claimed_reproduced_until_the_same_parent_chain_reaches_it": true,
+    "unseen_company_generalization_claim": false
+  },
+  "status": "FROZEN_BEFORE_PROVIDER_RESPONSES"
+}

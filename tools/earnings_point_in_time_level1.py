@@ -172,9 +172,66 @@ def prior_level_memory(prior: dict, level: int) -> dict:
     }
 
 
+def bridge_level_memory(result: dict, parent_sha256: str, level: int) -> dict:
+    """Convert a scored legacy-transfer level into reward-safe aggregate memory.
+
+    The bridge deliberately omits the parent's mean, per-target outcomes, candidate
+    values, and score magnitudes.  It carries only mechanism-family outcome classes
+    and aggregate counts, which are sufficient to avoid repeating a fully evaluated
+    no-gain level without leaking target answers into generation.
+    """
+    if (result.get("schema") != "earnings_continuous_transfer_result_v2"
+            or result.get("status") != "COMPLETE"
+            or result.get("children_evaluated") != 16
+            or result.get("parent", {}).get("sha256") != parent_sha256
+            or result.get("prediction_decision") != "RETAIN_PARENT"):
+        raise ValueError("Exact complete continuous-transfer result required")
+    outcomes = result.get("outcomes")
+    if not isinstance(outcomes, list) or len(outcomes) != 16:
+        raise ValueError("Exact sixteen-child bridge result required")
+    seen, mechanisms = set(), []
+    counts = {"improved": 0, "tied": 0, "harmed": 0}
+    for row in outcomes:
+        child_id = row.get("child_id")
+        family = row.get("mechanism_family")
+        delta = Decimal(str(row.get("delta_mean")))
+        if (not isinstance(child_id, str) or child_id in seen
+                or not isinstance(family, str) or not family.strip()):
+            raise ValueError("Distinct bridge mechanisms required")
+        seen.add(child_id)
+        outcome = "improved" if delta > 0 else "harmed" if delta < 0 else "tied"
+        counts[outcome] += 1
+        mechanisms.append({"mechanism_family": family, "outcome": outcome,
+                           "decision": "do_not_repeat_exact_recipe"})
+    if counts["improved"]:
+        raise ValueError("Bridge memory is restricted to a no-gain predecessor")
+    return {
+        "facts": [{"level": level - 1, "children_scored": 16,
+                   "children_improving_parent": 0,
+                   "children_harming_parent": counts["harmed"],
+                   "children_tying_parent": counts["tied"],
+                   "aggregate_lesson": (
+                       "Sixteen exact legacy-transfer recipes produced no strict gain. "
+                       "Do not repeat them. Propose new, low-evidence-burden mechanisms "
+                       "with deterministic abstention and explicit issuer/target scope.")}],
+        "hypotheses": [
+            "A new mechanism family may improve the frozen parent when its evidence gate is "
+            "fully checkable in one or two standard public filings.",
+            "Compatible refinements should change only explicitly named targets and abstain "
+            "when their frozen arithmetic cannot be completed.",
+        ],
+        "mechanisms": sorted(mechanisms, key=lambda row: row["mechanism_family"]),
+        "prior_scores": [],
+    }
+
+
 def research_packet(reset: Path, full_plan_path: Path, *, level: int = 1,
                     prior_result: Path | None = None,
-                    prior_result_sha256: str | None = None) -> dict:
+                    prior_result_sha256: str | None = None,
+                    bridge_parent: Path | None = None,
+                    bridge_parent_sha256: str | None = None,
+                    bridge_result: Path | None = None,
+                    bridge_result_sha256: str | None = None) -> dict:
     reset = reset.resolve()
     receipt = read_bound(reset / "receipt.json", RESET_RECEIPT_SHA256)
     boundary = read_bound(reset / "POINT-IN-TIME-BOUNDARY.json", RESET_BOUNDARY_SHA256)
@@ -188,7 +245,25 @@ def research_packet(reset: Path, full_plan_path: Path, *, level: int = 1,
         raise ValueError("Exact reward-free reset required")
     companies = parent.get("companies")
     memory = {"facts": [], "hypotheses": [], "mechanisms": [], "prior_scores": []}
-    if level > 1:
+    bridge_values = (bridge_parent, bridge_parent_sha256,
+                     bridge_result, bridge_result_sha256)
+    bridge_mode = any(value is not None for value in bridge_values)
+    if bridge_mode:
+        if (level <= 1 or any(value is None for value in bridge_values)
+                or prior_result is not None or prior_result_sha256 is not None
+                or SHA256.fullmatch(str(bridge_parent_sha256)) is None
+                or SHA256.fullmatch(str(bridge_result_sha256)) is None):
+            raise ValueError("Complete exclusive bridge bindings required")
+        candidate = read_bound(bridge_parent, bridge_parent_sha256)
+        if (not isinstance(candidate, dict) or len(candidate) != 25
+                or any(not isinstance(value, dict) or not isinstance(value.get("predictions"), list)
+                       for value in candidate.values())):
+            raise ValueError("Complete bridge parent candidate required")
+        result = read_bound(bridge_result, bridge_result_sha256)
+        memory = bridge_level_memory(result, bridge_parent_sha256, level)
+        companies = [{"cik": cik, "predictions": value["predictions"]}
+                     for cik, value in sorted(candidate.items())]
+    elif level > 1:
         if prior_result is None or prior_result_sha256 is None or SHA256.fullmatch(prior_result_sha256) is None:
             raise ValueError("Later levels require an exact prior-result binding")
         prior = read_bound(prior_result, prior_result_sha256)
@@ -245,7 +320,7 @@ def research_packet(reset: Path, full_plan_path: Path, *, level: int = 1,
     packet = {
         "schema": f"earnings_point_in_time_level{level}_input_v1",
         "starting_point": ("reward-free plain-model parent historically scored 3.00"
-                           if level == 1 else "retained point-in-time parent plus aggregate prior-level memory"),
+                           if level == 1 else "frozen parent plus aggregate prior-level memory"),
         "score_visible": False,
         "memory": memory,
         "tree_policy": boundary["tree_policy"],
@@ -381,6 +456,10 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         source_repository: Path, source_commit: str, level: int = 1,
         prior_result: Path | None = None,
         prior_result_sha256: str | None = None,
+        bridge_parent: Path | None = None,
+        bridge_parent_sha256: str | None = None,
+        bridge_result: Path | None = None,
+        bridge_result_sha256: str | None = None,
         resume_from: Path | list[Path] | tuple[Path, ...] | None = None) -> dict:
     output = output.resolve()
     if output.exists():
@@ -395,7 +474,11 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
     if type(level) is not int or not 1 <= level <= 99:
         raise ValueError("Bounded positive level required")
     packet = research_packet(reset, full_plan, level=level, prior_result=prior_result,
-                             prior_result_sha256=prior_result_sha256)
+                             prior_result_sha256=prior_result_sha256,
+                             bridge_parent=bridge_parent,
+                             bridge_parent_sha256=bridge_parent_sha256,
+                             bridge_result=bridge_result,
+                             bridge_result_sha256=bridge_result_sha256)
     batches = (BATCHES_LEVEL1 if level == 1 else tuple(
         (axis, tuple(f"pit-l{level}-child-{index:02d}" for index in range(start, start + 4)))
         for axis, start in zip(BATCHES_LATER_AXES, range(0, 16, 4))))
@@ -449,6 +532,9 @@ def run(*, reset: Path, full_plan: Path, engine: Path, output: Path,
         "heldout_opened": False,
         "resume_from_closed_failures": resume_bindings,
     }
+    if bridge_parent is not None:
+        plan["bridge_parent"] = pin(bridge_parent)
+        plan["bridge_predecessor_result"] = pin(bridge_result)
     plan_binding = write_json(output / "plan.json", plan)
     lock_path = ledger.parent / ".capacity-runtime.lock"
     budget = None
@@ -538,6 +624,10 @@ def main() -> int:
     parser.add_argument("--level", type=int, default=1)
     parser.add_argument("--prior-result", type=Path)
     parser.add_argument("--prior-result-sha256")
+    parser.add_argument("--bridge-parent", type=Path)
+    parser.add_argument("--bridge-parent-sha256")
+    parser.add_argument("--bridge-result", type=Path)
+    parser.add_argument("--bridge-result-sha256")
     parser.add_argument("--resume-from", type=Path, action="append")
     args = parser.parse_args()
     result = run(reset=args.reset, full_plan=args.full_plan,
@@ -546,6 +636,10 @@ def main() -> int:
                  source_commit=args.source_commit, level=args.level,
                  prior_result=args.prior_result,
                  prior_result_sha256=args.prior_result_sha256,
+                 bridge_parent=args.bridge_parent,
+                 bridge_parent_sha256=args.bridge_parent_sha256,
+                 bridge_result=args.bridge_result,
+                 bridge_result_sha256=args.bridge_result_sha256,
                  resume_from=args.resume_from)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
