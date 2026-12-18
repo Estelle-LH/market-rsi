@@ -216,3 +216,10 @@ htmlcov/
 *.sqlite*
 *.key
 *.pem
+
+# Local paper builds and visual-inspection scratch files. The canonical
+# manuscript source and reviewer PDF under analysis/ remain tracked.
+/.DS_Store
+/output/
+/tmp/
+/research/market_rsi/experiments/round18_16x3/analysis/tmp/

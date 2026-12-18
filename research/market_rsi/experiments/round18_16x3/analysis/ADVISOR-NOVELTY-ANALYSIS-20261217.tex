@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{parskip}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+\setlength{\emergencystretch}{2em}
+
+\definecolor{traceblue}{HTML}{1F5A8A}
+\definecolor{tracecyan}{HTML}{2A9D8F}
+\definecolor{traceorange}{HTML}{E07A1F}
+\definecolor{tracepurple}{HTML}{7251B5}
+\definecolor{tracered}{HTML}{B23A48}
+\definecolor{tracegray}{HTML}{59636E}
+\definecolor{tracelight}{HTML}{F3F6F8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!55!black
+}
+
+\newcommand{\project}{Auditable Self-Evolving Financial Forecasting}
+
+\title{\textbf{Beyond Best-of-$N$: TRACE}\\
+\large Memory-Persistent Research Trees for Lineage-Auditable Financial Forecasting Evolution}
+\author{Advisor Review Draft}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This memo evaluates the novelty of an LLM-based research system that iteratively improves numerical corporate forecasts through public evidence collection, hypothesis generation, candidate evaluation, and memory consolidation. The current in-sample record spans a plain-model baseline near 3.00 and a best Discovery score of 3.80. A full lineage audit shows that these endpoints do \emph{not} yet form one autonomous parent-child trajectory: the strongest clean lineage reaches 3.56, while 3.80 belongs to a separately supplied advisor lineage beginning at 3.34. We therefore introduce \textbf{TRACE}---\emph{Time-valid evidence, Research hypotheses, Auditable tree search, Controlled evaluation, and Evolution memory}---as a methodology for making every improvement claim lineage-verifiable. Inspired by recent work on capability boundaries, output homogeneity, evaluation-design sensitivity, targeted scientific review, staged retention, and mechanism ablation, we evaluate TRACE through six audits: capability expansion, effective diversity, evaluation sensitivity, downstream utility, retention, and mechanism attribution. The contribution is not tree search, memory, RAG, multiple agents, or the headline score alone. It is an evidence-grounded research loop that distinguishes predictor improvement from harness repair, search variance, imported checkpoints, and adaptive benchmark overfitting. We present the complete 16-child/top-three exploration design, the observed search funnel, the exact lineage gap, and the experiments required to close it honestly.
+\end{abstract}
+
+\section{Central Research Question}
+
+The project should be organized around the following question:
+
+\begin{quote}
+\emph{When does a self-evolving research agent genuinely learn from financial evidence and experimental feedback, rather than merely adapt to a repeatedly observed benchmark?}
+\end{quote}
+
+This framing treats the historical trajectory---including failures, plateaus, separate lineages, and engineering interruptions---as scientific evidence. It is stronger than framing the work as an attempt to maximize one in-sample score.
+
+\section{Project Setting}
+
+The system operates on a fixed Discovery panel containing 25 companies and five numerical targets per company, for 125 scored targets. The reported mean score is total points divided by 25. A frozen parent candidate is improved by proposing forecasting mechanisms, retrieving public evidence, generating child candidates, scoring them, and retaining selected candidates for later rounds.
+
+No model weights are modified. Evolution occurs through forecasting rules, evidence use, orchestration, memory, and candidate selection.
+
+\section{Reproducibility Contract: From Data to Claim}
+
+The paper separates three reproducibility levels. \textbf{Evidence audit} verifies checked-in hashes, historical decisions, imported roots, and lineage boundaries. \textbf{Frozen score replay} uses the private advisor archive and original scorer to recompute the 3.72, 3.74, 3.78, and 3.80 Discovery scores with zero model calls. \textbf{Fresh rediscovery} asks a new model run to generate hypotheses and children; it is stochastic, incurs cost, and is a new experiment rather than deterministic historical reproduction.
+
+The public checkout contains code, tests, public evidence receipts, manifests, and manuscript sources. A separately encrypted archive contains the historical comparison files, advisor packages, frozen candidates, and private scorer; it contains no provider key. Fresh experiments require a new credential, ledger, run ID, clock, point-in-time public evidence, and reviewed runtime. The sealed heldout panel is excluded from Discovery reproduction.
+
+The complete clean-machine instructions, expected hashes and scores, code-to-claim map, test suite, privacy boundary, and manuscript build commands are specified in \texttt{PAPER\_REPRODUCTION.md}. This separation ensures that a successful score replay is not mislabeled as autonomous rediscovery.
+
+\section{TRACE: The Complete Methodology}
+
+TRACE is a five-stage closed loop designed to make research progress both evolvable and auditable:
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{T---Time-valid evidence.} Construct a point-in-time evidence inventory from public filings and search results. Every item is associated with entity, metric, period, units, provenance, and cutoff time.
+  \item \textbf{R---Research hypotheses.} Convert unresolved forecast errors and prior failure patterns into explicit accounting mechanisms with applicability and abstention conditions. A hypothesis must say what it may change and when it must do nothing.
+  \item \textbf{A---Auditable tree search.} Generate up to 16 mechanism-diverse children from the frozen parent. Execute siblings independently, freeze all complete 125-target portfolios before scoring, and preserve no-ops, harms, ties, failures, and costs.
+  \item \textbf{C---Controlled evaluation.} Compare each child only with its exact parent using the same scorer and panel. A prediction champion advances only on a strictly positive score delta. Up to two additional challengers may be retained temporarily for mechanism diversity, but they do not become the reported champion.
+  \item \textbf{E---Evolution memory.} Store verified mechanism-level lessons---conditions, outcomes, failure modes, and next tests---rather than hidden target answers. The next level may refine or combine retained mechanisms, closing the feedback loop.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=8mm and 8mm,
+  stage/.style={rounded corners=3pt, draw=#1, very thick, fill=#1!8,
+    minimum width=30mm, minimum height=14mm, align=center, font=\small},
+  gate/.style={diamond, aspect=1.7, draw=tracegray, fill=tracelight,
+    align=center, font=\scriptsize, inner sep=1.5pt},
+  flow/.style={-{Latex[length=3mm]}, very thick, draw=tracegray},
+  feedback/.style={-{Latex[length=3mm]}, thick, dashed, draw=tracepurple}
+]
+\node[stage=traceblue] (T) {\textbf{T: Evidence}\\time-valid facts\\and provenance};
+\node[stage=tracecyan, right=of T] (R) {\textbf{R: Hypotheses}\\mechanism, scope,\\abstention rule};
+\node[stage=tracepurple, right=of R] (A) {\textbf{A: Tree}\\up to 16 frozen\\children};
+\node[gate, right=of A] (G) {all children\\frozen?};
+\node[stage=traceorange, right=of G] (C) {\textbf{C: Evaluate}\\exact-parent delta\\on 125 targets};
+\node[stage=tracered, right=of C] (E) {\textbf{E: Memory}\\KEEP / REVERT /\\temporary retain};
+\draw[flow] (T) -- (R);
+\draw[flow] (R) -- (A);
+\draw[flow] (A) -- (G);
+\draw[flow] (G) -- node[above,font=\scriptsize]{yes} (C);
+\draw[flow] (C) -- (E);
+\draw[feedback] (E.south) to[out=-90,in=-90,looseness=0.7]
+  node[below,font=\scriptsize,align=center]{verified lessons, not target answers} (R.south);
+\node[draw=tracegray, rounded corners=2pt, fill=white, font=\scriptsize,
+  align=left, below=15mm of G] (audit) {\textbf{Audit record at every edge:} parent hash, evidence cutoff, hypothesis,\\changed targets, frozen child hash, score delta, cost, decision, memory delta};
+\draw[dotted, thick, draw=tracegray] (audit.north) -- (G.south);
+\end{tikzpicture}%
+}
+\caption{The TRACE research loop. The scorer is hidden until all children are frozen; every edge retains enough information to reconstruct why a child existed, what it changed, and why it was kept or rejected.}
+\label{fig:trace}
+\end{figure}
+
+\subsection{The 16-child/top-three tree policy}
+
+The search is a bounded tree rather than an unconstrained swarm. At level $\ell$, the system begins from one prediction champion $p_\ell$ and, when positive mechanism diversity exists, up to two temporary challengers. It proposes at most 16 children in total, scores each against its exact parent, and applies three different decisions:
+
+\begin{center}
+\begin{tabular}{p{0.22\textwidth}p{0.69\textwidth}}
+\toprule
+Decision & Meaning \\
+\midrule
+\textbf{Advance champion} & A strictly positive child becomes the next reported prediction parent. \\
+\textbf{Retain challenger} & A non-champion with a distinct, promising mechanism may survive briefly for refinement or combination; it is not reported as the best predictor. \\
+\textbf{Revert / archive} & Tied, harmful, invalid, or redundant children remain in the evidence record but do not control the next champion. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This distinction matters. ``Top three'' is capacity for preserving mechanism diversity, not permission to report three incomparable champions or to merge their predictions after observing scores. In the fresh six-level run, fewer than three children improved at every level, so the capacity was mostly unused. The run validates width-16 execution, not the superiority of top-three retention.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  x=0.72cm,y=0.72cm,
+  parent/.style={circle,draw=traceblue,very thick,fill=traceblue!10,minimum size=8mm,font=\scriptsize},
+  child/.style={circle,draw=tracegray,fill=tracelight,minimum size=5.5mm,inner sep=0pt},
+  win/.style={circle,draw=tracecyan,very thick,fill=tracecyan!20,minimum size=6mm,inner sep=0pt},
+  chal/.style={circle,draw=tracepurple,very thick,fill=tracepurple!14,minimum size=6mm,inner sep=0pt},
+  edge/.style={thin,draw=tracegray!70}
+]
+\node[parent] (p) at (0,0) {$p_\ell$};
+\foreach \i in {1,...,16} {
+  \pgfmathsetmacro{\ang}{150 - (\i-1)*20}
+  \node[child] (c\i) at ({3.2*cos(\ang)},{3.2*sin(\ang)}) {};
+  \draw[edge] (p) -- (c\i);
+}
+\node[win] at (c4) {};
+\node[chal] at (c9) {};
+\node[chal] at (c13) {};
+\node[align=left,font=\small] at (6.3,1.5) {\textcolor{tracecyan}{\textbf{1 champion}}\\strictly positive delta};
+\node[align=left,font=\small] at (6.3,0) {\textcolor{tracepurple}{\textbf{$\leq$2 challengers}}\\mechanism diversity};
+\node[align=left,font=\small] at (6.3,-1.5) {\textcolor{tracegray}{\textbf{all others archived}}\\ties, harms, no-ops, failures};
+\draw[-{Latex},thick,draw=tracecyan] (c4.east) -- ++(1.1,0);
+\draw[-{Latex},thick,draw=tracepurple] (c9.east) -- ++(1.1,0);
+\draw[-{Latex},thick,draw=tracepurple] (c13.east) -- ++(1.1,0);
+\end{tikzpicture}
+\caption{One bounded exploration level. All 16 children are evaluated, but only a strictly better child can advance the prediction champion. Mechanism-diverse challengers are temporary research branches, not extra reported models.}
+\label{fig:tree}
+\end{figure}
+
+\subsection{Six audits that turn a score trajectory into scientific evidence}
+
+TRACE separates the operational loop in Figure~\ref{fig:trace} from the evidence needed to interpret it. A higher score is an outcome; it is not by itself proof that the system learned, explored broadly, preserved prior gains, or generalized.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
+\toprule
+Audit & Question & Decisive evidence \\
+\midrule
+Capability & Did the frontier expand or did good outputs merely become easier to sample? & Best-of-$k$ curves, large-budget union coverage, and exact provenance of new mechanisms \\
+Diversity & Are 16 children substantively different? & Clustering by mechanism, evidence, changed targets, direction, and abstention gate \\
+Sensitivity & Does the conclusion survive reasonable evaluation choices? & Preregistered multiverse over weighting, normalization, ties, abstention, and time windows \\
+Utility & Did scarce retrieval or review improve the final forecast? & Downstream points or error reduction per filing read, critique, dollar, and minute \\
+Retention & Did later stages preserve earlier improvements? & Stage-by-target backward-transfer matrix and regression accounting \\
+Mechanism & Why did the accepted intervention work? & One-factor variants, predicted secondary effects, subgroup replication, and failure boundary \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These audits change the central paper question from ``can repeated search raise a familiar score?'' to ``does the loop expand the set of valid financial mechanisms while preserving prior gains under a robust evaluation contract?''
+
+\section{Current Empirical Record}
+
+\subsection{Trajectory audit: is 3.00--3.80 one lineage?}
+
+\begin{center}
+\fcolorbox{tracered}{tracered!6}{%
+\parbox{0.91\textwidth}{\textbf{Audit verdict: no.} The endpoints are real and reproducible on the Discovery panel, but the current archive supports two distinct parent-consistent lineages. Drawing one solid 3.00--3.80 arrow would convert an unverified composition into a false provenance claim.}}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  linebox/.style={rounded corners=3pt,very thick,minimum width=145mm,
+    minimum height=19mm,align=left,text width=136mm,font=\small},
+  tag/.style={rounded corners=2pt,fill=white,draw=#1,very thick,
+    font=\scriptsize\bfseries,inner sep=4pt},
+  gap/.style={-{Latex[length=3mm]},very thick,dashed,draw=tracered}
+]
+\node[linebox,draw=traceblue,fill=traceblue!6] (clean) at (0,1.7)
+{\textbf{Verified parent-consistent lineage}\\
+$3.00 \rightarrow 3.12 \rightarrow 3.14 \rightarrow 3.18 \rightarrow 3.24 \rightarrow 3.28 \rightarrow 3.30 \rightarrow 3.32 \rightarrow 3.40 \rightarrow 3.48 \rightarrow 3.50 \rightarrow 3.50 \rightarrow 3.54 \rightarrow \mathbf{3.56}$};
+\node[tag=traceblue,anchor=east] at ([xshift=-3mm]clean.west) {LOCAL LINEAGE};
+
+\node[linebox,draw=traceorange,fill=traceorange!7] (advisor) at (0,-1.7)
+{\textbf{Separately supplied advisor lineage}\\
+$\mathbf{3.34} \rightarrow 3.36 \rightarrow 3.40 \rightarrow 3.42 \rightarrow 3.44 \rightarrow 3.52 \rightarrow 3.70 \rightarrow 3.72 \rightarrow 3.74 \rightarrow 3.78 \rightarrow \mathbf{3.80}$};
+\node[tag=traceorange,anchor=east] at ([xshift=-3mm]advisor.west) {IMPORTED ROOT};
+
+\draw[gap] ([xshift=3mm]clean.east) to[bend left=20]
+  node[right,align=left,font=\scriptsize,text=tracered]{\textbf{unclosed bridge}\\64 children from 3.56\\0 improvements}
+  ([xshift=3mm]advisor.east);
+\node[draw=tracered,very thick,circle,text=tracered,font=\bfseries,fill=white,
+  inner sep=1.5pt] at ([xshift=18mm]$(clean.east)!0.5!(advisor.east)$) {$\times$};
+\end{tikzpicture}%
+}
+\caption{Lineage audit. Solid arrows are verified parent-child edges. The two boxes are not connected by a verified generating edge. The dashed red bridge is a research objective, not an observed trajectory.}
+\label{fig:lineage}
+\end{figure}
+
+There are only two honest ways to obtain a single 3.00--3.80 trajectory: (i) regenerate the 3.34 advisor root from a verified descendant of the 3.00 lineage, with exact parent and child artifacts, or (ii) continue the 3.56 champion until a genuine sequence of scored children reaches 3.80. Importing the 3.80 forecasts into the 3.56 branch, replaying their score, or copying target values does not close the lineage gap.
+
+\subsection{Plain-model baselines}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Model or configuration & Discovery score \\
+\midrule
+GPT-5.4 baseline & 2.48 \\
+GPT-5.5 baseline & 2.66 \\
+Historical GPT-6.1-sol baseline & 2.96 \\
+Fresh GPT-6.1-sol baseline & 3.00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These comparisons establish that later performance is not simply the score of an unmodified model.
+
+\subsection{Historical and reconstructed trajectories}
+
+The early historical progression was:
+\[
+3.00 \rightarrow 3.12 \rightarrow 3.14 \rightarrow 3.18.
+\]
+Across 17 recorded early rounds, the minimum was 2.92, the maximum was 3.18, the mean was 3.06, the median was 3.08, and only three candidates were adopted. Search was therefore neither monotonic nor reliably improving.
+
+The exact reconstructed parent-child lineage reaches 3.56:
+\[
+\begin{split}
+3.00 &\rightarrow 3.12 \rightarrow 3.14 \rightarrow 3.18
+\rightarrow 3.24 \rightarrow 3.28 \rightarrow 3.30 \\
+&\rightarrow 3.32 \rightarrow 3.40 \rightarrow 3.48
+\rightarrow 3.50 \rightarrow 3.50 \rightarrow 3.54 \rightarrow 3.56.
+\end{split}
+\]
+The final candidate scores 89 of 125 target points. This is currently the strongest clean trajectory that can be presented as one connected lineage.
+
+A separately supplied advisor lineage follows:
+\[
+\begin{split}
+3.34 &\rightarrow 3.36 \rightarrow 3.40 \rightarrow 3.42
+\rightarrow 3.44 \rightarrow 3.52 \rightarrow 3.70 \\
+&\rightarrow 3.72 \rightarrow 3.74 \rightarrow 3.78 \rightarrow 3.80.
+\end{split}
+\]
+The final score is 95 of 125. The 3.70--3.80 segment contains four exact target-level improvements totaling 2.5 points. The larger 3.52--3.70 increase came from an eight-target integration batch; its aggregate gain is verified, but individual component contributions remain unisolated. The 3.34 origin has not been connected to the 3.18 lineage, so these trajectories must not be merged into a single autonomous 3.00--3.80 chain without further evidence.
+
+\subsection{Fresh autonomous reconstruction and plateau}
+
+A new six-level autonomous search starting from 3.00 produced 96 children: two improved, 88 tied, six were harmful, 20 changed at least one forecast, and 76 were no-ops. The final score was 3.04 at a total model cost of \$18.9940567. This validates that the closed-loop infrastructure executes; it does not demonstrate reliable rediscovery of the historical trajectory.
+
+Four further levels from the 3.56 candidate produced 64 children, eight changed forecasts, none improved, all 64 tied, and total model cost was \$9.4172406. A filing-inventory level examined 16 valid public-evidence scopes and produced 44 decisions, all abstentions. This plateau suggests that the policy could propose plausible mechanism families but often could not convert them into supported numerical interventions.
+
+\subsection{Observed tree-exploration funnel}
+
+The archive contains three informative width-16 regimes. They should not be pooled as if they were one homogeneous run, because their roots and generators differ.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth}rrrr>{\raggedright\arraybackslash}p{0.23\textwidth}}
+\toprule
+Regime & Levels & Children & Improved & Advanced & Result \\
+\midrule
+Imported 3.30 tree/memory study & 14 & 224 & 1 & 1 & 3.30 $\rightarrow$ 3.32; weak support for wide search \\
+Fresh point-in-time loop from 3.00 & 6 & 96 & 2 & 2 & 3.00 $\rightarrow$ 3.04; 88 ties, 6 harms \\
+Parent-consistent bridge from 3.56 & 4 & 64 & 0 & 0 & 64 ties; bridge to 3.80 not found \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across the fresh six-level loop, only 20 of 96 children changed any forecast and 76 were no-ops. The two successful children each added 0.5 target point and composed cleanly: a seasonal revenue carry followed by a seasonal gross-margin shift. In the 3.56 bridge, eight children changed forecasts but none improved the score. These funnels show that the main bottleneck is not the ability to open branches; it is generating sufficiently evidence-backed numerical interventions. They also show why a best-score curve alone is misleading: most scientific information lies in the archived ties, abstentions, and harms.
+
+\section{Relationship to Prior Work}
+
+\subsection{Evolutionary and autonomous research agents}
+
+Evolutionary LLM search is already established. FunSearch pairs an LLM with a systematic evaluator and a population of programs to discover mathematical constructions and algorithms \cite{funsearch}. AlphaEvolve extends evolutionary code search to scientific and infrastructure optimization \cite{alphaevolve}. AIDE explores machine-learning code through drafting, debugging, evaluation, and refinement \cite{aide}. The AI Scientist automates idea generation, implementation, experimentation, writing, and simulated review \cite{aiscientist}. Inventa maintains candidate lineages and verified shared knowledge while addressing convergence and repeated no-gain strategies \cite{inventa}.
+
+Consequently, generating 16 children, retaining several candidates, maintaining memory, or mutating a champion cannot independently constitute novelty.
+
+\subsection{Tree search and memory}
+
+Tree of Thoughts established deliberate exploration over alternative language-model states \cite{tot}. Reflexion converts feedback into verbal memory for later attempts \cite{reflexion}. More recent scientific-agent studies show why causal controls are necessary. In a large lab-in-the-loop experiment, feedback improved discovery, but the advantage disappeared when feedback labels were randomly permuted \cite{labloop}. PerturbTrace likewise reports that high final performance often occurs without a complete feedback-to-state-to-action-to-outcome chain \cite{perturbtrace}.
+
+The existence of a memory file therefore does not establish that memory caused later improvements.
+
+\subsection{Capability boundaries and search diversity}
+
+Yue et al. show that reinforcement learning can improve low-budget sampling efficiency without expanding the reasoning paths already reachable by the base model; at larger pass@$k$, the apparent capability advantage can disappear \cite{rlvrlimit}. This supplies a direct warning for evolutionary agents: a higher champion score may reflect probability reweighting toward known mechanisms rather than discovery of a new mechanism family.
+
+Artificial Hivemind demonstrates that many samples---and even many different language models---can remain semantically homogeneous on open-ended tasks \cite{hivemind}. Consequently, nominal width is not effective width. A 16-child level should report mechanism and prediction diversity, not merely the number of API responses.
+
+\subsection{Evaluation sensitivity and downstream scientific utility}
+
+Meister et al. show that reasonable evaluation-design choices can materially alter the conclusion of generative-AI audits \cite{evalartifacts}. For the present project, company weighting, target weighting, tie handling, abstention treatment, time cutoff, and score normalization are therefore experimental variables whose sensitivity must be measured.
+
+Haucke et al. optimize expert review for its expected effect on downstream occupancy inference rather than intermediate classifier accuracy \cite{targetedreview}. The analogous forecasting principle is to allocate filing reads, retrieval calls, and critiques to evidence that can change a high-impact unresolved forecast, rather than maximizing generic research coverage.
+
+\subsection{Staged retention and mechanism isolation}
+
+Nemotron-Cascade trains sequentially by domain and explicitly checks whether later stages preserve earlier benchmark gains \cite{nemotroncascade}. This motivates a target-level retention matrix after every accepted forecasting mechanism: the aggregate score can rise even when an earlier useful capability regresses.
+
+Gated Attention makes a simple architectural change persuasive through many nearby variants, multiple model regimes, long-run stability evidence, and diagnostics linked to the proposed mechanism \cite{gatedattention}. Autoguidance uses an intentionally inferior version of the same conditional model as an informative control, disentangling quality improvement from a diversity-reducing guidance effect \cite{autoguidance}. Together they motivate narrow interventions, one-factor controls, secondary predictions, and explicit trade-off measurement.
+
+\subsection{Financial forecasting agents}
+
+Finance Agent Benchmark evaluates realistic financial-research tasks using filings and tools \cite{financeagent}. From SEC Filings to Financial Signals compares filing-based LLM predictions with market and analyst outcomes \cite{secsignals}. EPSBench evaluates evidence retrieval, driver estimation, accounting calculations, forecasts, and uncertainty across 149 firm-quarters from 86 companies \cite{epsbench}. Point-in-time financial RAG is also an active research area \cite{tempfinrag}.
+
+The project should therefore not claim to be the first LLM system to read filings, use financial RAG, or forecast earnings. Its distinction must come from how mechanisms are evolved, attributed, and audited.
+
+\subsection{Adaptive evaluation}
+
+The Discovery panel has been inspected repeatedly and candidates have been selected using its outcomes. This creates adaptive-overfitting risk. Reusable-holdout research formalizes how repeated adaptive evaluation can invalidate ordinary generalization assumptions \cite{reusableholdout}. The 3.80 score should therefore be described as an in-sample Discovery result, not yet as evidence of generalization to unseen companies or periods.
+
+\section{Proposed Novel Contribution}
+
+TRACE is a useful name only if it corresponds to a falsifiable evidence contract. The proposed novelty is the combination of the following properties, not the acronym itself.
+
+\subsection{Evidence-grounded mechanism evolution}
+
+The evolved object is an explicit, falsifiable forecasting mechanism rather than an unconstrained prompt mutation:
+\[
+\begin{aligned}
+\text{public evidence}
+&\rightarrow \text{accounting relationship}
+\rightarrow \text{applicability conditions} \\
+&\rightarrow \text{forecast intervention}
+\rightarrow \text{evaluation}.
+\end{aligned}
+\]
+
+Examples include deriving a missing period from year-to-date and prior-period values, reconciling segment components with consolidated results, translating guidance only when period and units match, and abstaining when evidence is insufficient.
+
+\subsection{Auditable evolutionary lineage}
+
+Every transition should be reconstructible from an exact parent, hypothesis, time-valid evidence, frozen child, target-level result, cost, memory update, and next hypothesis. Harmful, tied, no-op, abstaining, and invalid proposals should remain in the record. This supports mechanism-level analysis rather than leaderboard-only reporting.
+
+\subsection{Separation of improvement layers}
+
+The analysis should distinguish:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Harness repair}: execution, parsing, counting, retrieval, freezing, or scoring changes;
+  \item \textbf{Research-policy improvement}: better proposal, evidence, review, or selection policies;
+  \item \textbf{Predictor improvement}: a forecasting mechanism that improves numerical predictions;
+  \item \textbf{Evaluation adaptation}: a panel-specific exception without a reusable mechanism.
+\end{enumerate}
+
+This separation prevents engineering completion from being mislabeled as prediction gain.
+
+\subsection{Verifiable feedback learning}
+
+The system should receive credit for learning only when the complete sequence is observed:
+\[
+\text{feedback} \rightarrow \text{memory change} \rightarrow
+\text{next action change} \rightarrow \text{forecast change}
+\rightarrow \text{outcome improvement}.
+\]
+
+This is a stronger standard than measuring whether memory existed or whether the final score increased.
+
+\subsection{Frontier, diversity, and retention accounting}
+
+Every search level should report both the best score and the explored frontier: unique valid mechanism families, effective tree width after clustering, changed target coverage, and cost. Every accepted composition should then be re-evaluated on all previously improved targets. This distinguishes four outcomes that an aggregate curve otherwise conflates:
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{reweighting}: known mechanisms become easier to sample;
+  \item \textbf{frontier expansion}: a new valid mechanism becomes reachable;
+  \item \textbf{composition}: existing mechanisms combine without erasing prior gains;
+  \item \textbf{external injection}: an imported checkpoint, teacher, human edit, or new data supplies the capability.
+\end{enumerate}
+
+This accounting is particularly important for the current record because the advisor 3.34 root is an external injection, while the 3.00--3.56 lineage is internally parent-consistent.
+
+\section{Main Testable Hypothesis}
+
+The most promising immediate hypothesis is:
+
+\begin{quote}
+\emph{Under equal proposal and evidence budgets, an evidence-first TRACE tree discovers more unique valid forecasting mechanisms and more downstream score gain than mechanism-first or independent-sampling search, while preserving previously accepted gains.}
+\end{quote}
+
+Mechanism-first search proposes a general forecasting rule and subsequently looks for evidence that might support it. This can generate plausible but inapplicable ideas. Evidence-first search begins by inventorying time-valid filing facts and accounting relationships, maps them to unresolved targets, and only then formulates candidate mechanisms.
+
+The advisor lineage appears more consistent with evidence-first work, whereas several plateau searches began with abstract mechanism families and later found insufficient supporting evidence. This is an inference from the recorded trajectories and requires controlled testing. The hypothesis deliberately includes frontier coverage and retention so that a higher best-of-one score cannot be mistaken for expanded research capability.
+
+\section{Experimental Program}
+
+\subsection{Frontier expansion versus efficient resampling}
+
+Run evidence-first TRACE, mechanism-first search, and independent sampling from the same parent with identical models, evidence, and total proposal budgets. Evaluate best-of-$k$ score curves for several $k$, but also the union of unique valid mechanism families. A method demonstrates frontier expansion only if it produces valid mechanisms absent from the comparison methods' large-budget coverage; an earlier improvement at small $k$ supports sampling efficiency, not necessarily new capability.
+
+\subsection{Effective diversity and tree-policy ablation}
+
+Cluster children by mechanism family, evidence scope, accounting relation, changed company-target pairs, direction, magnitude, and abstention gate. Report effective width alongside nominal width. Under equal total calls, compare width 1, 3, and 16; champion-only continuation; champion plus two temporary challengers; and three persistent branches. This tests whether top-three retention preserves useful diversity rather than three paraphrases of the same idea.
+
+\subsection{Memory causality}
+
+Run matched trajectories with verified memory, empty memory, shuffled memory, and---optionally---unverified raw history. Keep the generator, seed schedule, evidence, and width fixed. Measure strict improvements, unique valid mechanisms, repeated failures, cost, and complete feedback-to-memory-to-action-to-prediction-to-outcome chains. Shuffled memory distinguishes useful feedback structure from the generic effect of additional context.
+
+\subsection{Evaluation multiverse}
+
+Before inspecting results, preregister a bounded set of reasonable evaluation choices: equal-company versus equal-target weighting, tie treatment, failed-company treatment, abstention treatment, normalization, time window, and alternative but defensible error thresholds. Report whether each conclusion's sign, candidate ranking, and practical magnitude survive. This identifies robust findings and contract-specific findings without opening the heldout panel.
+
+\subsection{Downstream-targeted evidence and review}
+
+Compare generic evidence gathering with a policy that selects the next filing read, retrieval call, or critique by expected impact on unresolved high-value forecasts. Keep the intervention budget fixed. Report score gain, uncertainty reduction, and unsupported-change reduction per review and per dollar. This tests whether research effort is aligned with the final scientific objective rather than with superficial evidence volume.
+
+\subsection{Retention and backward transfer}
+
+After every accepted mechanism, re-score all earlier improved targets and construct a stage-by-target retention matrix. Label each transition as additive gain, positive transfer, neutral retention, or regression. This prevents aggregate improvements from hiding forgotten capabilities and makes mechanism composition a testable claim.
+
+\subsection{Mechanism attribution}
+
+Reconstruct the 3.52--3.70 integration batch by applying each intervention independently to the exact 3.52 parent, then test preregistered combinations. For the four 3.70--3.80 mechanisms, run nearby one-factor variants and predicted secondary diagnostics across more than one company subgroup or starting parent. This turns a local win into evidence about why the mechanism works and where it fails.
+
+\subsection{Independent replication and sealed confirmation}
+
+Run multiple Discovery trajectories from identical starting conditions while varying only proposal sampling. Report threshold-reaching probability, median and best score, mechanism coverage, variance, cost, and human interventions. After the method, memory, tree policy, and analysis are frozen, perform one evaluation on unseen companies, unseen periods, or both. Compare the plain baseline, historical 3.18 candidate, parent-consistent 3.56 candidate, advisor 3.80 candidate, and the newly evolved method. The unseen results must not be used for further method changes.
+
+\section{Statistical Analysis}
+
+The paper should report target-level gains, losses, and ties; company-level paired differences; bootstrap confidence intervals; independent-trajectory variance; improvement probability per child; points per call and per dollar; time to first improvement; no-op and abstention rates; mechanism reuse; and human-intervention counts.
+
+For candidate $c$, define:
+\[
+\Delta(c)=S(c)-S(\mathrm{parent}(c)).
+\]
+
+Cost efficiency can be reported as:
+\[
+E_{\mathrm{cost}} = \frac{\max(0,\Delta(c))}{\mathrm{model\ cost}},
+\qquad
+E_{\mathrm{proposal}} =
+\frac{\#\ \mathrm{improving\ children}}{\#\ \mathrm{evaluated\ children}}.
+\]
+
+If children are clustered into substantive mechanism families with proportions $p_j$, report effective tree width rather than raw response count:
+\[
+W_{\mathrm{eff}} = \exp\left(-\sum_j p_j \log p_j\right).
+\]
+
+For proposal budget $k$, define frontier coverage as the number of unique valid mechanism families in the union of the first $k$ proposals. Compare coverage curves, not only best-of-$k$ score curves. Evaluation robustness can be summarized by the proportion of preregistered evaluation contracts that preserve the reference conclusion's sign and candidate ranking. Retention should report both the number of prior gains preserved and the magnitude of any backward regression after each composition stage.
+
+A memory-utilization indicator should require all causal stages:
+\[
+U = I(F\!\rightarrow\!M) I(M\!\rightarrow\!A)
+I(A\!\rightarrow\!P) I(P\!\rightarrow\!O),
+\]
+where feedback $F$ changes memory $M$, memory changes the next action $A$, the action changes the prediction $P$, and the prediction improves the outcome $O$.
+
+\section{Recommended Claim Hierarchy}
+
+\paragraph{Primary claim.}
+We introduce TRACE, a lineage-auditable framework for testing capability expansion in self-evolving numerical forecasting agents. TRACE couples time-valid evidence, bounded tree search, controlled evaluation, and verified memory with explicit audits of frontier coverage, effective diversity, evaluation sensitivity, retention, downstream utility, and mechanism attribution.
+
+\paragraph{Secondary empirical claim.}
+The recorded Discovery phase contains sparse, reproducible local improvements and extensive plateaus: the fresh loop improved 3.00 to 3.04 through two composable mechanisms, while the parent-consistent historical lineage reaches 3.56 and the separate advisor lineage reaches 3.80. These are development-panel findings, not generalization results.
+
+\paragraph{Conditional capability claim.}
+Evidence-first TRACE expands the set of valid forecasting mechanisms more effectively than mechanism-first or independent sampling. This requires budget-matched coverage curves and provenance analysis, not only a higher best score.
+
+\paragraph{Conditional memory claim.}
+Verified memory causes better subsequent research decisions. This should be claimed only if verified memory outperforms empty and shuffled-memory controls.
+
+\paragraph{Conditional tree-search claim.}
+Sixteen-proposal search with top-three retention improves discovery efficiency and mechanism diversity. This requires cost-matched comparisons with narrower and champion-only policies plus effective-width measurement.
+
+\paragraph{Conditional robustness claim.}
+Accepted improvements are stable to reasonable evaluation choices and preserve earlier gains. This requires the preregistered evaluation multiverse and retention matrix.
+
+\paragraph{Claim not currently supported.}
+The system autonomously evolved from 3.00 to 3.80 and generalized to unseen companies. Existing lineage and evaluation evidence does not establish this.
+
+\section{Recommendation}
+
+The next experiment should not be another unconstrained attempt to raise 3.80. It should be a budget-matched evidence-first versus mechanism-first frontier study from one frozen parent. Freeze all proposals before scoring; report best-of-$k$, unique valid mechanisms, effective width, downstream gain per dollar, and retention of earlier gains. Run the evaluation multiverse on the resulting candidates without using the heldout panel.
+
+The second experiment should be the verified/empty/shuffled-memory ablation under the same generator and tree policy. The third should reconstruct the 3.52--3.70 batch and test the four 3.70--3.80 mechanisms across additional starting parents. Only after these policies and analyses are frozen should the project open a one-time unseen-company or unseen-period evaluation.
+
+The strongest paper is not a report that an in-sample score rose from 3.00 to 3.80. It is a study of whether an autonomous research loop expands a forecasting capability frontier while preserving earlier gains---and how to distinguish that event from efficient resampling, homogeneous branching, evaluation fragility, infrastructure repair, external injection, and adaptation to a repeatedly observed benchmark.
+
+\begin{thebibliography}{99}
+
+\bibitem{funsearch}
+Romera-Paredes, B. et al.
+\newblock Mathematical discoveries from program search with large language models.
+\newblock \emph{Nature}, 625:468--475, 2024.
+\newblock \url{https://www.nature.com/articles/s41586-023-06924-6}
+
+\bibitem{alphaevolve}
+Novikov, A. et al.
+\newblock AlphaEvolve: A coding agent for scientific and algorithmic discovery.
+\newblock arXiv:2506.13131, 2025.
+\newblock \url{https://arxiv.org/abs/2506.13131}
+
+\bibitem{aide}
+Jiang, Z. et al.
+\newblock AIDE: AI-Driven Exploration in the Space of Code.
+\newblock arXiv:2502.13138, 2025.
+\newblock \url{https://arxiv.org/abs/2502.13138}
+
+\bibitem{aiscientist}
+Lu, C. et al.
+\newblock The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery.
+\newblock arXiv:2408.06292, 2024.
+\newblock \url{https://arxiv.org/abs/2408.06292}
+
+\bibitem{inventa}
+Jana, P. et al.
+\newblock Inventa: Decentralized Self-Improving Agents for Autonomous Scientific Discovery.
+\newblock arXiv:2611.21847, 2026.
+\newblock \url{https://arxiv.org/abs/2611.21847}
+
+\bibitem{tot}
+Yao, S. et al.
+\newblock Tree of Thoughts: Deliberate Problem Solving with Large Language Models.
+\newblock \emph{NeurIPS}, 2023.
+\newblock \url{https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf}
+
+\bibitem{reflexion}
+Shinn, N. et al.
+\newblock Reflexion: Language Agents with Verbal Reinforcement Learning.
+\newblock \emph{NeurIPS}, 2023.
+\newblock \url{https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html}
+
+\bibitem{labloop}
+Wainrib, G. et al.
+\newblock Can AI Scientist Agents Learn from Lab-in-the-Loop Feedback? Evidence from Iterative Perturbation Discovery.
+\newblock arXiv:2603.26177, 2026.
+\newblock \url{https://arxiv.org/abs/2603.26177}
+
+\bibitem{perturbtrace}
+Xiang, Y. et al.
+\newblock PerturbTrace: Evaluating Feedback Use by AI Co-Scientist Agents in Perturbation Discovery.
+\newblock bioRxiv, 2026.
+\newblock \url{https://www.biorxiv.org/content/10.64898/2026.08.18.745260v1}
+
+\bibitem{financeagent}
+\newblock Finance Agent Benchmark: Benchmarking LLMs on Real-World Financial Research Tasks.
+\newblock arXiv:2508.00828, 2025.
+\newblock \url{https://arxiv.org/abs/2508.00828}
+
+\bibitem{secsignals}
+Wang, et al.
+\newblock From SEC Filings to Financial Signals: Evaluating LLMs on Stock Market Reactions and Analyst Forecasts.
+\newblock arXiv:2610.24268, 2026.
+\newblock \url{https://arxiv.org/abs/2610.24268}
+
+\bibitem{epsbench}
+Yin, Y. et al.
+\newblock EPSBench: Benchmarking LLM Agents for Earnings Forecasting.
+\newblock arXiv:2610.38293, 2026.
+\newblock \url{https://arxiv.org/abs/2610.38293}
+
+\bibitem{tempfinrag}
+\newblock TempFinRAG: Multimodal Temporal Retrieval-Augmented Generation for Point-in-Time Financial Question Answering.
+\newblock \emph{Symmetry}, 18(9):1498, 2026.
+\newblock \url{https://www.mdpi.com/2073-8994/18/9/1498}
+
+\bibitem{reusableholdout}
+Dwork, C. et al.
+\newblock Generalization in Adaptive Data Analysis and Holdout Reuse.
+\newblock \emph{NeurIPS}, 2015.
+\newblock \url{https://proceedings.neurips.cc/paper_files/paper/2015/hash/bad5f33780c42f2588878a9d07405083-Abstract.html}
+
+\bibitem{rlvrlimit}
+Yue, Y. et al.
+\newblock Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
+\newblock \emph{NeurIPS}, 2025.
+\newblock \url{https://arxiv.org/abs/2504.13837}
+
+\bibitem{hivemind}
+Jiang, L. et al.
+\newblock Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond).
+\newblock \emph{NeurIPS}, 2025.
+\newblock \url{https://arxiv.org/abs/2510.22954}
+
+\bibitem{evalartifacts}
+Meister, N. et al.
+\newblock Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening.
+\newblock \emph{NeurIPS}, 2026.
+\newblock \url{https://arxiv.org/abs/2612.15599}
+
+\bibitem{targetedreview}
+Haucke, T. et al.
+\newblock Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling.
+\newblock \emph{NeurIPS}, 2026.
+\newblock \url{https://arxiv.org/abs/2609.25657}
+
+\bibitem{nemotroncascade}
+Wang, B. et al.
+\newblock Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models.
+\newblock \emph{NeurIPS}, 2026.
+\newblock \url{https://arxiv.org/abs/2512.13607}
+
+\bibitem{gatedattention}
+Qiu, Z. et al.
+\newblock Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free.
+\newblock \emph{NeurIPS}, 2025.
+\newblock \url{https://arxiv.org/abs/2505.06708}
+
+\bibitem{autoguidance}
+Karras, T. et al.
+\newblock Guiding a Diffusion Model with a Bad Version of Itself.
+\newblock \emph{NeurIPS}, 2024.
+\newblock \url{https://arxiv.org/abs/2406.02507}
+
+\end{thebibliography}
+
+\end{document}

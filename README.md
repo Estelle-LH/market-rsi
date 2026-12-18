@@ -1,4 +1,12 @@
-# Earnings research harness · Round 17 (3.18 / 5)
+# Beyond Best-of-N: TRACE
+
+**Memory-Persistent Research Trees for Lineage-Auditable Financial Forecasting Evolution**
+
+This is the canonical public research and reproduction branch for the TRACE paper draft. Start with [`PAPER_REPRODUCTION.md`](PAPER_REPRODUCTION.md) for the exact data boundary, clean-machine commands, code-to-claim map, score replay, tests, and manuscript build. The manuscript source and reviewer PDF are under [`research/market_rsi/experiments/round18_16x3/analysis/`](research/market_rsi/experiments/round18_16x3/analysis/).
+
+The public repository contains code, tests, manifests, and aggregate evidence. Credentials, the private scorer inputs, ledgers, QA, heldout answers, and machine-local sealed artifacts are deliberately excluded. The current evidence supports a clean 3.00→3.56 lineage and a separately supplied advisor lineage from 3.34→3.80; it does not claim one autonomous 3.00→3.80 chain.
+
+## Historical Round 17 harness · 3.18 / 5
 
 This standalone source branch contains the historical harness implementation at `217b13e28cceaba628a5fe057f6860b56ecbd978`, the exact frozen R/H programs used for candidate 154, and a local score verifier. The recorded training evaluation completed 25 companies and 125 targets over windows 155, 156, and 158. The candidate scored 79.5 points, or 3.18 / 5 per company, and became the incumbent.
 
