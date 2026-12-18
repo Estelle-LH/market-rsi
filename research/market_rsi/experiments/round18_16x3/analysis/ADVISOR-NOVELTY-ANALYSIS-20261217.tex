@@ -11,6 +11,7 @@
 \usepackage{tikz}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{rotating}
 \usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
 \setlength{\emergencystretch}{2em}
 
@@ -69,92 +70,180 @@ The complete clean-machine instructions, expected hashes and scores, code-to-cla
 
 \section{TRACE: The Complete Methodology}
 
-TRACE is a five-stage closed loop designed to make research progress both evolvable and auditable:
+TRACE is a three-loop, two-plane methodology designed to make research progress
+simultaneously emph{searchable}, emph{learnable}, and emph{auditable}.  The
+three loops are: (i) an exploration loop that turns time-valid evidence and
+residual errors into mechanism-diverse children; (ii) a learning loop that
+converts gains, harms, ties, no-ops, and abstentions into mechanism-level memory;
+and (iii) a validity loop that tests retention, evaluation sensitivity, cost,
+and the boundary of the resulting claim.  Every action in these loops has a
+corresponding proof-plane record.
+
+At level $\ell$, the research state is
+\[
+X_\ell=(p_\ell,\mathcal{M}_\ell,\mathcal{G}_t,\mathcal{B}_\ell,\mathcal{K}),
+\]
+where $p_\ell$ is the frozen parent portfolio, $\mathcal{M}_\ell$ is verified
+mechanism memory, $\mathcal{G}_t$ is the point-in-time public evidence graph,
+$\mathcal{B}_\ell$ is the remaining search budget, and $\mathcal{K}$ is the
+predeclared evaluation contract.  A mechanism compiler $\Phi$ constructs at
+most 16 children,
+\[
+c_i=\Phi(p_\ell,\mathcal{G}_t,\mathcal{M}_\ell,z_i),\qquad i\leq16,
+\]
+where $z_i$ explicitly specifies a mechanism family, evidence scope, target
+scope, numerical transformation, and abstention condition.  This factorization
+lets the system distinguish nominal branch count from effective mechanism
+diversity.
+
+The operational stages are:
 
 \begin{enumerate}[leftmargin=2em]
-  \item \textbf{T---Time-valid evidence.} Construct a point-in-time evidence inventory from public filings and search results. Every item is associated with entity, metric, period, units, provenance, and cutoff time.
-  \item \textbf{R---Research hypotheses.} Convert unresolved forecast errors and prior failure patterns into explicit accounting mechanisms with applicability and abstention conditions. A hypothesis must say what it may change and when it must do nothing.
-  \item \textbf{A---Auditable tree search.} Generate up to 16 mechanism-diverse children from the frozen parent. Execute siblings independently, freeze all complete 125-target portfolios before scoring, and preserve no-ops, harms, ties, failures, and costs.
-  \item \textbf{C---Controlled evaluation.} Compare each child only with its exact parent using the same scorer and panel. A prediction champion advances only on a strictly positive score delta. Up to two additional challengers may be retained temporarily for mechanism diversity, but they do not become the reported champion.
-  \item \textbf{E---Evolution memory.} Store verified mechanism-level lessons---conditions, outcomes, failure modes, and next tests---rather than hidden target answers. The next level may refine or combine retained mechanisms, closing the feedback loop.
+  \item \textbf{Contract and evidence graph.} Freeze the prediction object,
+  cutoff, metric, aggregation, missingness, abstention, and comparison parent;
+  then construct a typed graph of public filing/search facts with entity,
+  period, units, provenance, and time validity.
+  \item \textbf{Residual-conditioned mechanism synthesis.} Diagnose unresolved
+  parent errors and prior failure modes, then instantiate $z_i$ from distinct
+  mechanism families.  A proposal must specify why a relation could forecast
+  the target, its applicability boundary, and when it must abstain.
+  \item \textbf{Diversity-constrained 16-child lattice.} Generate children
+  across mechanism, evidence, target, transformation, and abstention axes.
+  Cluster before scoring to report effective width and prevent 16 paraphrases
+  from masquerading as 16 research directions.
+  \item \textbf{Pre-reward admissibility and freeze.} Admit a child only if its
+  evidence is time-valid, its provenance is complete, its 125-target portfolio
+  is complete, and its content hash is recorded before reward is revealed.
+  Siblings are independent and no post-score editing is allowed.
+  \item \textbf{Controlled evaluation tensor.} Evaluate each admitted child
+  against its exact parent.  The result is not only a scalar score but a
+  diagnostic vector
+  \[
+  y_i=(\Delta S_i,\,R_i,\,D_i,\,C_i,\,U_i),
+  \]
+  containing score change, retention of earlier gains, effective diversity,
+  cost, and unsupported-change rate.  The current champion rule uses a strictly
+  positive $\Delta S_i$; the remaining coordinates audit what that gain means.
+  \item \textbf{Constrained selection and attribution.} Advance one champion;
+  retain at most two semantically distinct challengers temporarily; archive all
+  ties, harms, no-ops, failures, and abstentions.  Accepted compositions are
+  re-scored against earlier target gains so that aggregate progress cannot hide
+  forgetting.
+  \item \textbf{Outcome decomposition and memory update.} Update
+  $\mathcal{M}_{\ell+1}$ with conditions, mechanism, observed outcome, failure
+  boundary, and a falsifiable next test---never with hidden target answers.
+  Negative outcomes can redirect the next mechanism family rather than merely
+  disappearing from the trajectory.
+  \item \textbf{Meta-control and claim calibration.} Allocate the next search
+  budget toward high-impact unresolved targets and underexplored mechanism
+  families.  In parallel, an evaluation multiverse, retention matrix, and split
+  status map each conclusion to \emph{supported}, \emph{contract-conditional},
+  or \emph{untested}.
 \end{enumerate}
 
-\begin{figure}[H]
+\begin{sidewaysfigure}[p]
 \centering
-\resizebox{\textwidth}{!}{%
+\resizebox{0.94\textheight}{!}{%
 \begin{tikzpicture}[
   stage/.style={rounded corners=3pt, draw=#1, very thick, fill=#1!8,
-    minimum width=26mm, minimum height=16mm, align=center, font=\scriptsize},
+    minimum width=27mm, minimum height=15mm, align=center, font=\tiny},
+  module/.style={rounded corners=3pt, draw=#1, thick, fill=#1!6,
+    minimum width=29mm, minimum height=12mm, align=center, font=\tiny},
+  proposed/.style={rounded corners=3pt, draw=#1, thick, dashed, fill=#1!3,
+    minimum width=29mm, minimum height=12mm, align=center, font=\tiny},
   receipt/.style={rounded corners=2pt, draw=tracegray!75, fill=white,
-    minimum width=25mm, minimum height=12mm, align=center, font=\tiny},
-  gate/.style={diamond, aspect=1.45, draw=traceorange, very thick,
-    fill=traceorange!9, align=center, font=\tiny, inner sep=1.3pt},
-  flow/.style={-{Latex[length=2.6mm]}, very thick, draw=tracegray},
-  proof/.style={-{Latex[length=2mm]}, thick, dashed, draw=tracegray!75},
-  memory/.style={-{Latex[length=2.8mm]}, very thick, dashed, draw=tracepurple},
+    minimum width=22mm, minimum height=10mm, align=center, font=\tiny},
+  gate/.style={diamond, aspect=1.35, draw=traceorange, very thick,
+    fill=traceorange!9, align=center, font=\tiny, inner sep=1.1pt},
+  flow/.style={-{Latex[length=2.4mm]}, very thick, draw=tracegray},
+  learn/.style={-{Latex[length=2.2mm]}, thick, draw=tracepurple},
+  proof/.style={-{Latex[length=1.8mm]}, thick, dashed, draw=tracegray!75},
+  audit/.style={-{Latex[length=2mm]}, thick, dashed, draw=tracered!80},
   badge/.style={rounded corners=8pt, draw=#1, fill=#1!8,
     font=\tiny\bfseries, inner xsep=5pt, inner ysep=3pt}
 ]
-\node[font=\small\bfseries,text=traceblue,anchor=west] at (-1.1,2.05)
-  {I. RESEARCH PLANE --- generate, test, and retain mechanisms};
+\node[font=\small\bfseries,text=traceblue,anchor=west] at (-1.0,3.0)
+  {I. EXPLORATION LOOP --- contract $\rightarrow$ evidence $\rightarrow$ mechanisms $\rightarrow$ frozen children};
 
-\node[stage=traceblue] (T) at (0,0.75)
-  {\textbf{T: TIME-VALID}\\public evidence\\cutoff $t$};
-\node[stage=tracecyan] (R) at (3.25,0.75)
-  {\textbf{R: RESEARCH}\\mechanism + scope\\+ abstention gate};
-\node[stage=tracepurple,minimum width=32mm] (A) at (6.8,0.75) {};
-\node[font=\scriptsize\bfseries,text=tracepurple] at ([yshift=5.5mm]A.center)
-  {A: 16-CHILD LATTICE};
+\node[stage=traceblue] (K) at (0,1.7)
+  {\textbf{TASK CONTRACT}\\$\mathcal{K}$: target + cutoff\\metric + abstention};
+\node[stage=tracecyan] (T) at (3.05,1.7)
+  {\textbf{EVIDENCE GRAPH $\mathcal{G}_t$}\\entity--metric--period\\provenance + units};
+\node[stage=tracepurple] (R) at (6.1,1.7)
+  {\textbf{MECHANISM SYNTHESIS $\Phi$}\\family + scope\\transform + abstention};
+\node[stage=tracepurple,minimum width=29mm] (A) at (9.3,1.7) {};
+\node[font=\tiny\bfseries,text=tracepurple] at ([yshift=5.0mm]A.center)
+  {16-CHILD LATTICE};
 \foreach \row in {0,...,3} {
   \foreach \col in {0,...,3} {
     \pgfmathtruncatemacro{\idx}{4*\row+\col+1}
     \node[circle,draw=tracegray!70,fill=tracelight,minimum size=2.5mm,
       inner sep=0pt] (m\idx) at
-      ([xshift={-7.5mm+5mm*\col},yshift={1.8mm-3.4mm*\row}]A.center) {};
+      ([xshift={-7.5mm+5mm*\col},yshift={1.4mm-3.1mm*\row}]A.center) {};
   }
 }
 \node[circle,draw=tracecyan,very thick,fill=tracecyan!25,minimum size=3mm,
   inner sep=0pt] at (m6) {};
 \node[circle,draw=tracepurple,very thick,fill=tracepurple!22,minimum size=3mm,
   inner sep=0pt] at (m11) {};
-\node[gate] (G) at (9.25,0.75) {freeze\\before\\reward};
-\node[stage=traceorange] (C) at (11.75,0.75)
-  {\textbf{C: CONTROLLED}\\exact-parent score\\retention check};
-\node[stage=tracered] (E) at (14.9,0.75)
-  {\textbf{E: EVOLVE}\\champion + $\leq2$\\temporary challengers};
+\node[gate] (G) at (11.75,1.7) {admit\\+ freeze\\before score};
+\node[stage=traceorange,minimum width=31mm] (C) at (14.35,1.7)
+  {\textbf{EVAL TENSOR}\\$\Delta S$ + retention\\diversity + cost + support};
+\node[stage=tracered,minimum width=31mm] (E) at (17.75,1.7)
+  {\textbf{CONSTRAINED SELECTION}\\champion + $\leq2$ challengers\\archive all outcomes};
 
+\draw[flow] (K) -- (T);
 \draw[flow] (T) -- (R);
 \draw[flow] (R) -- (A);
 \draw[flow] (A) -- (G);
 \draw[flow] (G) -- (C);
 \draw[flow] (C) -- (E);
-\draw[memory] (E.north) to[out=105,in=75,looseness=1.0]
-  node[above,font=\tiny,align=center,text=tracepurple]
-  {verified success, harm, no-op, and abstention\\become the next level's research memory} (R.north);
 
-\node[font=\small\bfseries,text=tracegray,anchor=west] at (-1.1,-1.0)
-  {II. PROOF PLANE --- bind every action to an immutable research edge};
-\node[receipt] (pT) at (0,-2.05) {evidence manifest\\source + cutoff hash};
-\node[receipt] (pR) at (3.25,-2.05) {proposal receipt\\mechanism family};
-\node[receipt] (pA) at (6.8,-2.05) {16 child hashes\\effective width};
-\node[receipt] (pG) at (9.25,-2.05) {frozen portfolios\\changed targets};
-\node[receipt] (pC) at (11.75,-2.05) {score contract\\delta + cost};
-\node[receipt] (pE) at (14.9,-2.05) {decision receipt\\memory delta};
+\node[font=\small\bfseries,text=tracepurple,anchor=west] at (-1.0,0.1)
+  {II. LEARNING LOOP --- decompose outcomes, preserve gains, and steer the next search};
+\node[module=tracepurple] (O) at (5.0,-1.0)
+  {\textbf{OUTCOME}\\\textbf{DECOMPOSITION}\\positive / negative / null};
+\node[module=tracepurple] (M) at (8.7,-1.0)
+  {\textbf{MECHANISM}\\\textbf{MEMORY $\mathcal{M}$}\\condition + lesson + next test};
+\node[module=traceorange] (B) at (12.4,-1.0)
+  {\textbf{RETENTION /}\\\textbf{TRANSFER}\\gain / transfer / regression};
+\node[proposed=tracecyan] (P) at (16.1,-1.0)
+  {\textbf{META-CONTROLLER $\pi$}\\impact $\times$ uncertainty\\diversity $\times$ budget};
+\draw[learn] (E.south) to[out=-100,in=20] (O.east);
+\draw[learn] (O) -- (M);
+\draw[learn] (M) -- (B);
+\draw[learn,dashed] (B) -- (P);
+\draw[learn,dashed] (P.north) to[out=90,in=75]
+  node[above,font=\tiny,align=center,text=tracepurple]
+  {choose next mechanism family, target scope, and effective width} (R.north);
+
+\node[font=\small\bfseries,text=tracegray,anchor=west] at (-1.0,-2.35)
+  {III. VALIDITY / PROOF LOOP --- reconstruct every edge and calibrate every claim};
+\node[receipt] (pK) at (0,-3.35) {contract receipt\\metric + split hash};
+\node[receipt] (pT) at (3.05,-3.35) {evidence manifest\\source + cutoff hash};
+\node[receipt] (pR) at (6.1,-3.35) {proposal receipt\\mechanism signature};
+\node[receipt] (pA) at (9.15,-3.35) {child hashes\\effective width};
+\node[receipt] (pC) at (12.2,-3.35) {frozen portfolios\\delta + cost};
+\node[proposed=tracered] (V) at (15.25,-3.35)
+  {\textbf{EVAL MULTIVERSE}\\weights / ties / abstention\\normalization / windows};
+\node[module=tracered] (Q) at (18.45,-3.35)
+  {\textbf{CLAIM CALIBRATOR}\\supported / conditional\\untested};
+\draw[proof] (K.south) -- (pK.north);
 \draw[proof] (T.south) -- (pT.north);
 \draw[proof] (R.south) -- (pR.north);
 \draw[proof] (A.south) -- (pA.north);
-\draw[proof] (G.south) -- (pG.north);
 \draw[proof] (C.south) -- (pC.north);
-\draw[proof] (E.south) -- (pE.north);
+\draw[flow,draw=tracegray!70] (pK) -- (pT);
 \draw[flow,draw=tracegray!70] (pT) -- (pR);
 \draw[flow,draw=tracegray!70] (pR) -- (pA);
-\draw[flow,draw=tracegray!70] (pA) -- (pG);
-\draw[flow,draw=tracegray!70] (pG) -- (pC);
-\draw[flow,draw=tracegray!70] (pC) -- (pE);
+\draw[flow,draw=tracegray!70] (pA) -- (pC);
+\draw[audit] (pC) -- (V);
+\draw[audit] (V) -- (Q);
+\draw[audit] (B.south) to[out=-90,in=90] (V.north);
 
 \node[draw=traceblue,very thick,rounded corners=3pt,fill=traceblue!5,
-  minimum width=100mm,minimum height=12mm,align=center,font=\tiny]
-  (observed) at (4.45,-3.75)
+  minimum width=105mm,minimum height=12mm,align=center,font=\tiny]
+  (observed) at (5.4,-5.0)
   {\textbf{OBSERVED CLOSED LOOP (DEVELOPMENT PANEL)}\\[-1pt]
    $3.56\;\xrightarrow{\text{16 no-ops}}\;3.56
    \;\xrightarrow{\text{forecast}}\;3.58
@@ -162,28 +251,35 @@ TRACE is a five-stage closed loop designed to make research progress both evolva
    \;\xrightarrow{\text{composition}}\;\mathbf{3.64}$};
 \node[draw=tracered,very thick,rounded corners=3pt,fill=tracered!5,
   minimum width=52mm,minimum height=12mm,align=center,font=\scriptsize]
-  (boundary) at (13.05,-3.75)
+  (boundary) at (15.4,-5.0)
   {\textbf{CLAIM BOUNDARY}\\Development frontier: 3.64\quad
    \textcolor{tracered}{Heldout: SEALED}\\Unseen-company generalization: unclaimed};
 
-\node[badge=tracecyan] at (0,-4.85) {FROZEN BEFORE SCORE};
-\node[badge=tracepurple] at (4.2,-4.85) {ALL 16 OUTCOMES RETAINED};
-\node[badge=traceorange] at (9.0,-4.85) {EARLIER GAINS RE-SCORED};
-\node[badge=tracered] at (13.8,-4.85) {NO TARGET-ANSWER MEMORY};
+\node[badge=tracecyan] at (0.5,-6.05) {FROZEN BEFORE SCORE};
+\node[badge=tracepurple] at (5.5,-6.05) {ALL OUTCOMES BECOME EVIDENCE};
+\node[badge=traceorange] at (11.1,-6.05) {EARLIER GAINS RE-SCORED};
+\node[badge=tracered] at (17.0,-6.05) {DASHED = PROPOSED AUDIT};
 \end{tikzpicture}%
 }
-\caption{TRACE as a dual-plane research architecture. The upper plane evolves forecasting mechanisms through a frozen 16-child lattice; the lower plane binds each operational step to a reconstructable evidence edge. The observed 3.56--3.64 segment illustrates how a complete negative level can change the mechanism class and how later gains compose, while the claim boundary keeps the repeatedly used development panel separate from sealed generalization evidence.}
+\caption{Expanded TRACE methodology.  Three coupled loops separate exploration,
+learning, and validity while the research and proof planes advance together.
+Solid modules are present in the current implementation; dashed modules are
+research-grade audits specified by the methodology but not yet complete.  The
+observed 3.56--3.64 segment demonstrates the operational loop, whereas the claim
+calibrator prevents development-panel progress from being mislabeled as
+unseen-company generalization.}
 \label{fig:trace}
-\end{figure}
+\end{sidewaysfigure}
 
-The dual-plane representation is not merely a visualization convention: it
-defines the unit of scientific progress in TRACE.  A transition enters the
-reported lineage only when an operational edge (a frozen mechanism change and
-its controlled score) advances together with a proof edge (the evidence,
-proposal, child, evaluation, decision, and memory receipts needed to reconstruct
-that transition).  A score-only change is therefore inadmissible, while a
-proof-only engineering repair can improve reliability but cannot be counted as
-predictive evolution.
+This architecture defines the unit of scientific progress in TRACE.  A
+transition enters the reported lineage only when an operational edge (a frozen
+mechanism change and controlled score) advances together with its proof edge.
+A score-only change is inadmissible; a proof-only engineering repair can improve
+reliability but cannot count as predictive evolution.  The distinction between
+solid and dashed modules is equally important: the current record supports the
+core exploration loop, immutable lineage, negative-outcome memory, and
+development claim boundary, but it does not yet support a completed evaluation
+multiverse or an autonomous utility-optimizing meta-controller.
 
 \subsection{The 16-child/top-three tree policy}
 
