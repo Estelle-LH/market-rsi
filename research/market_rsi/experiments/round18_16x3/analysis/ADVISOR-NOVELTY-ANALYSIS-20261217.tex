@@ -141,135 +141,85 @@ The operational stages are:
   or \emph{untested}.
 \end{enumerate}
 
-\begin{sidewaysfigure}[p]
+
+\begin{figure}[H]
 \centering
-\resizebox{0.94\textheight}{!}{%
+\resizebox{0.98\textwidth}{!}{%
 \begin{tikzpicture}[
-  stage/.style={rounded corners=3pt, draw=#1, very thick, fill=#1!8,
-    minimum width=27mm, minimum height=15mm, align=center, font=\tiny},
-  module/.style={rounded corners=3pt, draw=#1, thick, fill=#1!6,
-    minimum width=29mm, minimum height=12mm, align=center, font=\tiny},
-  proposed/.style={rounded corners=3pt, draw=#1, thick, dashed, fill=#1!3,
-    minimum width=29mm, minimum height=12mm, align=center, font=\tiny},
-  receipt/.style={rounded corners=2pt, draw=tracegray!75, fill=white,
-    minimum width=22mm, minimum height=10mm, align=center, font=\tiny},
-  gate/.style={diamond, aspect=1.35, draw=traceorange, very thick,
-    fill=traceorange!9, align=center, font=\tiny, inner sep=1.1pt},
-  flow/.style={-{Latex[length=2.4mm]}, very thick, draw=tracegray},
-  learn/.style={-{Latex[length=2.2mm]}, thick, draw=tracepurple},
-  proof/.style={-{Latex[length=1.8mm]}, thick, dashed, draw=tracegray!75},
-  audit/.style={-{Latex[length=2mm]}, thick, dashed, draw=tracered!80},
-  badge/.style={rounded corners=8pt, draw=#1, fill=#1!8,
-    font=\tiny\bfseries, inner xsep=5pt, inner ysep=3pt}
+  box/.style={rounded corners=4pt,draw=#1,very thick,fill=#1!7,
+    minimum width=45mm,minimum height=18mm,align=center,font=\small},
+  auditbox/.style={rounded corners=4pt,draw=#1,thick,dashed,fill=#1!3,
+    minimum width=45mm,minimum height=18mm,align=center,font=\small},
+  arrow/.style={-{Latex[length=3mm]},very thick,draw=tracegray},
+  tag/.style={rounded corners=7pt,draw=#1,fill=#1!8,
+    font=\scriptsize\bfseries,inner xsep=6pt,inner ysep=3pt}
 ]
-\node[font=\small\bfseries,text=traceblue,anchor=west] at (-1.0,3.0)
-  {I. EXPLORATION LOOP --- contract $\rightarrow$ evidence $\rightarrow$ mechanisms $\rightarrow$ frozen children};
+% Exploration band
+\node[font=\large\bfseries,text=traceblue,anchor=west] at (-0.9,3.45)
+  {1. EXPLORE};
+\node[box=traceblue] (evidence) at (1.6,2.15)
+  {\textbf{Evidence contract}\\time-valid facts + metric};
+\node[box=tracepurple] (search) at (7.0,2.15)
+  {\textbf{Mechanism search}\\up to 16 diverse children};
+\node[box=traceorange] (select) at (12.4,2.15)
+  {\textbf{Freeze, score, select}\\one champion; $\leq2$ challengers};
+\draw[arrow] (evidence) -- (search);
+\draw[arrow] (search) -- (select);
 
-\node[stage=traceblue] (K) at (0,1.7)
-  {\textbf{TASK CONTRACT}\\$\mathcal{K}$: target + cutoff\\metric + abstention};
-\node[stage=tracecyan] (T) at (3.05,1.7)
-  {\textbf{EVIDENCE GRAPH $\mathcal{G}_t$}\\entity--metric--period\\provenance + units};
-\node[stage=tracepurple] (R) at (6.1,1.7)
-  {\textbf{MECHANISM SYNTHESIS $\Phi$}\\family + scope\\transform + abstention};
-\node[stage=tracepurple,minimum width=29mm] (A) at (9.3,1.7) {};
-\node[font=\tiny\bfseries,text=tracepurple] at ([yshift=5.0mm]A.center)
-  {16-CHILD LATTICE};
-\foreach \row in {0,...,3} {
-  \foreach \col in {0,...,3} {
-    \pgfmathtruncatemacro{\idx}{4*\row+\col+1}
-    \node[circle,draw=tracegray!70,fill=tracelight,minimum size=2.5mm,
-      inner sep=0pt] (m\idx) at
-      ([xshift={-7.5mm+5mm*\col},yshift={1.4mm-3.1mm*\row}]A.center) {};
-  }
-}
-\node[circle,draw=tracecyan,very thick,fill=tracecyan!25,minimum size=3mm,
-  inner sep=0pt] at (m6) {};
-\node[circle,draw=tracepurple,very thick,fill=tracepurple!22,minimum size=3mm,
-  inner sep=0pt] at (m11) {};
-\node[gate] (G) at (11.75,1.7) {admit\\+ freeze\\before score};
-\node[stage=traceorange,minimum width=31mm] (C) at (14.35,1.7)
-  {\textbf{EVAL TENSOR}\\$\Delta S$ + retention\\diversity + cost + support};
-\node[stage=tracered,minimum width=31mm] (E) at (17.75,1.7)
-  {\textbf{CONSTRAINED SELECTION}\\champion + $\leq2$ challengers\\archive all outcomes};
+% Learning band
+\node[font=\large\bfseries,text=tracepurple,anchor=west] at (-0.9,0.45)
+  {2. LEARN};
+\node[box=tracepurple] (outcomes) at (1.6,-0.85)
+  {\textbf{Outcome decomposition}\\gain, harm, tie, no-op, abstain};
+\node[box=tracepurple] (memory) at (7.0,-0.85)
+  {\textbf{Mechanism memory}\\condition, lesson, failure boundary};
+\node[auditbox=tracecyan] (policy) at (12.4,-0.85)
+  {\textbf{Next-level policy}\\impact $\times$ uncertainty $\times$ budget};
+\draw[arrow] (outcomes) -- (memory);
+\draw[arrow] (memory) -- (policy);
+\draw[arrow] (search.south) -- (memory.north);
 
-\draw[flow] (K) -- (T);
-\draw[flow] (T) -- (R);
-\draw[flow] (R) -- (A);
-\draw[flow] (A) -- (G);
-\draw[flow] (G) -- (C);
-\draw[flow] (C) -- (E);
+% Validity band
+\node[font=\large\bfseries,text=tracegray,anchor=west] at (-0.9,-2.55)
+  {3. VERIFY};
+\node[box=tracegray] (ledger) at (1.6,-3.85)
+  {\textbf{Immutable lineage}\\evidence, child, score, cost receipts};
+\node[auditbox=tracered] (audits) at (7.0,-3.85)
+  {\textbf{Scientific audits}\\retention, diversity, sensitivity};
+\node[box=tracered] (claims) at (12.4,-3.85)
+  {\textbf{Calibrated claim}\\supported, conditional, or untested};
+\draw[arrow] (ledger) -- (audits);
+\draw[arrow] (audits) -- (claims);
+\draw[arrow] (memory.south) -- (audits.north);
 
-\node[font=\small\bfseries,text=tracepurple,anchor=west] at (-1.0,0.1)
-  {II. LEARNING LOOP --- decompose outcomes, preserve gains, and steer the next search};
-\node[module=tracepurple] (O) at (5.0,-1.0)
-  {\textbf{OUTCOME}\\\textbf{DECOMPOSITION}\\positive / negative / null};
-\node[module=tracepurple] (M) at (8.7,-1.0)
-  {\textbf{MECHANISM}\\\textbf{MEMORY $\mathcal{M}$}\\condition + lesson + next test};
-\node[module=traceorange] (B) at (12.4,-1.0)
-  {\textbf{RETENTION /}\\\textbf{TRANSFER}\\gain / transfer / regression};
-\node[proposed=tracecyan] (P) at (16.1,-1.0)
-  {\textbf{META-CONTROLLER $\pi$}\\impact $\times$ uncertainty\\diversity $\times$ budget};
-\draw[learn] (E.south) to[out=-100,in=20] (O.east);
-\draw[learn] (O) -- (M);
-\draw[learn] (M) -- (B);
-\draw[learn,dashed] (B) -- (P);
-\draw[learn,dashed] (P.north) to[out=90,in=75]
-  node[above,font=\tiny,align=center,text=tracepurple]
-  {choose next mechanism family, target scope, and effective width} (R.north);
+% Empirical anchor and legend
+\node[draw=traceblue,very thick,rounded corners=4pt,fill=traceblue!5,
+  minimum width=105mm,minimum height=13mm,align=center,font=\scriptsize]
+  (trajectory) at (5.2,-5.75)
+  {\textbf{OBSERVED DEVELOPMENT TRAJECTORY}\\
+   $3.56\xrightarrow{\text{16 no-ops}}3.56
+   \xrightarrow{\text{forecast}}3.58
+   \xrightarrow{\text{sparse fallback}}3.60
+   \xrightarrow{\text{composition}}\mathbf{3.64}$};
+\node[draw=tracered,very thick,rounded corners=4pt,fill=tracered!5,
+  minimum width=45mm,minimum height=13mm,align=center,font=\scriptsize]
+  at (13.3,-5.75)
+  {\textbf{CLAIM BOUNDARY}\\Heldout sealed; unseen-company\\generalization unclaimed};
 
-\node[font=\small\bfseries,text=tracegray,anchor=west] at (-1.0,-2.35)
-  {III. VALIDITY / PROOF LOOP --- reconstruct every edge and calibrate every claim};
-\node[receipt] (pK) at (0,-3.35) {contract receipt\\metric + split hash};
-\node[receipt] (pT) at (3.05,-3.35) {evidence manifest\\source + cutoff hash};
-\node[receipt] (pR) at (6.1,-3.35) {proposal receipt\\mechanism signature};
-\node[receipt] (pA) at (9.15,-3.35) {child hashes\\effective width};
-\node[receipt] (pC) at (12.2,-3.35) {frozen portfolios\\delta + cost};
-\node[proposed=tracered] (V) at (15.25,-3.35)
-  {\textbf{EVAL MULTIVERSE}\\weights / ties / abstention\\normalization / windows};
-\node[module=tracered] (Q) at (18.45,-3.35)
-  {\textbf{CLAIM CALIBRATOR}\\supported / conditional\\untested};
-\draw[proof] (K.south) -- (pK.north);
-\draw[proof] (T.south) -- (pT.north);
-\draw[proof] (R.south) -- (pR.north);
-\draw[proof] (A.south) -- (pA.north);
-\draw[proof] (C.south) -- (pC.north);
-\draw[flow,draw=tracegray!70] (pK) -- (pT);
-\draw[flow,draw=tracegray!70] (pT) -- (pR);
-\draw[flow,draw=tracegray!70] (pR) -- (pA);
-\draw[flow,draw=tracegray!70] (pA) -- (pC);
-\draw[audit] (pC) -- (V);
-\draw[audit] (V) -- (Q);
-\draw[audit] (B.south) to[out=-90,in=90] (V.north);
-
-\node[draw=traceblue,very thick,rounded corners=3pt,fill=traceblue!5,
-  minimum width=105mm,minimum height=12mm,align=center,font=\tiny]
-  (observed) at (5.4,-5.0)
-  {\textbf{OBSERVED CLOSED LOOP (DEVELOPMENT PANEL)}\\[-1pt]
-   $3.56\;\xrightarrow{\text{16 no-ops}}\;3.56
-   \;\xrightarrow{\text{forecast}}\;3.58
-   \;\xrightarrow{\text{sparse fallback}}\;3.60
-   \;\xrightarrow{\text{composition}}\;\mathbf{3.64}$};
-\node[draw=tracered,very thick,rounded corners=3pt,fill=tracered!5,
-  minimum width=52mm,minimum height=12mm,align=center,font=\scriptsize]
-  (boundary) at (15.4,-5.0)
-  {\textbf{CLAIM BOUNDARY}\\Development frontier: 3.64\quad
-   \textcolor{tracered}{Heldout: SEALED}\\Unseen-company generalization: unclaimed};
-
-\node[badge=tracecyan] at (0.5,-6.05) {FROZEN BEFORE SCORE};
-\node[badge=tracepurple] at (5.5,-6.05) {ALL OUTCOMES BECOME EVIDENCE};
-\node[badge=traceorange] at (11.1,-6.05) {EARLIER GAINS RE-SCORED};
-\node[badge=tracered] at (17.0,-6.05) {DASHED = PROPOSED AUDIT};
+\node[font=\scriptsize,text=tracegray] at (7.4,-6.8)
+  {\textbf{Legend:} solid = current core \quad | \quad dashed = audit to complete
+   \quad | \quad frozen before score \quad | \quad no target-answer memory};
 \end{tikzpicture}%
 }
-\caption{Expanded TRACE methodology.  Three coupled loops separate exploration,
-learning, and validity while the research and proof planes advance together.
-Solid modules are present in the current implementation; dashed modules are
-research-grade audits specified by the methodology but not yet complete.  The
-observed 3.56--3.64 segment demonstrates the operational loop, whereas the claim
-calibrator prevents development-panel progress from being mislabeled as
-unseen-company generalization.}
+\caption{Readable overview of TRACE.  The methodology has three coupled but
+visually separate bands: explore mechanisms, learn from every outcome, and
+verify the resulting scientific claim.  Each band reads left-to-right, and two
+vertical arrows show how search outcomes become memory and then auditable
+evidence.  The next-level policy summarizes where feedback re-enters the
+following iteration without drawing a crossing return edge.  Detailed state
+variables and audit definitions remain in the text.}
 \label{fig:trace}
-\end{sidewaysfigure}
+\end{figure}
 
 This architecture defines the unit of scientific progress in TRACE.  A
 transition enters the reported lineage only when an operational edge (a frozen
