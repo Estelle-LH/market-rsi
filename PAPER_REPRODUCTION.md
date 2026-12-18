@@ -12,7 +12,7 @@ The project has three distinct reproducibility levels. Do not collapse them into
 | Frozen score replay | Recomputes the 3.72, 3.74, 3.78, and 3.80 scores with the original scorer | 0 | Encrypted advisor archive | Tested and passing |
 | Fresh rediscovery | Generates new hypotheses, evidence, and children from a frozen parent | Yes | Point-in-time data, scorer, ledger, provider access | A new experiment, not deterministic historical reproduction |
 
-The archive does **not** prove one autonomous 3.00→3.80 chain. It contains a parent-consistent 3.00→3.56 lineage and a separately supplied 3.34→3.80 advisor lineage. The 3.52→3.70 segment remains an integration batch without one-factor attribution.
+The archive does **not** prove one autonomous 3.00→3.80 chain. It now contains a parent-consistent 3.00→3.64 lineage and a separately supplied 3.34→3.80 advisor lineage. The 3.52→3.70 advisor segment remains an integration batch without one-factor attribution.
 
 ## 2. Required data and privacy boundary
 
@@ -192,12 +192,12 @@ After scoring, preserve every child, including ties, harms, no-ops, abstentions,
 - Historical scores and decisions are hash-bound and replayable.
 - The private scorer reproduces 3.72→3.80 with zero model calls.
 - A fresh six-level width-16 loop can execute from 3.00 and reached 3.04 in the recorded run.
-- The 3.56 bridge evaluated 64 children and found no improvement.
+- An earlier 3.56 bridge evaluated 64 children and found no improvement. A later residual-focused continuation froze and evaluated four additional 16-child levels: an accounting-identity level produced no changes, then point-in-time forecasting, sparse-history fallback, and validated mechanism combination advanced the same parent chain from 3.56 to 3.64.
 - The 3.80 result is a reused 25-company, 125-target Discovery result.
 
 ### Not supported now
 
-- One autonomous 3.00→3.80 parent-child chain.
+- One autonomous 3.00→3.80 parent-child chain. The longest verified autonomous chain currently ends at 3.64.
 - One-factor attribution of the 3.52→3.70 integration gain.
 - Causal superiority of memory, width 16, or top-three retention.
 - Generalization to unseen companies or periods.

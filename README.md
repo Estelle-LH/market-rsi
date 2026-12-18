@@ -4,7 +4,20 @@
 
 This is the canonical public research and reproduction branch for the TRACE paper draft. Start with [`PAPER_REPRODUCTION.md`](PAPER_REPRODUCTION.md) for the exact data boundary, clean-machine commands, code-to-claim map, score replay, tests, and manuscript build. The manuscript source and reviewer PDF are under [`research/market_rsi/experiments/round18_16x3/analysis/`](research/market_rsi/experiments/round18_16x3/analysis/).
 
-The public repository contains code, tests, manifests, and aggregate evidence. Credentials, the private scorer inputs, ledgers, QA, heldout answers, and machine-local sealed artifacts are deliberately excluded. The current evidence supports a clean 3.00→3.56 lineage and a separately supplied advisor lineage from 3.34→3.80; it does not claim one autonomous 3.00→3.80 chain.
+The public repository contains code, tests, manifests, and aggregate evidence. Credentials, the private scorer inputs, ledgers, QA, heldout answers, and machine-local sealed artifacts are deliberately excluded. The current evidence supports a clean 3.00→3.64 lineage and a separately supplied advisor lineage from 3.34→3.80; it does not claim one autonomous 3.00→3.80 chain.
+
+## Latest continuous evolution checkpoint (2026-12-17)
+
+Starting from the independently reproduced 3.56 parent, four more frozen 16-child levels were executed on the reused 25-company, 125-target development panel. The first level produced a useful negative result: target-period accounting identities cannot forecast values that are not yet reported. Replacing those identities with point-in-time historical forecasts, sparse-history fallbacks, and finally validated mechanism combinations produced a continuous parent-child path to **3.64**.
+
+| level | parent | champion | mechanism / finding | provider cost |
+| ---: | ---: | ---: | --- | ---: |
+| 11 | 3.56 | 3.56 | target-period identities all abstained; redesign required | $1.2015343 |
+| 12 | 3.56 | 3.58 | regional-revenue year-over-year forecast | $0.9950855 |
+| 13 | 3.58 | 3.60 | sparse-history Flexsteel margin mean | $0.9384001 |
+| 14 | 3.60 | 3.64 | independently validated Cavco completion + Clorox sparse-margin combination | $1.0696817 |
+
+All four levels froze exactly 16 children before scoring, used no advisor prediction values, and kept heldout data sealed. The aggregate trajectory evidence is in [`continuous-trajectory-3.00-to-3.64-20261217.json`](research/market_rsi/experiments/round18_16x3/analysis/continuous-trajectory-3.00-to-3.64-20261217.json), with a readable account in [`CONTINUOUS-TRAJECTORY-3.00-TO-3.64-20261217.md`](research/market_rsi/experiments/round18_16x3/analysis/CONTINUOUS-TRAJECTORY-3.00-TO-3.64-20261217.md).
 
 ## Historical Round 17 harness · 3.18 / 5
 
