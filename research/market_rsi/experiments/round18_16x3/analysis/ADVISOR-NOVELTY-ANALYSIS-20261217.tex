@@ -83,35 +83,107 @@ TRACE is a five-stage closed loop designed to make research progress both evolva
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  node distance=8mm and 8mm,
   stage/.style={rounded corners=3pt, draw=#1, very thick, fill=#1!8,
-    minimum width=30mm, minimum height=14mm, align=center, font=\small},
-  gate/.style={diamond, aspect=1.7, draw=tracegray, fill=tracelight,
-    align=center, font=\scriptsize, inner sep=1.5pt},
-  flow/.style={-{Latex[length=3mm]}, very thick, draw=tracegray},
-  feedback/.style={-{Latex[length=3mm]}, thick, dashed, draw=tracepurple}
+    minimum width=26mm, minimum height=16mm, align=center, font=\scriptsize},
+  receipt/.style={rounded corners=2pt, draw=tracegray!75, fill=white,
+    minimum width=25mm, minimum height=12mm, align=center, font=\tiny},
+  gate/.style={diamond, aspect=1.45, draw=traceorange, very thick,
+    fill=traceorange!9, align=center, font=\tiny, inner sep=1.3pt},
+  flow/.style={-{Latex[length=2.6mm]}, very thick, draw=tracegray},
+  proof/.style={-{Latex[length=2mm]}, thick, dashed, draw=tracegray!75},
+  memory/.style={-{Latex[length=2.8mm]}, very thick, dashed, draw=tracepurple},
+  badge/.style={rounded corners=8pt, draw=#1, fill=#1!8,
+    font=\tiny\bfseries, inner xsep=5pt, inner ysep=3pt}
 ]
-\node[stage=traceblue] (T) {\textbf{T: Evidence}\\time-valid facts\\and provenance};
-\node[stage=tracecyan, right=of T] (R) {\textbf{R: Hypotheses}\\mechanism, scope,\\abstention rule};
-\node[stage=tracepurple, right=of R] (A) {\textbf{A: Tree}\\up to 16 frozen\\children};
-\node[gate, right=of A] (G) {all children\\frozen?};
-\node[stage=traceorange, right=of G] (C) {\textbf{C: Evaluate}\\exact-parent delta\\on 125 targets};
-\node[stage=tracered, right=of C] (E) {\textbf{E: Memory}\\KEEP / REVERT /\\temporary retain};
+\node[font=\small\bfseries,text=traceblue,anchor=west] at (-1.1,2.05)
+  {I. RESEARCH PLANE --- generate, test, and retain mechanisms};
+
+\node[stage=traceblue] (T) at (0,0.75)
+  {\textbf{T: TIME-VALID}\\public evidence\\cutoff $t$};
+\node[stage=tracecyan] (R) at (3.25,0.75)
+  {\textbf{R: RESEARCH}\\mechanism + scope\\+ abstention gate};
+\node[stage=tracepurple,minimum width=32mm] (A) at (6.8,0.75) {};
+\node[font=\scriptsize\bfseries,text=tracepurple] at ([yshift=5.5mm]A.center)
+  {A: 16-CHILD LATTICE};
+\foreach \row in {0,...,3} {
+  \foreach \col in {0,...,3} {
+    \pgfmathtruncatemacro{\idx}{4*\row+\col+1}
+    \node[circle,draw=tracegray!70,fill=tracelight,minimum size=2.5mm,
+      inner sep=0pt] (m\idx) at
+      ([xshift={-7.5mm+5mm*\col},yshift={1.8mm-3.4mm*\row}]A.center) {};
+  }
+}
+\node[circle,draw=tracecyan,very thick,fill=tracecyan!25,minimum size=3mm,
+  inner sep=0pt] at (m6) {};
+\node[circle,draw=tracepurple,very thick,fill=tracepurple!22,minimum size=3mm,
+  inner sep=0pt] at (m11) {};
+\node[gate] (G) at (9.25,0.75) {freeze\\before\\reward};
+\node[stage=traceorange] (C) at (11.75,0.75)
+  {\textbf{C: CONTROLLED}\\exact-parent score\\retention check};
+\node[stage=tracered] (E) at (14.9,0.75)
+  {\textbf{E: EVOLVE}\\champion + $\leq2$\\temporary challengers};
+
 \draw[flow] (T) -- (R);
 \draw[flow] (R) -- (A);
 \draw[flow] (A) -- (G);
-\draw[flow] (G) -- node[above,font=\scriptsize]{yes} (C);
+\draw[flow] (G) -- (C);
 \draw[flow] (C) -- (E);
-\draw[feedback] (E.south) to[out=-90,in=-90,looseness=0.7]
-  node[below,font=\scriptsize,align=center]{verified lessons, not target answers} (R.south);
-\node[draw=tracegray, rounded corners=2pt, fill=white, font=\scriptsize,
-  align=left, below=15mm of G] (audit) {\textbf{Audit record at every edge:} parent hash, evidence cutoff, hypothesis,\\changed targets, frozen child hash, score delta, cost, decision, memory delta};
-\draw[dotted, thick, draw=tracegray] (audit.north) -- (G.south);
+\draw[memory] (E.north) to[out=105,in=75,looseness=1.0]
+  node[above,font=\tiny,align=center,text=tracepurple]
+  {verified success, harm, no-op, and abstention\\become the next level's research memory} (R.north);
+
+\node[font=\small\bfseries,text=tracegray,anchor=west] at (-1.1,-1.0)
+  {II. PROOF PLANE --- bind every action to an immutable research edge};
+\node[receipt] (pT) at (0,-2.05) {evidence manifest\\source + cutoff hash};
+\node[receipt] (pR) at (3.25,-2.05) {proposal receipt\\mechanism family};
+\node[receipt] (pA) at (6.8,-2.05) {16 child hashes\\effective width};
+\node[receipt] (pG) at (9.25,-2.05) {frozen portfolios\\changed targets};
+\node[receipt] (pC) at (11.75,-2.05) {score contract\\delta + cost};
+\node[receipt] (pE) at (14.9,-2.05) {decision receipt\\memory delta};
+\draw[proof] (T.south) -- (pT.north);
+\draw[proof] (R.south) -- (pR.north);
+\draw[proof] (A.south) -- (pA.north);
+\draw[proof] (G.south) -- (pG.north);
+\draw[proof] (C.south) -- (pC.north);
+\draw[proof] (E.south) -- (pE.north);
+\draw[flow,draw=tracegray!70] (pT) -- (pR);
+\draw[flow,draw=tracegray!70] (pR) -- (pA);
+\draw[flow,draw=tracegray!70] (pA) -- (pG);
+\draw[flow,draw=tracegray!70] (pG) -- (pC);
+\draw[flow,draw=tracegray!70] (pC) -- (pE);
+
+\node[draw=traceblue,very thick,rounded corners=3pt,fill=traceblue!5,
+  minimum width=100mm,minimum height=12mm,align=center,font=\tiny]
+  (observed) at (4.45,-3.75)
+  {\textbf{OBSERVED CLOSED LOOP (DEVELOPMENT PANEL)}\\[-1pt]
+   $3.56\;\xrightarrow{\text{16 no-ops}}\;3.56
+   \;\xrightarrow{\text{forecast}}\;3.58
+   \;\xrightarrow{\text{sparse fallback}}\;3.60
+   \;\xrightarrow{\text{composition}}\;\mathbf{3.64}$};
+\node[draw=tracered,very thick,rounded corners=3pt,fill=tracered!5,
+  minimum width=52mm,minimum height=12mm,align=center,font=\scriptsize]
+  (boundary) at (13.05,-3.75)
+  {\textbf{CLAIM BOUNDARY}\\Development frontier: 3.64\quad
+   \textcolor{tracered}{Heldout: SEALED}\\Unseen-company generalization: unclaimed};
+
+\node[badge=tracecyan] at (0,-4.85) {FROZEN BEFORE SCORE};
+\node[badge=tracepurple] at (4.2,-4.85) {ALL 16 OUTCOMES RETAINED};
+\node[badge=traceorange] at (9.0,-4.85) {EARLIER GAINS RE-SCORED};
+\node[badge=tracered] at (13.8,-4.85) {NO TARGET-ANSWER MEMORY};
 \end{tikzpicture}%
 }
-\caption{The TRACE research loop. The scorer is hidden until all children are frozen; every edge retains enough information to reconstruct why a child existed, what it changed, and why it was kept or rejected.}
+\caption{TRACE as a dual-plane research architecture. The upper plane evolves forecasting mechanisms through a frozen 16-child lattice; the lower plane binds each operational step to a reconstructable evidence edge. The observed 3.56--3.64 segment illustrates how a complete negative level can change the mechanism class and how later gains compose, while the claim boundary keeps the repeatedly used development panel separate from sealed generalization evidence.}
 \label{fig:trace}
 \end{figure}
+
+The dual-plane representation is not merely a visualization convention: it
+defines the unit of scientific progress in TRACE.  A transition enters the
+reported lineage only when an operational edge (a frozen mechanism change and
+its controlled score) advances together with a proof edge (the evidence,
+proposal, child, evaluation, decision, and memory receipts needed to reconstruct
+that transition).  A score-only change is therefore inadmissible, while a
+proof-only engineering repair can improve reliability but cannot be counted as
+predictive evolution.
 
 \subsection{The 16-child/top-three tree policy}
 
