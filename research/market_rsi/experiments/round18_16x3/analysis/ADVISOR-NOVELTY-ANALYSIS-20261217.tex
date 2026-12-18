@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-This memo evaluates the novelty of an LLM-based research system that iteratively improves numerical corporate forecasts through public evidence collection, hypothesis generation, candidate evaluation, and memory consolidation. The current in-sample record spans a plain-model baseline near 3.00 and a best Discovery score of 3.80. A full lineage audit shows that these endpoints do \emph{not} yet form one autonomous parent-child trajectory: the strongest clean lineage reaches 3.56, while 3.80 belongs to a separately supplied advisor lineage beginning at 3.34. We therefore introduce \textbf{TRACE}---\emph{Time-valid evidence, Research hypotheses, Auditable tree search, Controlled evaluation, and Evolution memory}---as a methodology for making every improvement claim lineage-verifiable. Inspired by recent work on capability boundaries, output homogeneity, evaluation-design sensitivity, targeted scientific review, staged retention, and mechanism ablation, we evaluate TRACE through six audits: capability expansion, effective diversity, evaluation sensitivity, downstream utility, retention, and mechanism attribution. The contribution is not tree search, memory, RAG, multiple agents, or the headline score alone. It is an evidence-grounded research loop that distinguishes predictor improvement from harness repair, search variance, imported checkpoints, and adaptive benchmark overfitting. We present the complete 16-child/top-three exploration design, the observed search funnel, the exact lineage gap, and the experiments required to close it honestly.
+This memo evaluates the novelty of an LLM-based research system that iteratively improves numerical corporate forecasts through public evidence collection, hypothesis generation, candidate evaluation, and memory consolidation. The current in-sample record spans a plain-model baseline near 3.00 and a best Discovery score of 3.80. A full lineage audit shows that these endpoints do \emph{not} yet form one autonomous parent-child trajectory: the strongest clean lineage now reaches 3.64, while 3.80 belongs to a separately supplied advisor lineage beginning at 3.34. We therefore introduce \textbf{TRACE}---\emph{Time-valid evidence, Research hypotheses, Auditable tree search, Controlled evaluation, and Evolution memory}---as a methodology for making every improvement claim lineage-verifiable. Inspired by recent work on capability boundaries, output homogeneity, evaluation-design sensitivity, targeted scientific review, staged retention, and mechanism ablation, we evaluate TRACE through six audits: capability expansion, effective diversity, evaluation sensitivity, downstream utility, retention, and mechanism attribution. The contribution is not tree search, memory, RAG, multiple agents, or the headline score alone. It is an evidence-grounded research loop that distinguishes predictor improvement from harness repair, search variance, imported checkpoints, and adaptive benchmark overfitting. We present the complete 16-child/top-three exploration design, the observed search funnel, the exact lineage gap, and the experiments required to close it honestly.
 \end{abstract}
 
 \section{Central Research Question}
@@ -204,7 +204,8 @@ These audits change the central paper question from ``can repeated search raise 
 ]
 \node[linebox,draw=traceblue,fill=traceblue!6] (clean) at (0,1.7)
 {\textbf{Verified parent-consistent lineage}\\
-$3.00 \rightarrow 3.12 \rightarrow 3.14 \rightarrow 3.18 \rightarrow 3.24 \rightarrow 3.28 \rightarrow 3.30 \rightarrow 3.32 \rightarrow 3.40 \rightarrow 3.48 \rightarrow 3.50 \rightarrow 3.50 \rightarrow 3.54 \rightarrow \mathbf{3.56}$};
+$3.00 \rightarrow 3.12 \rightarrow 3.14 \rightarrow 3.18 \rightarrow 3.24 \rightarrow 3.28 \rightarrow 3.30 \rightarrow 3.32 \rightarrow 3.40 \rightarrow 3.48 \rightarrow 3.50 \rightarrow 3.50$ \\
+$\rightarrow 3.54 \rightarrow 3.56 \rightarrow 3.58 \rightarrow 3.60 \rightarrow \mathbf{3.64}$};
 \node[tag=traceblue,anchor=east] at ([xshift=-3mm]clean.west) {LOCAL LINEAGE};
 
 \node[linebox,draw=traceorange,fill=traceorange!7] (advisor) at (0,-1.7)
@@ -213,7 +214,7 @@ $\mathbf{3.34} \rightarrow 3.36 \rightarrow 3.40 \rightarrow 3.42 \rightarrow 3.
 \node[tag=traceorange,anchor=east] at ([xshift=-3mm]advisor.west) {IMPORTED ROOT};
 
 \draw[gap] ([xshift=3mm]clean.east) to[bend left=20]
-  node[right,align=left,font=\scriptsize,text=tracered]{\textbf{unclosed bridge}\\64 children from 3.56\\0 improvements}
+  node[right,align=left,font=\scriptsize,text=tracered]{\textbf{remaining gap}\\clean lineage: 3.64\\advisor lineage: 3.80}
   ([xshift=3mm]advisor.east);
 \node[draw=tracered,very thick,circle,text=tracered,font=\bfseries,fill=white,
   inner sep=1.5pt] at ([xshift=18mm]$(clean.east)!0.5!(advisor.east)$) {$\times$};
@@ -223,7 +224,7 @@ $\mathbf{3.34} \rightarrow 3.36 \rightarrow 3.40 \rightarrow 3.42 \rightarrow 3.
 \label{fig:lineage}
 \end{figure}
 
-There are only two honest ways to obtain a single 3.00--3.80 trajectory: (i) regenerate the 3.34 advisor root from a verified descendant of the 3.00 lineage, with exact parent and child artifacts, or (ii) continue the 3.56 champion until a genuine sequence of scored children reaches 3.80. Importing the 3.80 forecasts into the 3.56 branch, replaying their score, or copying target values does not close the lineage gap.
+There are only two honest ways to obtain a single 3.00--3.80 trajectory: (i) regenerate the 3.34 advisor root from a verified descendant of the 3.00 lineage, with exact parent and child artifacts, or (ii) continue the 3.64 champion until a genuine sequence of scored children reaches 3.80. Importing the 3.80 forecasts into the 3.64 branch, replaying their score, or copying target values does not close the lineage gap.
 
 \subsection{Plain-model baselines}
 
@@ -250,16 +251,17 @@ The early historical progression was:
 \]
 Across 17 recorded early rounds, the minimum was 2.92, the maximum was 3.18, the mean was 3.06, the median was 3.08, and only three candidates were adopted. Search was therefore neither monotonic nor reliably improving.
 
-The exact reconstructed parent-child lineage reaches 3.56:
+The exact reconstructed parent-child lineage now reaches 3.64:
 \[
 \begin{split}
 3.00 &\rightarrow 3.12 \rightarrow 3.14 \rightarrow 3.18
 \rightarrow 3.24 \rightarrow 3.28 \rightarrow 3.30 \\
 &\rightarrow 3.32 \rightarrow 3.40 \rightarrow 3.48
-\rightarrow 3.50 \rightarrow 3.50 \rightarrow 3.54 \rightarrow 3.56.
+\rightarrow 3.50 \rightarrow 3.50 \rightarrow 3.54 \rightarrow 3.56 \\
+&\rightarrow 3.58 \rightarrow 3.60 \rightarrow 3.64.
 \end{split}
 \]
-The final candidate scores 89 of 125 target points. This is currently the strongest clean trajectory that can be presented as one connected lineage.
+The final candidate scores 91 of 125 target points. This is currently the strongest clean trajectory that can be presented as one connected lineage.
 
 A separately supplied advisor lineage follows:
 \[
@@ -277,6 +279,8 @@ A new six-level autonomous search starting from 3.00 produced 96 children: two i
 
 Four further levels from the 3.56 candidate produced 64 children, eight changed forecasts, none improved, all 64 tied, and total model cost was \$9.4172406. A filing-inventory level examined 16 valid public-evidence scopes and produced 44 decisions, all abstentions. This plateau suggests that the policy could propose plausible mechanism families but often could not convert them into supported numerical interventions.
 
+A later, independently frozen four-level continuation from the same 3.56 parent tested a different mechanism sequence. The first 16-child level was a complete negative result: target-period accounting identities made no changes because the target quarter had not yet been reported. The loop then converted those identities into point-in-time forecasts, added explicit sparse-history fallbacks, and combined independently positive mechanisms. The resulting parent chain was $3.56\rightarrow3.58\rightarrow3.60\rightarrow3.64$, at a total model cost of \$4.2047016. The accepted changes were a regional-revenue year-over-year forecast, a sparse-quarter gross-margin mean, and a validated loan-origination completion plus sparse-margin combination. Heldout data remained sealed.
+
 \subsection{Observed tree-exploration funnel}
 
 The archive contains three informative width-16 regimes. They should not be pooled as if they were one homogeneous run, because their roots and generators differ.
@@ -290,11 +294,12 @@ Regime & Levels & Children & Improved & Advanced & Result \\
 Imported 3.30 tree/memory study & 14 & 224 & 1 & 1 & 3.30 $\rightarrow$ 3.32; weak support for wide search \\
 Fresh point-in-time loop from 3.00 & 6 & 96 & 2 & 2 & 3.00 $\rightarrow$ 3.04; 88 ties, 6 harms \\
 Parent-consistent bridge from 3.56 & 4 & 64 & 0 & 0 & 64 ties; bridge to 3.80 not found \\
+Residual forecast continuation from 3.56 & 4 & 64 & 14 & 3 & 3.56 $\rightarrow$ 3.64; one full negative level \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Across the fresh six-level loop, only 20 of 96 children changed any forecast and 76 were no-ops. The two successful children each added 0.5 target point and composed cleanly: a seasonal revenue carry followed by a seasonal gross-margin shift. In the 3.56 bridge, eight children changed forecasts but none improved the score. These funnels show that the main bottleneck is not the ability to open branches; it is generating sufficiently evidence-backed numerical interventions. They also show why a best-score curve alone is misleading: most scientific information lies in the archived ties, abstentions, and harms.
+Across the fresh six-level loop, only 20 of 96 children changed any forecast and 76 were no-ops. The two successful children each added 0.5 target point and composed cleanly: a seasonal revenue carry followed by a seasonal gross-margin shift. In the earlier 3.56 bridge, eight children changed forecasts but none improved the score. In the later residual continuation, the complete no-op accounting-identity level directly motivated the successful forecasting redesign. These funnels show that the main bottleneck is not the ability to open branches; it is generating sufficiently evidence-backed numerical interventions. They also show why a best-score curve alone is misleading: most scientific information lies in the archived ties, abstentions, and harms.
 
 \section{Relationship to Prior Work}
 
@@ -395,7 +400,7 @@ Every search level should report both the best score and the explored frontier: 
   \item \textbf{external injection}: an imported checkpoint, teacher, human edit, or new data supplies the capability.
 \end{enumerate}
 
-This accounting is particularly important for the current record because the advisor 3.34 root is an external injection, while the 3.00--3.56 lineage is internally parent-consistent.
+This accounting is particularly important for the current record because the advisor 3.34 root is an external injection, while the 3.00--3.64 lineage is internally parent-consistent.
 
 \section{Main Testable Hypothesis}
 
@@ -441,7 +446,7 @@ Reconstruct the 3.52--3.70 integration batch by applying each intervention indep
 
 \subsection{Independent replication and sealed confirmation}
 
-Run multiple Discovery trajectories from identical starting conditions while varying only proposal sampling. Report threshold-reaching probability, median and best score, mechanism coverage, variance, cost, and human interventions. After the method, memory, tree policy, and analysis are frozen, perform one evaluation on unseen companies, unseen periods, or both. Compare the plain baseline, historical 3.18 candidate, parent-consistent 3.56 candidate, advisor 3.80 candidate, and the newly evolved method. The unseen results must not be used for further method changes.
+Run multiple Discovery trajectories from identical starting conditions while varying only proposal sampling. Report threshold-reaching probability, median and best score, mechanism coverage, variance, cost, and human interventions. After the method, memory, tree policy, and analysis are frozen, perform one evaluation on unseen companies, unseen periods, or both. Compare the plain baseline, historical 3.18 candidate, parent-consistent 3.64 candidate, advisor 3.80 candidate, and the newly evolved method. The unseen results must not be used for further method changes.
 
 \section{Statistical Analysis}
 
@@ -480,7 +485,7 @@ where feedback $F$ changes memory $M$, memory changes the next action $A$, the a
 We introduce TRACE, a lineage-auditable framework for testing capability expansion in self-evolving numerical forecasting agents. TRACE couples time-valid evidence, bounded tree search, controlled evaluation, and verified memory with explicit audits of frontier coverage, effective diversity, evaluation sensitivity, retention, downstream utility, and mechanism attribution.
 
 \paragraph{Secondary empirical claim.}
-The recorded Discovery phase contains sparse, reproducible local improvements and extensive plateaus: the fresh loop improved 3.00 to 3.04 through two composable mechanisms, while the parent-consistent historical lineage reaches 3.56 and the separate advisor lineage reaches 3.80. These are development-panel findings, not generalization results.
+The recorded Discovery phase contains sparse, reproducible local improvements and extensive plateaus: the fresh loop improved 3.00 to 3.04 through two composable mechanisms, while the parent-consistent lineage reaches 3.64 and the separate advisor lineage reaches 3.80. The final 3.56--3.64 segment demonstrates redesign after a fully negative level and composition of independently evaluated local mechanisms. These are development-panel findings, not generalization results.
 
 \paragraph{Conditional capability claim.}
 Evidence-first TRACE expands the set of valid forecasting mechanisms more effectively than mechanism-first or independent sampling. This requires budget-matched coverage curves and provenance analysis, not only a higher best score.
